@@ -27,8 +27,124 @@ public class TextArchitect
     private const float baseSpeed = 1;
     private float speedMultiplier = 1;
 
+    public int characterPerCycle { get { return speed <= 2f ? characterMultiplier : speed <= 2.5f ? characterMultiplier * 2 : characterMultiplier * 3; } }
     public int characterMultiplier = 1;
     
 
-    public bool hurryUp = false; 
+    public bool hurryUp = false;
+
+    public TextArchitect(TextMeshProUGUI tmpro_ui)
+    {
+        this.tmpro_ui = tmpro_ui;
+    }
+
+    public TextArchitect(TextMeshPro tmpro_world)
+    {
+        this.tmpro_world = tmpro_world;
+    }
+
+    public Coroutine Build(string text)
+    {
+        preText = "";
+        targetText = text;
+
+        stop();
+
+        buildProcess = tmpro.StartCoroutine(Building());
+        return buildProcess;
+    }
+
+    public Coroutine Append(string text)
+    {
+        preText = tmpro.text ;
+        targetText = text;
+
+        stop();
+
+        buildProcess = tmpro.StartCoroutine(Building());
+        return buildProcess;
+    }
+
+    private Coroutine buildProcess = null;
+    public bool isBuilding => buildProcess != null;
+
+    public void stop()
+    {
+        if (!isBuilding)
+            return;
+
+        tmpro.StopCoroutine(buildProcess);
+        buildProcess = null;
+    }
+
+    IEnumerator Building()
+    {
+        Prepare();
+
+        switch (buildmethod)
+        {
+            case Buildmethod.typewriter:
+                yield return Build_Typewriter();
+                break;
+            case Buildmethod.fade:
+                yield return Build_Fade();
+                break;
+
+        }
+        
+    }
+
+    private void OnComplete()
+    {
+        buildProcess = null;
+
+    }
+
+    private void Prepare()
+    {
+        switch (buildmethod)
+        {
+            case Buildmethod.instant:
+                Prepare_Instant();
+                break;
+
+            case Buildmethod.typewriter:
+                Prepare_Typewriter();
+                break;
+
+            case Buildmethod.fade:
+                Prepare_Fade();
+                break;
+                
+        }
+    }
+
+    private void Prepare_Instant()
+    {
+        tmpro.color = tmpro.color;
+        tmpro.text = fulltargetText;
+        tmpro.ForceMeshUpdate();
+        tmpro.maxVisibleCharacters = tmpro.textInfo.characterCount;
+    }
+
+    private void Prepare_Typewriter()
+    {
+        tmpro.color = tmpro.color;
+    }
+
+    private void Prepare_Fade()
+    {
+
+    }
+
+    private IEnumerator Build_Typewriter()
+    {
+        yield return null;
+    }
+
+    private IEnumerator Build_Fade()
+    {
+        yield return null;
+    }
+
 }
