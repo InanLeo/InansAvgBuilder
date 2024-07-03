@@ -32,7 +32,14 @@ namespace TESTING
         void Update()
         {
             if (Input.GetKeyDown(KeyCode.Space))
+            {
                 architect.Build(lines[Random.Range(0, lines.Length)]);
+            }
+            else if (Input.GetKeyDown(KeyCode.A))
+            {
+                architect.Append(lines[Random.Range(0, lines.Length)]);
+            }
+        
         }
     }
 }
