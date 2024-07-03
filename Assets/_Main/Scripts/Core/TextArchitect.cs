@@ -48,7 +48,7 @@ public class TextArchitect
         preText = "";
         targetText = text;
 
-        stop();
+        Stop();
 
         buildProcess = tmpro.StartCoroutine(Building());
         return buildProcess;
@@ -59,7 +59,7 @@ public class TextArchitect
         preText = tmpro.text ;
         targetText = text;
 
-        stop();
+        Stop();
 
         buildProcess = tmpro.StartCoroutine(Building());
         return buildProcess;
@@ -68,7 +68,7 @@ public class TextArchitect
     private Coroutine buildProcess = null;
     public bool isBuilding => buildProcess != null;
 
-    public void stop()
+    public void Stop()
     {
         if (!isBuilding)
             return;
@@ -97,7 +97,23 @@ public class TextArchitect
     private void OnComplete()
     {
         buildProcess = null;
+        hurryUp = false;
 
+    }
+
+    public void ForceComplete()
+    {
+        switch (buildmethod)
+        {
+            case Buildmethod.typewriter:
+                tmpro.maxVisibleCharacters = tmpro.textInfo.characterCount;
+                break;
+            case Buildmethod.fade:
+                break;
+        }
+
+        Stop();
+        OnComplete();
     }
 
     private void Prepare()
