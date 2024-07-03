@@ -13,11 +13,11 @@ namespace TESTING
 
         string[] lines = new string[5]
         {
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
+            "111111241414214141412441414142",
+            "2111111241414214141412441414142",
+            "3111111241414214141412441414142",
+            "4111111241414214141412441414142",
+            "5111111241414214141412441414142",
 
         };
         // Start is called before the first frame update
@@ -25,7 +25,7 @@ namespace TESTING
         {
             ds = DialogueSystem.instance;
             architect = new TextArchitect(ds.dialogueContainer.dialogueText);
-            architect.buildmethod = TextArchitect.Buildmethod.instant;
+            architect.buildmethod = TextArchitect.Buildmethod.typewriter;
         }
 
         // Update is called once per frame

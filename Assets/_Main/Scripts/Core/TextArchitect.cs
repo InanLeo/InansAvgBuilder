@@ -130,6 +130,17 @@ public class TextArchitect
     private void Prepare_Typewriter()
     {
         tmpro.color = tmpro.color;
+        tmpro.maxVisibleCharacters = 0;
+        tmpro.text = preText;
+
+        if(tmpro.text != "")
+        {
+            tmpro.ForceMeshUpdate();
+            tmpro.maxVisibleCharacters = tmpro.textInfo.characterCount;
+        }
+
+        tmpro.text += targetText;
+        tmpro.ForceMeshUpdate();
     }
 
     private void Prepare_Fade()
@@ -139,7 +150,12 @@ public class TextArchitect
 
     private IEnumerator Build_Typewriter()
     {
-        yield return null;
+        while(tmpro.maxVisibleCharacters < tmpro.textInfo.characterCount)
+        {
+            tmpro.maxVisibleCharacters += hurryUp? characterPerCycle * 5 : characterPerCycle;
+
+            yield return new WaitForSeconds(0.015f / speed);
+        }
     }
 
     private IEnumerator Build_Fade()
