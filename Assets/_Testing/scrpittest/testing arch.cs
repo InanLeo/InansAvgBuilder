@@ -13,11 +13,11 @@ namespace TESTING
 
         string[] lines = new string[5]
         {
-            "11111124141421414141244141414211111124141421414141244141414211111241414214141412441414142111111241414214141412441414142",
-            "211111124141421414141244141411111112414142141414124414111112414142141414124414141421111112414142141414124414141421414242",
-            "311111124141421414141244141411111112414142141414124414111112414142141414124414141421111112414142141414124414141421414242",
-            "411111124141421414141244141411111124141421414141244141111112414142141414124414141421111112414142141414124414141424142142",
-            "511111124141421414141244141111111241414214141412441414111112414142141414124414141421111112414142141414124414141421424142",
+            "ds = DialogueSystem.instance;ds = DialogueSystem.instance;ds = DialogueSystem.instance;ds = DialogueSystem.instance;ds = DialogueSystem.instance;",
+            "architect = new TextArchitect(ds.dialogueContainer.dialogueText)architect = new TextArchitect(ds.dialogueContainer.dialogueText)",
+            "Mlse if (Input.GetKeyDown(KeyCode.A))lse if (Input.GetKeyDown(KeyCode.A))",
+            "architect.Append(lines[Random.Range(0, lines.Length)]);architect.Append(lines[Random.Range(0, lines.Length)]);：",
+            "f (Input.GetKeyDown(KeyCode.Space))f (Input.GetKeyDown(KeyCode.Space))",
 
         };
         // Start is called before the first frame update
@@ -25,7 +25,7 @@ namespace TESTING
         {
             ds = DialogueSystem.instance;
             architect = new TextArchitect(ds.dialogueContainer.dialogueText);
-            architect.buildmethod = TextArchitect.Buildmethod.typewriter;
+            architect.buildmethod = TextArchitect.Buildmethod.fade;
         }
 
         // Update is called once per frame
