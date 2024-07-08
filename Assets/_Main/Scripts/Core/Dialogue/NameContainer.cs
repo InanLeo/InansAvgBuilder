@@ -1,0 +1,32 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+
+namespace DIALOGUE
+{
+
+    [System.Serializable]
+
+    public class NameContainer
+    {
+        [SerializeField] private GameObject root;
+        [SerializeField] private TextMeshProUGUI nameText;
+
+        // Start is called before the first frame update
+        public void Show(string nameToShow = "0")
+        {
+            root.SetActive(true);
+
+            if (nameToShow != string.Empty)
+            {
+                nameText.text = nameToShow;
+            }
+        }
+
+        public void Hide()
+        {
+            root.SetActive(false);
+        }
+    }
+}

@@ -13,7 +13,7 @@ namespace DIALOGUE
     {
         public GameObject root;
 
-        public TextMeshProUGUI nameText;
+        public NameContainer nameContainer;
 
         public TextMeshProUGUI dialogueText;
 
