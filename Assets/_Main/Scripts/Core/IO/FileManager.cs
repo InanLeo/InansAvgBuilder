@@ -34,6 +34,33 @@ public class FileManager
 
     public static List<string> ReadTextAsset(string filePath, bool includeBlankLines = true)
     {
-        return null;
+        TextAsset asset = Resources.Load<TextAsset>(filePath);
+
+        if (asset == null)
+        {
+            Debug.Log($"asset not found : '{filePath}'");
+            return null;
+        }
+
+        return ReadTextAsset(asset, includeBlankLines);
+
+
+    }
+
+    public static List<string> ReadTextAsset(TextAsset asset, bool includeBlankLines = true)
+    {
+        List<string> lines = new List<string>();
+        using (StringReader sr = new StringReader(asset.text))
+        {
+            while(sr.Peek() > -1)
+            {
+                string line = sr.ReadLine();
+                if (includeBlankLines || !string.IsNullOrWhiteSpace(line))
+                    lines.Add(line);
+            }
+        }
+
+        return lines;
+
     }
 }
