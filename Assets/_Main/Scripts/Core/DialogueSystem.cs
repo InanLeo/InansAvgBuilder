@@ -3,26 +3,30 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
-
-public class DialogueSystem : MonoBehaviour
+namespace DIALOGUE
 {
-    public DialogueContainer dialogueContainer = new DialogueContainer();
 
 
-    public static DialogueSystem instance;
-
-    private void Awake()
+    public class DialogueSystem : MonoBehaviour
     {
-        if(instance == null)
+        public DialogueContainer dialogueContainer = new DialogueContainer();
+
+
+        public static DialogueSystem instance;
+
+        private void Awake()
         {
-            instance = this;
+            if (instance == null)
+            {
+                instance = this;
+            }
+            else
+            {
+                DestroyImmediate(gameObject);
+            }
+
         }
-        else
-        {
-            DestroyImmediate(gameObject);
-        }
-        
+
+
     }
-
-
 }
