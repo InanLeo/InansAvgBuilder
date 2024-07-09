@@ -16,6 +16,9 @@ namespace DIALOGUE
 
         public static DialogueSystem instance;
 
+        public delegate void DialoguesystemEvent();
+        public event DialoguesystemEvent onUserPrompt_Next;
+
         public bool isRunningConversation => conversationManager.isRunning;
 
 
@@ -44,7 +47,21 @@ namespace DIALOGUE
             conversationManager = new ConversationManager(architect);
         }
 
-        public void ShowSpeakerName(string speakerName = "") => dialogueContainer.nameContainer.Show(speakerName);
+        public void OnUserPrompt_next()
+        {
+            onUserPrompt_Next?.Invoke();
+        }
+
+        public void ShowSpeakerName(string speakerName = "")
+        {
+            if (speakerName.ToLower() != "narrator")
+            {
+                dialogueContainer.nameContainer.Show(speakerName);
+            }
+            else
+                HideSpeakerName();
+            
+        }
         public void HideSpeakerName() => dialogueContainer.nameContainer.Hide();
 
         public void Say(string speaker, string dialogues)

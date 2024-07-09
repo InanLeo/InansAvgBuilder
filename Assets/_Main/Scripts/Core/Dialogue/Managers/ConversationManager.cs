@@ -16,10 +16,17 @@ namespace DIALOGUE
         public bool isRunning => process != null;
 
         private TextArchitect architect = null;
+        private bool userPrompt = false;
 
         public ConversationManager(TextArchitect architect)
         {
             this.architect = architect;
+            dialogueSystem.onUserPrompt_Next += Onuserprompt_Next;
+        }
+
+        private void Onuserprompt_Next()
+        {
+            userPrompt = true;
         }
 
         public void StartConversation(List<string> conversation)
@@ -45,8 +52,8 @@ namespace DIALOGUE
         {
             for(int i = 0; i < conversation.Count; i++)
             {
-                Debug.Log(i);
-                Debug.Log(conversation.Count);
+               //Debug.Log(i);
+               // Debug.Log(conversation.Count);
                 if (string.IsNullOrWhiteSpace(conversation[i]))
                     continue;
 
@@ -60,7 +67,7 @@ namespace DIALOGUE
                     yield return Line_RunCommands(line);
 
 
-                yield return new WaitForSeconds(1);
+                
             }
 
         }
@@ -72,15 +79,9 @@ namespace DIALOGUE
             else
                 dialogueSystem.HideSpeakerName();
 
-            //build dialogue
-            architect.Build(line.dialogues);
+            yield return BuildDialogue(line.dialogues);
 
-            
-                yield return null;
-            
-                
-
-            
+            yield return WaitForUserInput();
 
         }
 
@@ -88,6 +89,40 @@ namespace DIALOGUE
         {
             Debug.Log(line.commands);
             yield return null;
+        }
+
+        IEnumerator BuildDialogue(string dialogues)
+        {
+            //build dialogue
+            architect.Build(dialogues);
+
+            while (architect.isBuilding)
+            {
+                if (userPrompt)
+                {
+                    if (!architect.hurryUp)
+                    {
+                        architect.hurryUp = true;
+                    }
+                    else
+                    {
+                        architect.ForceComplete();
+                    }
+
+                    userPrompt = false;
+                }
+                // Debug.Log("Dialogue is still building...");
+                yield return null;
+            }
+        }
+
+        IEnumerator WaitForUserInput()
+        {
+            while (!userPrompt)
+            {
+                yield return null;
+            }
+            userPrompt = false;
         }
     }
 

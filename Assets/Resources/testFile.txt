@@ -1,11 +1,12 @@
-MaoMao1 "rinima"
+Inan "This is line1"
+Inan "This is line2"
+Inan "This is line3"
 
-Leo2 "wocairinima"
+narrator "Narrator is speaking now"
+"Narrator is continuing to speak"
 
-MaoMao3 "rinima"
+John "John 1"
+"john 2"
 
-Leo4 "wocairinima"
-
-MaoMao5 "rinima"
-
-Leo6 "wocairinima"
+Elen "elen 1"
+Elen "elen 2"
