@@ -10,10 +10,10 @@ namespace DIALOGUE
     public class DialogueLine 
     {
         public string speaker;
-        public string dialogues;
+        public DL_DIALOGUE_DATA dialogues;
         public string commands;
 
-        public bool hasDialogue => dialogues != string.Empty;
+        public bool hasDialogue => dialogues.hasDialogue;// dialogues != string.Empty;
 
         public bool hasComands => commands != string.Empty;
 
@@ -22,7 +22,7 @@ namespace DIALOGUE
         public DialogueLine(string speaker, string dialogues, string commands)
         {
             this.speaker = speaker;
-            this.dialogues = dialogues;
+            this.dialogues = new DL_DIALOGUE_DATA(dialogues);
             this.commands = commands;
         }
 

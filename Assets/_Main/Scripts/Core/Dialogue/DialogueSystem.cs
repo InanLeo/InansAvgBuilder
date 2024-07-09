@@ -14,7 +14,7 @@ namespace DIALOGUE
 
         private TextArchitect architect;
 
-        public static DialogueSystem instance;
+        public static DialogueSystem instance { get; private set;}
 
         public delegate void DialoguesystemEvent();
         public event DialoguesystemEvent onUserPrompt_Next;

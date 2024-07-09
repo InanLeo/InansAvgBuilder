@@ -1,0 +1,13 @@
+Inan "This is line1 {wc 0.1}This is line2 {c}This is line3"
+Inan "This is line1 This is line1 This is line1 This is line1 {wc 0.1}This is line2 {c}This is line3"
+Inan "This is line1 {wc 0.1}This is line2 {c}This is line3"
+Inan "This is line1 {wc 0.1}This is line2 {c}This is line3"
+Inan "This is line1 {wc 0.1}This is line2 {c}This is line3"
+
+{c} clear
+{a} append
+{wc n} wait clear
+{wa n} wait append
+
+//when we waiting we are not waiting player input, we are waiting specific time
+//n stand for the time

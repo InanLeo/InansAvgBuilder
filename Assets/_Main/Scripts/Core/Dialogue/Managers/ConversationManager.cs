@@ -76,10 +76,9 @@ namespace DIALOGUE
         {
             if (line.hasSpeaker)
                 dialogueSystem.ShowSpeakerName(line.speaker);
-            else
-                dialogueSystem.HideSpeakerName();
+            
 
-            yield return BuildDialogue(line.dialogues);
+            yield return BuildLineSegments(line.dialogues);
 
             yield return WaitForUserInput();
 
@@ -91,11 +90,51 @@ namespace DIALOGUE
             yield return null;
         }
 
-        IEnumerator BuildDialogue(string dialogues)
+        IEnumerator BuildLineSegments(DL_DIALOGUE_DATA line)
+        {
+            for(int i = 0; i < line.segments.Count; i++)
+            {
+                DL_DIALOGUE_DATA.DIALOGUE_SEGMENT segment = line.segments[i];
+
+                yield return WaitForDialogueSegmentSignalToBeTriggered(segment);
+
+                yield return BuildDialogue(segment.dialogues, segment.appendText);
+            }
+
+        }
+
+        IEnumerator WaitForDialogueSegmentSignalToBeTriggered(DL_DIALOGUE_DATA.DIALOGUE_SEGMENT segment)
+        {
+            switch (segment.startSignal)
+            {
+                case DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.A:
+                case DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.C:
+                    yield return WaitForUserInput();
+                    break;
+                case DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.WA:
+                case DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.WC:
+                    yield return new WaitForSeconds(segment.signalDelay);
+                    break;
+                default:
+                    break;
+            }
+
+        }
+
+        IEnumerator BuildDialogue(string dialogues, bool append = false)
         {
             //build dialogue
-            architect.Build(dialogues);
+            if (!append)
+            {
+                architect.Build(dialogues);
 
+            }
+            else
+            {
+                architect.Append(dialogues);
+            }
+            
+            //wait for dialogue to build
             while (architect.isBuilding)
             {
                 if (userPrompt)
