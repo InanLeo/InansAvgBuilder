@@ -7,7 +7,7 @@ public class CMDTesting : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        CommandManager.instance.Execute("print");
+        // CommandManager.instance.Execute("print");
     }
 
     // Update is called once per frame

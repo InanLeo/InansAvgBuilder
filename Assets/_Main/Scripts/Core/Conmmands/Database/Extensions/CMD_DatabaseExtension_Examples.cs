@@ -9,11 +9,21 @@ public class CMD_DatabaseExtension_Examples : CMD_DatabaseExtension
     {
         //add command with no parameters
         database.AddCommand("print", new Action(PrintDefaultMessage));
+        database.AddCommand("print_1p", new Action<string>(PrintUserMessage)); 
+
+        //add lambda tieh no parameters
+
+        //add coroutine with no parameters
 
     }
 
     private static void PrintDefaultMessage()
     {
         Debug.Log("Printing a default message to console");
+    }
+
+    private static void PrintUserMessage(string message)
+    {
+        Debug.Log($"User Message: '{message}'");
     }
 }
