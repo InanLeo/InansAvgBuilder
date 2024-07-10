@@ -1,0 +1,7 @@
+Inan as ??? "hello there"
+
+Inan as ??? at 1:0 "hello there"
+
+Inan at 0.5:0.5 as ??? "hello there"
+
+Inana as ??? [0:angel, 1:happy] at 1:1 "hello there"
