@@ -75,10 +75,10 @@ namespace DIALOGUE
         IEnumerator Line_RunDialogue(DialogueLine line)
         {
             if (line.hasSpeaker)
-                dialogueSystem.ShowSpeakerName(line.speaker.displayName);
+                dialogueSystem.ShowSpeakerName(line.speakerData.displayName);
             
 
-            yield return BuildLineSegments(line.dialogues);
+            yield return BuildLineSegments(line.dialoguesData);
 
             yield return WaitForUserInput();
 
@@ -86,7 +86,7 @@ namespace DIALOGUE
 
         IEnumerator Line_RunCommands(DialogueLine line)
         {
-            Debug.Log(line.commands);
+            Debug.Log(line.commandData);
             yield return null;
         }
 

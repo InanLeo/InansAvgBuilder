@@ -9,21 +9,21 @@ namespace DIALOGUE
 
     public class DialogueLine 
     {
-        public DL_SPEAKER_DATA speaker;
-        public DL_DIALOGUE_DATA dialogues;
-        public string commands;
+        public DL_SPEAKER_DATA speakerData;
+        public DL_DIALOGUE_DATA dialoguesData;
+        public DL_COMMAND_DATA commandData;
 
-        public bool hasDialogue => dialogues.hasDialogue;// dialogues != string.Empty;
+        public bool hasDialogue => dialoguesData != null;// dialogues != string.Empty;
 
-        public bool hasComands => commands != string.Empty;
+        public bool hasComands => commandData != null;
 
-        public bool hasSpeaker => speaker != null; //speaker != string.Empty;
+        public bool hasSpeaker => speakerData != null; //speaker != string.Empty;
 
         public DialogueLine(string speaker, string dialogues, string commands)
         {
-            this.speaker = (string.IsNullOrWhiteSpace(speaker)? null :new DL_SPEAKER_DATA(speaker));
-            this.dialogues = new DL_DIALOGUE_DATA(dialogues);
-            this.commands = commands;
+            this.speakerData = (string.IsNullOrWhiteSpace(speaker)? null :new DL_SPEAKER_DATA(speaker));
+            this.dialoguesData = (string.IsNullOrWhiteSpace(dialogues)? null:new DL_DIALOGUE_DATA(dialogues));
+            this.commandData = (string.IsNullOrWhiteSpace(commands) ? null : new DL_COMMAND_DATA(commands));
         }
 
     }

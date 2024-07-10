@@ -19,7 +19,7 @@ public class TestDialogueFile : MonoBehaviour
     {
         List<string> lines = FileManager.ReadTextAsset(fileRoad);
 
-        /*
+        /* testing of the dialogue
         foreach(string line in lines)
         {
 
@@ -39,7 +39,8 @@ public class TestDialogueFile : MonoBehaviour
         }
         */
 
-        /*
+        /* testing if all the speaker system is working 
+         
         for (int i = 0; i < lines.Count; i++)
         {
 
@@ -61,7 +62,25 @@ public class TestDialogueFile : MonoBehaviour
         }
         */
 
+        foreach (string line in lines)
+        {
+            if (string.IsNullOrWhiteSpace(line))
+                continue;
 
-        DialogueSystem.instance.Say(lines);
+            DialogueLine dl = DialogueParser.Parse(line);
+
+            for(int i = 0; i < dl.commandData.commands.Count; i++)
+            {
+                DL_COMMAND_DATA.Command command = dl.commandData.commands[i];
+                Debug.Log($"Command [{i}]'{command.name}' has argument[{string.Join(",", command.arguments)})");
+            }
+        }
+
+
+
+
+
+
+       // DialogueSystem.instance.Say(lines);
     }
 }
