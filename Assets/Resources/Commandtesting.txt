@@ -1,2 +1,2 @@
 
-Inan "play music" PlaySongs("asfafasf" aa wqqwwqr qwr), setmood(chill)
+Inan "play music" [wait]process_1p(4), process_1p(7)

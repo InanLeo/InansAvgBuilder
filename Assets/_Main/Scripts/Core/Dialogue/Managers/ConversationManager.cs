@@ -66,8 +66,12 @@ namespace DIALOGUE
                 if (line.hasComands)
                     yield return Line_RunCommands(line);
 
-
+                if (line.hasDialogue)
+                {
+                    yield return WaitForUserInput();
+                }
                 
+
             }
 
         }
@@ -80,13 +84,27 @@ namespace DIALOGUE
 
             yield return BuildLineSegments(line.dialoguesData);
 
-            yield return WaitForUserInput();
+          
 
         }
 
         IEnumerator Line_RunCommands(DialogueLine line)
         {
-            Debug.Log(line.commandData);
+            List<DL_COMMAND_DATA.Command> commands = line.commandData.commands;
+
+            foreach(DL_COMMAND_DATA.Command command in commands)
+            {
+                if(command.waitForCompletionm == true)
+                {
+                    yield return CommandManager.instance.Execute(command.name, command.arguments);
+                }
+                else
+                {
+                    CommandManager.instance.Execute(command.name, command.arguments);
+
+                }
+            
+            }
             yield return null;
         }
 

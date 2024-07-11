@@ -9,11 +9,13 @@ public class DL_COMMAND_DATA
 
     private const char COMMANDSPLITTER = ',';
     private const char ARGUMENTCONTAINER = '(';
+    private const string WAITCOMMAND = "[wait]";
 
     public struct Command
     {
         public string name;
         public string[] arguments;
+        public bool waitForCompletionm;
 
     }
 
@@ -34,6 +36,18 @@ public class DL_COMMAND_DATA
 
             int index = cmd.IndexOf(ARGUMENTCONTAINER);
             command.name = cmd.Substring(0, index).Trim();
+
+            if (command.name.ToLower().StartsWith(WAITCOMMAND))
+            {
+                command.name = command.name.Substring(WAITCOMMAND.Length);
+                command.waitForCompletionm = true;
+
+            }
+            else
+            {
+                command.waitForCompletionm = false;
+            }
+
             command.arguments = GetArgs(cmd.Substring(index + 1, cmd.Length - index - 2));
             result.Add(command);
         }

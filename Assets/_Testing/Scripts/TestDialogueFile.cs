@@ -60,7 +60,7 @@ public class TestDialogueFile : MonoBehaviour
                 Debug.Log($"[Layer[{expr[c]}] = '{expr[c]}']");
             }
         }
-        */
+       
 
         foreach (string line in lines)
         {
@@ -76,11 +76,11 @@ public class TestDialogueFile : MonoBehaviour
             }
         }
 
+         */
 
 
 
 
-
-       // DialogueSystem.instance.Say(lines);
+        DialogueSystem.instance.Say(lines);
     }
 }
