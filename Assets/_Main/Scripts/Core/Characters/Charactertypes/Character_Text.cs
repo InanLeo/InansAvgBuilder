@@ -2,17 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Character_Text : MonoBehaviour
+namespace CHARACTERS
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
+
+    public class Character_Text : Character
     {
-        
+        public Character_Text(string name) : base(name)
+        {
+            Debug.Log($"created a text character '{name}'");
+        }
     }
 }
