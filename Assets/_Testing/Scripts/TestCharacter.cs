@@ -22,12 +22,29 @@ public class TestCharacter : MonoBehaviour
     IEnumerator Test()
     {
         Character Eirc = CharacterManager.instance.CreateCharacter("Eric");
+        Character Inan = CharacterManager.instance.CreateCharacter("Inan");
+        Character Mimu = CharacterManager.instance.CreateCharacter("Mimu1");
+
         List<string> lines = new List<string>()
         {
             "this is a line",
-            "eaea \"hi\""
+            "this is a line2",
         };
         yield return Eirc.Say(lines);
+
+        lines = new List<string>()
+        {
+            "this is a line",
+            "this is a line2",
+        };
+        yield return Mimu.Say(lines);
+
+        lines = new List<string>()
+        {
+            "this is a line",
+            "this is a line2",
+        };
+        yield return Inan.Say(lines);
 
         Debug.Log("finished");
     }

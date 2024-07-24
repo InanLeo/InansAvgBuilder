@@ -16,21 +16,21 @@ MonoBehaviour:
   - name: inan
     alias: i
     characterType: 1
-    nameColor: {r: 0.9622642, g: 0.9622642, b: 0.9622642, a: 0}
-    dialogueColor: {r: 1, g: 1, b: 1, a: 0}
+    nameColor: {r: 0.17254902, g: 0.3647059, b: 0.5294118, a: 1}
+    dialogueColor: {r: 1, g: 1, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     dialogueFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   - name: Eric
     alias: E
     characterType: 0
-    nameColor: {r: 0.990566, g: 0.4532307, b: 0.4532307, a: 0}
-    dialogueColor: {r: 1, g: 0.19339621, b: 0.19339621, a: 0}
-    nameFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-    dialogueFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    nameColor: {r: 0.990566, g: 0.4532307, b: 0.4532307, a: 1}
+    dialogueColor: {r: 1, g: 0.19339621, b: 0.19339621, a: 1}
+    nameFont: {fileID: 11400000, guid: 9f8e49fcc1e614148bd202a2eac8314d, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 9f8e49fcc1e614148bd202a2eac8314d, type: 2}
   - name: Mimu
     alias: M
     characterType: 0
-    nameColor: {r: 0.5846044, g: 0.8962264, b: 0.35933605, a: 0}
-    dialogueColor: {r: 0.0990566, g: 0.89478755, b: 1, a: 0}
+    nameColor: {r: 0.5846044, g: 0.8962264, b: 0.35933605, a: 1}
+    dialogueColor: {r: 0.0990566, g: 0.89478755, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     dialogueFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
