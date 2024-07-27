@@ -28,6 +28,14 @@ public class TestCharacter : MonoBehaviour
         Character guard2 = CreateCharacter("Guard2 as Generic");
         Character guard3 = CreateCharacter("Guard3 as Generic");
 
+        guard1.SetPosition(Vector2.zero);
+        guard2.SetPosition(new Vector2(0.5f, 0.5f));
+        guard3.SetPosition(Vector2.one);
+
+
+        yield return guard1.Show();
+        yield return guard1.MovetoPosition(Vector2.one, smooth : true);
+
         yield return null;
     }
     void Update()

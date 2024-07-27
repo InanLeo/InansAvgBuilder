@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using DIALOGUE;
 using TMPro;
+using UnityEngine.UIElements;
 
 namespace CHARACTERS
 {
@@ -22,8 +23,12 @@ namespace CHARACTERS
         //Coroutines
         protected Coroutine co_revealing, co_hiding;
 
+        protected Coroutine co_moving;
+
         public bool isRevealing => co_revealing != null;
         public bool isHiding => co_hiding != null;
+        public bool isMoving => co_moving != null;
+
         public virtual bool isVisable => false;
 
 
@@ -101,6 +106,72 @@ namespace CHARACTERS
         {
             Debug.Log("show/hide connot be called from a base character type.");
             yield return null;
+        }
+
+        public virtual void SetPosition(Vector2 position)
+        {
+            if(root == null)
+            {
+                return;
+            }
+            (Vector2 minAnchorTarget, Vector2 maxAnchortarget) = ConvertUIPositionToRelativeCharacterTargets(position);
+
+            root.anchorMin = minAnchorTarget;
+            root.anchorMax = maxAnchortarget;
+        }
+
+        public virtual Coroutine MovetoPosition(Vector2 position, float speed = 2f, bool smooth = false)
+        {
+            if(root == null)
+               return null;
+            
+            if (isMoving)
+                manager.StopCoroutine(co_moving);
+
+            co_moving = manager.StartCoroutine(MovingToPosition(position, speed, smooth));
+
+            return co_moving;
+        }
+
+        private IEnumerator MovingToPosition(Vector2 position, float speed, bool smooth)
+        {
+            (Vector2 minAnchorTarget, Vector2 maxAnchortarget) = ConvertUIPositionToRelativeCharacterTargets(position);
+            Vector2 padding = root.anchorMax - root.anchorMin;
+
+            while(root.anchorMin != minAnchorTarget || root.anchorMax != maxAnchortarget)
+            {
+                root.anchorMin = smooth ?
+                    Vector2.Lerp(root.anchorMin, minAnchorTarget, speed * Time.deltaTime)
+                    : Vector2.MoveTowards(root.anchorMin, minAnchorTarget, speed * Time.deltaTime * 0.35f); //place to switch to animation
+
+                root.anchorMax = root.anchorMin + padding;
+
+                if(smooth & Vector2.Distance(root.anchorMin, minAnchorTarget) <= 0.001f)
+                {
+                    root.anchorMin = minAnchorTarget;
+                    root.anchorMax = maxAnchortarget;
+                    break;
+                }
+
+                yield return null;
+            }
+
+            Debug.Log("done moving");
+
+            co_moving = null; 
+        }
+
+        protected (Vector2, Vector2) ConvertUIPositionToRelativeCharacterTargets(Vector2 position)
+        {
+            Vector2 padding = root.anchorMax - root.anchorMin;
+
+            float maxX = 1f - padding.x;
+            float maxY = 1f - padding.y;
+
+            Vector2 minAnchorTarget = new Vector2(maxX * position.x, maxY * position.y);
+            Vector2 maxAnchorTarget = minAnchorTarget + padding;
+
+            return (minAnchorTarget, maxAnchorTarget);
         }
 
         public enum CharacterType
