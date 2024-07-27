@@ -6,6 +6,7 @@ using DIALOGUE;
 
 public class TestCharacter : MonoBehaviour
 {
+    private Character CreateCharacter(string name) => CharacterManager.instance.CreateCharacter(name);
     // Start is called before the first frame update
     void Start()
     {
@@ -21,17 +22,13 @@ public class TestCharacter : MonoBehaviour
 
     IEnumerator Test()
     {
-        Character Raelin = CharacterManager.instance.CreateCharacter("Raelin");
+        Character Raelin = CharacterManager.instance.CreateCharacter("Generic");
 
-        yield return new WaitForSeconds(1f);
+        Character guard1 = CreateCharacter("Guard1 as Generic");
+        Character guard2 = CreateCharacter("Guard2 as Generic");
+        Character guard3 = CreateCharacter("Guard3 as Generic");
 
-        yield return Raelin.Hide();
-
-        yield return new WaitForSeconds(0.5f);
-
-        yield return Raelin.Show();
-
-        yield return Raelin.Say("aaaaa");
+        yield return null;
     }
     void Update()
     {
