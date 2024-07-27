@@ -9,44 +9,29 @@ public class TestCharacter : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        //Character Eirc = CharacterManager.instance.CreateCharacter("E");
+        //Character Eirc = CharacterManager.instance.CreateCharacter("Female Student 2");
         //Character Inan = CharacterManager.instance.CreateCharacter("i");
         //Character notfound = CharacterManager.instance.CreateCharacter("maomao");
         //Character Eircq = CharacterManager.instance.CreateCharacter("E");
 
-        StartCoroutine(Test());
+         StartCoroutine(Test());
     }
 
     // Update is called once per frame
 
     IEnumerator Test()
     {
-        Character Eirc = CharacterManager.instance.CreateCharacter("Eric");
-        Character Inan = CharacterManager.instance.CreateCharacter("Inan");
-        Character Mimu = CharacterManager.instance.CreateCharacter("Mimu1");
+        Character Raelin = CharacterManager.instance.CreateCharacter("Raelin");
 
-        List<string> lines = new List<string>()
-        {
-            "this is a line",
-            "this is a line2",
-        };
-        yield return Eirc.Say(lines);
+        yield return new WaitForSeconds(1f);
 
-        lines = new List<string>()
-        {
-            "this is a line",
-            "this is a line2",
-        };
-        yield return Mimu.Say(lines);
+        yield return Raelin.Hide();
 
-        lines = new List<string>()
-        {
-            "this is a line",
-            "this is a line2",
-        };
-        yield return Inan.Say(lines);
+        yield return new WaitForSeconds(0.5f);
 
-        Debug.Log("finished");
+        yield return Raelin.Show();
+
+        yield return Raelin.Say("aaaaa");
     }
     void Update()
     {

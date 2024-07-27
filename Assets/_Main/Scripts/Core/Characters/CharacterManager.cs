@@ -17,6 +17,15 @@ namespace CHARACTERS
 
         private CharacterConfigSO config => DialogueSystem.instance.config.characterConfigurationAsset;
 
+        private const string CHARACTER_NAME_ID = "<charaname>";
+
+        private string characterRootPath => $"Character Art/{CHARACTER_NAME_ID}";
+
+        private string characterPrefabPath => $"{characterRootPath}/Character - [{CHARACTER_NAME_ID}]";
+
+        [SerializeField]private RectTransform _characterpanel = null;
+        public RectTransform characterpanel => _characterpanel;  
+
         private void Awake()
         {
             if (instance == null)
@@ -71,8 +80,18 @@ namespace CHARACTERS
 
             result.config = config.GetConfig(characterName);
 
+            result.prefab = GetPrefabForCharacter(characterName);
+
             return result;
         }
+
+        private GameObject GetPrefabForCharacter(string charaterName)
+        {
+            string prefabpath = FormatCharacterPath(characterPrefabPath, charaterName);
+            return Resources.Load<GameObject>(prefabpath);
+        }
+
+        private string FormatCharacterPath(string path, string characterName) => path.Replace(CHARACTER_NAME_ID, characterName);
 
         private Character CreateCharacterFromInfo(CHARACTER_INFO info)
         {
@@ -82,13 +101,13 @@ namespace CHARACTERS
                 return new Character_Text(info.name,config);
 
             if (config.characterType == Character.CharacterType.sprite || config.characterType == Character.CharacterType.spriteSheet)
-                return new Character_Sprite(info.name, config);
+                return new Character_Sprite(info.name, config, info.prefab);
 
             if (config.characterType == Character.CharacterType.Live2D)
-                return new Character_Live2D(info.name,config);
+                return new Character_Live2D(info.name,config, info.prefab);
 
             if (config.characterType == Character.CharacterType.Model3D)
-                return new Character_Model3D(info.name,config);
+                return new Character_Model3D(info.name,config, info.prefab);
 
             return null;
         }
@@ -98,6 +117,8 @@ namespace CHARACTERS
             public string name = "name";
 
             public CharacterConfigData config = null;
+
+            public GameObject prefab = null;
         }
     }
 }
