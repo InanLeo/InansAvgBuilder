@@ -20,9 +20,11 @@ namespace CHARACTERS
         private const string CHARACTER_CASTING_ID = " as ";
         private const string CHARACTER_NAME_ID = "<charaname>";
 
-        private string characterRootPath => $"Character Art/{CHARACTER_NAME_ID}";
+        public string characterRootPathFormat => $"Character Art/{CHARACTER_NAME_ID}";
 
-        private string characterPrefabPath => $"{characterRootPath}/Character - [{CHARACTER_NAME_ID}]";
+        public string characterPrefabNameFormat => $"Character - [{CHARACTER_NAME_ID}]";
+
+        public string characterPrefabPathFormat => $"{characterRootPathFormat}/Character - [{CHARACTER_NAME_ID}]";
 
         [SerializeField]private RectTransform _characterpanel = null;
         public RectTransform characterpanel => _characterpanel;  
@@ -85,16 +87,18 @@ namespace CHARACTERS
 
             result.prefab = GetPrefabForCharacter(result.castingName);
 
+            result.rootCharacterFolder = FormatCharacterPath(characterRootPathFormat, result.castingName);
+
             return result;
         }
 
         private GameObject GetPrefabForCharacter(string charaterName)
         {
-            string prefabpath = FormatCharacterPath(characterPrefabPath, charaterName);
+            string prefabpath = FormatCharacterPath(characterPrefabPathFormat, charaterName);
             return Resources.Load<GameObject>(prefabpath);
         }
 
-        private string FormatCharacterPath(string path, string characterName) => path.Replace(CHARACTER_NAME_ID, characterName);
+        public string FormatCharacterPath(string path, string characterName) => path.Replace(CHARACTER_NAME_ID, characterName);
 
         private Character CreateCharacterFromInfo(CHARACTER_INFO info)
         {
@@ -104,13 +108,13 @@ namespace CHARACTERS
                 return new Character_Text(info.name,config);
 
             if (config.characterType == Character.CharacterType.sprite || config.characterType == Character.CharacterType.spriteSheet)
-                return new Character_Sprite(info.name, config, info.prefab);
+                return new Character_Sprite(info.name, config, info.prefab, info.rootCharacterFolder);
 
             if (config.characterType == Character.CharacterType.Live2D)
-                return new Character_Live2D(info.name,config, info.prefab);
+                return new Character_Live2D(info.name,config, info.prefab, info.rootCharacterFolder);
 
             if (config.characterType == Character.CharacterType.Model3D)
-                return new Character_Model3D(info.name,config, info.prefab);
+                return new Character_Model3D(info.name,config, info.prefab, info.rootCharacterFolder);
 
             return null;
         }
@@ -119,6 +123,8 @@ namespace CHARACTERS
         {
             public string name = "name";
             public string castingName = "";
+
+            public string rootCharacterFolder = "";
 
             public CharacterConfigData config = null;
 

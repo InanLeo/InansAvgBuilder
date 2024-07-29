@@ -1,19 +1,104 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
+using System;
 
 namespace CHARACTERS
 {
     public class Character_Sprite : Character
     {
+        private const string SPRITE_RENDERER_PARENT_NAME = "Renderers";
+        private const string SPRITSHEET_DEFAULT_SHEETNAME = "Default";
+        private const char SPRITESHEET_TEX_SPRITE_DILIMIITER = '-';
 
         private CanvasGroup rootCG => root.GetComponent<CanvasGroup>();
 
-        public Character_Sprite(string name, CharacterConfigData config, GameObject prefab) : base(name, config, prefab)
+        public List<CharacterSpriteLayer> layers = new List<CharacterSpriteLayer>();
+
+        private string artAssetDircetory = "";
+
+        public override bool isVisable => isRevealing || rootCG.alpha == 1;
+
+        public Character_Sprite(string name, CharacterConfigData config, GameObject prefab, string rootAssetsFolder) : base(name, config, prefab)
         {
+            rootCG.alpha = ENABLE_ON_START ? 1 : 0;
+            artAssetDircetory = rootAssetsFolder + "/Images";
+
+            GetLayers();
+
             Debug.Log($"created a sprite character '{name}'");
         }
 
+        private void GetLayers()
+        {
+            Transform rendererRoot = animator.transform.Find(SPRITE_RENDERER_PARENT_NAME);
+
+            if (rendererRoot == null)
+                return;
+
+            for(int i = 0; i < rendererRoot.transform.childCount; i++)
+            {
+                Transform child = rendererRoot.transform.GetChild(i);
+
+                Image rendererImage = child.GetComponent<Image>();
+
+                if(rendererImage != null)
+                {
+                    CharacterSpriteLayer layer = new CharacterSpriteLayer(rendererImage, i);
+                    layers.Add(layer);
+                    child.name = $"Layer: {i}";
+                }
+            }
+
+        }
+
+        public void SetSprite(Sprite sprite, int layer = 0)
+        {
+            layers[layer].SetSprite(sprite);
+        }
+
+        public Sprite GetSprite(string spriteName)
+        {
+            if(config.characterType == CharacterType.spriteSheet)
+            {
+                string[] data = spriteName.Split(SPRITESHEET_TEX_SPRITE_DILIMIITER);
+                Sprite[] spriteArray = new Sprite[0];
+                if(data.Length == 2)
+                {
+                    string texturename = data[0];
+                    spriteName = data[1];
+                    spriteArray = Resources.LoadAll<Sprite>($"{artAssetDircetory}/{texturename}");
+
+                  
+                }
+                else
+                {
+                    spriteArray = Resources.LoadAll<Sprite>($"{artAssetDircetory}/{SPRITSHEET_DEFAULT_SHEETNAME}");
+                }
+
+                if (spriteArray.Length == 0)
+                    {
+                        Debug.LogWarning($"character '{name}' does not have a default art asset called '{SPRITSHEET_DEFAULT_SHEETNAME}'");
+                    }
+
+                    return Array.Find(spriteArray, sprite => sprite.name == spriteName);
+                
+            }
+            else
+            {
+                Sprite sprite = Resources.Load<Sprite>($"{artAssetDircetory}/{spriteName}");
+                return sprite;
+  
+            }
+        }
+
+        public Coroutine TransitionSpreite(Sprite sprite, int layer = 0, float speed = 1)
+        {
+            CharacterSpriteLayer spriteLayer = layers[layer];
+
+            return spriteLayer.TransitionSprite(sprite, speed);
+        }
 
         public override IEnumerator ShowingOrHiding(bool show)
         {
