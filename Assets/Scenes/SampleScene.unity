@@ -3807,10 +3807,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Character - [Raelin]
       objectReference: {fileID: 0}
-    - target: {fileID: 1243484746422959796, guid: 6ce7be681f1e4fe4a9b46b9ded5d0cd6, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5748001384796933656, guid: 6ce7be681f1e4fe4a9b46b9ded5d0cd6, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

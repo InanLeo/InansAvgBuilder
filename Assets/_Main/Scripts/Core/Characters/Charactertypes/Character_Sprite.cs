@@ -41,7 +41,7 @@ namespace CHARACTERS
             {
                 Transform child = rendererRoot.transform.GetChild(i);
 
-                Image rendererImage = child.GetComponent<Image>();
+                Image rendererImage = child.GetComponentInChildren<Image>();
 
                 if(rendererImage != null)
                 {

@@ -22,32 +22,27 @@ public class TestCharacter : MonoBehaviour
 
     IEnumerator Test()
     {
-        
-
-        
-         Character_Sprite guard2 = CreateCharacter("Guard2 as Generic") as Character_Sprite;
-        //Character guard3 = CreateCharacter("Guard3 as Generic");
+        Character_Sprite Raelin = CharacterManager.instance.CreateCharacter("Raelin") as Character_Sprite;
 
 
 
-        //yield return new WaitForSeconds(1);
-        guard2.SetPosition(Vector2.zero);
-        Sprite gb = guard2.GetSprite("Somebody-Monk");
         yield return new WaitForSeconds(1);
 
-        guard2.TransitionSpreite(gb);
+        Sprite bodySprite = Raelin.GetSprite("Raelin_3");
+        
+        Sprite faceSprite = Raelin.GetSprite("Raelin_9");
+        Debug.Log(faceSprite);
+
+        yield return Raelin.TransitionSpreite(faceSprite, 1);
+        Raelin.TransitionSpreite(bodySprite, 0);
         
 
-        Character_Sprite Raelin = CreateCharacter("Raelin") as Character_Sprite;
+        yield return new WaitForSeconds(1);
 
-        Sprite Rb = Raelin.GetSprite("Character-Realin_3");
-        Sprite Rf = Raelin.GetSprite("Character-Realin_6");
-
-        Raelin.SetSprite(Rb, 0);
-        Raelin.SetSprite(Rf, 1);
-        
+        Raelin.TransitionSpreite(Raelin.GetSprite("Raelin_5"),1);
 
         yield return null;
+
     }
     void Update()
     {
