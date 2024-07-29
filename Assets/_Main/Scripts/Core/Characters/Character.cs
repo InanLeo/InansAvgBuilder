@@ -11,12 +11,18 @@ namespace CHARACTERS
     {
         
         public const bool ENABLE_ON_START = true;
+        private const float UNHIGHLIGHT_DARKEN_STENGTH = 0.65f;
+
+
         public string name = "";
         public string displayName = "";
         public RectTransform root = null;
         public Animator animator;
         public Color color { get; protected set; } = Color.white;
-
+        protected Color DisplayColor => highlighted ? highlightedColor : unHighlightedColor;
+        protected Color highlightedColor => color;
+        protected Color unHighlightedColor => new Color(color.r*UNHIGHLIGHT_DARKEN_STENGTH, color.g * UNHIGHLIGHT_DARKEN_STENGTH, color.b * UNHIGHLIGHT_DARKEN_STENGTH, color.a);
+        public bool highlighted { get; protected set; } = true; 
 
         public CharacterConfigData config;
 
@@ -28,11 +34,14 @@ namespace CHARACTERS
         protected Coroutine co_revealing, co_hiding;
         protected Coroutine co_moving;
         protected Coroutine co_changingColor;
+        protected Coroutine co_highlighting;
 
         public bool isRevealing => co_revealing != null;
         public bool isHiding => co_hiding != null;
         public bool isMoving => co_moving != null;
         public bool isChangingColor => co_changingColor != null;
+        public bool isHighlighting => (highlighted && co_highlighting != null);
+        public bool isUnHighlighting => (!highlighted && co_highlighting != null);
 
 
         public virtual bool isVisable => false;
@@ -196,7 +205,7 @@ namespace CHARACTERS
                 characterManager.StopCoroutine(co_changingColor);
             }
 
-            co_changingColor = characterManager.StartCoroutine(ChangingColor(color,speed));
+            co_changingColor = characterManager.StartCoroutine(ChangingColor(DisplayColor,speed));
 
             return co_changingColor;
         }
@@ -204,6 +213,41 @@ namespace CHARACTERS
         public virtual IEnumerator ChangingColor(Color color, float speed)
         {
             Debug.Log("color changing is not applicable on this character type");
+            yield return null;
+        }
+
+        public Coroutine Highlight(float speed = 1f)
+        {
+            if (isHighlighting)
+                return co_highlighting;
+
+            if (isUnHighlighting)
+                characterManager.StopCoroutine(co_highlighting);
+
+            highlighted = true;
+            co_highlighting = characterManager.StartCoroutine(Highlighting(highlighted, speed));
+
+            return co_highlighting;
+        }
+
+
+        public Coroutine UnHighlight(float speed = 1f)
+        {
+            if (isUnHighlighting)
+                return co_highlighting;
+
+            if (isHighlighting)
+                characterManager.StopCoroutine(co_highlighting);
+
+            highlighted = false;
+            co_highlighting = characterManager.StartCoroutine(Highlighting(highlighted, speed));
+
+            return co_highlighting;
+        }
+
+        public virtual IEnumerator Highlighting(bool highlight, float speedMutiplier)
+        {
+            Debug.Log("highlighting is not available on this character type");
             yield return null;
         }
 

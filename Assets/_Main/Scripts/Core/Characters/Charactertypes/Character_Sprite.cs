@@ -119,10 +119,14 @@ namespace CHARACTERS
 
         public override void SetColor(Color color)
         {
+            
             base.SetColor(color);
+
+            color = DisplayColor;
 
             foreach(CharacterSpriteLayer layer in layers)
             {
+                layer.StopChangingColor();
                 layer.SetColor(color);
             }
         }
@@ -142,6 +146,25 @@ namespace CHARACTERS
             }
 
             co_changingColor = null;
+        }
+
+        public override IEnumerator Highlighting(bool highlight, float speedMutiplier)
+        {
+            Color targetColor = DisplayColor;
+
+            foreach(CharacterSpriteLayer layer in layers)
+            {
+                layer.TransitionColor(targetColor, speedMutiplier);
+            }
+
+            yield return null;
+
+            while (layers.Any(l => l.isChangingColor))
+            {
+                yield return null;
+            }
+
+            co_highlighting = null;
         }
     }
 }
