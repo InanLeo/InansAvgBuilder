@@ -39,7 +39,10 @@ public class TestCharacter : MonoBehaviour
 
         yield return new WaitForSeconds(1);
 
-        Raelin.TransitionSpreite(Raelin.GetSprite("Raelin_5"),1);
+        Raelin.SetColor(Color.red);
+        Raelin.TransitionColor(Color.black);
+        Raelin.TransitionColor(Color.blue);
+        Raelin.TransitionColor(Color.white);
 
         yield return null;
 

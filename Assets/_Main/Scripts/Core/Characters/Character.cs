@@ -9,27 +9,31 @@ namespace CHARACTERS
 {
     public abstract class Character
     {
-
+        
         public const bool ENABLE_ON_START = true;
         public string name = "";
         public string displayName = "";
         public RectTransform root = null;
         public Animator animator;
+        public Color color { get; protected set; } = Color.white;
+
 
         public CharacterConfigData config;
 
-        protected CharacterManager manager => CharacterManager.instance;
+        protected CharacterManager characterManager => CharacterManager.instance;
 
         public DialogueSystem dialogueSystem => DialogueSystem.instance;
 
         //Coroutines
         protected Coroutine co_revealing, co_hiding;
-
         protected Coroutine co_moving;
+        protected Coroutine co_changingColor;
 
         public bool isRevealing => co_revealing != null;
         public bool isHiding => co_hiding != null;
         public bool isMoving => co_moving != null;
+        public bool isChangingColor => co_changingColor != null;
+
 
         public virtual bool isVisable => false;
 
@@ -42,8 +46,8 @@ namespace CHARACTERS
 
             if(prefab != null)
             {
-                GameObject ob = Object.Instantiate(prefab, manager.characterpanel);
-                ob.name = manager.FormatCharacterPath(manager.characterPrefabNameFormat, name);
+                GameObject ob = Object.Instantiate(prefab, characterManager.characterpanel);
+                ob.name = characterManager.FormatCharacterPath(characterManager.characterPrefabNameFormat, name);
                 ob.SetActive(true);
                 root = ob.GetComponent<RectTransform>();
                 animator = root.GetComponentInChildren<Animator>();
@@ -79,10 +83,10 @@ namespace CHARACTERS
 
             if (isHiding)
             {
-                manager.StopCoroutine(co_hiding);
+                characterManager.StopCoroutine(co_hiding);
             }
 
-            co_revealing = manager.StartCoroutine(ShowingOrHiding(true));
+            co_revealing = characterManager.StartCoroutine(ShowingOrHiding(true));
 
             return co_revealing;
 
@@ -97,10 +101,10 @@ namespace CHARACTERS
 
             if (isRevealing)
             {
-                manager.StopCoroutine(co_revealing);
+                characterManager.StopCoroutine(co_revealing);
             }
 
-            co_hiding = manager.StartCoroutine(ShowingOrHiding(false));
+            co_hiding = characterManager.StartCoroutine(ShowingOrHiding(false));
 
             return co_hiding;
         }
@@ -129,9 +133,9 @@ namespace CHARACTERS
                return null;
             
             if (isMoving)
-                manager.StopCoroutine(co_moving);
+                characterManager.StopCoroutine(co_moving);
 
-            co_moving = manager.StartCoroutine(MovingToPosition(position, speed, smooth));
+            co_moving = characterManager.StartCoroutine(MovingToPosition(position, speed, smooth));
 
             return co_moving;
         }
@@ -175,6 +179,32 @@ namespace CHARACTERS
             Vector2 maxAnchorTarget = minAnchorTarget + padding;
 
             return (minAnchorTarget, maxAnchorTarget);
+        }
+
+
+        public virtual void SetColor(Color color)
+        {
+            this.color = color;
+        }
+
+        public Coroutine TransitionColor(Color color, float speed = 1)
+        {
+            this.color = color;
+
+            if (isChangingColor)
+            {
+                characterManager.StopCoroutine(co_changingColor);
+            }
+
+            co_changingColor = characterManager.StartCoroutine(ChangingColor(color,speed));
+
+            return co_changingColor;
+        }
+
+        public virtual IEnumerator ChangingColor(Color color, float speed)
+        {
+            Debug.Log("color changing is not applicable on this character type");
+            yield return null;
         }
 
         public enum CharacterType
