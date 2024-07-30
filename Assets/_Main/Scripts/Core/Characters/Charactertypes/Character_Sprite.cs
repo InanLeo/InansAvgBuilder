@@ -166,5 +166,27 @@ namespace CHARACTERS
 
             co_highlighting = null;
         }
+
+        public override IEnumerator FaceDirection(bool faceLeft, float speedMultiper, bool immediate)
+        {
+            foreach(CharacterSpriteLayer layer in layers)
+            {
+                if (faceLeft)
+                {
+                    layer.FaceLeft(speedMultiper, immediate);
+                }
+                else
+                {
+                    layer.FaceRight(speedMultiper, immediate);
+                }
+                yield return null;
+
+                while (layers.Any(l => l.isFlipping))
+                    yield return null;
+
+                co_flipping = null;
+
+            }
+        }
     }
 }

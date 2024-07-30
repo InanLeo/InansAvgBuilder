@@ -33,13 +33,15 @@ public class TestCharacter : MonoBehaviour
         Sprite faceSprite = Raelin.GetSprite("Raelin_9");
         Debug.Log(faceSprite);
 
-        yield return Raelin.TransitionSpreite(faceSprite, 1);
+        Raelin.TransitionSpreite(faceSprite, 1);
         Raelin.TransitionSpreite(bodySprite, 0);
         
 
         yield return new WaitForSeconds(1);
 
-        yield return Raelin.UnHighlight();
+        yield return Raelin.Flip();
+        yield return Raelin.FaceLeft();
+        yield return Raelin.FaceRight(immediate:true);
 
         yield return new WaitForSeconds(1);
 

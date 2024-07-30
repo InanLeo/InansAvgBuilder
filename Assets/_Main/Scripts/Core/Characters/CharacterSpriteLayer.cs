@@ -31,6 +31,10 @@ namespace CHARACTERS
         private Coroutine co_changingColor = null;
         public bool isChangingColor => co_changingColor != null;
 
+        private Coroutine co_flipping = null;
+        public bool isFlipping => co_flipping != null;
+        private bool isFacingLeft = Character.DEFAULT_ORIENTION_IS_FACEING_LEFT;
+
         public CharacterSpriteLayer(Image defaultRenderer, int layer = 0)
         {
             renderer = defaultRenderer;
@@ -184,6 +188,59 @@ namespace CHARACTERS
             }
 
             co_changingColor = null;
+        }
+
+        public Coroutine Flip(float speed = 1, bool immediate = false)
+        {
+            if (isFacingLeft)
+                return FaceRight(speed,immediate);
+            else
+                return FaceLeft(speed,immediate);
+        }
+
+        public Coroutine FaceLeft(float speed = 1, bool immediate = false)
+        {
+            if (isFlipping)
+                characterManager.StopCoroutine(co_flipping);
+            isFacingLeft = true;
+            co_flipping = characterManager.StartCoroutine(FaceDirection(isFacingLeft,speed,immediate));
+
+            return co_flipping;
+        }
+
+        public Coroutine FaceRight(float speed = 1, bool immediate = false)
+        {
+            if (isFlipping)
+                characterManager.StopCoroutine(co_flipping);
+            isFacingLeft = false;
+            co_flipping = characterManager.StartCoroutine(FaceDirection(isFacingLeft, speed, immediate));
+
+            return co_flipping;
+        }
+
+        public IEnumerator FaceDirection(bool faceLeft, float speedMultiplier, bool immediate)
+        {
+            float xScale = faceLeft ? 1 : -1;
+            Vector3 newScale = new Vector3(xScale, 1, 1);
+
+            if (!immediate)
+            {
+                Image newRenderer = CreateRenderer(renderer.transform.parent);
+
+                newRenderer.transform.localScale = newScale;
+
+                transitionSpeedMuiltplier = speedMultiplier;
+                TryStartLevelingAlphas();
+
+                while (isLevelingAlphas)
+                    yield return null;
+            }
+            else
+            {
+                renderer.transform.localScale = newScale;
+            }
+
+            co_flipping = null;
         }
     }
 }

@@ -12,7 +12,7 @@ namespace CHARACTERS
         
         public const bool ENABLE_ON_START = true;
         private const float UNHIGHLIGHT_DARKEN_STENGTH = 0.65f;
-
+        public const bool DEFAULT_ORIENTION_IS_FACEING_LEFT = true;
 
         public string name = "";
         public string displayName = "";
@@ -22,7 +22,8 @@ namespace CHARACTERS
         protected Color DisplayColor => highlighted ? highlightedColor : unHighlightedColor;
         protected Color highlightedColor => color;
         protected Color unHighlightedColor => new Color(color.r*UNHIGHLIGHT_DARKEN_STENGTH, color.g * UNHIGHLIGHT_DARKEN_STENGTH, color.b * UNHIGHLIGHT_DARKEN_STENGTH, color.a);
-        public bool highlighted { get; protected set; } = true; 
+        public bool highlighted { get; protected set; } = true;
+        private bool facingLeft = DEFAULT_ORIENTION_IS_FACEING_LEFT;
 
         public CharacterConfigData config;
 
@@ -35,6 +36,7 @@ namespace CHARACTERS
         protected Coroutine co_moving;
         protected Coroutine co_changingColor;
         protected Coroutine co_highlighting;
+        protected Coroutine co_flipping;
 
         public bool isRevealing => co_revealing != null;
         public bool isHiding => co_hiding != null;
@@ -42,9 +44,13 @@ namespace CHARACTERS
         public bool isChangingColor => co_changingColor != null;
         public bool isHighlighting => (highlighted && co_highlighting != null);
         public bool isUnHighlighting => (!highlighted && co_highlighting != null);
+        public bool isFlipping => co_flipping != null;
 
 
         public virtual bool isVisable => false;
+        public bool isFacingLeft => facingLeft;
+        public bool isFacingRight => !facingLeft;
+
 
 
         public Character(string name, CharacterConfigData config, GameObject prefab)
@@ -248,6 +254,42 @@ namespace CHARACTERS
         public virtual IEnumerator Highlighting(bool highlight, float speedMutiplier)
         {
             Debug.Log("highlighting is not available on this character type");
+            yield return null;
+        }
+
+        public Coroutine Flip(float speed = 1, bool immediate = false)
+        {
+            if (isFacingLeft)
+                return FaceRight(speed,immediate);
+            else
+                return FaceLeft(speed,immediate);
+        }
+
+        public Coroutine FaceLeft(float speed = 1 , bool immediate = false)
+        {
+            if (isFlipping)
+                characterManager.StopCoroutine(co_flipping);
+
+            facingLeft = true;
+            co_flipping = characterManager.StartCoroutine(FaceDirection(facingLeft, speed, immediate));
+
+            return co_flipping;
+        }
+
+        public Coroutine FaceRight(float speed = 1, bool immediate = false)
+        {
+            if (isFlipping)
+                characterManager.StopCoroutine(co_flipping);
+
+            facingLeft = false;
+            co_flipping = characterManager.StartCoroutine(FaceDirection(facingLeft, speed, immediate));
+
+            return co_flipping;
+        }
+
+        public virtual IEnumerator FaceDirection(bool faceLeft, float speedMultiper, bool immediate)
+        {
+            Debug.Log("flipping is not available on this character type");
             yield return null;
         }
 
