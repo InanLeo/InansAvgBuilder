@@ -9,7 +9,7 @@ namespace CHARACTERS
 {
     public abstract class Character
     {
-        
+        //const virables
         public const bool ENABLE_ON_START = true;
         private const float UNHIGHLIGHT_DARKEN_STENGTH = 0.65f;
         public const bool DEFAULT_ORIENTION_IS_FACEING_LEFT = true;
@@ -18,6 +18,8 @@ namespace CHARACTERS
         public string displayName = "";
         public RectTransform root = null;
         public Animator animator;
+
+        //color related
         public Color color { get; protected set; } = Color.white;
         protected Color DisplayColor => highlighted ? highlightedColor : unHighlightedColor;
         protected Color highlightedColor => color;
@@ -25,6 +27,10 @@ namespace CHARACTERS
         public bool highlighted { get; protected set; } = true;
         private bool facingLeft = DEFAULT_ORIENTION_IS_FACEING_LEFT;
 
+        //layer related
+        public int priority { get; protected set; }
+
+        //other class
         public CharacterConfigData config;
 
         protected CharacterManager characterManager => CharacterManager.instance;
@@ -38,6 +44,7 @@ namespace CHARACTERS
         protected Coroutine co_highlighting;
         protected Coroutine co_flipping;
 
+        //coroutines checkers
         public bool isRevealing => co_revealing != null;
         public bool isHiding => co_hiding != null;
         public bool isMoving => co_moving != null;
@@ -46,7 +53,7 @@ namespace CHARACTERS
         public bool isUnHighlighting => (!highlighted && co_highlighting != null);
         public bool isFlipping => co_flipping != null;
 
-
+        //bools
         public virtual bool isVisable => false;
         public bool isFacingLeft => facingLeft;
         public bool isFacingRight => !facingLeft;
@@ -291,6 +298,12 @@ namespace CHARACTERS
         {
             Debug.Log("flipping is not available on this character type");
             yield return null;
+        }
+
+        public void SetPriority(int priority, bool autoSortCharactersOnUI = true)
+        {
+            this.priority = priority;
+            root.SetSiblingIndex(priority);
         }
 
         public enum CharacterType

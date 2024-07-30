@@ -25,7 +25,7 @@ public class TestCharacter : MonoBehaviour
         Character_Sprite Raelin = CharacterManager.instance.CreateCharacter("Raelin") as Character_Sprite;
 
 
-
+        /*
         yield return new WaitForSeconds(1);
 
         Sprite bodySprite = Raelin.GetSprite("Raelin_3");
@@ -53,8 +53,9 @@ public class TestCharacter : MonoBehaviour
 
         yield return Raelin.TransitionColor(Color.white);
 
+        */
         yield return null;
-
+        
     }
     void Update()
     {
