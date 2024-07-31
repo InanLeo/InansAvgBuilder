@@ -1,12 +1,2 @@
-Inan "This is line1 {}This is line2 {}This is line3"
-Inan "This is line2"
-Inan "This is line3"
 
-narrator "Narrator is speaking now"
-"Narrator is continuing to speak"
-
-John "John 1"
-"john 2"
-
-Elen "elen 1"
-Elen "elen 2"
+enter Raelin as ???  at 1 [0:Raelin_3,1:Raelin_6] "hi,how are you doing?"

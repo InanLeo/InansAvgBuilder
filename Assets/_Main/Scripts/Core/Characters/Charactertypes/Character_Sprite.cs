@@ -188,5 +188,17 @@ namespace CHARACTERS
 
             }
         }
+
+        public override void OnReceiveCastingExpression(int layer, string expression)
+        {
+            Sprite sprite = GetSprite(expression);
+
+            if (sprite == null)
+            {
+                Debug.LogWarning($"{expression} could not be found for character'{name}'");
+                return;
+            }
+            TransitionSpreite(sprite, layer);
+        }
     }
 }

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using COMMANDS;
+using CHARACTERS;
 
 namespace DIALOGUE
 {
@@ -10,6 +11,7 @@ namespace DIALOGUE
 
     public class ConversationManager
     {
+        private CharacterManager characterManager => CharacterManager.instance;
 
         private DialogueSystem dialogueSystem => DialogueSystem.instance;
 
@@ -82,14 +84,47 @@ namespace DIALOGUE
         IEnumerator Line_RunDialogue(DialogueLine line)
         {
             if (line.hasSpeaker)
-                dialogueSystem.ShowSpeakerName(line.speakerData.displayName);
-            
+            {
+                HandleSpeakerLogic(line.speakerData);
+            } 
 
             yield return BuildLineSegments(line.dialoguesData);
 
-          
-
         }
+
+
+        private void HandleSpeakerLogic(DL_SPEAKER_DATA speakerData)
+        {
+            bool characterMustBeCreated = (speakerData.makeCharacterEnter || speakerData.isCastingPosition || speakerData.isCastingExpression);
+
+            Character character = characterManager.GetCharacter(speakerData.charName, createIfDoesNotExist: characterMustBeCreated);
+
+            if (speakerData.makeCharacterEnter && (!character.isVisable) && !character.isRevealing)
+            {               
+                    character.Show();
+            }
+
+            // Add character name to the UI
+            dialogueSystem.ShowSpeakerName(speakerData.displayName);
+
+            DialogueSystem.instance.ApplySpeakerDataToDialogueContainer(speakerData.charName);
+
+            //casting position
+            if (speakerData.isCastingPosition)
+            {
+                character.SetPosition(speakerData.castPosition);
+            }
+
+            //casting expression
+            if (speakerData.isCastingExpression)
+            {
+                foreach (var ce in speakerData.castExpression)
+                {
+                    character.OnReceiveCastingExpression(ce.layer, ce.expression);
+                }
+            }
+        }
+
 
         IEnumerator Line_RunCommands(DialogueLine line)
         {

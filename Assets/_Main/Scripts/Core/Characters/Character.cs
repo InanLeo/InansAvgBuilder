@@ -10,7 +10,7 @@ namespace CHARACTERS
     public abstract class Character
     {
         //const virables
-        public const bool ENABLE_ON_START = true;
+        public const bool ENABLE_ON_START = false;
         private const float UNHIGHLIGHT_DARKEN_STENGTH = 0.65f;
         public const bool DEFAULT_ORIENTION_IS_FACEING_LEFT = true;
 
@@ -320,6 +320,11 @@ namespace CHARACTERS
         {
             animator.SetBool(animation, state);
 
+        }
+
+        public virtual void OnReceiveCastingExpression(int layer, string expression)
+        {
+            return;
         }
 
         public enum CharacterType
