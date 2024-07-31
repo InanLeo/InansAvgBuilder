@@ -3343,6 +3343,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 647885788}
     m_Modifications:
+    - target: {fileID: 4653655522707661468, guid: adef569bee20a1743a05eea0a98443fa, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 076e6636722984dadba183bb5449b244, type: 2}
     - target: {fileID: 5155003678342690293, guid: adef569bee20a1743a05eea0a98443fa, type: 3}
       propertyPath: m_Name
       value: Character - [Generic]
@@ -3819,10 +3823,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Character - [Raelin]
       objectReference: {fileID: 0}
-    - target: {fileID: 1243484746422959796, guid: 6ce7be681f1e4fe4a9b46b9ded5d0cd6, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5748001384796933656, guid: 6ce7be681f1e4fe4a9b46b9ded5d0cd6, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -3901,6 +3901,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5748001384796933656, guid: 6ce7be681f1e4fe4a9b46b9ded5d0cd6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7106138971872026699, guid: 6ce7be681f1e4fe4a9b46b9ded5d0cd6, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -14.483292
+      objectReference: {fileID: 0}
+    - target: {fileID: 7106138971872026699, guid: 6ce7be681f1e4fe4a9b46b9ded5d0cd6, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 8761740274463135557, guid: 6ce7be681f1e4fe4a9b46b9ded5d0cd6, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8761740274463135557, guid: 6ce7be681f1e4fe4a9b46b9ded5d0cd6, type: 3}
+      propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

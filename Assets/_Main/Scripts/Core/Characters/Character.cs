@@ -311,6 +311,17 @@ namespace CHARACTERS
                
         }
 
+        public void Animate(string animation)
+        {
+            animator.SetTrigger(animation);
+        }
+
+        public void Animate(string animation, bool state)
+        {
+            animator.SetBool(animation, state);
+
+        }
+
         public enum CharacterType
         {
             Text,
