@@ -23,8 +23,33 @@ public class TestCharacter : MonoBehaviour
     IEnumerator Test()
     {
         Character_Sprite Raelin = CharacterManager.instance.CreateCharacter("Raelin") as Character_Sprite;
+        Character_Sprite Guard = CreateCharacter("Guard as generic") as Character_Sprite;
+        Character_Sprite RedGuard = CreateCharacter("RedGuard as generic") as Character_Sprite;
+        Character_Sprite BlueGuard = CreateCharacter("BlueGuard as generic") as Character_Sprite;
+
+        RedGuard.SetColor(Color.red);
+        BlueGuard.SetColor(Color.blue);
+
+        Raelin.SetPosition(new Vector2(0.3f, 0));
+        RedGuard.SetPosition(new Vector2(0.45f, 0));
+        BlueGuard.SetPosition(new Vector2(0.6f, 0));
+        Guard.SetPosition(new Vector2(0.75f, 0));
+
+        yield return new WaitForSeconds(1);
+
+        Raelin.SetPriority(1);
+        RedGuard.SetPriority(13);
+        BlueGuard.SetPriority(14);
+        Guard.SetPriority(15);
 
 
+        yield return new WaitForSeconds(1);
+
+        CharacterManager.instance.SortChracters(new string[] { "Raelin" });
+
+        yield return new WaitForSeconds(1);
+
+        CharacterManager.instance.SortChracters();
         /*
         yield return new WaitForSeconds(1);
 

@@ -4,6 +4,7 @@ using COMMANDS;
 using Unity.VisualScripting;
 using UnityEngine;
 using DIALOGUE;
+using System.Linq;
 
 namespace CHARACTERS
 {
@@ -117,6 +118,55 @@ namespace CHARACTERS
                 return new Character_Model3D(info.name,config, info.prefab, info.rootCharacterFolder);
 
             return null;
+        }
+
+        public void SortChracters()
+        {
+            List<Character> activeCharacters = characters.Values.Where(c => c.root.gameObject.activeInHierarchy && c.isVisable).ToList();
+            List<Character> inactiveCharacters = characters.Values.Except(activeCharacters).ToList();
+
+            activeCharacters.Sort((a, b) => a.priority.CompareTo(b.priority));
+            activeCharacters.Concat(inactiveCharacters);
+
+            SortCharacters(activeCharacters);
+        }
+
+        public void SortChracters(string[] characterNames)
+        {
+            List<Character> sortedCharacters = new List<Character>();
+
+            sortedCharacters = characterNames
+                .Select(name => GetCharacter(name))
+                .Where(character => character != null)
+                .ToList();
+
+            List<Character> remainningCharacter = characters.Values
+                .Except(sortedCharacters)
+                .OrderBy(Character => Character.priority)
+                .ToList();
+
+            sortedCharacters.Reverse();
+
+            int startingPriority = remainningCharacter.Count > 0 ? remainningCharacter.Max(c => c.priority) : 0;
+            for(int i = 0; i< sortedCharacters.Count; i++)
+            {
+                Character character = sortedCharacters[i];
+                character.SetPriority(startingPriority + i + 1, autoSortCharactersOnUI: false);
+            }
+
+            
+            List<Character> allCharacter = remainningCharacter.Concat(sortedCharacters).ToList();
+            SortCharacters(allCharacter);
+        }
+
+        private void SortCharacters(List<Character> characterSortingOrder)
+        {
+            int i = 0;
+
+            foreach(Character character in characterSortingOrder)
+            {
+                character.root.SetSiblingIndex(i++);
+            }
         }
 
         private class CHARACTER_INFO

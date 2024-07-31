@@ -303,7 +303,12 @@ namespace CHARACTERS
         public void SetPriority(int priority, bool autoSortCharactersOnUI = true)
         {
             this.priority = priority;
-            root.SetSiblingIndex(priority);
+
+            if (autoSortCharactersOnUI)
+            {
+                characterManager.SortChracters();
+            }
+               
         }
 
         public enum CharacterType
