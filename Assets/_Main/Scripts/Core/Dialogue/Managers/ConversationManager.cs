@@ -73,7 +73,10 @@ namespace DIALOGUE
 
                 if (line.hasDialogue)
                 {
+                    //wait for userinput
                     yield return WaitForUserInput();
+
+                    CommandManager.instance.StopAllprocess();
                 }
                 
 
@@ -134,7 +137,18 @@ namespace DIALOGUE
             {
                 if(command.waitForCompletionm == true || command.name == "wait")
                 {
-                    yield return CommandManager.instance.Execute(command.name, command.arguments);
+                    CoroutineWrapper cw = CommandManager.instance.Execute(command.name, command.arguments);
+
+                    while (!cw.isDone)
+                    {
+                        if (userPrompt)
+                        {
+                            CommandManager.instance.StopCurrentProcess();
+                            userPrompt = false;
+                        }
+                        yield return null;
+                    }
+                    
                 }
                 else
                 {

@@ -4,6 +4,7 @@ using UnityEngine;
 using System.Reflection;
 using System.Linq;
 using System;
+using UnityEngine.Events;
 
 namespace COMMANDS
 {
@@ -13,11 +14,11 @@ namespace COMMANDS
 
         public static CommandManager instance { get; private set; }
 
-        private static Coroutine process = null;
-
-        public static bool isRunningProcess => process != null;
-
         private CommandDatabase database;
+
+        private List<CommandProcess> activeProcess = new List<CommandProcess>();
+
+        private CommandProcess topProcess => activeProcess.Last();
 
         private void Awake()
         {
@@ -43,7 +44,7 @@ namespace COMMANDS
 
         }
 
-        public Coroutine Execute(string commandName, params string[] args)
+        public CoroutineWrapper Execute(string commandName, params string[] args)
         {
             Delegate command = database.GetCommand(commandName);
 
@@ -58,30 +59,61 @@ namespace COMMANDS
 
         }
 
-        private Coroutine StartProcess(string commandName, Delegate command, string[] args)
+        private CoroutineWrapper StartProcess(string commandName, Delegate command, string[] args)
         {
-            StopCurrentProcess();
+            System.Guid processID = System.Guid.NewGuid();
+            CommandProcess cmd = new CommandProcess(processID, commandName, command, null, args, null);
+            activeProcess.Add(cmd);
 
-            process = StartCoroutine(RunningProcess(command, args));
+            Coroutine co = StartCoroutine(RunningProcess(cmd));
 
-            return process;
+            cmd.runningProcess = new CoroutineWrapper(this, co);
+
+            return cmd.runningProcess;
 
         }
 
-        private void StopCurrentProcess()
+        public void StopCurrentProcess()
         {
-            if (process != null)
+            if (topProcess != null)
             {
-                StopCoroutine(process);
+                KillProcess(topProcess);
             }
         }
 
-        private IEnumerator RunningProcess(Delegate command, string[] args)
+        public void StopAllprocess()
+        {
+            foreach(var c in activeProcess)
+            {
+                if(c.runningProcess != null && !c.runningProcess.isDone)
+                {
+                    c.runningProcess.Stop();
+
+                    c.onTerminateAction?.Invoke();
+                }
+            }
+            activeProcess.Clear();
+
+        }
+
+        private IEnumerator RunningProcess(CommandProcess process)
         {
 
-            yield return WaitingProcessToCompelete(command, args);
+            yield return WaitingProcessToCompelete(process.command, process.args);
 
-            process = null;
+            KillProcess(process);
+        }
+
+        public void KillProcess(CommandProcess cmd)
+        {
+            activeProcess.Remove(cmd);
+
+            if(cmd != null && !cmd.runningProcess.isDone)
+            {
+                cmd.runningProcess.Stop();
+            }
+
+            cmd.onTerminateAction?.Invoke();
         }
 
         private IEnumerator WaitingProcessToCompelete(Delegate command, string[] args)
@@ -113,6 +145,20 @@ namespace COMMANDS
                 yield return ((Func<string[], IEnumerator>)command)(args);
             }
 
+
+        }
+
+        public void AddTerminationActionToCurrentProcess(UnityAction action)
+        {
+            CommandProcess process = topProcess;
+
+            if(process == null)
+            {
+                return;
+            }
+
+            process.onTerminateAction = new UnityEvent();
+            process.onTerminateAction.AddListener(action);
 
         }
     }

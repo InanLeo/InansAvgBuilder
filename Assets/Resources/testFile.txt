@@ -1,3 +1,11 @@
-wait(1), CreateCharacter(Raelin), CreateCharacter("Guard1 as generic" -e true)
+wait(5), CreateCharacter(Raelin -e true), CreateCharacter("Guard1 as generic" -e true)
 
-MoveCharacter(Guard1 0 -2 0.8)
+[Wait]MoveCharacter(Raelin 0 -2 0.1)
+
+Raelin "Thank you for joining! {c}" "I'm looking forward to writing some commands with you!"
+
+MoveCharacter(Guard 1 -2 0.8),
+
+Guard1 "where did she go?"
+
+Inan "I dont know!"

@@ -92,7 +92,11 @@ namespace COMMANDS
             if (immediate)
                 character.SetPosition(position);
             else
+            {
+                CommandManager.instance.AddTerminationActionToCurrentProcess(() => { character?.SetPosition(position); });
                 yield return character.MovetoPosition(position, speed, smooth);
+            }
+                
         }
         
 
