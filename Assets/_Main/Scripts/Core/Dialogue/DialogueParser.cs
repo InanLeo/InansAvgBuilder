@@ -16,11 +16,11 @@ namespace DIALOGUE
 
         public static DialogueLine Parse(string rawLine)
         {
-            Debug.Log($"Parsing line - '{rawLine}'");
+            //Debug.Log($"Parsing line - '{rawLine}'");
 
             (string speaker, string dialogues, string commands) = RipConent(rawLine);
 
-            Debug.Log($"speaker = '{speaker}' /n dialogue = '{dialogues}' /n commands = '{commands}')");
+            //Debug.Log($"speaker = '{speaker}' /n dialogue = '{dialogues}' /n commands = '{commands}')");
 
             return new DialogueLine(speaker, dialogues, commands);
 

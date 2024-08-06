@@ -13,26 +13,29 @@ namespace COMMANDS
 
         public void AddCommand(string commandName, Delegate command)
         {
+            commandName = commandName.ToLower();
+
             if (!database.ContainsKey(commandName))
             {
                 database.Add(commandName, command);
             }
             else
             {
-                Debug.Log($"command already exists in the database '{commandName}'");
+                Debug.LogError($"command already exists in the database '{commandName}'");
             }
         }
 
-        public Delegate GetCommand(string CommandName)
+        public Delegate GetCommand(string commandName)
         {
-            if (!database.ContainsKey(CommandName))
+            commandName = commandName.ToLower();
+            if (!database.ContainsKey(commandName))
             {
-                Debug.Log($"command  '{CommandName}' does not exist in the database");
+                Debug.LogError($"command  '{commandName}' does not exist in the database");
                 return null;
             }
             else
             {
-                return database[CommandName];
+                return database[commandName];
             }
         }
     }

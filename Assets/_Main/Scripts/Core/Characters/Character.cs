@@ -54,7 +54,7 @@ namespace CHARACTERS
         public bool isFlipping => co_flipping != null;
 
         //bools
-        public virtual bool isVisable => false;
+        public virtual bool isVisable { get; set; }
         public bool isFacingLeft => facingLeft;
         public bool isFacingRight => !facingLeft;
 

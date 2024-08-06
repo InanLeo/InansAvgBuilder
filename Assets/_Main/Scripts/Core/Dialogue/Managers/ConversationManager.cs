@@ -132,7 +132,7 @@ namespace DIALOGUE
 
             foreach(DL_COMMAND_DATA.Command command in commands)
             {
-                if(command.waitForCompletionm == true)
+                if(command.waitForCompletionm == true || command.name == "wait")
                 {
                     yield return CommandManager.instance.Execute(command.name, command.arguments);
                 }

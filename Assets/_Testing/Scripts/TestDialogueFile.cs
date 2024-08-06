@@ -12,6 +12,7 @@ public class TestDialogueFile : MonoBehaviour
     void Start()
     {
         StartConversation();
+        
     }
 
     // Update is called once per frame

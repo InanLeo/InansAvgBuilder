@@ -24,6 +24,8 @@ namespace CHARACTERS
         public Character_Sprite(string name, CharacterConfigData config, GameObject prefab, string rootAssetsFolder) : base(name, config, prefab)
         {
             rootCG.alpha = ENABLE_ON_START ? 1 : 0;
+           
+
             artAssetDircetory = rootAssetsFolder + "/Images";
 
             GetLayers();
