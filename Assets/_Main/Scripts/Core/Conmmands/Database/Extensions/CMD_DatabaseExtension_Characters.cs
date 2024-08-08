@@ -24,6 +24,7 @@ namespace COMMANDS
             database.AddCommand("hide", new Func<string[], IEnumerator>(ShowAll));
             database.AddCommand("createcharacter", new Action<string[]>(CreateCharacter));
             database.AddCommand("movecharacter", new Func<string[], IEnumerator>(MoveCharacter));
+            database.AddCommand("sort", new Action<string[]>(Sort));
 
             //add cammands to characters
             CommandDatabase baseCommand = CommandManager.instance.CreateSubDataBase(CommandManager.DATABASE_CHARACTERS_BASE);
@@ -33,6 +34,7 @@ namespace COMMANDS
             baseCommand.AddCommand("setpriority", new Action<string[]>(SetPriority));
         }
 
+        
         public static void CreateCharacter(string[] data)
         {
             string characterName = data[0];
@@ -60,6 +62,11 @@ namespace COMMANDS
             {
                 character.Show();
             }
+        }
+
+        private static void Sort(string[] data)
+        {
+            CharacterManager.instance.SortChracters(data);
         }
 
         public static IEnumerator MoveCharacter(string[] data)

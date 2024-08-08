@@ -1,10 +1,9 @@
-CreateCharacter(Raelin -e false), CreateCharacter("Guard1 as generic" -e true)
+CreateCharacter(Raelin -e false), CreateCharacter("Guard1 as generic" -e true), CreateCharacter("fs2 as Female Student 2" -e true)
 
 [wait]Raelin.show()
 
-[wait]Raelin.SetPriority(4)
+wait(1), Sort(Raelin fs2 Guard1), wait(1), Sort(fs2 Raelin Guard1)
 
-[wait]Guard1.SetPriority(6)
 
 
 Raelin "Thank you for joining! {c}" "I'm looking forward to writing some commands with you!"
