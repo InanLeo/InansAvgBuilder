@@ -5,6 +5,8 @@ using System.Reflection;
 using System.Linq;
 using System;
 using UnityEngine.Events;
+using CHARACTERS;
+using static CHARACTERS.Character;
 
 namespace COMMANDS
 {
@@ -12,9 +14,18 @@ namespace COMMANDS
     public class CommandManager : MonoBehaviour
     {
 
+        private const char SUB_COMMAND_IDENTIFIER = '.';
+
+        public const string DATABASE_CHARACTERS_BASE = "characters";
+        public const string DATABASE_CHARACTERS_SPRITE = "character_sprite";
+        public const string DATABASE_CHARACTERS_LIVE2D = "characters_live2D";
+        public const string DATABASE_CHARACTERS_Model3D = "characters_model3D";
+
         public static CommandManager instance { get; private set; }
 
         private CommandDatabase database;
+
+        private Dictionary<string, CommandDatabase> subDatabase = new Dictionary<string, CommandDatabase>();
 
         private List<CommandProcess> activeProcess = new List<CommandProcess>();
 
@@ -46,6 +57,11 @@ namespace COMMANDS
 
         public CoroutineWrapper Execute(string commandName, params string[] args)
         {
+            if (commandName.Contains(SUB_COMMAND_IDENTIFIER))
+            {
+                return ExecuteSubCommand(commandName, args);
+            }
+
             Delegate command = database.GetCommand(commandName);
 
             if (command == null)
@@ -58,6 +74,81 @@ namespace COMMANDS
 
 
         }
+
+        private CoroutineWrapper ExecuteSubCommand(string commandName, string[] args)
+        {
+            string[] parts = commandName.Split(SUB_COMMAND_IDENTIFIER);
+            string databaseName = string.Join(SUB_COMMAND_IDENTIFIER, parts.Take(parts.Length - 1));
+            string subComandName = parts.Last();
+
+            if (subDatabase.ContainsKey(databaseName))
+            {
+                Delegate command = subDatabase[databaseName].GetCommand(subComandName);
+                if(command != null)
+                {
+                    return StartProcess(commandName, command, args);
+                }
+                else
+                {
+                    Debug.LogError($"no command called '{subComandName}' was found in sub database '{databaseName}'");
+                    return null;
+                }
+            }
+
+            string characterName = databaseName;
+            //if we've made it here then we should try to run as a character command
+            if (CharacterManager.instance.HasCharacter(characterName))
+            {
+                List<string> newArgs = new List<string>();
+                newArgs.Insert(0, characterName);
+                args = newArgs.ToArray();
+
+                return ExcuteCharacterCommand(subComandName, args);
+            }
+
+            Debug.LogError($"No sub database call'{databaseName}' exists! command'{subComandName}' can not be called");
+            return null;
+
+        }
+
+        private CoroutineWrapper ExcuteCharacterCommand(string commandName, params string[] args)
+        {
+            Delegate command = null;
+
+            CommandDatabase db = subDatabase[DATABASE_CHARACTERS_BASE];
+            if (db.HasCommand(commandName))
+            {
+                command = db.GetCommand(commandName);
+                return StartProcess(commandName, command, args);
+            }
+
+            CharacterConfigData characterConfigData = CharacterManager.instance.GetCharacterConfig(args[0]);
+            switch (characterConfigData.characterType)
+            {
+                case Character.CharacterType.sprite:
+                case Character.CharacterType.spriteSheet:
+                    db = subDatabase[DATABASE_CHARACTERS_SPRITE];
+                    break;
+                case Character.CharacterType.Live2D:
+                    db = subDatabase[DATABASE_CHARACTERS_LIVE2D];
+                    break;
+                case Character.CharacterType.Model3D:
+                    db = subDatabase[DATABASE_CHARACTERS_Model3D];
+                    break;
+            }
+
+            command = db.GetCommand(commandName);
+
+            if(command != null)
+            {
+                return StartProcess(commandName, command, args);
+            }
+
+            Debug.LogError($"command manager was unable to execute command '{commandName}' on character '{args[0]}', The character name or command might be in valid");
+
+            return null;
+        }
+
 
         private CoroutineWrapper StartProcess(string commandName, Delegate command, string[] args)
         {
@@ -160,6 +251,24 @@ namespace COMMANDS
             process.onTerminateAction = new UnityEvent();
             process.onTerminateAction.AddListener(action);
 
+        }
+
+        public CommandDatabase CreateSubDataBase(string name)
+        {
+            name = name.ToLower();
+
+            if(subDatabase.TryGetValue(name, out CommandDatabase db))
+            {
+                Debug.LogWarning($"a database by the name of '{name}' is already exist");
+                return db;
+
+            }
+
+            CommandDatabase newDatabase = new CommandDatabase();
+
+            subDatabase.Add(name, newDatabase);
+
+            return newDatabase;
         }
     }
 }
