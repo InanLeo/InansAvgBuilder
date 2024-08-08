@@ -4,7 +4,7 @@ CreateCharacter(Raelin -e false), CreateCharacter("Guard1 as generic" -e true), 
 
 wait(1), Sort(Raelin fs2 Guard1), wait(1)
 
-unhighlight(fs2 Raelin -i true),wait(2),highlight(fs2 Raelin),wait(2),unhighlight(Raelin -o ture)
+Raelin.SetSprite(Raelin_3 -l 0 -spd 0.75),Raelin.SetSprite(Raelin_9 -l 1 -spe 0.75)
 
 
 

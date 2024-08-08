@@ -18,6 +18,8 @@ namespace COMMANDS
         private static string[] PARAM_SMOOTH => new string[] { "-sm", "-smooth" };
         private static string[] PARAM_COLOR => new string[] { "-c", "-color" };
         private static string[] PARAM_ONLY => new string[] { "-o", "-only" };
+        private static string[] PARAM_SPRITE => new string[] { "-s", "-sprite" };
+        private static string[] PARAM_LAYER => new string[] { "-l", "-layer" };
         private static string PARAM_XPOS => "-x";
         private static string PARAM_YPOS => "-y";
 
@@ -40,6 +42,10 @@ namespace COMMANDS
             baseCommand.AddCommand("setColor", new Func<string[], IEnumerator>(SetColor));
             baseCommand.AddCommand("highlight", new Func<string[], IEnumerator>(Highlight));
             baseCommand.AddCommand("unhighlight", new Func<string[], IEnumerator>(UnHighlight));
+
+            //add cammands for sprite character
+            CommandDatabase spriteCommand = CommandManager.instance.CreateSubDataBase(CommandManager.DATABASE_CHARACTERS_SPRITE);
+            spriteCommand.AddCommand("setSprite", new Func<string[], IEnumerator>(SetSprite));
 
         }
 
@@ -530,6 +536,57 @@ namespace COMMANDS
                 yield return character.UnHighlight();
             }
         }
+
+        //spriteCommand
+        private static IEnumerator SetSprite(string[] data)
+        {
+            //format SetSprite(character sprite)
+
+            Character_Sprite character = CharacterManager.instance.GetCharacter(data[0], createIfDoesNotExist: false) as Character_Sprite;
+            int layer = 0;
+            string spriteName;
+            bool immediate = false;
+            float speed;
+
+            if(character == null || data.Length < 2)
+            {
+                yield break;
+            }
+
+            //grab the extra parameters
+            var parameters = ConvertDataToParameters(data, startingIndex: 1);
+
+            parameters.TryGetValue(PARAM_SPRITE, out spriteName);
+            parameters.TryGetValue(PARAM_LAYER, out layer, defaultValue: 0);
+            
+
+            bool specifiedSpeed = parameters.TryGetValue(PARAM_SPEED, out speed, defaultValue: 0.1f);
+
+            if (!specifiedSpeed)
+            {
+                parameters.TryGetValue(PARAM_IMMEDIATE, out immediate, defaultValue: true);
+            }
+
+            //run the logic
+            Sprite sprite = character.GetSprite(spriteName);
+
+            if(sprite == null)
+            {
+                Debug.LogError($"'{sprite}' is null");
+                yield break;
+            }
+
+            if (immediate)
+            {
+                character.SetSprite(sprite, layer);
+            }
+            else
+            {
+                CommandManager.instance.AddTerminationActionToCurrentProcess(() => {character?.SetSprite(sprite, layer); });
+                yield return character.TransitionSpreite(sprite, layer, speed);
+            }
+        }
+
 
     }
 }
