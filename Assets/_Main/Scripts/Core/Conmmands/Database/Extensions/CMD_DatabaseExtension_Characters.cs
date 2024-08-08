@@ -17,6 +17,7 @@ namespace COMMANDS
         private static string[] PARAM_SPEED => new string[] { "-spd", "-speed" };
         private static string[] PARAM_SMOOTH => new string[] { "-sm", "-smooth" };
         private static string[] PARAM_COLOR => new string[] { "-c", "-color" };
+        private static string[] PARAM_ONLY => new string[] { "-o", "-only" };
         private static string PARAM_XPOS => "-x";
         private static string PARAM_YPOS => "-y";
 
@@ -27,6 +28,8 @@ namespace COMMANDS
             database.AddCommand("createcharacter", new Action<string[]>(CreateCharacter));
             database.AddCommand("movecharacter", new Func<string[], IEnumerator>(MoveCharacter));
             database.AddCommand("sort", new Action<string[]>(Sort));
+            database.AddCommand("highlight", new Func<string[], IEnumerator>(HighlightAll));
+            database.AddCommand("unhighlight", new Func<string[], IEnumerator>(UnHighlightAll));
 
             //add cammands to characters
             CommandDatabase baseCommand = CommandManager.instance.CreateSubDataBase(CommandManager.DATABASE_CHARACTERS_BASE);
@@ -137,6 +140,142 @@ namespace COMMANDS
                 yield return character.MovetoPosition(position, speed, smooth);
             }
                 
+        }
+
+        private static IEnumerator HighlightAll(string[] data)
+        {
+            List<Character> characters = new List<Character>();
+            bool immediate = false;
+            bool handleUnspecifiedCharacters = true;
+            List<Character> unSpecifiedCharacters = new List<Character>();
+
+            //add any character specified to be highlighted.
+            for(int i = 0; i < data.Length; i++)
+            {
+                Character character = CharacterManager.instance.GetCharacter(data[i], createIfDoesNotExist: false);
+                if(character != null)
+                {
+                    characters.Add(character);
+                }
+            }
+
+            if(characters.Count == 0)
+            {
+                yield break;
+            }
+
+            var parameters = ConvertDataToParameters(data);
+
+            parameters.TryGetValue(PARAM_IMMEDIATE, out immediate, defaultValue: false);
+            //get the parameter to see if the highlighting is to spefic character
+            parameters.TryGetValue(PARAM_ONLY, out handleUnspecifiedCharacters, defaultValue: false);
+
+            //make all the character go through the logic
+            foreach(Character character in characters)
+            {
+                character.Highlight(immediate: immediate); //first immediate is a check if, 
+            }
+
+            //if we focus some unspecified characters to use the oppsite highlighted status
+            if (handleUnspecifiedCharacters)
+            {
+                foreach(Character character in CharacterManager.instance.allCharacters)
+                {
+                    if (characters.Contains(character))
+                    {
+                        continue;
+                    }
+
+                    unSpecifiedCharacters.Add(character);
+                    character.UnHighlight(immediate: immediate);
+                }
+            }
+
+            if (!immediate)
+            {
+                CommandManager.instance.AddTerminationActionToCurrentProcess(() =>
+                {
+
+                    foreach (var character in characters)
+                        character.Highlight(immediate: true);
+
+                    if (!handleUnspecifiedCharacters) return;
+
+                    foreach (var character in characters)
+                        character.UnHighlight(immediate: true);
+                });
+
+                while (characters.Any(c => c.isHighlighting)|| (handleUnspecifiedCharacters && unSpecifiedCharacters.Any(uc => uc.isHighlighting)))
+                    yield return null;
+            }
+        }
+
+        private static IEnumerator UnHighlightAll(string[] data)
+        {
+            List<Character> characters = new List<Character>();
+            bool immediate = false;
+            bool handleUnspecifiedCharacters = true;
+            List<Character> unSpecifiedCharacters = new List<Character>();
+
+            //add any character specified to be highlighted.
+            for (int i = 0; i < data.Length; i++)
+            {
+                Character character = CharacterManager.instance.GetCharacter(data[i], createIfDoesNotExist: false);
+                if (character != null)
+                {
+                    characters.Add(character);
+                }
+            }
+
+            if (characters.Count == 0)
+            {
+                yield break;
+            }
+
+            var parameters = ConvertDataToParameters(data);
+
+            parameters.TryGetValue(PARAM_IMMEDIATE, out immediate, defaultValue: false);
+            //get the parameter to see if the highlighting is to spefic character
+            parameters.TryGetValue(PARAM_ONLY, out handleUnspecifiedCharacters, defaultValue: false);
+
+            //make all the character go through the logic
+            foreach (Character character in characters)
+            {
+                character.UnHighlight(immediate: immediate); //first immediate is a check if, 
+            }
+
+            //if we focus some unspecified characters to use the oppsite highlighted status
+            if (handleUnspecifiedCharacters)
+            {
+                foreach (Character character in CharacterManager.instance.allCharacters)
+                {
+                    if (characters.Contains(character))
+                    {
+                        continue;
+                    }
+
+                    unSpecifiedCharacters.Add(character);
+                    character.Highlight(immediate: immediate);
+                }
+            }
+
+            if (!immediate)
+            {
+                CommandManager.instance.AddTerminationActionToCurrentProcess(() =>
+                {
+
+                    foreach (var character in characters)
+                        character.UnHighlight(immediate: true);
+
+                    if (!handleUnspecifiedCharacters) return;
+
+                    foreach (var character in characters)
+                        character.Highlight(immediate: true);
+                });
+
+                while (characters.Any(c => c.isUnHighlighting) || (handleUnspecifiedCharacters && unSpecifiedCharacters.Any(uc => uc.isUnHighlighting)))
+                yield return null;
+            }
         }
 
         //base commands

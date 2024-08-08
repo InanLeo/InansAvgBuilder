@@ -4,7 +4,7 @@ CreateCharacter(Raelin -e false), CreateCharacter("Guard1 as generic" -e true), 
 
 wait(1), Sort(Raelin fs2 Guard1), wait(1)
 
-Raelin.unhighlight(),wait(1),Raelin.highlight(),wait(1),Raelin.unhighlight(-i true),wait(1),Raelin.highlight(-i true),wait(1),
+unhighlight(fs2 Raelin -i true),wait(2),highlight(fs2 Raelin),wait(2),unhighlight(Raelin -o ture)
 
 
 
