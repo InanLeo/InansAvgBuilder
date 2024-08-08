@@ -15,6 +15,7 @@ namespace COMMANDS
         private static string[] PARAM_IMMEDIATE => new string[] { "-i", "-immediate" };
         private static string[] PARAM_SPEED => new string[] { "-spd", "-speed" };
         private static string[] PARAM_SMOOTH => new string[] { "-sm", "-smooth" };
+        private static string[] PARAM_COLOR => new string[] { "-c", "-color" };
         private static string PARAM_XPOS => "-x";
         private static string PARAM_YPOS => "-y";
 
@@ -32,10 +33,11 @@ namespace COMMANDS
             baseCommand.AddCommand("show", new Func<string[], IEnumerator>(Show));
             baseCommand.AddCommand("hide", new Func<string[], IEnumerator>(Hide));
             baseCommand.AddCommand("setpriority", new Action<string[]>(SetPriority));
+            baseCommand.AddCommand("setColor", new Func<string[], IEnumerator>(SetColor));
         }
 
-        
-        public static void CreateCharacter(string[] data)
+
+        private static void CreateCharacter(string[] data)
         {
             string characterName = data[0];
             bool enable = false;
@@ -69,7 +71,27 @@ namespace COMMANDS
             CharacterManager.instance.SortChracters(data);
         }
 
-        public static IEnumerator MoveCharacter(string[] data)
+        private static void SetPriority(string[] data)
+        {
+            string characterName = data[0];
+            Character character = CharacterManager.instance.GetCharacter(characterName, createIfDoesNotExist: false);
+
+            int priority;
+
+            if (character == null || data.Length < 2)
+            {
+                return;
+            }
+
+            if (!int.TryParse(data[1], out priority))
+            {
+                priority = 0;
+            }
+
+            character.SetPriority(priority);
+        }
+
+        private static IEnumerator MoveCharacter(string[] data)
         {
             string characterName = data[0];
             Character character = CharacterManager.instance.GetCharacter(characterName);
@@ -112,9 +134,9 @@ namespace COMMANDS
             }
                 
         }
-        
 
-        public static IEnumerator ShowAll(string[] data)
+
+        private static IEnumerator ShowAll(string[] data)
         {
             List<Character> characters = new List<Character>();
             bool immediate = false;
@@ -162,7 +184,7 @@ namespace COMMANDS
             }
         }
 
-        public static IEnumerator HideAll(string[] data)
+        private static IEnumerator HideAll(string[] data)
         {
             List<Character> characters = new List<Character>();
             bool immediate = false;
@@ -209,7 +231,7 @@ namespace COMMANDS
             }
         }
 
-        public static IEnumerator Show(string[] data)
+        private static IEnumerator Show(string[] data)
         {
             string characterName = data[0];
             Character character = CharacterManager.instance.GetCharacter(characterName);
@@ -238,7 +260,7 @@ namespace COMMANDS
             }
         }
 
-        public static IEnumerator Hide(string[] data)
+        private static IEnumerator Hide(string[] data)
         {
             string characterName = data[0];
             Character character = CharacterManager.instance.GetCharacter(characterName);
@@ -267,25 +289,49 @@ namespace COMMANDS
             }
         }
 
-        public static void SetPriority(string[] data)
+        private static IEnumerator SetColor(string[] data)
         {
             string characterName = data[0];
             Character character = CharacterManager.instance.GetCharacter(characterName, createIfDoesNotExist:false);
 
-            int priority;
-
-            if (character == null || data.Length <2)
+            string colorName;
+            float speed;
+            bool immediate;
+            if (character == null || data.Length<2)
             {
-                return;
+                yield break;
             }
 
-            if (!int.TryParse(data[1], out priority))
+            var parameters = ConvertDataToParameters(data, startingIndex:1);
+
+            //try to get the color name
+            parameters.TryGetValue(PARAM_COLOR, out colorName);
+
+            //try to get the speed
+            parameters.TryGetValue(PARAM_SPEED, out speed, defaultValue: 1);
+
+            //try to get if the seting is immediate or not
+            parameters.TryGetValue(PARAM_IMMEDIATE, out immediate, defaultValue: true);
+
+            //get color from name
+            Color color = Color.white;
+            color = color.GetColorFromName(colorName);
+
+            if (immediate)
             {
-                priority = 0;
+                character.SetColor(color);
+            }
+            else
+            {
+                CommandManager.instance.AddTerminationActionToCurrentProcess(() => { character?.SetColor(color); });
+                character.TransitionColor(color, speed);
             }
 
-            character.SetPriority(priority);
+            yield break;
+
         }
+        
 
+        
     }
 }

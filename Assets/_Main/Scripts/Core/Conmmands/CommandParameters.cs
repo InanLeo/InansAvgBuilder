@@ -11,9 +11,9 @@ namespace COMMANDS
         private List<string> unlabelParameters = new List<string>();
 
         // 构造函数，接受一个字符串数组
-        public CommandParameters(string[] parameterArray)
+        public CommandParameters(string[] parameterArray, int StartingIndex = 0)
         {
-            for (int i = 0; i < parameterArray.Length; i++)
+            for (int i = StartingIndex; i < parameterArray.Length; i++)
             {
                 // 如果当前字符串以参数标识符开头
                 if (parameterArray[i].StartsWith(PARAMETER_IDENTIFIER) && !float.TryParse(parameterArray[i], out _))
