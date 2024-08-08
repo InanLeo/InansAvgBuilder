@@ -4,6 +4,7 @@ using System;
 using System.Linq;
 using UnityEngine;
 using CHARACTERS;
+using System.Security.Cryptography;
 
 namespace COMMANDS
 {
@@ -34,9 +35,12 @@ namespace COMMANDS
             baseCommand.AddCommand("hide", new Func<string[], IEnumerator>(Hide));
             baseCommand.AddCommand("setpriority", new Action<string[]>(SetPriority));
             baseCommand.AddCommand("setColor", new Func<string[], IEnumerator>(SetColor));
+            baseCommand.AddCommand("highlight", new Func<string[], IEnumerator>(Highlight));
+            baseCommand.AddCommand("unhighlight", new Func<string[], IEnumerator>(UnHighlight));
+
         }
 
-
+        //database commands
         private static void CreateCharacter(string[] data)
         {
             string characterName = data[0];
@@ -135,6 +139,7 @@ namespace COMMANDS
                 
         }
 
+        //base commands
 
         private static IEnumerator ShowAll(string[] data)
         {
@@ -331,7 +336,61 @@ namespace COMMANDS
 
         }
         
+        private static IEnumerator Highlight(string[] data)
+        {
+            string characterName = data[0];
+            Character character = CharacterManager.instance.GetCharacter(characterName, createIfDoesNotExist: false);
 
-        
+            
+            bool immediate;
+
+            if (character == null)
+            {
+                yield break;
+            }
+
+            var parameters = ConvertDataToParameters(data, startingIndex: 0);
+            //garb the immediate or not
+            parameters.TryGetValue(PARAM_IMMEDIATE, out immediate, defaultValue: false);
+
+            if (immediate)
+            {
+                character.Highlight(immediate: true);
+            }
+            else
+            {
+                CommandManager.instance.AddTerminationActionToCurrentProcess(() => { character?.Highlight(immediate: true); });
+                yield return character.Highlight();
+            }
+        }
+
+        private static IEnumerator UnHighlight(string[] data)
+        {
+            string characterName = data[0];
+            Character character = CharacterManager.instance.GetCharacter(characterName, createIfDoesNotExist: false);
+
+
+            bool immediate;
+
+            if (character == null)
+            {
+                yield break;
+            }
+
+            var parameters = ConvertDataToParameters(data, startingIndex: 0);
+            //garb the immediate or not
+            parameters.TryGetValue(PARAM_IMMEDIATE, out immediate, defaultValue: false);
+
+            if (immediate)
+            {
+                character.UnHighlight(immediate: true);
+            }
+            else
+            {
+                CommandManager.instance.AddTerminationActionToCurrentProcess(() => { character?.UnHighlight(immediate: true); });
+                yield return character.UnHighlight();
+            }
+        }
+
     }
 }

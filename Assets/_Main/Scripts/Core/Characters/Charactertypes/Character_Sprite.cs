@@ -164,13 +164,21 @@ namespace CHARACTERS
             co_changingColor = null;
         }
 
-        public override IEnumerator Highlighting(bool highlight, float speedMutiplier)
+        public override IEnumerator Highlighting(bool highlight, float speedMutiplier, bool immediate = false)
         {
             Color targetColor = DisplayColor;
 
             foreach(CharacterSpriteLayer layer in layers)
             {
-                layer.TransitionColor(targetColor, speedMutiplier);
+                if (immediate)
+                {
+                    layer.SetColor(DisplayColor);
+                }
+                else
+                {
+                    layer.TransitionColor(targetColor, speedMutiplier);
+                }
+                
             }
 
             yield return null;
