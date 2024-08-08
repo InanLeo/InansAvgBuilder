@@ -28,8 +28,8 @@ namespace COMMANDS
             //add cammands to characters
             CommandDatabase baseCommand = CommandManager.instance.CreateSubDataBase(CommandManager.DATABASE_CHARACTERS_BASE);
             baseCommand.AddCommand("move", new Func<string[], IEnumerator>(MoveCharacter));
-           // baseCommand.AddCommand("move", new Func<string[], IEnumerator>(Show));
-           // baseCommand.AddCommand("move", new Func<string[], IEnumerator>(Hide));
+            baseCommand.AddCommand("show", new Func<string[], IEnumerator>(Show));
+            baseCommand.AddCommand("hide", new Func<string[], IEnumerator>(Hide));
         }
 
         public static void CreateCharacter(string[] data)
@@ -139,12 +139,14 @@ namespace COMMANDS
                 }
                 else
                 {
+                    CommandManager.instance.AddTerminationActionToCurrentProcess(() => { if (character != null) character.isVisable = true; });
                     character.Show();
                 }
             }
 
             if (!immediate)
             {
+
                 while(characters.Any(C => C.isRevealing))
                 {
                     yield return null;
@@ -185,6 +187,7 @@ namespace COMMANDS
                 }
                 else
                 {
+                    CommandManager.instance.AddTerminationActionToCurrentProcess(() => { if (character != null) character.isVisable = false; });
                     character.Hide();
                 }
             }
@@ -227,6 +230,34 @@ namespace COMMANDS
             }
         }
 
-        
+        public static IEnumerator Hide(string[] data)
+        {
+            string characterName = data[0];
+            Character character = CharacterManager.instance.GetCharacter(characterName);
+
+            if (character == null)
+            {
+                yield break;
+            }
+
+            bool immediate = false;
+            // float speed = 1;
+
+            var parameters = ConvertDataToParameters(data);
+
+            parameters.TryGetValue(PARAM_IMMEDIATE, out immediate, defaultValue: false);
+
+            if (immediate)
+            {
+                character.isVisable = false;
+            }
+            else
+            {
+                CommandManager.instance.AddTerminationActionToCurrentProcess(() => { if (character != null) character.isVisable = false; });
+
+                yield return character.Hide();
+            }
+        }
+
     }
 }

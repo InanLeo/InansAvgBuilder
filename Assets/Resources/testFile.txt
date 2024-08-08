@@ -1,5 +1,9 @@
 CreateCharacter(Raelin -e false), CreateCharacter("Guard1 as generic" -e true)
 
+[wait]Raelin.show()
+
+[wait]Raelin.hide()
+
 [Wait]MoveCharacter(Raelin 1 -2 0.1)
 
 [Wait]Raelin.Move(-x 1 -y 1 -spe 0.5)
