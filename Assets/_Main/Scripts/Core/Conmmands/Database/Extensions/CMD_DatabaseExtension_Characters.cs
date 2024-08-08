@@ -30,6 +30,7 @@ namespace COMMANDS
             baseCommand.AddCommand("move", new Func<string[], IEnumerator>(MoveCharacter));
             baseCommand.AddCommand("show", new Func<string[], IEnumerator>(Show));
             baseCommand.AddCommand("hide", new Func<string[], IEnumerator>(Hide));
+            baseCommand.AddCommand("setpriority", new Action<string[]>(SetPriority));
         }
 
         public static void CreateCharacter(string[] data)
@@ -257,6 +258,26 @@ namespace COMMANDS
 
                 yield return character.Hide();
             }
+        }
+
+        public static void SetPriority(string[] data)
+        {
+            string characterName = data[0];
+            Character character = CharacterManager.instance.GetCharacter(characterName, createIfDoesNotExist:false);
+
+            int priority;
+
+            if (character == null || data.Length <2)
+            {
+                return;
+            }
+
+            if (!int.TryParse(data[1], out priority))
+            {
+                priority = 0;
+            }
+
+            character.SetPriority(priority);
         }
 
     }

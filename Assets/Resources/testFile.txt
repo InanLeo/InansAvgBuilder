@@ -2,15 +2,14 @@ CreateCharacter(Raelin -e false), CreateCharacter("Guard1 as generic" -e true)
 
 [wait]Raelin.show()
 
-[wait]Raelin.hide()
+[wait]Raelin.SetPriority(4)
 
-[Wait]MoveCharacter(Raelin 1 -2 0.1)
+[wait]Guard1.SetPriority(6)
 
-[Wait]Raelin.Move(-x 1 -y 1 -spe 0.5)
 
 Raelin "Thank you for joining! {c}" "I'm looking forward to writing some commands with you!"
 
-MoveCharacter(Guard 1 -2 0.8),
+
 
 Guard1 "where did she go?"
 
