@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DIALOGUE;
+using CHARACTERS;
 
 public class TestDialogueFile : MonoBehaviour
 
@@ -13,6 +14,15 @@ public class TestDialogueFile : MonoBehaviour
     {
         StartConversation();
         
+    }
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            Character character = CharacterManager.instance.GetCharacter("Raelin");
+            character.isVisable = true;
+            Debug.Log(character.isVisable);
+        }
     }
 
     // Update is called once per frame

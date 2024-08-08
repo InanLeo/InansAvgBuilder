@@ -1,8 +1,8 @@
-wait(5), CreateCharacter(Raelin -e true), CreateCharacter("Guard1 as generic" -e true)
+CreateCharacter(Raelin -e false), CreateCharacter("Guard1 as generic" -e true)
 
-[Wait]MoveCharacter(Raelin 0 -2 0.1)
+[Wait]MoveCharacter(Raelin 1 -2 0.1)
 
-[Wait]Raelin.Move(1 1 0.5)
+[Wait]Raelin.Move(-x 1 -y 1 -spe 0.5)
 
 Raelin "Thank you for joining! {c}" "I'm looking forward to writing some commands with you!"
 

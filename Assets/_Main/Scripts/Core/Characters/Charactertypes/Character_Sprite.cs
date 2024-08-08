@@ -19,7 +19,21 @@ namespace CHARACTERS
 
         private string artAssetDircetory = "";
 
-        public override bool isVisable => isRevealing || rootCG.alpha == 1;
+        public override bool isVisable
+        {
+            get { return isRevealing || rootCG.alpha == 1; }
+            set
+            {
+                if (value)
+                {
+                    rootCG.alpha = 1;
+                }
+                else
+                {
+                    rootCG.alpha = 0;
+                }
+            }
+        }
 
         public Character_Sprite(string name, CharacterConfigData config, GameObject prefab, string rootAssetsFolder) : base(name, config, prefab)
         {

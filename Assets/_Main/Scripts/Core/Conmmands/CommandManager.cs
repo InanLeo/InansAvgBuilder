@@ -75,7 +75,7 @@ namespace COMMANDS
 
         }
 
-        private CoroutineWrapper ExecuteSubCommand(string commandName, string[] args)
+        private CoroutineWrapper ExecuteSubCommand(string commandName, params string[] args)
         {
             string[] parts = commandName.Split(SUB_COMMAND_IDENTIFIER);
             string databaseName = string.Join(SUB_COMMAND_IDENTIFIER, parts.Take(parts.Length - 1));
@@ -99,10 +99,10 @@ namespace COMMANDS
             //if we've made it here then we should try to run as a character command
             if (CharacterManager.instance.HasCharacter(characterName))
             {
-                List<string> newArgs = new List<string>();
+                List<string> newArgs = new List<string>(args);
                 newArgs.Insert(0, characterName);
                 args = newArgs.ToArray();
-
+      
                 return ExcuteCharacterCommand(subComandName, args);
             }
 
