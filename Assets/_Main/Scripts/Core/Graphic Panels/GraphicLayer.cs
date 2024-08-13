@@ -76,4 +76,13 @@ public class GraphicLayer
 
         oldGraphics.Clear();
     }
+
+    public void Clear()
+    {
+        if(currentGraphic != null)
+            currentGraphic.FadeOut();
+
+        foreach (var g in oldGraphics)
+            g.FadeOut();
+    }
 }
