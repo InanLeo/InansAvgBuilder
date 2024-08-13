@@ -58,10 +58,12 @@ public class GraphicLayer
             newGraphic = new GraphicObject(this, filePath, graphicData as Texture);
         else if (graphicData is VideoClip)
             newGraphic = new GraphicObject(this, filePath, graphicData as VideoClip,useAudioForVideo);
-        if(currentGraphic != null)
+
+        if(currentGraphic != null && !oldGraphics.Contains(currentGraphic))
         {
             oldGraphics.Add(currentGraphic);
         }
+
         currentGraphic = newGraphic;
 
         currentGraphic.FadeIn(transitionSpeed, blendingTexture);
@@ -71,6 +73,7 @@ public class GraphicLayer
     {
         foreach (var g in oldGraphics)
             Object.Destroy(g.renderer.gameObject);
+
         oldGraphics.Clear();
     }
 }
