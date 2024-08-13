@@ -18,6 +18,8 @@ public class GraphicObject
 
     public RawImage renderer;
 
+    private GraphicLayer layer;
+
     public bool isVideo { get { return video != null; } }
     public VideoPlayer video = null;
     public AudioSource audio = null;
@@ -31,6 +33,7 @@ public class GraphicObject
     public GraphicObject(GraphicLayer layer,string graphicPath, Texture tex)
     {
         this.graphicPath = graphicPath;
+        this.layer = layer;
 
         GameObject ob = new GameObject();
         ob.transform.SetParent(layer.panel);
@@ -48,6 +51,7 @@ public class GraphicObject
     public GraphicObject(GraphicLayer layer, string graphicPath, VideoClip clip, bool useAudio)
     {
         this.graphicPath = graphicPath;
+        this.layer = layer;
 
         GameObject ob = new GameObject();
         ob.transform.SetParent(layer.panel);
@@ -117,7 +121,7 @@ public class GraphicObject
 
     GraphicPanelManager panelManager => GraphicPanelManager.instance;
 
-    public Coroutine FadeIn(float speed, Texture blend = null)
+    public Coroutine FadeIn(float speed =1f, Texture blend = null)
     {
         if (co_fadingOut != null)
         {
@@ -133,7 +137,7 @@ public class GraphicObject
         return co_fadingIn;
     }
 
-    public Coroutine FadeOut(float speed, Texture blend = null)
+    public Coroutine FadeOut(float speed =1f, Texture blend = null)
     {
         if (co_fadingIn != null)
         {
@@ -175,5 +179,29 @@ public class GraphicObject
 
         co_fadingIn = null;
         co_fadingOut = null;
+
+        if(target == 0)
+        {
+            Destory();
+        }
+        else
+        {
+            DestoryBackGroundGraphicOnLayer();
+        }
+    }
+
+    private void Destory()
+    {
+        if(layer.currentGraphic != null && layer.currentGraphic.renderer == renderer)
+        {
+            layer.currentGraphic = null;
+        }
+
+        Object.Destroy(renderer.gameObject);
+    }
+
+    private void DestoryBackGroundGraphicOnLayer()
+    {
+        layer.DestoryOldGraphics();
     }
 }

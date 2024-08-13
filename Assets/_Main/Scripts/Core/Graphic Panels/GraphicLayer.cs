@@ -11,7 +11,8 @@ public class GraphicLayer
 
     public Transform panel;
 
-    public GraphicObject currentGraphic { get; private set; } = null;
+    public GraphicObject currentGraphic = null;
+    private List<GraphicObject> oldGraphics = new List<GraphicObject>();
 
     public void SetTexture(string filePath, float transitionSpeed = 1f, Texture blendingTexture = null)
     {
@@ -57,9 +58,19 @@ public class GraphicLayer
             newGraphic = new GraphicObject(this, filePath, graphicData as Texture);
         else if (graphicData is VideoClip)
             newGraphic = new GraphicObject(this, filePath, graphicData as VideoClip,useAudioForVideo);
-
+        if(currentGraphic != null)
+        {
+            oldGraphics.Add(currentGraphic);
+        }
         currentGraphic = newGraphic;
 
         currentGraphic.FadeIn(transitionSpeed, blendingTexture);
+    }
+
+    public void DestoryOldGraphics()
+    {
+        foreach (var g in oldGraphics)
+            Object.Destroy(g.renderer.gameObject);
+        oldGraphics.Clear();
     }
 }
