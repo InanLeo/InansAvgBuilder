@@ -191,7 +191,7 @@ public class GraphicObject
         }
     }
 
-    private void Destory()
+    public void Destory()
     {
         if(layer.currentGraphic != null && layer.currentGraphic.renderer == renderer)
         {

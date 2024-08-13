@@ -22,6 +22,66 @@ namespace COMMANDS
         new public static void Extend(CommandDatabase database)
         {
             database.AddCommand("setlayermedia", new Func<string[], IEnumerator>(SetLayerMedia));
+            database.AddCommand("clearlayermedia", new Func<string[], IEnumerator>(ClearLayerMedia));
+        }
+        private static IEnumerator ClearLayerMedia(string[] data)
+        {
+            string panelName = "";
+            int layer = 0;
+            float transitionSpeed = 0;
+            bool immediate = false;
+            string blendTexName = "";
+
+            Texture blendTex = null;
+
+            //now get the parameters
+            var parameters = ConvertDataToParameters(data);
+
+            //try to get the panel that this media is applied to
+            parameters.TryGetValue(PARAM_PANEL, out panelName);
+            GraphicPanel panel = GraphicPanelManager.instance.GetPanel(panelName);
+
+            if (panel == null)
+            {
+                Debug.LogError($"unable to grap panel '{panelName}' because it is not a valid panel");
+                yield break;
+            }
+
+            //try to get the layers that this media is applied to
+
+            parameters.TryGetValue(PARAM_LAYER, out layer, defaultValue: -1);
+
+            //try to get if this is an immediate effct or not
+            parameters.TryGetValue(PARAM_IMMEDIATE, out immediate, defaultValue: false);
+
+            //try to get the speed of transition
+            parameters.TryGetValue(PARAM_SPEED, out transitionSpeed, defaultValue: 1f);
+
+            //try to get the blandTex
+            parameters.TryGetValue(PARAM_BLENDTEX, out blendTexName);
+
+            if (!immediate && blendTexName != string.Empty)
+            {
+                blendTex = Resources.Load<Texture>(FilePaths.resources_blendTextures + blendTexName);
+            }
+
+            if(layer == -1)
+            {
+                panel.Clear(transitionSpeed,blendTex,immediate);
+            }
+            else
+            {
+                GraphicLayer graphicLayer = panel.GetLayer(layer);
+                if(graphicLayer == null)
+                {
+                    Debug.LogError($"could not clear the layer '{layer}' on panel '{panel}'");
+                    yield break;
+                }
+
+                graphicLayer.Clear(transitionSpeed, blendTex, immediate);
+            }
+
+
         }
 
         private static IEnumerator SetLayerMedia(string[] data)

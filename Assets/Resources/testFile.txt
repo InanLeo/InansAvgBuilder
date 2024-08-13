@@ -2,6 +2,11 @@ wait(1)
 
 SetLayerMedia(background Nebula -i true ),SetLayerMedia(background -l 1 SpaceShipInterior -i true)
 
+wait(2)
+Raelin "Thank you for joining!
+
+ClearLayerMedia(background -i true)
+
 CreateCharacter(Raelin -e false)
 
 [wait]Raelin.show()
