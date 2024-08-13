@@ -1,0 +1,115 @@
+using System.Collections;
+using System.Collections.Generic;
+using COMMANDS;
+using UnityEngine;
+using UnityEngine.Video;
+using System;
+
+namespace COMMANDS
+{
+    public class CDM_DatabaseExtension_GraphicPanels : CMD_DatabaseExtension
+    {
+        private static string[] PARAM_PANEL => new string[] { "-p", "-panel" };
+        private static string[] PARAM_LAYER => new string[] { "-l", "-layer" };
+        private static string[] PARAM_MEDIA => new string[] { "-m", "-media" };
+        private static string[] PARAM_SPEED => new string[] { "-spd", "-speed" };
+        private static string[] PARAM_IMMEDIATE => new string[] { "-i", "-immediate" };
+        private static string[] PARAM_BLENDTEX => new string[] { "-b", "-blend" };
+        private static string[] PARAM_USEVIDEOAUDIO => new string[] { "-aud", "-audio" };
+
+
+        private static string HOMEDIRECTORY_SYMBOL = "~/";
+        new public static void Extend(CommandDatabase database)
+        {
+            database.AddCommand("setlayermedia", new Func<string[], IEnumerator>(SetLayerMedia));
+        }
+
+        private static IEnumerator SetLayerMedia(string[] data)
+        {
+            //parameters availabel to function
+            string panelName = "";
+            int layer = 0;
+            string mediaName = "";
+            float transitionSpeed = 0;
+            bool immediate = false;
+            string blendTexName = "";
+            bool useAudio = false;
+
+            string pathToGraphic = "";
+            UnityEngine.Object graphic = null;
+            Texture blendTex = null;
+
+            //now get the parameters
+            var parameters = ConvertDataToParameters(data);
+
+            //try to get the panel that this media is applied to
+            parameters.TryGetValue(PARAM_PANEL, out panelName);
+            GraphicPanel panel = GraphicPanelManager.instance.GetPanel(panelName);
+
+            if(panel == null)
+            {
+                Debug.LogError($"unable to grap panel '{panelName}' because it is not a valid panel");
+                yield break;
+            }
+
+            //try to get the layers that this media is applied to
+
+            parameters.TryGetValue(PARAM_LAYER, out layer, defaultValue: 0);
+
+            //try to get the graphic
+            parameters.TryGetValue(PARAM_MEDIA, out mediaName);
+
+            //try to get if this is an immediate effct or not
+            parameters.TryGetValue(PARAM_IMMEDIATE, out immediate, defaultValue: false);
+
+            //try to get the speed of transition
+            parameters.TryGetValue(PARAM_SPEED, out transitionSpeed, defaultValue: 1f);
+
+            //try to get the blandTex
+            parameters.TryGetValue(PARAM_BLENDTEX, out blendTexName);
+
+            //try to get the audio setting of video
+            parameters.TryGetValue(PARAM_USEVIDEOAUDIO, out useAudio, defaultValue: false);
+
+            //now run the logic
+            pathToGraphic = GetPathToGraphic(FilePaths.resources_backgroundImages, mediaName);
+            graphic = Resources.Load<Texture>(pathToGraphic);
+
+            if(graphic == null)
+            {
+                pathToGraphic = GetPathToGraphic(FilePaths.resources_backgroundVideos, mediaName);
+                graphic = Resources.Load<VideoClip>(pathToGraphic);
+            }
+
+            if(graphic == null)
+            {
+                Debug.LogError($"Could not find media file called '{mediaName}' in Resources dirrctories");
+                yield break;
+            }
+
+            if(!immediate && blendTexName != string.Empty)
+            {
+                blendTex = Resources.Load<Texture>(FilePaths.resources_blendTextures + blendTexName);
+            }
+
+            // get the layer to apply the media to
+            GraphicLayer graphicLayer = panel.GetLayer(layer, createIfDoesNotExist:true);
+
+            if(graphic is Texture)
+            {
+                yield return graphicLayer.SetTexture(graphic as Texture, transitionSpeed, blendTex, pathToGraphic, immediate);
+            }
+            else
+            {
+                yield return graphicLayer.SetVideo(graphic as VideoClip, transitionSpeed, useAudio, blendTex, pathToGraphic,immediate);
+            }
+        }
+
+        private static string GetPathToGraphic(string defaultPath, string graphicName)
+        {
+            if (graphicName.StartsWith(HOMEDIRECTORY_SYMBOL))
+                return graphicName.Substring(HOMEDIRECTORY_SYMBOL.Length);
+            return defaultPath + graphicName;
+        }
+    }
+}

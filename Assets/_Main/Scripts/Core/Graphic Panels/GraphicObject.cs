@@ -30,7 +30,7 @@ public class GraphicObject
     private Coroutine co_fadingIn = null;
     private Coroutine co_fadingOut = null;
 
-    public GraphicObject(GraphicLayer layer,string graphicPath, Texture tex)
+    public GraphicObject(GraphicLayer layer,string graphicPath, Texture tex, bool immediate)
     {
         this.graphicPath = graphicPath;
         this.layer = layer;
@@ -41,14 +41,14 @@ public class GraphicObject
 
         graphicName = tex.name;
 
-        InitGraphic();
+        InitGraphic(immediate);
 
         renderer.name = string.Format(NAME_FORMAT, graphicName);
         renderer.material.SetTexture(MATERIAL_FIELD_MAINTEX, tex);
         
     }
 
-    public GraphicObject(GraphicLayer layer, string graphicPath, VideoClip clip, bool useAudio)
+    public GraphicObject(GraphicLayer layer, string graphicPath, VideoClip clip, bool useAudio, bool immediate)
     {
         this.graphicPath = graphicPath;
         this.layer = layer;
@@ -60,7 +60,7 @@ public class GraphicObject
         graphicName = clip.name;
         renderer.name = string.Format(NAME_FORMAT, graphicName);
 
-        InitGraphic();
+        InitGraphic(immediate);
 
         RenderTexture tex = new RenderTexture(Mathf.RoundToInt(clip.width), Mathf.RoundToInt(clip.height), 0);
         renderer.material.SetTexture(MATERIAL_FIELD_MAINTEX, tex);
@@ -76,7 +76,7 @@ public class GraphicObject
         video.audioOutputMode = VideoAudioOutputMode.AudioSource;
         audio = video.AddComponent<AudioSource>();
 
-        audio.volume = 0;
+        audio.volume = immediate ? 1 : 0;
         if (!useAudio)
         {
             audio.mute = true;
@@ -92,7 +92,7 @@ public class GraphicObject
         video.enabled = true;
     }
 
-    private void InitGraphic()
+    private void InitGraphic(bool immediate)
     {
         renderer.transform.localPosition = Vector3.zero;
         renderer.transform.localScale = Vector3.one;
@@ -105,8 +105,9 @@ public class GraphicObject
 
         renderer.material = GetTransitionMaterial();
 
-        renderer.material.SetFloat(MATERIAL_FIELD_BLEND, 0);
-        renderer.material.SetFloat(MATERIAL_FIELD_ALPHA, 0);
+        float StartingOpacity = immediate ? 1.0f : 0.0f;
+        renderer.material.SetFloat(MATERIAL_FIELD_BLEND, StartingOpacity);
+        renderer.material.SetFloat(MATERIAL_FIELD_ALPHA, StartingOpacity);
     }
 
     private Material GetTransitionMaterial()

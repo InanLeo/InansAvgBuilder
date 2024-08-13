@@ -1,11 +1,12 @@
-CreateCharacter(Raelin -e false), CreateCharacter("Guard1 as generic" -e true), CreateCharacter("fs2 as Female Student 2" -e true)
+wait(1)
+
+SetLayerMedia(background Nebula -i true ),SetLayerMedia(background -l 1 SpaceShipInterior -i true)
+
+CreateCharacter(Raelin -e false)
 
 [wait]Raelin.show()
 
-wait(1), Sort(Raelin fs2 Guard1), wait(1)
-
-Raelin.SetSprite(Raelin_3 -l 0 -spd 0.75),Raelin.SetSprite(Raelin_9 -l 1 -spe 0.75)
-
+wait(1)
 
 
 Raelin "Thank you for joining! {c}" "I'm looking forward to writing some commands with you!"
