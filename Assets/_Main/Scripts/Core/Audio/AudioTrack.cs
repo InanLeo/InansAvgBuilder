@@ -8,6 +8,7 @@ public class AudioTrack
     private const string TRACK_NAME_FORMAT = "track - [{0}]";
     public string name { get; private set; }
 
+    public GameObject root => source.gameObject;
     private AudioChannel channel;
     private AudioSource source;
 
@@ -16,7 +17,9 @@ public class AudioTrack
 
     public bool isPlaying => source.isPlaying;
 
-    public AudioTrack(AudioClip clip, bool loop, float startingVolume, float volumeCap, AudioChannel channel, AudioMixerGroup Mixer)
+    public float volume { get { return source.volume; } set { source.volume = value; } }
+
+    public AudioTrack(AudioClip clip, bool loop, float startingVolume, float volumeCap,float pitch, AudioChannel channel, AudioMixerGroup Mixer)
     {
         name = clip.name;
         this.channel = channel;
@@ -25,6 +28,7 @@ public class AudioTrack
         source = CreateSource();
         source.clip = clip;
         source.loop = loop;
+        source.pitch = pitch;
         source.volume = startingVolume;
 
         source.outputAudioMixerGroup = Mixer;

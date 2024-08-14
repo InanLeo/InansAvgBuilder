@@ -16,12 +16,12 @@ public class TestSound : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.E))
         {
-            AudioManager.instance.PlayTrack("Audio/Music/Calm", startingVolume: 0.7f);
+            AudioManager.instance.PlayTrack("Audio/Music/Calm");
         }
 
         if (Input.GetKeyDown(KeyCode.R))
         {
-            AudioManager.instance.StopSoundEffect("thunder_strong_01");
+            AudioManager.instance.StopTrack(0);
         }
     }
 }

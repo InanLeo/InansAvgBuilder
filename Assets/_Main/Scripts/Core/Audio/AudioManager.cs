@@ -7,7 +7,9 @@ public class AudioManager : MonoBehaviour
 {
     private const string SFX_PARENT_NAME = "SFX";
     private const string SFX_NAME_FORMAT = "SFX - [{0}]";
-    public const float TRACL_TRANSITION_SPEED = 1f;
+    [SerializeField] public const float TRACK_TRANSITION_SPEED = 0.5f;
+
+    
     public static AudioManager instance { get; private set; }
 
     public AudioMixerGroup musicMixer;
@@ -107,7 +109,7 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    public AudioTrack PlayTrack(string filePath, int channel = 0,bool loop = true, float startingVolume = 0f, float volumeCap = 1f)
+    public AudioTrack PlayTrack(string filePath, int channel = 0,bool loop = true, float startingVolume = 0f, float volumeCap = 1f,float pitch =1)
     {
         AudioClip clip = Resources.Load<AudioClip>(filePath);
 
@@ -117,14 +119,26 @@ public class AudioManager : MonoBehaviour
             return null;
         }
 
-        return PlayTrack(clip, channel, loop, startingVolume, volumeCap,filePath);
+        return PlayTrack(clip, channel, loop, startingVolume, volumeCap,pitch,filePath);
     }
 
-    public AudioTrack PlayTrack(AudioClip clip, int channel = 0, bool loop = true, float startingVolume = 0f, float volumeCap = 1f, string filePath = "")
+    public AudioTrack PlayTrack(AudioClip clip, int channel = 0, bool loop = true, float startingVolume = 0f, float volumeCap = 1f, float pitch = 1f, string filePath = "")
     {
         AudioChannel audioChannel = TryGetChannel(channel, CreateIfDoesNotExist: true);
-        AudioTrack track = audioChannel.PlayTrack(clip, loop, startingVolume, volumeCap, filePath);
+        AudioTrack track = audioChannel.PlayTrack(clip, loop, startingVolume, volumeCap, pitch,filePath);
         return track;
+    }
+
+    public void StopTrack(int channel)
+    {
+        AudioChannel c = TryGetChannel(channel, CreateIfDoesNotExist: false);
+
+        if(c == null)
+        {
+            return;
+        }
+
+        c.StopTrack();
     }
 
     public AudioChannel TryGetChannel(int channelNumber, bool CreateIfDoesNotExist = false)
@@ -137,7 +151,9 @@ public class AudioManager : MonoBehaviour
         }
         else if (CreateIfDoesNotExist)
         {
-            return new AudioChannel(channelNumber);
+            channel = new AudioChannel(channelNumber);
+            channels.Add(channelNumber, channel);
+            return channel;
         }
 
         return null;
