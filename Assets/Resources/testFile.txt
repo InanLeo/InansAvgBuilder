@@ -1,5 +1,16 @@
 wait(1)
 
+playSong(Happy)
+playAmbience(RainyMood)
+
+wait(2)
+
+StopSong()
+
+wait(2)
+
+StopAmbience()
+
 SetLayerMedia(background Nebula -i true ),SetLayerMedia(background -l 1 SpaceShipInterior -i true)
 
 wait(2)
