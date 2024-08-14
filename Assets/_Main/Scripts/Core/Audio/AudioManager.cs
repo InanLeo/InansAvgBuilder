@@ -7,6 +7,7 @@ public class AudioManager : MonoBehaviour
 {
     private const string SFX_PARENT_NAME = "SFX";
     private const string SFX_NAME_FORMAT = "SFX - [{0}]";
+    public const float TRACL_TRANSITION_SPEED = 1f;
     public static AudioManager instance { get; private set; }
 
     public AudioMixerGroup musicMixer;
@@ -14,6 +15,8 @@ public class AudioManager : MonoBehaviour
     public AudioMixerGroup voiceMixer;
 
     private Transform sfxRoot;
+
+    public Dictionary<int, AudioChannel> channels = new Dictionary<int, AudioChannel>();
 
     private void Awake()
     {
@@ -74,7 +77,19 @@ public class AudioManager : MonoBehaviour
         return effectSource;
     }
 
+    public AudioSource PlayVoice(string filePath, float volume = 1f, float pitch = 1, bool loop = false)
+    {
+        return PlaySoundEffect(filePath, voiceMixer, volume, pitch, loop);
+    }
+
+    public AudioSource PlayVoice(AudioClip clip,float volume = 1f, float pitch = 1, bool loop = false)
+    {
+        return PlaySoundEffect(clip, voiceMixer, volume, pitch, loop);
+        
+    }
+
     public void StopSoundEffect(AudioClip clip) => StopSoundEffect(clip.name);
+
 
     public void StopSoundEffect(string soundName)
     {
@@ -91,4 +106,41 @@ public class AudioManager : MonoBehaviour
             }
         }
     }
+
+    public AudioTrack PlayTrack(string filePath, int channel = 0,bool loop = true, float startingVolume = 0f, float volumeCap = 1f)
+    {
+        AudioClip clip = Resources.Load<AudioClip>(filePath);
+
+        if(clip == null)
+        {
+            Debug.LogError($"the audioclip '{clip} is not founded'");
+            return null;
+        }
+
+        return PlayTrack(clip, channel, loop, startingVolume, volumeCap,filePath);
+    }
+
+    public AudioTrack PlayTrack(AudioClip clip, int channel = 0, bool loop = true, float startingVolume = 0f, float volumeCap = 1f, string filePath = "")
+    {
+        AudioChannel audioChannel = TryGetChannel(channel, CreateIfDoesNotExist: true);
+        AudioTrack track = audioChannel.PlayTrack(clip, loop, startingVolume, volumeCap, filePath);
+        return track;
+    }
+
+    public AudioChannel TryGetChannel(int channelNumber, bool CreateIfDoesNotExist = false)
+    {
+        AudioChannel channel = null;
+
+        if(channels.TryGetValue(channelNumber,out channel))
+        {
+            return channel;
+        }
+        else if (CreateIfDoesNotExist)
+        {
+            return new AudioChannel(channelNumber);
+        }
+
+        return null;
+    }
+
 }
