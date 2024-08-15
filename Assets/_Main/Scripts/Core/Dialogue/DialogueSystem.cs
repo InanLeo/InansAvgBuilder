@@ -25,7 +25,7 @@ namespace DIALOGUE
 
         public bool isRunningConversation => conversationManager.isRunning;
 
-
+        public DialogueContinuePrormpt prormpt;
         private void Awake()
         {
             if (instance == null)

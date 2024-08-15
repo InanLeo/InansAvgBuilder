@@ -227,10 +227,13 @@ namespace DIALOGUE
 
         IEnumerator WaitForUserInput()
         {
+            dialogueSystem.prormpt.Show();
             while (!userPrompt)
             {
                 yield return null;
             }
+
+            dialogueSystem.prormpt.Hide();
             userPrompt = false;
         }
     }
