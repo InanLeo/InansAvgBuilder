@@ -8,6 +8,7 @@ using UnityEngine.Video;
 public class GraphicObject
 {
     private const string NAME_FORMAT = "Graphic - [{0}]"; // 图形对象的命名格式
+    private const string DEFAULT_UI_MATERIAL = "Default UI Material";
     private const string MATERIAL_PATH = "Materials/layerTransitionMaterial"; // 材质路径
     private const string MATERIAL_FIELD_COLOR = "_Color"; // 材质的颜色字段
     private const string MATERIAL_FIELD_MAINTEX = "_MainTex"; // 材质的主纹理字段
@@ -165,8 +166,13 @@ public class GraphicObject
         bool isBlending = blend != null;
         bool fadingIn = target > 0;
 
+        if(renderer.material.name == DEFAULT_UI_MATERIAL)
+        {
+            Texture tex = renderer.material.GetTexture(MATERIAL_FIELD_MAINTEX);
+            renderer.material = GetTransitionMaterial();
+            renderer.material.SetTexture(MATERIAL_FIELD_MAINTEX, tex);
+        }
         renderer.material.SetTexture(MATERIAL_FIELD_BLENDTEX, blend);
-
         renderer.material.SetFloat(MATERIAL_FIELD_ALPHA, isBlending ? 1 : fadingIn ? 0 : 1);
         renderer.material.SetFloat(MATERIAL_FIELD_BLEND, isBlending ? fadingIn ? 0 : 1 : 1);
 
@@ -194,6 +200,8 @@ public class GraphicObject
         else
         {
             DestoryBackGroundGraphicOnLayer(); // 销毁图层上的旧图形对象
+            renderer.texture = renderer.material.GetTexture(MATERIAL_FIELD_MAINTEX);
+            renderer.material = null;
         }
     }
 

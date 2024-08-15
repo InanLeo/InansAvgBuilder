@@ -18,6 +18,8 @@ namespace DIALOGUE
 
         private TextArchitect architect;
 
+        [SerializeField] private CanvasGroup mainCanvas;
+
         public static DialogueSystem instance { get; private set;}
 
         public delegate void DialoguesystemEvent();
@@ -26,6 +28,9 @@ namespace DIALOGUE
         public bool isRunningConversation => conversationManager.isRunning;
 
         public DialogueContinuePrormpt prormpt;
+
+        private CanvasGroupController CGController;
+
         private void Awake()
         {
             if (instance == null)
@@ -49,6 +54,9 @@ namespace DIALOGUE
 
             architect = new TextArchitect(dialogueContainer.dialogueText);
             conversationManager = new ConversationManager(architect);
+
+            CGController = new CanvasGroupController(this, mainCanvas);
+            dialogueContainer.Initialize();
         }
 
         public void OnUserPrompt_next()
@@ -100,5 +108,12 @@ namespace DIALOGUE
             return conversationManager.StartConversation(conversation);
         }
 
+        public bool isVisiable => CGController.isVisable;
+
+        public Coroutine Show(float speed = 1f, bool immediate = false) => CGController.Show(speed,immediate);
+
+
+        public Coroutine Hide(float speed = 1f, bool immediate = false) => CGController.Hide(speed,immediate);
+        
     }
 }

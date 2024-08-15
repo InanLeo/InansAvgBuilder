@@ -17,12 +17,12 @@ public class TestSound : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.E))
         {
-            DialogueSystem.instance.dialogueContainer.Show();
+            DialogueSystem.instance.Show();
         }
 
         if (Input.GetKeyDown(KeyCode.R))
         {
-            DialogueSystem.instance.dialogueContainer.Hide();
+            DialogueSystem.instance.Hide();
         }
     }
 }

@@ -91,7 +91,7 @@ namespace DIALOGUE
                 HandleSpeakerLogic(line.speakerData);
             }
 
-            if (!dialogueSystem.dialogueContainer.isFading)
+            if (!dialogueSystem.dialogueContainer.isVisable)
             {
                 dialogueSystem.dialogueContainer.Show();
             }

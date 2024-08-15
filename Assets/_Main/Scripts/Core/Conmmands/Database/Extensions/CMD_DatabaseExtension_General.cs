@@ -14,6 +14,9 @@ namespace COMMANDS
 
             database.AddCommand("showdb", new Func<IEnumerator>(ShowDialogueBox));
             database.AddCommand("hidedb", new Func<IEnumerator>(HideDialogueBox));
+
+            database.AddCommand("showui", new Func<IEnumerator>(ShowDialogueSystem));
+            database.AddCommand("hideui", new Func<IEnumerator>(HideDialogueSystem));
         }
 
         private static IEnumerator ShowDialogueBox()
@@ -24,6 +27,16 @@ namespace COMMANDS
         private static IEnumerator HideDialogueBox()
         {
             yield return DialogueSystem.instance.dialogueContainer.Hide();
+        }
+
+        private static IEnumerator ShowDialogueSystem()
+        {
+            yield return DialogueSystem.instance.Show();
+        }
+
+        private static IEnumerator HideDialogueSystem()
+        {
+            yield return DialogueSystem.instance.Show();
         }
 
         private static IEnumerator Wait(string data)

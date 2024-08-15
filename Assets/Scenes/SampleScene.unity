@@ -1539,6 +1539,7 @@ MonoBehaviour:
       root: {fileID: 305071713}
       nameText: {fileID: 453826643}
     dialogueText: {fileID: 1707561525}
+  mainCanvas: {fileID: 970148061}
   prormpt: {fileID: 2048712879}
 --- !u!1 &647885787
 GameObject:
@@ -2062,6 +2063,7 @@ GameObject:
   - component: {fileID: 946452755}
   - component: {fileID: 946452757}
   - component: {fileID: 946452756}
+  - component: {fileID: 946452758}
   m_Layer: 5
   m_Name: Root Container
   m_TagString: Untagged
@@ -2129,6 +2131,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 946452754}
   m_CullTransparentMesh: 1
+--- !u!225 &946452758
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 946452754}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &963194225
 GameObject:
   m_ObjectHideFlags: 0
@@ -2278,6 +2292,7 @@ GameObject:
   - component: {fileID: 970148060}
   - component: {fileID: 970148059}
   - component: {fileID: 970148058}
+  - component: {fileID: 970148061}
   m_Layer: 5
   m_Name: Canvas -Main
   m_TagString: Untagged
@@ -2368,6 +2383,18 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!225 &970148061
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 970148056}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1087577201
 GameObject:
   m_ObjectHideFlags: 0
