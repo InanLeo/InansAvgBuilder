@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using DIALOGUE;
 
 public class TestSound : MonoBehaviour
 {
@@ -16,12 +17,12 @@ public class TestSound : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.E))
         {
-            AudioManager.instance.PlayTrack("Audio/Music/Calm");
+            DialogueSystem.instance.dialogueContainer.Show();
         }
 
         if (Input.GetKeyDown(KeyCode.R))
         {
-            AudioManager.instance.StopTrack(0);
+            DialogueSystem.instance.dialogueContainer.Hide();
         }
     }
 }

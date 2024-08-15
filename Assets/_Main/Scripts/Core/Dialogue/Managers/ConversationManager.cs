@@ -89,7 +89,12 @@ namespace DIALOGUE
             if (line.hasSpeaker)
             {
                 HandleSpeakerLogic(line.speakerData);
-            } 
+            }
+
+            if (!dialogueSystem.dialogueContainer.isFading)
+            {
+                dialogueSystem.dialogueContainer.Show();
+            }
 
             yield return BuildLineSegments(line.dialoguesData);
 
