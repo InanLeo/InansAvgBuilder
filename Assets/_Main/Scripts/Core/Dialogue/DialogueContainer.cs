@@ -22,6 +22,8 @@ namespace DIALOGUE
 
         public void SetDialogueFont(TMP_FontAsset font) => dialogueText.font = font;
 
+        public void SetDialogueFontSize(float size) => dialogueText.fontSize = size;
+
 
     }
 }

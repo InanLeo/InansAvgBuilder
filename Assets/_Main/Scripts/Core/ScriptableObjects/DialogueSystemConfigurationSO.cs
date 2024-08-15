@@ -14,5 +14,8 @@ namespace DIALOGUE
         public Color defaultTextColor = Color.white;
 
         public TMP_FontAsset defaultFont;
+
+        public float defualtDialogueFontSize = 18;
+        public float defualtNameFontSize = 22;
     }
 }

@@ -20,6 +20,8 @@ MonoBehaviour:
     dialogueColor: {r: 1, g: 1, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     dialogueFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    nameFontSize: 22
+    dialogueFontSize: 18
   - name: Eric
     alias: E
     characterType: 0
@@ -27,6 +29,8 @@ MonoBehaviour:
     dialogueColor: {r: 1, g: 0.19339621, b: 0.19339621, a: 1}
     nameFont: {fileID: 11400000, guid: 9f8e49fcc1e614148bd202a2eac8314d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 9f8e49fcc1e614148bd202a2eac8314d, type: 2}
+    nameFontSize: 22
+    dialogueFontSize: 18
   - name: Mimu
     alias: M
     characterType: 0
@@ -34,6 +38,8 @@ MonoBehaviour:
     dialogueColor: {r: 0.0990566, g: 0.89478755, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     dialogueFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    nameFontSize: 22
+    dialogueFontSize: 18
   - name: Raelin
     alias: R
     characterType: 2
@@ -41,6 +47,8 @@ MonoBehaviour:
     dialogueColor: {r: 1, g: 0.43361145, b: 0.09803921, a: 1}
     nameFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     dialogueFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    nameFontSize: 22
+    dialogueFontSize: 18
   - name: Female Student 2
     alias: FS2
     characterType: 1
@@ -48,6 +56,8 @@ MonoBehaviour:
     dialogueColor: {r: 0.52770483, g: 0.09803921, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     dialogueFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    nameFontSize: 22
+    dialogueFontSize: 18
   - name: Generic
     alias: gen
     characterType: 2
@@ -55,3 +65,5 @@ MonoBehaviour:
     dialogueColor: {r: 0.52770483, g: 0.09803921, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     dialogueFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    nameFontSize: 22
+    dialogueFontSize: 18
