@@ -21,10 +21,14 @@ namespace DIALOGUE
         private TextArchitect architect = null;
         private bool userPrompt = false;
 
+        private TagManager tagManager;
+
         public ConversationManager(TextArchitect architect)
         {
             this.architect = architect;
             dialogueSystem.onUserPrompt_Next += Onuserprompt_Next;
+
+            tagManager = new TagManager();
         }
 
         private void Onuserprompt_Next()
@@ -113,7 +117,7 @@ namespace DIALOGUE
             }
 
             // Add character name to the UI
-            dialogueSystem.ShowSpeakerName(speakerData.displayName);
+            dialogueSystem.ShowSpeakerName(tagManager.Inject(speakerData.displayName));
 
             DialogueSystem.instance.ApplySpeakerDataToDialogueContainer(speakerData.charName);
 
@@ -198,6 +202,8 @@ namespace DIALOGUE
 
         IEnumerator BuildDialogue(string dialogues, bool append = false)
         {
+            dialogues = tagManager.Inject(dialogues);
+
             //build dialogue
             if (!append)
             {

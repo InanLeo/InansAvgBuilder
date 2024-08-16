@@ -1,34 +1,5 @@
 wait(1)
 
-playSong(Happy)
-playAmbience(RainyMood)
+Nattator "and so begin the adventure of <mainChar>"
 
-wait(2)
-
-StopSong()
-
-wait(2)
-
-StopAmbience()
-
-SetLayerMedia(background Nebula -i true ),SetLayerMedia(background -l 1 SpaceShipInterior -i true)
-
-wait(2)
-Raelin "Thank you for joining!
-
-ClearLayerMedia(background -i true)
-
-CreateCharacter(Raelin -e false)
-
-[wait]Raelin.show()
-
-wait(1)
-
-
-Raelin "Thank you for joining! {c}" "I'm looking forward to writing some commands with you!"
-
-
-
-Guard1 "where did she go?"
-
-Inan "I dont know!"
+<mainChar> "My name is <mainChar> and the time is <time>"
