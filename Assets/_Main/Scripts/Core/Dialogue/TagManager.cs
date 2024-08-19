@@ -23,6 +23,7 @@ public class TagManager
         tags["<time>"] = () => DateTime.Now.ToString("hh:mm tt");
         tags["<playerLevel>"] = () => "15";
         tags["<tempVall>"] = () => "42";
+        tags["<input>"] = () => InputPanel.instance.lastInput;
 
         //after get steam api we could have
         tags["<steamName>"] = () => "inan(xianshiban)";

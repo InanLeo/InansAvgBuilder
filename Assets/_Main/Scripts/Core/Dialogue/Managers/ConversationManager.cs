@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using COMMANDS;
 using CHARACTERS;
+using DIALOGUE.LogicalLines;
 
 namespace DIALOGUE
 {
@@ -23,12 +24,16 @@ namespace DIALOGUE
 
         private TagManager tagManager;
 
+        private LogicalLineManager logicalLineManager;
+
         public ConversationManager(TextArchitect architect)
         {
             this.architect = architect;
             dialogueSystem.onUserPrompt_Next += Onuserprompt_Next;
 
             tagManager = new TagManager();
+
+            logicalLineManager = new LogicalLineManager();
         }
 
         private void Onuserprompt_Next()
@@ -68,21 +73,28 @@ namespace DIALOGUE
 
                 DialogueLine line = DialogueParser.Parse (conversation[i]);
 
-                if (line.hasDialogue)
-                    yield return Line_RunDialogue(line);
-                
 
-                if (line.hasComands)
-                    yield return Line_RunCommands(line);
-
-                if (line.hasDialogue)
+                if(logicalLineManager.TryGetLogic(line,out Coroutine logic))
                 {
-                    //wait for userinput
-                    yield return WaitForUserInput();
-
-                    CommandManager.instance.StopAllprocess();
+                    yield return logic;
                 }
-                
+                else
+                {
+                    if (line.hasDialogue)
+                        yield return Line_RunDialogue(line);
+
+
+                    if (line.hasComands)
+                        yield return Line_RunCommands(line);
+
+                    if (line.hasDialogue)
+                    {
+                        //wait for userinput
+                        yield return WaitForUserInput();
+
+                        CommandManager.instance.StopAllprocess();
+                    }
+                }
 
             }
 

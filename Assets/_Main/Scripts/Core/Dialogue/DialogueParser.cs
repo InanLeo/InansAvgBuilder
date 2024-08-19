@@ -22,7 +22,7 @@ namespace DIALOGUE
 
             //Debug.Log($"speaker = '{speaker}' /n dialogue = '{dialogues}' /n commands = '{commands}')");
 
-            return new DialogueLine(speaker, dialogues, commands);
+            return new DialogueLine(rawLine,speaker, dialogues, commands);
 
             
         }

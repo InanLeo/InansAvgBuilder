@@ -9,6 +9,7 @@ namespace DIALOGUE
 
     public class DL_SPEAKER_DATA
     {
+        public string rawData { get; private set; } = string.Empty;
         public string charName, castName;
 
         public string displayName => isCastingName ? castName : charName;
@@ -44,6 +45,7 @@ namespace DIALOGUE
 
         public DL_SPEAKER_DATA(string rawSpeaker)
         {
+            rawData = rawSpeaker;
             rawSpeaker = ProcessKeywords(rawSpeaker);
 
             string pattern = @$"{NAMECAST_ID}|{POSITIONCAST_ID}|{EXPRESSIONCAST_ID.Insert(EXPRESSIONCAST_ID.Length - 1, @"\")}";

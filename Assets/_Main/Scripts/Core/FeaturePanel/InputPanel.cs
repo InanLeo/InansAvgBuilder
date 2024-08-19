@@ -7,6 +7,8 @@ using TMPro;
 
 public class InputPanel : MonoBehaviour
 {
+    public static InputPanel instance { get; private set; } = null;
+
     [SerializeField] private CanvasGroup canvasGroup;
     [SerializeField] private TMP_Text titleText;
     [SerializeField] private Button accpectButton;
@@ -18,6 +20,11 @@ public class InputPanel : MonoBehaviour
     public bool isWaitingOnUserInput { get; private set; }
 
     public string lastInput { get; private set; } = string.Empty;
+
+    private void Awake()
+    {
+        instance = this;
+    }
     void Start()
     {
         cg = new CanvasGroupController(this, canvasGroup);
