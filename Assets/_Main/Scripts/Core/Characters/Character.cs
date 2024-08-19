@@ -100,7 +100,7 @@ namespace CHARACTERS
         {
             if (isRevealing)
             {
-                return co_revealing;
+                characterManager.StopCoroutine(co_revealing);
             }
 
             if (isHiding)
@@ -118,7 +118,7 @@ namespace CHARACTERS
         {
             if (isHiding)
             {
-                return co_hiding;
+                characterManager.StopCoroutine(co_hiding);
             }
 
             if (isRevealing)
@@ -231,8 +231,8 @@ namespace CHARACTERS
 
         public Coroutine Highlight(float speed = 1f, bool immediate = false)
         {
-            if (isHighlighting)
-                return co_highlighting;
+            if (isHighlighting )
+                characterManager.StopCoroutine(co_highlighting);
 
             if (isUnHighlighting)
                 characterManager.StopCoroutine(co_highlighting);
@@ -247,7 +247,7 @@ namespace CHARACTERS
         public Coroutine UnHighlight(float speed = 1f, bool immediate = false)
         {
             if (isUnHighlighting)
-                return co_highlighting;
+                characterManager.StopCoroutine(co_highlighting);
 
             if (isHighlighting)
                 characterManager.StopCoroutine(co_highlighting);

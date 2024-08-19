@@ -93,7 +93,7 @@ namespace CHARACTERS
         {
             if (isLevelingAlphas)
             {
-                return co_levelingAlphas;
+                characterManager.StopCoroutine(co_levelingAlphas);
             }
 
             co_levelingAlphas = characterManager.StartCoroutine(RunAlphaLeveling());
@@ -179,9 +179,17 @@ namespace CHARACTERS
 
                 renderer.color = Color.Lerp(oldColor, color, colorPrecent); //dotween update
 
-                foreach(Image oldImage in oldImages)
+                for(int i = oldImages.Count -1; i >= 0; i++)
                 {
-                    oldImage.color = renderer.color;
+                    Image image = oldImages[i];
+                    if(image != null)
+                    {
+                        image.color = renderer.color;
+                    }
+                    else
+                    {
+                        oldImages.RemoveAt(i);
+                    }
                 }
 
                 yield return null;

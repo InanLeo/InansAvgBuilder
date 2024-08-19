@@ -12,7 +12,7 @@ public class GraphicLayer
     public Transform panel; // Transform for this layer's panel 图形层面板的Transform
 
     public GraphicObject currentGraphic = null; // Currently active graphic object 当前激活的图形对象
-    private List<GraphicObject> oldGraphics = new List<GraphicObject>(); // List to hold old graphics 存储旧图形的列表
+    public List<GraphicObject> oldGraphics = new List<GraphicObject>(); // List to hold old graphics 存储旧图形的列表
 
     // Set a texture to the layer with an optional transition
     // 为图形层设置纹理，可选择过渡效果
