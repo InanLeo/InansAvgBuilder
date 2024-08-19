@@ -17,6 +17,7 @@ namespace DIALOGUE
         private ConversationManager conversationManager;
 
         private TextArchitect architect;
+        private AutoReader autoReader;
 
         [SerializeField] private CanvasGroup mainCanvas;
 
@@ -57,9 +58,22 @@ namespace DIALOGUE
 
             CGController = new CanvasGroupController(this, mainCanvas);
             dialogueContainer.Initialize();
+
+            if(TryGetComponent(out autoReader))
+            {
+                autoReader.Initialize(conversationManager);
+            }
         }
 
         public void OnUserPrompt_next()
+        {
+            onUserPrompt_Next?.Invoke();
+
+            if (autoReader != null && autoReader.isOn)
+                autoReader.Disable();
+        }
+
+        public void OnSystemPrompt_next()
         {
             onUserPrompt_Next?.Invoke();
         }

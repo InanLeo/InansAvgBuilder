@@ -1,0 +1,45 @@
+{
+    "name": "VisualNovel Input",
+    "maps": [
+        {
+            "name": "General",
+            "id": "b8437f40-e6b0-498e-ae5b-9e26838c054e",
+            "actions": [
+                {
+                    "name": "Next",
+                    "type": "Button",
+                    "id": "2e51f24c-b2f1-45e8-b134-b1b28e5b598a",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "161c1051-8580-43c5-9da0-6e235f40491c",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Next",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "030df580-3781-456a-a445-668eaae5b3f3",
+                    "path": "<Keyboard>/enter",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Next",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

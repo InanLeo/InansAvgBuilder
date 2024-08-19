@@ -18,7 +18,7 @@ namespace DIALOGUE
         private Coroutine process = null;
         public bool isRunning => process != null;
 
-        private TextArchitect architect = null;
+        public TextArchitect architect = null;
         private bool userPrompt = false;
 
         private TagManager tagManager;
@@ -182,6 +182,8 @@ namespace DIALOGUE
 
         }
 
+        public bool isWaitingOnAutuTimer { get; private set; } = false;
+
         IEnumerator WaitForDialogueSegmentSignalToBeTriggered(DL_DIALOGUE_DATA.DIALOGUE_SEGMENT segment)
         {
             switch (segment.startSignal)
@@ -192,7 +194,9 @@ namespace DIALOGUE
                     break;
                 case DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.WA:
                 case DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.WC:
+                    isWaitingOnAutuTimer = true;
                     yield return new WaitForSeconds(segment.signalDelay);
+                    isWaitingOnAutuTimer = false;
                     break;
                 default:
                     break;
