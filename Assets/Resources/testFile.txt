@@ -6,7 +6,21 @@ playAmbience(RainyMood)
 
 SetLayerMedia(background Nebula -i true ),SetLayerMedia(background -l 1 SpaceShipInterior -i true)
 
+choice "Question"
+{
+   -Choice1
+          line
+          line
+   -Choice2
+          line
+          line
+          commands
+}
+
+
+
 narrator "what is ur name?"
+
 
 input "type you name in here."
 
