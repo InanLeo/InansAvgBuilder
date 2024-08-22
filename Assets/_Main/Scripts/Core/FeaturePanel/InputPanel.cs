@@ -26,7 +26,16 @@ public class InputPanel : MonoBehaviour
     
     private void Awake()
     {
-        instance = this;
+        if (instance == null)
+        {
+            instance = this;
+
+
+        }
+        else
+        {
+            DestroyImmediate(gameObject);
+        }
     }
 
     // Start is called before the first frame update
@@ -39,11 +48,11 @@ public class InputPanel : MonoBehaviour
 
         // Set the initial alpha of the canvas group to 0 (fully transparent)
         // 将CanvasGroup的初始alpha设置为0（完全透明）
-        canvasGroup.alpha = 0;
+        cg.alpha = 0;
 
         // Set the canvas state to inactive
         // 将画布状态设置为不活动
-        SetCanvasState(active: false);
+        cg.SetInteractabelState(active: false);
 
         // Initially deactivate the accept button
         // 最初禁用接受按钮
@@ -74,7 +83,7 @@ public class InputPanel : MonoBehaviour
 
         // Set the canvas state to active
         // 将画布状态设置为活动
-        SetCanvasState(active: true);
+        cg.SetInteractabelState(active: true);
 
         // Indicate that the system is now waiting for user input
         // 表明系统现在正在等待用户输入
@@ -89,7 +98,7 @@ public class InputPanel : MonoBehaviour
 
         // Set the canvas state to inactive
         // 将画布状态设置为不活动
-        SetCanvasState(active: false);
+        cg.SetInteractabelState(active: false);
 
         // Indicate that the system is no longer waiting for user input
         // 表明系统不再等待用户输入
@@ -116,11 +125,7 @@ public class InputPanel : MonoBehaviour
 
     // Method to set the canvas group's interactability and raycasting state
     // 设置CanvasGroup的可交互性和光线投射状态的方法
-    private void SetCanvasState(bool active)
-    {
-        canvasGroup.interactable = active;
-        canvasGroup.blocksRaycasts = active;
-    }
+    
 
     // Method called when the input field value changes
     // 当输入字段值更改时调用的方法

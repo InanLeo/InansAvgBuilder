@@ -21,7 +21,7 @@ public class CanvasGroupController
 
     public bool isVisable => co_showing != null || rootCG.alpha > 0;
 
-    
+    public float alpha  { get { return rootCG.alpha; } set { rootCG.alpha = value; } }
 
     public CanvasGroupController(MonoBehaviour owner, CanvasGroup rootCG)
     {
@@ -77,5 +77,11 @@ public class CanvasGroupController
 
         co_hiding = null;
         co_showing = null;
+    }
+
+    public void SetInteractabelState(bool active)
+    {
+        rootCG.interactable = active;
+        rootCG.blocksRaycasts = active;
     }
 }
