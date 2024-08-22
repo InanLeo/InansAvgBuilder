@@ -46,7 +46,7 @@ namespace DIALOGUE
             StopConversation();
 
             process = dialogueSystem.StartCoroutine(RunningConversation(conversation));
-
+            
             return process;
 
         }

@@ -16,7 +16,7 @@ namespace DIALOGUE
         }
 
         public int GetProgress() => progress;
-
+    
         public void SetProgress(int value) => progress = value;
 
         public void IncrementProgress() => progress++;
@@ -29,5 +29,6 @@ namespace DIALOGUE
 
         public bool HasReachEnd() => progress >= lines.Count - 1;
 
+        
     }
 }
