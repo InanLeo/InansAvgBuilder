@@ -23,8 +23,10 @@ namespace DIALOGUE
         private bool userPrompt = false;
 
         private TagManager tagManager;
-
         private LogicalLineManager logicalLineManager;
+
+        public Conversation conversation => (conversationQueue.isEmpty() ? null : conversationQueue.top);
+        private ConversationQueue conversationQueue;
 
         public ConversationManager(TextArchitect architect)
         {
@@ -34,18 +36,25 @@ namespace DIALOGUE
             tagManager = new TagManager();
 
             logicalLineManager = new LogicalLineManager();
+
+            conversationQueue = new ConversationQueue();
         }
+
+        public void Enqueue(Conversation conversation) => conversationQueue.Enqueue(conversation);
+        public void EnqueuePriority(Conversation conversation) => conversationQueue.EnqueuePriority(conversation);
 
         private void Onuserprompt_Next()
         {
             userPrompt = true;
         }
 
-        public Coroutine StartConversation(List<string> conversation)
+        public Coroutine StartConversation(Conversation conversation)
         {
             StopConversation();
 
-            process = dialogueSystem.StartCoroutine(RunningConversation(conversation));
+            Enqueue(conversation);
+
+            process = dialogueSystem.StartCoroutine(RunningConversation());
             
             return process;
 
@@ -62,16 +71,24 @@ namespace DIALOGUE
                 process = null;
         }
 
-        IEnumerator RunningConversation(List<string> conversation)
+        IEnumerator RunningConversation()
         {
-            for(int i = 0; i < conversation.Count; i++)
+            while(!conversationQueue.isEmpty())
             {
-               //Debug.Log(i);
-               // Debug.Log(conversation.Count);
-                if (string.IsNullOrWhiteSpace(conversation[i]))
-                    continue;
+                Conversation currentConversation = conversation;
 
-                DialogueLine line = DialogueParser.Parse (conversation[i]);
+                string rawLine = conversation.CurrentLine(); 
+                //Debug.Log(i);
+                // Debug.Log(conversation.Count);
+
+                if (string.IsNullOrWhiteSpace(rawLine))
+                {
+                    TryAdanceConversation(currentConversation);
+                    continue;
+                }
+                    
+
+                DialogueLine line = DialogueParser.Parse (rawLine);
 
 
                 if(logicalLineManager.TryGetLogic(line,out Coroutine logic))
@@ -96,8 +113,22 @@ namespace DIALOGUE
                     }
                 }
 
+                TryAdanceConversation(currentConversation);
+
             }
 
+            process = null;
+
+        }
+
+        private void TryAdanceConversation(Conversation conversation)
+        {
+            conversation.IncrementProgress();
+
+            if (conversation.HasReachEnd())
+            {
+                conversationQueue.Dequeue();
+            }
         }
 
         IEnumerator Line_RunDialogue(DialogueLine line)

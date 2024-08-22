@@ -8,7 +8,7 @@ namespace DIALOGUE
         private List<string> lines = new List<string>();
         private int progress = 0;
 
-        public Conversation(List<string> lines, int progress)
+        public Conversation(List<string> lines, int progress = 0)
         {
             this.lines = lines;
             this.progress = progress;
@@ -25,9 +25,9 @@ namespace DIALOGUE
 
         public List<string> GetLines() => lines;
 
-        private string CurrentLine() => lines[progress];
+        public string CurrentLine() => lines[progress];
 
-        public bool HasReachEnd() => progress >= lines.Count - 1;
+        public bool HasReachEnd() => progress >= lines.Count;
 
         
     }

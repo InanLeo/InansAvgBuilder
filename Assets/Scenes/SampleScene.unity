@@ -4516,6 +4516,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e532b33c32474cb09dc5ba317211367, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  BUTTON_WIDTH_PADDING: 25
+  BUTTON_HEIGHT_PERLINE: 50
+  BUTTON_HEIGHT_PADDING: 20
   canvasGroup: {fileID: 101935050}
   titleText: {fileID: 1311349556}
   choiceButtonPrefab: {fileID: 576255227}
@@ -5900,6 +5903,7 @@ GameObject:
   - component: {fileID: 2098155154}
   - component: {fileID: 2098155155}
   - component: {fileID: 2098155156}
+  - component: {fileID: 2098155157}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -5954,7 +5958,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2098155151}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cb4aba17e2cfe4b74ad9322a9a3301e6, type: 3}
   m_Name: 
@@ -5970,6 +5974,18 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2ef549c20d1174079ae8e9c0f71ccd9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2098155157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2098155151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5eeb398c60a85d41b634d101704ba04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!224 &1217655964994457261 stripped
