@@ -122,7 +122,7 @@ public class ChoicePanel : MonoBehaviour
         {
             
             int lines = button.title.textInfo.lineCount;
-            Debug.Log(lines);
+            // Debug.Log(lines);
             button.layout.preferredHeight = (BUTTON_HEIGHT_PADDING) + (BUTTON_HEIGHT_PERLINE * lines);
         }
     }
@@ -131,6 +131,7 @@ public class ChoicePanel : MonoBehaviour
     public void Hide()
     {
         cg.Hide();
+        cg.SetInteractabelState(false);
     }
 
     private void AcceptAnswer(int index)
