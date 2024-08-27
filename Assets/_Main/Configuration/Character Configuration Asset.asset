@@ -20,7 +20,7 @@ MonoBehaviour:
     dialogueColor: {r: 0.120016046, g: 0.8294809, b: 0.8773585, a: 1}
     nameFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     dialogueFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-    nameFontSize: 30
+    nameFontSize: 32
     dialogueFontSize: 30
   - name: inan
     alias: i
