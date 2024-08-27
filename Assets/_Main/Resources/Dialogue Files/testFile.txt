@@ -5,7 +5,9 @@ playAmbience(RainyMood)
 
 
 SetLayerMedia(background Nebula -i true ),SetLayerMedia(background -l 1 SpaceShipInterior -i true)
+Input "what is your name?"
 
+<mainChar> "It is nice to meet you , <input> and the time is <time>"
 choice "What pet you perfer?"
 {
    -Dogs
