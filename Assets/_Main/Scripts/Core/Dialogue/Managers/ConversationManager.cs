@@ -27,6 +27,7 @@ namespace DIALOGUE
 
         public Conversation conversation => (conversationQueue.isEmpty() ? null : conversationQueue.top);
         public int conversationProgress => (conversationQueue.isEmpty() ? -1 : conversationQueue.top.GetProgress());
+
         private ConversationQueue conversationQueue;
 
         public ConversationManager(TextArchitect architect)
@@ -78,6 +79,11 @@ namespace DIALOGUE
             {
                 Conversation currentConversation = conversation;
 
+                if (currentConversation.HasReachEnd())
+                {
+                    conversationQueue.Dequeue();
+                    continue;
+                }
                 string rawLine = conversation.CurrentLine(); 
                 //Debug.Log(i);
                 // Debug.Log(conversation.Count);
@@ -125,6 +131,11 @@ namespace DIALOGUE
         private void TryAdanceConversation(Conversation conversation)
         {
             conversation.IncrementProgress();
+
+            if (conversation != conversationQueue.top)
+            {
+                return;
+            }
 
             if (conversation.HasReachEnd())
             {
