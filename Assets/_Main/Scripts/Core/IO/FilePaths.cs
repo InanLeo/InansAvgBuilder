@@ -18,6 +18,8 @@ public class FilePaths
     public static readonly string resources_ambience = $"{resources_audio}Ambience/";
     public static readonly string resources_voices = $"{resources_audio}voices/";
 
+    public static readonly string resources_dialogueFiles = $"Dialogue Files/";
+
     public static string GetPathToResources(string defaultPath, string graphicName)
     {
         if (graphicName.StartsWith(HOMEDIRECTORY_SYMBOL))

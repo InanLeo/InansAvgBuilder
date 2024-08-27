@@ -10,6 +10,8 @@ namespace COMMANDS
     {
         private static string[] PARAM_SPEED => new string[] { "-spd", "-speed" };
         private static string[] PARAM_IMMEDIATE => new string[] { "-i", "-immediate" };
+        private static string[] PARAM_FILEPATH => new string[] { "-f", "-filepath" };
+        private static string[] PARAM_ENQUEUE => new string[] { "-e", "-enqueue" };
         new public static void Extend(CommandDatabase database)
         {
             database.AddCommand("wait", new Func<string, IEnumerator>(Wait));
@@ -19,6 +21,41 @@ namespace COMMANDS
 
             database.AddCommand("showui", new Func<string[],IEnumerator>(ShowDialogueSystem));
             database.AddCommand("hideui", new Func<string[],IEnumerator>(HideDialogueSystem));
+
+            database.AddCommand("load", new Action<string[]>(LoadNewDialogueFile));
+        }
+
+        private static void LoadNewDialogueFile(string[] data)
+        {
+            string fileName = String.Empty;
+
+            bool enqueue = false;
+
+            var parameters = ConvertDataToParameters(data);
+
+            parameters.TryGetValue(PARAM_FILEPATH, out fileName);
+            parameters.TryGetValue(PARAM_ENQUEUE, out enqueue, defaultValue: false);
+
+            string filePath = FilePaths.GetPathToResources(FilePaths.resources_dialogueFiles, fileName);
+            TextAsset file = Resources.Load<TextAsset>(filePath);
+
+            if (file == null)
+            {
+                Debug.LogWarning($"counld not find file '{filePath}'");
+                return;
+            }
+
+            List<string> lines = FileManager.ReadTextAsset(file, includeBlankLines: true);
+            Conversation newConversation = new Conversation(lines);
+
+            if (enqueue)
+            {
+                DialogueSystem.instance.conversationManager.Enqueue(newConversation);
+            }
+            else
+            {
+                DialogueSystem.instance.conversationManager.StartConversation(newConversation);
+            }
         }
 
         private static IEnumerator ShowDialogueBox()

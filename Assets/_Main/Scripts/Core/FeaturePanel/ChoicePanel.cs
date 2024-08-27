@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+using DIALOGUE;
 
 public class ChoicePanel : MonoBehaviour
 {
@@ -58,7 +59,7 @@ public class ChoicePanel : MonoBehaviour
 
     public void Show(string question, string[] choices)
     {
-        
+        DialogueSystem.instance.HideDL();
 
         lastDecision = new ChoicePanelDecision(question, choices);
 
@@ -130,6 +131,7 @@ public class ChoicePanel : MonoBehaviour
 
     public void Hide()
     {
+        DialogueSystem.instance.ShowDL();
         cg.Hide();
         cg.SetInteractabelState(false);
     }

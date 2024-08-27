@@ -20,6 +20,7 @@ namespace DIALOGUE
         private AutoReader autoReader;
 
         [SerializeField] private CanvasGroup mainCanvas;
+        [SerializeField] private CanvasGroup dialogueCanvas;
 
         public static DialogueSystem instance { get; private set;}
 
@@ -31,6 +32,8 @@ namespace DIALOGUE
         public DialogueContinuePrormpt prormpt;
 
         private CanvasGroupController CGController;
+
+        private CanvasGroupController CGDGboxController;
 
         private void Awake()
         {
@@ -57,6 +60,8 @@ namespace DIALOGUE
             conversationManager = new ConversationManager(architect);
 
             CGController = new CanvasGroupController(this, mainCanvas);
+            CGDGboxController = new CanvasGroupController(this, dialogueCanvas);
+
             dialogueContainer.Initialize();
 
             if(TryGetComponent(out autoReader))
@@ -134,6 +139,10 @@ namespace DIALOGUE
 
 
         public Coroutine Hide(float speed = 1f, bool immediate = false) => CGController.Hide(speed,immediate);
-        
+
+
+        public Coroutine ShowDL(float speed = 1f, bool immediate = false) => CGDGboxController.Show(speed, immediate);
+
+        public Coroutine HideDL(float speed = 1f, bool immediate = false) => CGDGboxController.Hide(speed, immediate);
     }
 }
