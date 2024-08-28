@@ -4,7 +4,9 @@ playSong(Happy)
 playAmbience(RainyMood)
 
 
+
 SetLayerMedia(background Nebula -i true ),SetLayerMedia(background -l 1 SpaceShipInterior -i true)
+"My first var is '$DB_numbers.num1' and my name is <mainChar>"
 Input "what is your name?"
 
 <mainChar> "It is nice to meet you , <input> and the time is <time>"
@@ -14,6 +16,7 @@ choice "What pet you perfer?"
           Raelin "Dogs are wonderful"
           Raelin "yeye"
           Load(Load1)
+          $doglover +1 
 
    -Cats
            Raelin "Cats are wonderful"

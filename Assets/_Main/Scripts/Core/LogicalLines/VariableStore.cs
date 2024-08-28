@@ -7,6 +7,8 @@ public class VariableStore
 {
     private const string DEFAULT_DATABASE_NAME = "Default";
     private const char DATABASE_VARIABEL_RELATIONAL_ID = '.';
+    public static readonly string REGEX_VARIABLE_IDS = @"[!]?\$[a-zA-Z0-9_.]+";
+    public const char VARIABLE_ID = '$';
     public class Database
     {
         public Database(string name)
@@ -143,6 +145,15 @@ public class VariableStore
     {
         databases.Clear();
         databases[DEFAULT_DATABASE_NAME] = new Database(DEFAULT_DATABASE_NAME);
+    }
+
+    public static bool HasVariable(string name)
+    {
+        string[] parts = name.Split(DATABASE_VARIABEL_RELATIONAL_ID);
+        Database db = parts.Length > 1 ? GetDatabase(parts[0]) : defaultDatabase;
+        string VariableName = parts.Length > 1 ? parts[1] : parts[0];
+
+        return db.Variables.ContainsKey(VariableName);
     }
     private static (string[], Database, string) ExtractInfo(string name)
     {

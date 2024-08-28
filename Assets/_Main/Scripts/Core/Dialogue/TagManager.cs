@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using System.Linq;
 using System.Text.RegularExpressions;
 
 public class TagManager
@@ -20,24 +21,62 @@ public class TagManager
 
 
 
-    public static string Inject(string text)
+    public static string Inject(string text, bool injectTags = true, bool injectVariables = true)
+    {
+        if (injectTags)
+        {
+            text = InjectTags(text);
+        }
+
+        if (injectVariables)
+        {
+            text = InjectVairiables(text);
+        }
+        return text;
+    }
+
+    private static string InjectTags(string value)
     {
         // 如果文本中匹配到标签
-        if (tagRegex.IsMatch(text))
+        if (tagRegex.IsMatch(value))
         {
             // 遍历所有匹配的标签
-            foreach (Match match in tagRegex.Matches(text))
+            foreach (Match match in tagRegex.Matches(value))
             {
                 // 尝试获取对应标签的值
                 if (tags.TryGetValue(match.Value, out var tagValueRequest))
                 {
                     // 替换标签为对应的值
-                    text = text.Replace(match.Value, tagValueRequest());
+                    value = value.Replace(match.Value, tagValueRequest());
                 }
             }
         }
 
         // 返回替换后的文本
-        return text;
+        return value;
+    }
+    private static string InjectVairiables(string value)
+    {
+        var matches = Regex.Matches(value, VariableStore.REGEX_VARIABLE_IDS);
+        var matchesList = matches.Cast<Match>().ToList();
+
+        for (int i = matchesList.Count - 1; i >= 0; i--)
+        {
+            var match = matchesList[i];
+            string variableName = match.Value.TrimStart(VariableStore.VARIABLE_ID);
+
+            if (!VariableStore.TryGetValue(variableName, out object variableValue))
+            {
+                UnityEngine.Debug.LogError($"Variable {variableName} not found in string assignment");
+                continue;
+            }
+
+            int lengthToBeRemoved = match.Index + match.Length > value.Length ? value.Length-match.Index : match.Length;
+
+            value = value.Remove(match.Index, lengthToBeRemoved);
+            value = value.Insert(match.Index, variableValue.ToString());
+        }
+
+        return value; 
     }
 }
