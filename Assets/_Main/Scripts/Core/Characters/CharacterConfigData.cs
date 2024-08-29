@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using AYellowpaper.SerializedCollections;
 using UnityEngine;
 using TMPro;
 using DIALOGUE;
@@ -21,6 +22,9 @@ namespace CHARACTERS
 
         public float nameFontSize;
         public float dialogueFontSize;
+
+        [SerializedDictionary("Path/ID", "Sprite")]
+        public SerializedDictionary<string, Sprite> sprites = new SerializedDictionary<string, Sprite>();
 
         public CharacterConfigData Copy()
         {

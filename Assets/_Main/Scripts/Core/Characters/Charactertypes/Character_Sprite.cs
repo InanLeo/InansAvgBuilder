@@ -77,10 +77,17 @@ namespace CHARACTERS
 
         public Sprite GetSprite(string spriteName)
         {
+            if (config.sprites.Count > 0)
+            {
+                if(config.sprites.TryGetValue(spriteName, out Sprite sprite))
+                    return sprite;
+            }
+
             if(config.characterType == CharacterType.spriteSheet)
             {
                 string[] data = spriteName.Split(SPRITESHEET_TEX_SPRITE_DILIMIITER);
                 Sprite[] spriteArray = new Sprite[0];
+
                 if(data.Length == 2)
                 {
                     string texturename = data[0];
