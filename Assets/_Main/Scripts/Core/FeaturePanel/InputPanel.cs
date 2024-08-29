@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using DIALOGUE;
 
 // Singleton instance of InputPanel
 // InputPanel的单例实例
@@ -42,6 +43,7 @@ public class InputPanel : MonoBehaviour
     // Start在第一次帧更新之前调用
     void Start()
     {
+       
         // Initialize CanvasGroupController with the current instance and canvas group
         // 使用当前实例和CanvasGroup初始化CanvasGroupController
         cg = new CanvasGroupController(this, canvasGroup);
@@ -71,6 +73,7 @@ public class InputPanel : MonoBehaviour
     // 用标题显示输入面板的方法
     public void Show(string title)
     {
+        DialogueSystem.instance.HideDL();
         titleText.text = title;
 
         // Clear any previous input text
@@ -94,6 +97,7 @@ public class InputPanel : MonoBehaviour
     // 隐藏输入面板的方法
     public void Hide()
     {
+        DialogueSystem.instance.ShowDL();
         cg.Hide();
 
         // Set the canvas state to inactive

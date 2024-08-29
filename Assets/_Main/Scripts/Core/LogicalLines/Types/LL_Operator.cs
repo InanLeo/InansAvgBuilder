@@ -69,10 +69,10 @@ namespace DIALOGUE.LogicalLines
                 case "-=":
                     VariableStore.TrySetValue(variable, Convert.ToDouble(currentValue) - Convert.ToDouble(value));
                     break;
-                case "-*":
+                case "*=":
                     VariableStore.TrySetValue(variable, Convert.ToDouble(currentValue) * Convert.ToDouble(value));
                     break;
-                case "-/":
+                case "/=":
                     VariableStore.TrySetValue(variable, Convert.ToDouble(currentValue) / Convert.ToDouble(value));
                     break;
                 default:

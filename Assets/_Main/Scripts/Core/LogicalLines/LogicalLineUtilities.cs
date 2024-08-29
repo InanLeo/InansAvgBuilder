@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
 using UnityEngine;
 
 namespace DIALOGUE.LogicalLines
@@ -118,11 +120,12 @@ namespace DIALOGUE.LogicalLines
                             }
                             operands[i] = leftOperand / rightOperand;
                         }
+                        operands.RemoveAt(i + 1);
+                        operatorStrings.RemoveAt(i);
+                        i--;
                     }
 
-                    operands.RemoveAt(i+1);
-                    operatorStrings.RemoveAt(i);
-                    i--; 
+                    
                 }
             }
 
@@ -201,10 +204,112 @@ namespace DIALOGUE.LogicalLines
                     }
                     else
                     {
+                        value = TagManager.Inject(value, true, true);
                         return value;
                     }
                 }
 
+            }
+        }
+
+        public static class Conditions
+        {
+            public static readonly string REGEX_CONDITIONAL_OPEATORS = @"(==|!=|<=|>=|<|>|&&|\|\|)";
+            public static bool EvaluateCondition(string condition)
+            {
+                condition = TagManager.Inject(condition, injectTags: true, injectVariables: true);
+
+                string[] parts = Regex.Split(condition, REGEX_CONDITIONAL_OPEATORS)
+                    .Select(p => p.Trim()).ToArray();
+
+                //除字符串数组中每个元素的前后引号
+                for (int i = 0; i < parts.Length; i++)
+                {
+                    if (parts[i].StartsWith("\"") && parts[i].EndsWith("\""))
+                    {
+                        parts[i] = parts[i].Substring(1, parts[i].Length - 2);
+                    }
+                }
+
+                if (parts.Length == 1)
+                {
+                    if (bool.TryParse(parts[0], out bool result))
+                        return result;
+                    else
+                    {
+                        Debug.LogError($"Could not parse condition : {condition}");
+                        return false;
+                    }
+                }
+                else if (parts.Length == 3)
+                {
+                    return EvaluateExpression(parts[0], parts[1], parts[2]);
+                }
+                else
+                {
+                    Debug.LogError($"unsupported condition format: {condition}");
+                    return false;
+                }
+                
+            }
+
+            private delegate bool OperatorFunc<T>(T left, T right);
+
+            private static Dictionary<string, OperatorFunc<bool>> boolOperators = new Dictionary<string, OperatorFunc<bool>>()
+            {
+                {"&&",(left,right) =>left && right},
+                {"||",(left,right)=>left || right  },
+                {"==",(left,right)=>left == right  },
+                {"!=",(left,right)=>left != right  },
+            };
+
+            private static Dictionary<string, OperatorFunc<float>> floatOperators = new Dictionary<string, OperatorFunc<float>>()
+            {
+                {"==",(left,right) =>left == right},
+                {"!=",(left,right)=>left != right  },
+                {">",(left,right)=>left > right  },
+                {">=",(left,right)=>left >= right  },
+                {"<",(left,right)=>left < right  },
+                {"<=",(left,right)=>left <= right  },
+            };
+
+            private static Dictionary<string, OperatorFunc<int>> intOperators = new Dictionary<string, OperatorFunc<int>>()
+            {
+                {"==",(left,right) =>left == right},
+                {"!=",(left,right)=>left != right  },
+                {">",(left,right)=>left > right  },
+                {">=",(left,right)=>left >= right  },
+                {"<",(left,right)=>left < right  },
+                {"<=",(left,right)=>left <= right  },
+            };
+
+            private static bool EvaluateExpression(string left, string op, string right)
+            {
+                Debug.Log($"Evaluating: {left} {op} {right}");
+                if (bool.TryParse(left, out bool leftBool) && bool.TryParse(right, out bool rightBool))
+                {
+                    if (boolOperators.ContainsKey(op))
+                        return boolOperators[op](leftBool, rightBool);
+                }
+
+                if (float.TryParse(left, out float leftfloat) && float.TryParse(right, out float rightfloat))
+                {
+                    if (floatOperators.ContainsKey(op))
+                        return floatOperators[op](leftfloat, rightfloat);
+                }
+
+                if (int.TryParse(left, out int leftint) && int.TryParse(right, out int rightint))
+                {
+                    if (intOperators.ContainsKey(op))
+                        return intOperators[op](leftint, rightint);
+                }
+
+                switch (op)
+                {
+                    case "==": return left == right;
+                    case "!=": return left != right;
+                    default: throw new InvalidOperationException($"unsupported opearation : {op}");
+                }
             }
         }
     }
