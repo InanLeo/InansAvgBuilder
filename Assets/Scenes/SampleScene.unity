@@ -2291,7 +2291,7 @@ MonoBehaviour:
     root: {fileID: 946452754}
     nameContainer:
       root: {fileID: 305071713}
-      nameText: {fileID: 453826643}
+      <nameText>k__BackingField: {fileID: 453826643}
     dialogueText: {fileID: 1707561525}
   mainCanvas: {fileID: 970148061}
   dialogueCanvas: {fileID: 946452758}

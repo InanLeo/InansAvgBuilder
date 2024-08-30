@@ -6,6 +6,9 @@ public class FilePaths
 
     private static string HOMEDIRECTORY_SYMBOL = "~/";
     //Resources paths
+    public static readonly string resources_Font = "Fonts/";
+
+
     public static readonly string resources_graphics = "Graphics/";
     public static readonly string resources_backgroundImages = $"{resources_graphics}BG Images/";
     public static readonly string resources_backgroundVideos = $"{resources_graphics}BG Videos/";
