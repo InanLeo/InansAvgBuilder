@@ -10,7 +10,7 @@ public class GraphicPanelManager : MonoBehaviour
 
     // Set all graphic panels in the Unity editor
     // 在Unity编辑器中设置所有的图形面板
-    [SerializeField] private GraphicPanel[] allPanels;
+    [field:SerializeField] public GraphicPanel[] allPanels { get; private set; }
 
     // Default transition speed
     // 默认的过渡速度

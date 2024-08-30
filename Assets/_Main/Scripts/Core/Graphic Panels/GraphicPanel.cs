@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System.Linq;
 
 [System.Serializable]
 
@@ -10,7 +11,9 @@ public class GraphicPanel
 
     public GameObject rootPanel; // Root GameObject for this panel 面板的根GameObject
 
-    private List<GraphicLayer> layers = new List<GraphicLayer>(); // List to hold graphic layers 存储图形层的列表
+    public List<GraphicLayer> layers { get; private set; } = new List<GraphicLayer>(); // List to hold graphic layers 存储图形层的列表
+
+    public bool isClear => layers == null || layers.Count == 0 || layers.All(layer => layer.currentGraphic == null);
 
     // Get the specified layer by depth, with an option to create if it doesn't exist
     // 通过层深获取指定的层，如果不存在则可以选择创建

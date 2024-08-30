@@ -3,8 +3,11 @@ wait(1)
 playSong(Happy)
 playAmbience(RainyMood)
 
-
+CreateCharacter(Raelin)
 SetLayerMedia(background Nebula -i true ),SetLayerMedia(background -l 1 SpaceShipInterior -i true)
+Raelin.Show()
+
+Raelin "I am here"
 
 narrator "money";
 

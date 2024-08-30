@@ -5606,12 +5606,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28409dd22b66744408672ed94f8e1c85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  allPanels:
+  <allPanels>k__BackingField:
   - panelName: Background
     rootPanel: {fileID: 405772947}
   - panelName: Cinematic
     rootPanel: {fileID: 1679992549}
-  - panelName: Foreground
+  - panelName: ForeGround
     rootPanel: {fileID: 117911930}
 --- !u!1 &1953275955
 GameObject:

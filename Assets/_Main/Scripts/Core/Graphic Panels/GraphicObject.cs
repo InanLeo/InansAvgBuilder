@@ -21,6 +21,7 @@ public class GraphicObject
     private GraphicLayer layer; // 图形层引用
 
     public bool isVideo { get { return video != null; } } // 判断是否为视频
+    public bool useAudio => (audio != null ? !audio.mute : false);
     public VideoPlayer video = null; // 视频播放器组件
     public AudioSource audio = null; // 音频源组件
 
