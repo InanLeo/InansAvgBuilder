@@ -16,10 +16,10 @@ namespace History
         public static HistoryState Capture()
         {
             HistoryState state = new HistoryState();
-            state.dialogue = DialogueData.Capture();
-            state.characters = CharacterData.Capture();
-            state.audio = AudioData.Capture();
-            state.graphics = GraphicData.Capture();
+            state.dialogue = DialogueData.Capture(); //capture of the dialogue data through dialogue daa container
+            state.characters = CharacterData.Capture();//
+            state.audio = AudioData.Capture();//
+            state.graphics = GraphicData.Capture();//
 
             return state;
         }
