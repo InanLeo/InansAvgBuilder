@@ -15,7 +15,7 @@ namespace DIALOGUE.LogicalLines
 
         public bool Matches(DialogueLine line)
         {
-            Match match = Regex.Match(line.rawData.Trim(), REGEX_OPERATOR_LINE);
+            Match match = Regex.Match(line.rawData.Trim(), REGEX_OPERATOR_LINE); //match up all thje opeaators 
 
             return match.Success;
         }
