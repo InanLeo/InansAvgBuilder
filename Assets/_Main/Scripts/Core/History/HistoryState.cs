@@ -25,7 +25,10 @@ namespace History
         }
         public void Load()
         {
-
+            dialogue.Apply();
+            //characters.Apply();
+            //audio.Apply();
+            //graphics.Apply();
         }
     }
 

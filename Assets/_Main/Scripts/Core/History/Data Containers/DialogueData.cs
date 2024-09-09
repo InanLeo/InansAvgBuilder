@@ -40,5 +40,20 @@ namespace History
             data.speakerFontSize = nameText.fontSize;
             return data;
         }
+
+        public void Apply()
+        {
+            var ds = DialogueSystem.instance;
+            var dialogueText = ds.dialogueContainer.dialogueText;
+            var nameText = ds.dialogueContainer.nameContainer.nameText;
+
+            dialogueText.text = currentDialogue;
+            dialogueText.color = dialogueColor;
+            dialogueText.fontSize = dialogueFontSize;
+
+            nameText.text = currentSpeaker;
+            nameText.color = speakerColor;
+            nameText.fontSize = speakerFontSize;
+        }
     }
 }
