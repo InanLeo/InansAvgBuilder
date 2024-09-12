@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Video;
 
 
 namespace History
@@ -38,9 +40,6 @@ namespace History
                 isVideo = graphic.isVideo;
                 useAudio = graphic.useAudio;
             }
-
-            
-            
         }
 
         public static List<GraphicData> Capture()
@@ -67,5 +66,56 @@ namespace History
 
             return graphicPanels;
         }
+        public static void Apply(List<GraphicData> data)
+        {
+            List<string> cache = new List<string>();
+
+            foreach (var panelData in data)
+            {
+                var panel = GraphicPanelManager.instance.GetPanel(panelData.panelName);
+
+                foreach (var LayerData in panelData.layers)
+                {
+                    var layer = panel.GetLayer(LayerData.depth, createIfDoesNotExist: true);
+                    if (layer.currentGraphic == null || layer.currentGraphic.graphicName != LayerData.graphicName)
+                    {
+                        if (!LayerData.isVideo)
+                        {
+                            Texture tex = HistoryCache.LoadImage(LayerData.graphicPath);
+                            if (tex != null)
+                            {
+                                layer.SetTexture(tex, filePath: LayerData.graphicPath, immediate: true);
+                            }
+                            else
+                            {
+                                Debug.LogWarning($"History state: could not load image from path '{LayerData.graphicPath}'");
+                            }
+                        }
+                        else
+                        {
+                            VideoClip clip = HistoryCache.LoadVideo(LayerData.graphicPath);
+                            if (clip != null)
+                            {
+                                layer.SetVideo(clip, filePath: LayerData.graphicPath, immediate: true);
+                            }
+                            else
+                            {
+                                Debug.LogWarning($"History state: could not load video from path '{LayerData.graphicPath}'");
+                            }
+                        }
+                    }
+
+                    cache.Add(panel.panelName);
+                }
+            }
+
+            foreach (var panel in GraphicPanelManager.instance.allPanels)
+            {
+                if (!cache.Contains(panel.panelName))
+                    panel.Clear(immediate: true);
+            }
+        }
     }
+
+    
 }

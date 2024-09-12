@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Palmmedia.ReportGenerator.Core.Reporting.Builders;
 using UnityEngine;
 using DIALOGUE;
+using TMPro;
 
 namespace History
 {
@@ -41,19 +42,37 @@ namespace History
             return data;
         }
 
-        public void Apply()
+        public static void Apply(DialogueData data)
         {
             var ds = DialogueSystem.instance;
             var dialogueText = ds.dialogueContainer.dialogueText;
             var nameText = ds.dialogueContainer.nameContainer.nameText;
 
-            dialogueText.text = currentDialogue;
-            dialogueText.color = dialogueColor;
-            dialogueText.fontSize = dialogueFontSize;
+            dialogueText.text = data.currentDialogue;
+            dialogueText.color = data.dialogueColor;
+            dialogueText.fontSize = data.dialogueFontSize;
 
-            nameText.text = currentSpeaker;
-            nameText.color = speakerColor;
-            nameText.fontSize = speakerFontSize;
+            nameText.text = data.currentSpeaker;
+            nameText.color = data.speakerColor;
+            nameText.fontSize = data.speakerFontSize;
+
+            if (data.dialogueFont != dialogueText.font.name)
+            {
+                TMP_FontAsset fontAsset = HistoryCache.LoadFont(data.dialogueFont);
+                if (fontAsset != null)
+                {
+                    dialogueText.font = fontAsset;
+                }
+            }
+
+            if (data.speakerFont != dialogueText.font.name)
+            {
+                TMP_FontAsset fontAsset = HistoryCache.LoadFont(data.speakerFont);
+                if (fontAsset != null)
+                {
+                    nameText.font = fontAsset;
+                }
+            }
         }
     }
 }

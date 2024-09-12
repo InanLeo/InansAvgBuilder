@@ -120,12 +120,21 @@ public class AudioChannel
         
     }
 
-    public void StopTrack()
+    public void StopTrack(bool immediate = false)
     {
         if (activeTrack == null)
             return;
 
-        activeTrack = null;
-        TryStartVolumeLeveling();
+        if (immediate)
+        {
+            DestoryTrack(activeTrack);
+            activeTrack = null;
+        }
+        else
+        {
+            activeTrack = null;
+            TryStartVolumeLeveling();
+        }
+        
     }
 }

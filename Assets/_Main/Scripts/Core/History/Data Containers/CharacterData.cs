@@ -78,6 +78,7 @@ namespace History
                 entry.priority = character.priority;
                 entry.isHighlighted = character.highlighted;
                 entry.position = character.targetPosition;
+                Debug.Log($"Capturing Position: {character.targetPosition}");
                 entry.characterConfig = new CharacterConfigCache(character.config);
 
                 switch (character.config.characterType)
@@ -108,6 +109,79 @@ namespace History
             }
 
             return characters;
+        }
+
+        public static void Apply(List<CharacterData> data)
+        {
+            List<string> cache = new List<string>();
+
+            foreach (CharacterData characterData in data)
+            {
+                Character character =
+                    CharacterManager.instance.GetCharacter(characterData.characterName, createIfDoesNotExist: true);
+                character.displayName = characterData.characterName;
+                character.SetColor(characterData.color);
+
+                if (characterData.isHighlighted)
+                {
+                    character.Highlight(immediate: true);
+                }
+                else
+                {
+                    character.UnHighlight(immediate: true);
+                }
+
+                character.SetPriority(characterData.priority);
+
+                if (characterData.isFaceingLeft)
+                {
+                    character.FaceLeft(immediate: true);
+                }
+                else
+                {
+                    character.FaceRight(immediate: true);
+                }
+
+                character.SetPosition(characterData.position);
+                character.isVisable = characterData.enabled;
+
+                switch (character.config.characterType)
+                {
+                    case Character.CharacterType.sprite:
+                    case Character.CharacterType.spriteSheet:
+                        SpriteData sData = JsonUtility.FromJson<SpriteData>(characterData.dataJSON);
+                        Character_Sprite sc = character as Character_Sprite;
+
+                        for (int i = 0; i < sData.layers.Count; i++)
+                        {
+                            var layer = sData.layers[i];
+                            if (sc.layers[i].renderer.sprite == null ||
+                                sc.layers[i].renderer.sprite.name != layer.SpriteName)
+                            {
+                                Sprite sprite = sc.GetSprite(layer.SpriteName);
+                                if(sprite != null)
+                                    sc.SetSprite(sprite, i);
+                                else
+                                {
+                                    Debug.LogWarning($"History state: could not sprite from path '{layer.SpriteName}'");
+                                }
+                            }
+                        }
+                        break;
+                    case Character.CharacterType.Live2D:
+                        break;
+                    case Character.CharacterType.Model3D:
+                        break;
+                }
+
+                cache.Add(character.name);
+            }
+
+            foreach (Character character in CharacterManager.instance.allCharacters)
+            {
+                if (!cache.Contains(character.name))
+                    character.isVisable = false;
+            }
         }
 
         [System.Serializable]

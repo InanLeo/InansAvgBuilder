@@ -26,7 +26,7 @@ public class GraphicLayer
             return null;
         }
 
-        return SetTexture(tex, transitionSpeed, blendingTexture, filePath);
+        return SetTexture(tex, transitionSpeed, blendingTexture, filePath,immediate);
     }
 
     // Set a texture object to the layer

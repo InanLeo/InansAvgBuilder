@@ -20,5 +20,10 @@ public class HistoryTesting : MonoBehaviour
         {
             State = HistoryState.Capture();
         }
+
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            State.Load();
+        }
     }
 }
