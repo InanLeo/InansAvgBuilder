@@ -114,6 +114,8 @@ namespace DIALOGUE
                         yield return WaitForUserInput();
 
                         CommandManager.instance.StopAllprocess();
+
+                        dialogueSystem.OnSystemPrompt_Clear();
                     }
                 }
 

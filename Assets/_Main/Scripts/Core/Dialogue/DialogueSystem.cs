@@ -26,6 +26,7 @@ namespace DIALOGUE
 
         public delegate void DialoguesystemEvent();
         public event DialoguesystemEvent onUserPrompt_Next;
+        public event DialoguesystemEvent onClear;
 
         public bool isRunningConversation => conversationManager.isRunning;
 
@@ -81,6 +82,11 @@ namespace DIALOGUE
         public void OnSystemPrompt_next()
         {
             onUserPrompt_Next?.Invoke();
+        }
+
+        public void OnSystemPrompt_Clear()
+        {
+            onClear?.Invoke();
         }
 
         public void ApplySpeakerDataToDialogueContainer(string speakerName)
