@@ -53,6 +53,15 @@ namespace History
             dialogueText.fontSize = data.dialogueFontSize;
 
             nameText.text = data.currentSpeaker;
+            if (nameText.text != string.Empty)
+            {
+                ds.dialogueContainer.nameContainer.Show();
+            }
+            else
+            {
+                ds.dialogueContainer.nameContainer.Hide();
+            }
+
             nameText.color = data.speakerColor;
             nameText.fontSize = data.speakerFontSize;
 

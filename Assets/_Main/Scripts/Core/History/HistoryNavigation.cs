@@ -1,18 +1,85 @@
 using System.Collections;
 using System.Collections.Generic;
+using DIALOGUE;
+using History;
+using TMPro;
 using UnityEngine;
 
 public class HistoryNavigation : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+
+    public int progress = 0;
+
+    [SerializeField] private TextMeshProUGUI statusText;
+
+    HistoryManager manager => HistoryManager.instance;
+
+    List<HistoryState> history => manager.history;
+
+    HistoryState cachedState = null;
+    private bool isOncacheState = false;
+
+    public bool isViewingHistory = false;
+    public bool disableHistory = false;
+    public void GoForward()
     {
-        
+        if(!isViewingHistory)
+            return;
+
+        HistoryState state = null;
+
+        if (progress < history.Count - 1)
+        {
+            progress++;
+            state = history[progress];
+        }
+        else
+        {
+            isOncacheState = true;
+            state = cachedState;
+        }
+
+        state.Load();
+
+        if (isOncacheState)
+        {
+            isViewingHistory = false;
+            DialogueSystem.instance.onUserPrompt_Next -= GoForward;
+            statusText.text = "";
+            DialogueSystem.instance.OnStopViewingHistory();
+        }
+        else
+        {
+            UpdateStatusText();
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    public void GoBack()
     {
-        
+        if(progress == 0 && isViewingHistory && !disableHistory)
+            return;
+
+        progress = isViewingHistory ? progress - 1 : history.Count - 1;
+
+        if (!isViewingHistory)
+        {
+            isViewingHistory = true;
+            isOncacheState = false;
+            cachedState = HistoryState.Capture();
+
+            DialogueSystem.instance.onUserPrompt_Next += GoForward;
+            DialogueSystem.instance.OnStartViewingHistory();
+            
+        }
+
+        HistoryState state = history[progress];
+        state.Load();
+        UpdateStatusText();
     }
+
+    public void UpdateStatusText()
+    {
+        statusText.text = $"{history.Count - progress }/{history.Count}";
+    }
+    
 }

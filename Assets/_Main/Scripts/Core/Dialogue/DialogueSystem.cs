@@ -89,6 +89,25 @@ namespace DIALOGUE
             onClear?.Invoke();
         }
 
+        public void OnStartViewingHistory()
+        {
+            prormpt.Hide();
+            autoReader.allowToggle = false;
+            conversationManager.allowUserprompts = false;
+
+            if (autoReader.isOn)
+            {
+                autoReader.Disable();
+            }
+        }
+
+        public void OnStopViewingHistory()
+        {
+            prormpt.Show();
+            autoReader.allowToggle = true;
+            conversationManager.allowUserprompts = true;
+
+        }
         public void ApplySpeakerDataToDialogueContainer(string speakerName)
         {
             Character character = CharacterManager.instance.GetCharacter(speakerName);

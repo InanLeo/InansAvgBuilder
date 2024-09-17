@@ -28,6 +28,7 @@ namespace DIALOGUE
 
         private ConversationQueue conversationQueue;
 
+        public bool allowUserprompts = true;
         public ConversationManager(TextArchitect architect)
         {
             this.architect = architect;
@@ -43,7 +44,11 @@ namespace DIALOGUE
 
         private void Onuserprompt_Next()
         {
-            userPrompt = true;
+            if (allowUserprompts)
+            {
+                userPrompt = true;
+            }
+            
         }
 
         public Coroutine StartConversation(Conversation conversation)
@@ -242,11 +247,19 @@ namespace DIALOGUE
         {
             switch (segment.startSignal)
             {
-                case DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.A:
                 case DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.C:
+                    yield return WaitForUserInput();
+                    dialogueSystem.OnSystemPrompt_Clear();
+                    break;
+                case DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.A:
                     yield return WaitForUserInput();
                     break;
                 case DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.WA:
+                    isWaitingOnAutuTimer = true;
+                    yield return new WaitForSeconds(segment.signalDelay);
+                    isWaitingOnAutuTimer = false;
+                    dialogueSystem.OnSystemPrompt_Clear();
+                    break;
                 case DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.WC:
                     isWaitingOnAutuTimer = true;
                     yield return new WaitForSeconds(segment.signalDelay);

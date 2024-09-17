@@ -28,6 +28,7 @@ namespace DIALOGUE
         private Coroutine co_running = null;
 
         [SerializeField] private TextMeshProUGUI StatusText;
+        [HideInInspector] public bool allowToggle = true;
 
 
         public void Initialize(ConversationManager conversationManager)
@@ -113,6 +114,11 @@ namespace DIALOGUE
 
         public void Toggle_Auto()
         {
+            if (!allowToggle)
+            {
+                // update needed on ui
+                return;
+            }
             
             if (skip)
             {
@@ -135,6 +141,11 @@ namespace DIALOGUE
 
         public void Toggle_Skip()
         {
+            if (!allowToggle)
+            {
+                // update needed on ui
+                return;
+            }
             
             if (!isOn || (isOn && !skip))
             {

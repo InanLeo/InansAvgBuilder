@@ -10,9 +10,9 @@ Raelin.Move(0.5 0.5)
 SetLayerMedia(background Nebula -i true ),SetLayerMedia(background -l 1 SpaceShipInterior -i true)
 
 
-Raelin "<s>I am here </s>"
+Raelin "<s>I am here </s>" 
 
-narrator "money";
+narrator "money {a} AAAAAAAAAAAAAAAAAA" 
 
 $Money = 50
 Raelin.Hide()
