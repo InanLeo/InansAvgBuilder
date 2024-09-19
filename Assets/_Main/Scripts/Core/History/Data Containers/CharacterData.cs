@@ -76,6 +76,7 @@ namespace History
                 entry.enabled = character.isVisable;
                 entry.color = character.color;
                 entry.priority = character.priority;
+                entry.isFaceingLeft = character.isFacingLeft;
                 entry.isHighlighted = character.highlighted;
                 entry.position = character.targetPosition;
                 Debug.Log($"Capturing Position: {character.targetPosition}");

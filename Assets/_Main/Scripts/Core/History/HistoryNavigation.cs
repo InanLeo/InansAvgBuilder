@@ -57,7 +57,7 @@ public class HistoryNavigation : MonoBehaviour
 
     public void GoBack()
     {
-        if((progress == 0 && isViewingHistory) || disableHistory || !canNavigate)
+        if((progress == 0 && isViewingHistory) || disableHistory || !canNavigate || history.Count == 0)
             return;
 
         progress = isViewingHistory ? progress - 1 : history.Count - 1;
