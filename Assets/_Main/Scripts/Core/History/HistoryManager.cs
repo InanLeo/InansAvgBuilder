@@ -6,14 +6,16 @@ using UnityEngine;
 namespace History
 {
     [RequireComponent(typeof(HistoryNavigation))]
+    [RequireComponent(typeof(HistoryLogManager))]
 
     public class HistoryManager : MonoBehaviour
     {
-        [SerializeField] public int HISTORY_CACHE_LIMIT = 100;
+        public const int HISTORY_CACHE_LIMIT = 100;
         public static HistoryManager instance { get; private set; }
         public List<HistoryState> history = new List<HistoryState>();
 
         private HistoryNavigation navigation;
+        public HistoryLogManager logManager { get; private set; }
         private void Awake()
         {
             
@@ -29,6 +31,7 @@ namespace History
             }
 
             navigation = GetComponent<HistoryNavigation>();
+            logManager = GetComponent<HistoryLogManager>();
         }
         // Start is called before the first frame update
         void Start()
@@ -40,6 +43,7 @@ namespace History
         {
             HistoryState state = HistoryState.Capture();
             history.Add(state);
+            logManager.AddLog(state);
 
             if (history.Count > HISTORY_CACHE_LIMIT)
             {

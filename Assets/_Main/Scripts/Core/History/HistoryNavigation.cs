@@ -21,6 +21,7 @@ public class HistoryNavigation : MonoBehaviour
 
     public bool isViewingHistory = false;
     public bool disableHistory = false;
+    public bool canNavigate => !DialogueSystem.instance.conversationManager.isOnLogicalLine;
     public void GoForward()
     {
         if(!isViewingHistory)
@@ -56,7 +57,7 @@ public class HistoryNavigation : MonoBehaviour
 
     public void GoBack()
     {
-        if(progress == 0 && isViewingHistory && !disableHistory)
+        if((progress == 0 && isViewingHistory) || disableHistory || !canNavigate)
             return;
 
         progress = isViewingHistory ? progress - 1 : history.Count - 1;

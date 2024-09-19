@@ -27,6 +27,7 @@ namespace DIALOGUE
             actions.Add((input.actions["Next"], OnNext));
             actions.Add((input.actions["HistoryBack"], OnHistoryBack));
             actions.Add((input.actions["HistoryForward"], OnHistoryForward));
+            actions.Add((input.actions["HistoryLogs"], OnHistoryToggleLog));
         }
 
         private void OnEnable()
@@ -59,6 +60,21 @@ namespace DIALOGUE
         public void OnHistoryForward(InputAction.CallbackContext c)
         {
             HistoryManager.instance.GoForward();
+        }
+
+        public void OnHistoryToggleLog(InputAction.CallbackContext c)
+        {
+            var logs = HistoryManager.instance.logManager;
+
+            if (!logs.isOpen)
+            {
+                HistoryManager.instance.logManager.Open();
+            }
+            else
+            {
+                HistoryManager.instance.logManager.Close();
+            }
+           
         }
     }
 }
