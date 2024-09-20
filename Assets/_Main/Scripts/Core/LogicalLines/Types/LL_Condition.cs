@@ -28,7 +28,7 @@ namespace DIALOGUE.LogicalLines
             Conversation currentConversation = DialogueSystem.instance.conversationManager.conversation;
             int currentProgess = DialogueSystem.instance.conversationManager.conversationProgress;
 
-            EncapsulatedData ifData = RipEncapsulationData(currentConversation, currentProgess, false);
+            EncapsulatedData ifData = RipEncapsulationData(currentConversation, currentProgess, false, parentStartingIndex: currentConversation.fileStartIndex);
             EncapsulatedData elseData = new EncapsulatedData();
 
             if (ifData.endingIndex +1 < currentConversation.Count)
@@ -36,7 +36,7 @@ namespace DIALOGUE.LogicalLines
                 string nextLine = currentConversation.GetLines()[ifData.endingIndex + 1].Trim();
                 if (nextLine == ELSE)
                 {
-                    elseData = RipEncapsulationData(currentConversation, ifData.endingIndex + 1, false);
+                    elseData = RipEncapsulationData(currentConversation, ifData.endingIndex + 1, false, parentStartingIndex: currentConversation.fileStartIndex);
                     ifData.endingIndex = elseData.endingIndex;
                 }
             }
@@ -47,7 +47,7 @@ namespace DIALOGUE.LogicalLines
 
             if (selData.lines != null && selData.lines.Count > 0)
             {
-                Conversation newConversation = new Conversation(selData.lines);
+                Conversation newConversation = new Conversation(selData.lines, file: currentConversation.file, fileStartIndex:currentConversation.fileStartIndex, fileEndIndex: currentConversation.fileEndIndex);
                 DialogueSystem.instance.conversationManager.EnqueuePriority(newConversation);
             }
           

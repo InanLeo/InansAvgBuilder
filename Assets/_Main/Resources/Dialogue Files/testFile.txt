@@ -16,6 +16,7 @@ narrator "money {a} AAAAAAAAAAAAAAAAAA"
 
 $Money = 50
 Raelin.Hide()
+
 if ($Money < 45)
 
 {
@@ -23,8 +24,8 @@ narrator "you got a lot of coint "
 }
 
 
-narrator "Done with the condition";
-
+choice "Done with the condition"
+{
    -Dogs
           Raelin "Dogs are wonderful"
           Raelin "yeye"
@@ -38,18 +39,12 @@ narrator "Done with the condition";
 
    -ohhhhh
            Raelin "Cats are wonderful"
-          <mainCharacter> "???"
-   -horror creatures
-           Raelin "Why"
-          Choice "why horror creature?"
-          {
-            - Have you ever see them
-               Raelin "no lol"
-            - wdym whay?
-               Raelin "Why is a question"
-          }
-          
+          <mainCharacter> "???"        
 }
 
 
-narrator "I am still alive"
+narrator "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+narrator "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+narrator "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
