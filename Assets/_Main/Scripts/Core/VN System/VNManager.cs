@@ -3,36 +3,43 @@ using System.Collections.Generic;
 using UnityEngine;
 using DIALOGUE;
 
-public class VNManager : MonoBehaviour
+
+namespace VISUALNOVEL
 {
-    public static VNManager instance { get; private set; }
 
-    private void Awake()
+
+    public class VNManager : MonoBehaviour
     {
-        if (instance == null)
-        {
-            instance = this;
-        }
-        else
-        {
-            DestroyImmediate(gameObject);
-        }
-    }
-    public void LoadFile(string filePath)
-    {
-        List<string> lines = new List<string>();
-        TextAsset file = Resources.Load<TextAsset>(filePath);
+        public static VNManager instance { get; private set; }
 
-        try
+        private void Awake()
         {
-            lines = FileManager.ReadTextAsset(file);
-        }
-        catch
-        {
-            Debug.LogError($"Dialogue file at path Resource/{filePath} does not exist");
-            return;
+            if (instance == null)
+            {
+                instance = this;
+            }
+            else
+            {
+                DestroyImmediate(gameObject);
+            }
         }
 
-        DialogueSystem.instance.Say(lines, filePath);
+        public void LoadFile(string filePath)
+        {
+            List<string> lines = new List<string>();
+            TextAsset file = Resources.Load<TextAsset>(filePath);
+
+            try
+            {
+                lines = FileManager.ReadTextAsset(file);
+            }
+            catch
+            {
+                Debug.LogError($"Dialogue file at path Resource/{filePath} does not exist");
+                return;
+            }
+
+            DialogueSystem.instance.Say(lines, filePath);
+        }
     }
 }

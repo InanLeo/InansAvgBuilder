@@ -5,6 +5,11 @@ public class FilePaths
     public static readonly string root = $"{Application.dataPath}/gameData/";
 
     private static string HOMEDIRECTORY_SYMBOL = "~/";
+
+    //Runningtime paths
+
+    public static readonly string gameSaves = $"{runtimePath}Save Files/";
+
     //Resources paths
     public static readonly string resources_Font = "Fonts/";
 
@@ -28,5 +33,18 @@ public class FilePaths
         if (graphicName.StartsWith(HOMEDIRECTORY_SYMBOL))
             return graphicName.Substring(HOMEDIRECTORY_SYMBOL.Length);
         return defaultPath + graphicName;
+    }
+
+    public static string runtimePath
+    {
+        get
+        {
+#if UNITY_EDITOR
+            return "Assets/Appdata/";
+#else
+            return Application.persistentDataPath + "/appdata/";
+#endif
+        }
+
     }
 }
