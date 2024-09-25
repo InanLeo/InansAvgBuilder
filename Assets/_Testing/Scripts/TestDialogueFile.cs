@@ -5,6 +5,7 @@ using DIALOGUE;
 using CHARACTERS;
 using UnityEditor;
 using System.IO;
+using VISUALNOVEL;
 
 public class TestDialogueFile : MonoBehaviour
 

@@ -5,20 +5,11 @@ using UnityEngine;
 
 namespace VISUALNOVEL
 {
-
-
-    public class VN_ConversationdataCompressed : MonoBehaviour
+    [System.Serializable]
+    public class VN_ConversationdataCompressed
     {
-        // Start is called before the first frame update
-        void Start()
-        {
-
-        }
-
-        // Update is called once per frame
-        void Update()
-        {
-
-        }
+        public string fileName;
+        public int startIndex, endIndex;
+        public int progress;
     }
 }

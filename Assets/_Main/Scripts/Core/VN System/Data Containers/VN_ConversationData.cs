@@ -4,18 +4,10 @@ using UnityEngine;
 
 namespace VISUALNOVEL
 {
-    public class VN_ConversationData : MonoBehaviour
+    [System.Serializable]
+    public class VN_ConversationData
     {
-        // Start is called before the first frame update
-        void Start()
-        {
-
-        }
-
-        // Update is called once per frame
-        void Update()
-        {
-
-        }
+        public List<string> conversation = new List<string>();
+        public int progress;
     }
 }
