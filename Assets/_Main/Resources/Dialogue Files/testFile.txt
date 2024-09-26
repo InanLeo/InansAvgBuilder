@@ -9,6 +9,11 @@ Raelin.Show()
 Raelin.Move(0.5 0.5)
 SetLayerMedia(background Nebula -i true ),SetLayerMedia(background -l 1 SpaceShipInterior -i true)
 
+narrator "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+narrator "ccccccccccccccccc"
+
+narrator "bbbbbbbbbbbbbbbbbbbb"
 
 Raelin "<s>I am here </s>" 
 
@@ -43,8 +48,4 @@ choice "Done with the condition"
 }
 
 
-narrator "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
 
-narrator "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
-
-narrator "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"

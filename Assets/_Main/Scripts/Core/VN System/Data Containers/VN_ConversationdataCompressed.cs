@@ -10,6 +10,6 @@ namespace VISUALNOVEL
     {
         public string fileName;
         public int startIndex, endIndex;
-        public int progress;
+        public int Compressedprogress;
     }
 }
