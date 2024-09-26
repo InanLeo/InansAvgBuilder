@@ -47,6 +47,8 @@ namespace VISUALNOVEL
             }
 
             HistoryManager.instance.history = historyLogs.ToList();
+            HistoryManager.instance.logManager.Clear();
+            HistoryManager.instance.logManager.Rebuild();
 
             SetConversationData();
         }
