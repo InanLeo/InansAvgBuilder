@@ -9,43 +9,48 @@ Raelin.Show()
 Raelin.Move(0.5 0.5)
 SetLayerMedia(background Nebula -i true ),SetLayerMedia(background -l 1 SpaceShipInterior -i true)
 
-narrator "hello"
+narrator "Hello!"
+narrator "how are you?"
 
-narrator "How are you"
+input "What is your name?"
 
-narrator "do you wanna dance?"
-
-Raelin "<s>I am here </s>" 
-
-narrator "money {a} AAAAAAAAAAAAAAAAAA" 
-
-$Money = 50
-Raelin.Hide()
-
-if ($Money < 45)
-
+if (<input> == "Spiderman")
 {
-narrator "you got a lot of coint "
+    narrator "You are the amazing <input>!"
+    narrator "And that's an impressive thing."
+    narrator "I got bit by a spider once, but I didn't get any superpowers.{c} I just got a 200 medical bill."
+}
+else
+{
+    narrator "It is nice to meet you, <input>."
+    narrator "So...{a} Do you come here often?"
 }
 
-
-choice "Done with the condition"
+choice "Is it working for you?"
 {
-   -Dogs
-          Raelin "Dogs are wonderful"
-          Raelin "yeye"
-          Load(Load1)
-          $doglover +1 
-
-   -Cats
-           Raelin "Cats are wonderful"
-          Raelin "???"
-          Load(Load2 -enqueue true)
-
-   -ohhhhh
-           Raelin "Cats are wonderful"
-          <mainCharacter> "???"        
+    - Yes
+        
+        Raelin "Amazing!"
+        "Give yourself a pat on the back because you did a great job!"
+        choice "Did you give yourself a pat on the back?"
+        {
+            - I sure did!
+                Stella "Good! You've earned it!"
+                "There is a lot more to cover, so we should keep going."
+                "We still need to save variables, you know."
+            - Not at all.
+                Stella "Well, if I were there, I would give you one right now!"
+                "But I'm not, so you gotta do it for me, okay?"
+                "Now we still need to save variables, so let's continue, okay!"
+        }
+    - I don't know yet
+        Stella "Well, that's okay. That's why we are testing things!"
+        "Go ahead and save the file and try to reload it from here!"
+        Stella "If it works then you should respond yes next time."
 }
+
+Raelin "Let's try some of our variables, okay?"
+"It's important to save the variable store to file as well."
 
 
 

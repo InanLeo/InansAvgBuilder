@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -51,6 +52,8 @@ namespace VISUALNOVEL
             HistoryManager.instance.logManager.Rebuild();
 
             SetConversationData();
+
+            DialogueSystem.instance.prormpt.Hide();
         }
 
         private string[] GetConversationData()
@@ -94,19 +97,19 @@ namespace VISUALNOVEL
                     string data = activeConversations[i];
                     Conversation conversation = null;
 
-                    Debug.Log($"尝试加载对话 {i}: {data}");
+                    //Debug.Log($"尝试加载对话 {i}: {data}");
 
                     var fullData = JsonUtility.FromJson<VN_ConversationData>(data);
 
-                    if (fullData != null && fullData.conversation.Count != 0)
+                    if (fullData != null && fullData.conversation.Count >0 && fullData.conversation != null)
                     {
                         conversation = new Conversation(fullData.conversation, fullData.progress);
-                        Debug.Log($"加载了完整对话，共 {fullData.conversation.Count} 行。");
+                       // Debug.Log($"加载了完整对话，共 {fullData.conversation.Count} 行。");
                     }
                     else
                     {
                         var compressedData = JsonUtility.FromJson<VN_ConversationdataCompressed>(data);
-                        if (compressedData != null)
+                        if (compressedData != null && compressedData.fileName != string.Empty)
                         {
                             TextAsset file = Resources.Load<TextAsset>(compressedData.fileName);
                             if (file == null)
@@ -121,7 +124,7 @@ namespace VISUALNOVEL
                                 .Take(count)
                                 .ToList();
 
-                            Debug.Log($"加载了压缩对话，共 {lines.Count} 行。");
+                           // Debug.Log($"加载了压缩对话，共 {lines.Count} 行。");
 
                             conversation = new Conversation(
                                 lines,

@@ -36,7 +36,7 @@ namespace DIALOGUE.LogicalLines
             Choice selectedChoice = choices[panel.lastDecision.answerIndex];
 
             Conversation newcConversation = new Conversation(selectedChoice.resultLines, file: currentConversation.file, fileStartIndex: selectedChoice.startIndex, fileEndIndex: selectedChoice.endIndex);
-            DialogueSystem.instance.conversationManager.conversation.SetProgress(data.endingIndex);
+            DialogueSystem.instance.conversationManager.conversation.SetProgress(data.endingIndex - currentConversation.fileStartIndex);
             DialogueSystem.instance.conversationManager.EnqueuePriority(newcConversation);
 
             

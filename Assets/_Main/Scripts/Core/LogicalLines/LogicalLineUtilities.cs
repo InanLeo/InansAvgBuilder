@@ -16,6 +16,11 @@ namespace DIALOGUE.LogicalLines
                 public List<string> lines;
                 public int startingIndex;
                 public int endingIndex;
+
+                public bool isNull => lines == null || lines.Count == 0;
+   
+                    
+                
             }
 
             private const char ENCAPSULATION_START = '{';
