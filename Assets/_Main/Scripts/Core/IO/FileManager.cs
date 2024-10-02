@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class FileManager
 {
+    private const string KEY = "DJK";
 
     public static List<string> ReadTextFile(string filePath, bool includeBlankLines = true)
     {
@@ -91,7 +92,7 @@ public class FileManager
         }
     }
 
-    public static void Save(string filePath, string JSONData)
+    public static void Save(string filePath, string JSONData, bool encrypt = false)
     {
         if (!TryCreateDirectoryFromPath(filePath))
         {
@@ -106,7 +107,7 @@ public class FileManager
         Debug.Log($"saved date to file {filePath}");
     }
 
-    public static T Load<T>(string filePath)
+    public static T Load<T>(string filePath, bool encrypt = false)
     {
         if (File.Exists(filePath))
         {
