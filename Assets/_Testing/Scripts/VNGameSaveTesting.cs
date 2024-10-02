@@ -5,6 +5,7 @@ using VISUALNOVEL;
 
 public class VNGameSaveTesting : MonoBehaviour
 {
+    public VNGameSave save;
     // Start is called before the first frame update
     void Start()
     {
@@ -21,8 +22,9 @@ public class VNGameSaveTesting : MonoBehaviour
 
         else if (Input.GetKeyDown(KeyCode.L))
         {
-            VNGameSave.activeFile = FileManager.Load<VNGameSave>($"{FilePaths.gameSaves}1{VNGameSave.FILE_TYPE}");
-            VNGameSave.activeFile.Load();
+            save = VNGameSave.Load($"{FilePaths.gameSaves}1{VNGameSave.FILE_TYPE}", activateOnLoad: true);
+
+           
         }
     }
 }

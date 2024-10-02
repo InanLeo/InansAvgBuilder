@@ -17,7 +17,7 @@ namespace VISUALNOVEL
 
         public const string FILE_TYPE = ".vns";
         public const string SCREENSHOT_FILT_TYPE = ".jpg";
-        public const bool ENCRYPT_FILE = false;
+        public const bool ENCRYPT = true;
 
         public string filePath => $"{FilePaths.gameSaves}{slotNumber}{FILE_TYPE}";
 
@@ -30,6 +30,19 @@ namespace VISUALNOVEL
         public HistoryState activeState;
         public HistoryState[] historyLogs;
         public VN_VariableData[] variables;
+
+        public static VNGameSave Load(string filePath, bool activateOnLoad = false)
+        {
+            VNGameSave save = FileManager.Load<VNGameSave>(filePath, ENCRYPT);
+
+            activeFile = save;
+
+            if(activateOnLoad)
+                save.Activate();
+            
+            return save;
+        }
+
         public void Save()
         {
             activeState = HistoryState.Capture();
@@ -39,10 +52,10 @@ namespace VISUALNOVEL
             
 
             string SaveJSON = JsonUtility.ToJson(this);
-            FileManager.Save(filePath, SaveJSON);
+            FileManager.Save(filePath, SaveJSON, ENCRYPT);
         }
 
-        public void Load()
+        public void Activate()
         {
             if (activeState != null)
             {

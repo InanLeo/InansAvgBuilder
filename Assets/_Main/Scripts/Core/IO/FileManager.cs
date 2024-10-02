@@ -1,11 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Text;
 using UnityEngine;
 
 public class FileManager
 {
-    private const string KEY = "DJK";
+    private const string KEY = "DJKINANMIMU";
 
     public static List<string> ReadTextFile(string filePath, bool includeBlankLines = true)
     {
@@ -100,10 +101,21 @@ public class FileManager
             return;
         }
 
-        StreamWriter sw  = new StreamWriter(filePath);
-        sw.Write(JSONData);
-        sw.Close();
+        if (encrypt)
+        {
+            byte[] dataBytes = Encoding.UTF8.GetBytes(JSONData);
+            byte[] keyBytes = Encoding.UTF8.GetBytes(KEY);
+            byte[] encryptedBytes = XOR(dataBytes, keyBytes);
 
+            File.WriteAllBytes(filePath,encryptedBytes);
+        }
+        else
+        {
+            StreamWriter sw = new StreamWriter(filePath);
+            sw.Write(JSONData);
+            sw.Close();
+        }
+        
         Debug.Log($"saved date to file {filePath}");
     }
 
@@ -111,13 +123,39 @@ public class FileManager
     {
         if (File.Exists(filePath))
         {
-            string JSONData = File.ReadAllLines(filePath)[0];
-            return JsonUtility.FromJson<T>(JSONData);
+            if (encrypt)
+            {
+                byte[] encryptedBytes = File.ReadAllBytes(filePath);
+                byte[] keyBytes = Encoding.UTF8.GetBytes(KEY);
+                byte[] decryptedBytes = XOR(encryptedBytes, keyBytes);
+
+                string decryptdString = Encoding.UTF8.GetString(decryptedBytes);
+
+                return JsonUtility.FromJson<T>(decryptdString);
+            }
+            else
+            {
+                string JSONData = File.ReadAllLines(filePath)[0];
+                return JsonUtility.FromJson<T>(JSONData);
+            }
+          
         }
         else
         {
             Debug.LogError($"error - file does not exist! '{filePath}'");
             return default(T);
         }
+    }
+
+    private static byte[] XOR(byte[] input, byte[] key)
+    {
+        byte[] output = new byte[input.Length];
+
+        for (int i = 0; i < input.Length; i++)
+        {
+            output[i] = (byte)(input[i] ^ key[i % key.Length]);
+        }
+        
+        return output;
     }
 }
