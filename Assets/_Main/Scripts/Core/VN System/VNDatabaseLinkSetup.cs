@@ -1,18 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEditor.UIElements.ToolbarMenu;
 
-public class VNDatabaseLinkSetup : MonoBehaviour
+
+namespace VISUALNOVEL
 {
-    // Start is called before the first frame update
-    void Start()
+    public class VNDatabaseLinkSetup : MonoBehaviour
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        public void SetupExternalLinks()
+        {
+            VariableStore.CreateVariable("VN.mainCharName", "var_int", () => VNGameSave.activeFile.playerName, value => VNGameSave.activeFile.playerName =value);
+        }
     }
 }

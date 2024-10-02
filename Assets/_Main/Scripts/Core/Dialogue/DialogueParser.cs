@@ -22,6 +22,8 @@ namespace DIALOGUE
 
             //Debug.Log($"speaker = '{speaker}' /n dialogue = '{dialogues}' /n commands = '{commands}')");
 
+            commands = TagManager.Inject(commands);
+
             return new DialogueLine(rawLine,speaker, dialogues, commands);
 
             

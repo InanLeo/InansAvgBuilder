@@ -29,12 +29,13 @@ namespace VISUALNOVEL
         public string[] activeConversations;
         public HistoryState activeState;
         public HistoryState[] historyLogs;
-
+        public VN_VariableData[] variables;
         public void Save()
         {
             activeState = HistoryState.Capture();
             historyLogs = HistoryManager.instance.history.ToArray();
             activeConversations = GetConversationData();
+            variables = GetVariableData();
 
             string SaveJSON = JsonUtility.ToJson(this);
             FileManager.Save(filePath, SaveJSON);
@@ -50,6 +51,8 @@ namespace VISUALNOVEL
             HistoryManager.instance.history = historyLogs.ToList();
             HistoryManager.instance.logManager.Clear();
             HistoryManager.instance.logManager.Rebuild();
+
+            SetVariableDate();
 
             SetConversationData();
 
@@ -160,5 +163,26 @@ namespace VISUALNOVEL
             }
         }
 
+        private VN_VariableData[] GetVariableData()
+        {
+            List<VN_VariableData> retData = new List<VN_VariableData>();
+            foreach (var datebase in VariableStore.databases.Values)
+            {
+                foreach (var variable in datebase.Variables)
+                {
+                    VN_VariableData variableData = new VN_VariableData();
+                    variableData.name = $"{datebase.name}.{variable.Key}";
+                    variableData.value = variable.Value.ToString();
+                    retData.Add(variableData);
+                }
+            }
+
+            return retData.ToArray();
+        }
+
+        private void SetVariableDate()
+        {
+
+        }
     }
 }

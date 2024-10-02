@@ -7,7 +7,7 @@ using DIALOGUE;
 namespace VISUALNOVEL
 {
 
-
+   
     public class VNManager : MonoBehaviour
     {
         public static VNManager instance { get; private set; }
@@ -17,6 +17,9 @@ namespace VISUALNOVEL
             if (instance == null)
             {
                 instance = this;
+
+                VNDatabaseLinkSetup linkSetup = GetComponent<VNDatabaseLinkSetup>();
+                linkSetup.SetupExternalLinks();
             }
             else
             {

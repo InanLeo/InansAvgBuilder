@@ -14,16 +14,19 @@ narrator "how are you?"
 
 input "What is your name?"
 
-if (<input> == "Spiderman")
+SetPlayerName(<input>)
+
+if ($VN.mainCharName == "Spiderman")
 {
-    narrator "You are the amazing <input>!"
+    narrator "You are the amazing $VN.mainCharName!"
     narrator "And that's an impressive thing."
     narrator "I got bit by a spider once, but I didn't get any superpowers.{c} I just got a 200 medical bill."
 }
 else
 {
-    narrator "It is nice to meet you, <input>."
+    narrator "It is nice to meet you, $VN.mainCharName."
     narrator "So...{a} Do you come here often?"
+    narrator "$VN.mainCharName, right?"
 }
 
 choice "Is it working for you?"
