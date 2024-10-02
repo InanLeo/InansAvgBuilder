@@ -10,5 +10,6 @@ namespace VISUALNOVEL
     {
         public string name;
         public string value;
+     //   public string type;
     }
 }

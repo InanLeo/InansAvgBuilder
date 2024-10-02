@@ -36,6 +36,7 @@ namespace VISUALNOVEL
             historyLogs = HistoryManager.instance.history.ToArray();
             activeConversations = GetConversationData();
             variables = GetVariableData();
+            
 
             string SaveJSON = JsonUtility.ToJson(this);
             FileManager.Save(filePath, SaveJSON);
@@ -52,7 +53,7 @@ namespace VISUALNOVEL
             HistoryManager.instance.logManager.Clear();
             HistoryManager.instance.logManager.Rebuild();
 
-            SetVariableDate();
+            SetVariableData();
 
             SetConversationData();
 
@@ -166,13 +167,17 @@ namespace VISUALNOVEL
         private VN_VariableData[] GetVariableData()
         {
             List<VN_VariableData> retData = new List<VN_VariableData>();
-            foreach (var datebase in VariableStore.databases.Values)
+
+            foreach (var database in VariableStore.databases.Values)
             {
-                foreach (var variable in datebase.Variables)
+                foreach (var variable in database.Variables)
                 {
                     VN_VariableData variableData = new VN_VariableData();
-                    variableData.name = $"{datebase.name}.{variable.Key}";
-                    variableData.value = variable.Value.ToString();
+                    variableData.name = $"{database.name}.{variable.Key}";
+                    string val = $"{variable.Value.Get()}";
+                    variableData.value = val;
+                   // variableData.type =
+                    //    val == string.Empty ? "System.String" : variable.Value.Get().GetType().ToString();
                     retData.Add(variableData);
                 }
             }
@@ -180,9 +185,23 @@ namespace VISUALNOVEL
             return retData.ToArray();
         }
 
-        private void SetVariableDate()
+        private void SetVariableData()
         {
+            foreach (var variable in variables)
+            {
+                string val = variable.value;
 
+              
+
+                if (bool.TryParse(val, out bool b_val))
+                    VariableStore.TrySetValue(variable.name, b_val);
+                else if(int.TryParse(val, out int i_val))
+                    VariableStore.TrySetValue(variable.name, i_val);
+                else if(float.TryParse(val, out float f_val))
+                    VariableStore.TrySetValue(variable.name, f_val);
+                else 
+                    VariableStore.TrySetValue(variable.name, val);
+            }
         }
     }
 }

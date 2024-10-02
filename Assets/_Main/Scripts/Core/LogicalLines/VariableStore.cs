@@ -60,7 +60,17 @@ public class VariableStore
         public override object Get() => getter();
 
 
-        public override void Set(object newValue) => setter((T)newValue);
+        public override void Set(object newValue)
+        {
+            if (newValue is T)
+            {
+                setter((T)newValue);
+            }
+            else
+            {
+                setter((T)Convert.ChangeType(newValue, typeof(T)));
+            }
+        }
 
     }
 

@@ -50,8 +50,8 @@ public class VstoreTesting : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.F))
         {
-            VariableStore.TryGetValue("L_int", out object linked_interger);
-            VariableStore.TrySetValue("L_int", (int)linked_interger + 5);
+            VariableStore.PrintAllVariables();
+            
         }
     }
 }
