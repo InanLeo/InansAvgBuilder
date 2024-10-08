@@ -4730,18 +4730,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 378894790}
   m_CullTransparentMesh: 1
---- !u!225 &378894793
-CanvasGroup:
+--- !u!114 &378894793
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 378894790}
   m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93f899bc9a04bf44c85dd23761605c70, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pageType: 1
+  anim: {fileID: 1249042685}
 --- !u!1 &384030702
 GameObject:
   m_ObjectHideFlags: 0
@@ -7207,6 +7209,7 @@ GameObject:
   m_Component:
   - component: {fileID: 602843173}
   - component: {fileID: 602843175}
+  - component: {fileID: 602843176}
   m_Layer: 5
   m_Name: Save And Load Menu
   m_TagString: Untagged
@@ -7242,6 +7245,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 602843172}
   m_CullTransparentMesh: 1
+--- !u!114 &602843176
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 602843172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbd67e6fb0334254087befb5d63cbe81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pageType: 0
+  anim: {fileID: 22521434}
 --- !u!1 &611519169
 GameObject:
   m_ObjectHideFlags: 0
@@ -15082,18 +15099,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1342616201}
   m_CullTransparentMesh: 1
---- !u!225 &1342616204
-CanvasGroup:
+--- !u!114 &1342616204
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1342616201}
   m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6420b2a61247e634980cdbcb283dc7ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pageType: 2
+  anim: {fileID: 241667094}
 --- !u!1 &1377569833
 GameObject:
   m_ObjectHideFlags: 0
