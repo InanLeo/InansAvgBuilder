@@ -6,6 +6,7 @@ using UnityEngine;
 public class VNMenuManager : MonoBehaviour
 {
     private MenuPage activePage = null;
+    private bool isOpen = false;
     
     [SerializeField] private CanvasGroup root;
     [SerializeField] private MenuPage[] pages;
@@ -49,14 +50,34 @@ public class VNMenuManager : MonoBehaviour
 
     private void OpenPage(MenuPage page)
     {
-        if (page = null)
+        if (page == null)
             return;
 
         if (activePage != null && activePage != page)
         {
             activePage.Close();
         }
+
         page.Open();
         activePage = page;
+
+        if (!isOpen)
+        {
+            OpenRoot();
+        }
+    }
+
+    private void OpenRoot()
+    {
+        rootCG.Show();
+        rootCG.SetInteractabelState(true);
+        isOpen = true;
+    }
+
+    public void CloseRoot()
+    {
+        rootCG.Hide();
+        rootCG.SetInteractabelState(false);
+        isOpen = false;
     }
 }

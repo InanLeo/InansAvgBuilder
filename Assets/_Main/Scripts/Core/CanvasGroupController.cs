@@ -56,7 +56,7 @@ public class CanvasGroupController
             DialogueSystem.instance.StopCoroutine(co_showing);
             co_showing = null;
         }
-
+        
         co_hiding = DialogueSystem.instance.StartCoroutine(Fading(0,speed,immediate));
         return co_hiding;
     }
