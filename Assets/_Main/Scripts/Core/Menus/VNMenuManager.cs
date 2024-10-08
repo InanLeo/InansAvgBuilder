@@ -1,18 +1,62 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class VNMenuManager : MonoBehaviour
 {
-    // Start is called before the first frame update
+    private MenuPage activePage = null;
+    
+    [SerializeField] private CanvasGroup root;
+    [SerializeField] private MenuPage[] pages;
+
+    private CanvasGroupController rootCG;
     void Start()
     {
-        
+        rootCG = new CanvasGroupController(this, root);
     }
 
-    // Update is called once per frame
-    void Update()
+    private MenuPage GetPage(MenuPage.PageType pageType)
     {
-        
+        return pages.FirstOrDefault(page => page.pageType == pageType);
+
+    }
+
+    public void OpenSavePage()
+    {
+        var page = GetPage(MenuPage.PageType.SaveAndLoad);
+        OpenPage(page);
+    }
+
+    public void OpenLoadPage()
+    {
+        var page = GetPage(MenuPage.PageType.SaveAndLoad);
+        OpenPage(page);
+
+    }
+
+    public void OpenConfigPage()
+    {
+        var page = GetPage(MenuPage.PageType.Config);
+        OpenPage(page);
+    }
+
+    public void OpenHelpPage()
+    {
+        var page = GetPage(MenuPage.PageType.Help);
+        OpenPage(page);
+    }
+
+    private void OpenPage(MenuPage page)
+    {
+        if (page = null)
+            return;
+
+        if (activePage != null && activePage != page)
+        {
+            activePage.Close();
+        }
+        page.Open();
+        activePage = page;
     }
 }
