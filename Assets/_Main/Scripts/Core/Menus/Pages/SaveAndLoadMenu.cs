@@ -6,7 +6,7 @@ using VISUALNOVEL;
 public class SaveAndLoadMenu : MenuPage
 {
     public static SaveAndLoadMenu instance { get; private set; }
-    private const int MAX_FILES = 99;
+    public const int MAX_FILES = 99;
     private string savePath = FilePaths.gameSaves;
 
     private int currentPage = 1;
@@ -16,7 +16,7 @@ public class SaveAndLoadMenu : MenuPage
     public MenuFunction menuFunction = MenuFunction.save;
 
     public SaveLoadSlot[] saveSlots;
-    private int slotsPerPage => saveSlots.Length;
+    public int slotsPerPage => saveSlots.Length;
 
     public Texture emptyFileImage;
 
@@ -42,8 +42,9 @@ public class SaveAndLoadMenu : MenuPage
         }
     }
 
-    private void PopulateSaveSlotForPage(int pageNumber)
+    public void PopulateSaveSlotForPage(int pageNumber)
     {
+        currentPage = pageNumber;
         int startingFile = ((currentPage - 1) * slotsPerPage) +1;
         int endingFile = startingFile + slotsPerPage - 1;
 

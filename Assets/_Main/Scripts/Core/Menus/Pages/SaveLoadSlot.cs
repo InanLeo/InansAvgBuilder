@@ -35,7 +35,7 @@ public class SaveLoadSlot : MonoBehaviour
     {
         if (file == null)
         {
-            titleText.text = "EMPTY FILE";
+            titleText.text = $"{fileNumber}. EMPTY FILE";
             deleteButton.gameObject.SetActive(false);
             loadButton.gameObject.SetActive(false);
 
