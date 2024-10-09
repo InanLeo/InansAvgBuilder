@@ -1,24 +1,69 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using VISUALNOVEL;
 
 public class SaveAndLoadMenu : MenuPage
 {
+    public static SaveAndLoadMenu instance { get; private set; }
     private const int MAX_FILES = 99;
+    private string savePath = FilePaths.gameSaves;
+
+    private int currentPage = 1;
+    private bool loadedFilesForFirsttime = false;
 
     public enum MenuFunction {save,load}
-    private MenuFunction menuFunction = MenuFunction.save;
+    public MenuFunction menuFunction = MenuFunction.save;
 
-    public SaveLoadSlot[] SaveLoadSlots;
-    // Start is called before the first frame update
-    void Start()
+    public SaveLoadSlot[] saveSlots;
+    private int slotsPerPage => saveSlots.Length;
+
+    public Texture emptyFileImage;
+
+    private void Awake()
     {
-        
+        if (instance == null)
+        {
+            instance = this;
+        }
+        else
+        {
+            DestroyImmediate(gameObject);
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    public override void Open()
     {
-        
+        base.Open();
+
+        if (!loadedFilesForFirsttime)
+        {
+            PopulateSaveSlotForPage(currentPage);
+        }
+    }
+
+    private void PopulateSaveSlotForPage(int pageNumber)
+    {
+        int startingFile = ((currentPage - 1) * slotsPerPage) +1;
+        int endingFile = startingFile + slotsPerPage - 1;
+
+        for (int i = 0; i < slotsPerPage; i++)
+        {
+            int fileNum = startingFile + i;
+            SaveLoadSlot slot = saveSlots[i];
+
+            if (fileNum < MAX_FILES)
+            {
+                slot.root.SetActive(true);
+                string filePath = $"{FilePaths.gameSaves}{fileNum}{VNGameSave.FILE_TYPE}";
+                slot.fileNumber = fileNum;
+                slot.filePath = filePath;
+                slot.PopulatedDetails(menuFunction);
+            }
+            else
+            {
+                slot.root.SetActive(false);
+            }
+        }
     }
 }

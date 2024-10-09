@@ -602,7 +602,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 22521431}
   m_Enabled: 1
-  m_Alpha: 1
+  m_Alpha: 0
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
@@ -3889,6 +3889,7 @@ MonoBehaviour:
   saveButton: {fileID: 534689694}
   loadButton: {fileID: 2078149333}
   fileNumber: 0
+  filePath: 
 --- !u!1 &226284347
 GameObject:
   m_ObjectHideFlags: 0
@@ -9491,13 +9492,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pageType: 0
   anim: {fileID: 22521434}
-  SaveLoadSlots:
+  menuFunction: 0
+  saveSlots:
   - {fileID: 710136324}
   - {fileID: 804504299}
   - {fileID: 220357885}
   - {fileID: 1102546156}
   - {fileID: 1853498976}
   - {fileID: 1024743674}
+  emptyFileImage: {fileID: 2800000, guid: ff14bf44d6a1c3f458cdd108c8377626, type: 3}
 --- !u!1 &611519169
 GameObject:
   m_ObjectHideFlags: 0
@@ -10671,6 +10674,7 @@ MonoBehaviour:
   saveButton: {fileID: 434785974}
   loadButton: {fileID: 1311221687}
   fileNumber: 0
+  filePath: 
 --- !u!1 &711822722
 GameObject:
   m_ObjectHideFlags: 0
@@ -11068,7 +11072,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 724500635}
   m_Enabled: 1
-  m_Alpha: 1
+  m_Alpha: 0
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
@@ -12061,6 +12065,7 @@ MonoBehaviour:
   saveButton: {fileID: 151961135}
   loadButton: {fileID: 890516057}
   fileNumber: 0
+  filePath: 
 --- !u!1 &806129949
 GameObject:
   m_ObjectHideFlags: 0
@@ -15821,6 +15826,7 @@ MonoBehaviour:
   saveButton: {fileID: 1187027189}
   loadButton: {fileID: 1159825937}
   fileNumber: 0
+  filePath: 
 --- !u!224 &1024743675
 RectTransform:
   m_ObjectHideFlags: 0
@@ -16261,6 +16267,7 @@ MonoBehaviour:
   saveButton: {fileID: 1638772198}
   loadButton: {fileID: 487012100}
   fileNumber: 0
+  filePath: 
 --- !u!1 &1102781028
 GameObject:
   m_ObjectHideFlags: 0
@@ -20581,7 +20588,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: ff14bf44d6a1c3f458cdd108c8377626, type: 3}
+  m_Texture: {fileID: 2800000, guid: 6832162dd5a3947a3a4ed15582c3e7a6, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -23466,7 +23473,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: ff14bf44d6a1c3f458cdd108c8377626, type: 3}
+  m_Texture: {fileID: 2800000, guid: 6832162dd5a3947a3a4ed15582c3e7a6, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -23564,7 +23571,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 241018538}
   m_Direction: 2
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.9999981
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -26202,6 +26209,7 @@ MonoBehaviour:
   saveButton: {fileID: 733264562}
   loadButton: {fileID: 601244846}
   fileNumber: 0
+  filePath: 
 --- !u!1 &1880717074
 GameObject:
   m_ObjectHideFlags: 0
@@ -27972,7 +27980,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.000025377014}
+  m_AnchoredPosition: {x: 0, y: 0.000036144906}
   m_SizeDelta: {x: 0, y: 606.37}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &2023558040

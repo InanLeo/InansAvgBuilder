@@ -10,7 +10,7 @@ public class MenuPage : MonoBehaviour
 
     private const string OPEN = "Open";
     private const string CLOSE = "Close";
-    [SerializeField] private Animator anim;
+    [SerializeField] public Animator anim;
     public virtual void Open()
     {
         anim.SetTrigger(OPEN);
