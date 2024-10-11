@@ -39,7 +39,7 @@ Material:
     m_Floats:
     - _Bulr_Offset: 0.0015
     - _NumberOflines: 200
-    - _Scan_Lines_Speed: 0.0063
+    - _Scan_Lines_Speed: -0.0013
     m_Colors:
     - _Color: {r: 1.9999999, g: 1.9999999, b: 1.9999999, a: 0}
   m_BuildTextureStacks: []
