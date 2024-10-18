@@ -84,4 +84,5 @@ public class VNMenuManager : MonoBehaviour
         rootCG.SetInteractabelState(false);
         isOpen = false;
     }
+    //
 }
