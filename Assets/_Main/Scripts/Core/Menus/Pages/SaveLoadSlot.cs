@@ -54,7 +54,8 @@ public class SaveLoadSlot : MonoBehaviour
 
     public void Delete()
     {
-
+        File.Delete(filePath);
+        PopulatedDetails(SaveAndLoadMenu.instance.menuFunction);
     }
 
     public void Load()
