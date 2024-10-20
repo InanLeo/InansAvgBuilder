@@ -172,7 +172,7 @@ namespace COMMANDS
                 yield return graphicLayer.SetVideo(graphic as VideoClip, transitionSpeed, useAudio, blendTex, pathToGraphic,immediate);
             }
         }
-
+        //
         private static string GetPathToGraphic(string defaultPath, string graphicName)
         {
             if (graphicName.StartsWith(HOMEDIRECTORY_SYMBOL))
