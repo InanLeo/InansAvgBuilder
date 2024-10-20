@@ -53,7 +53,7 @@ public class SaveAndLoadMenu : MenuPage
             int fileNum = startingFile + i;
             SaveLoadSlot slot = saveSlots[i];
 
-            if (fileNum < MAX_FILES)
+            if (fileNum <= MAX_FILES)
             {
                 slot.root.SetActive(true);
                 string filePath = $"{FilePaths.gameSaves}{fileNum}{VNGameSave.FILE_TYPE}";
