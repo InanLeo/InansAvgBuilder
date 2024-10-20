@@ -31,6 +31,8 @@ namespace VISUALNOVEL
         public HistoryState[] historyLogs;
         public VN_VariableData[] variables;
 
+        public string timestamp;
+
         public static VNGameSave Load(string filePath, bool activateOnLoad = false)
         {
             VNGameSave save = FileManager.Load<VNGameSave>(filePath, ENCRYPT);
@@ -49,6 +51,8 @@ namespace VISUALNOVEL
             historyLogs = HistoryManager.instance.history.ToArray();
             activeConversations = GetConversationData();
             variables = GetVariableData();
+
+            timestamp = DateTime.Now.ToString("yy-MM-dd HH:mm:ss");
             
 
             string SaveJSON = JsonUtility.ToJson(this);

@@ -56,6 +56,8 @@ public class SaveAndLoadPageNavigationBar : MonoBehaviour
 
         previousButton.SetActive(pageButtonLimit < maxPages);
         nextButton.SetActive(pageButtonLimit < maxPages);
+
+        nextButton.transform.SetAsLastSibling();
     }
 
     private void SelectSaveFilePage(int pageNumber)

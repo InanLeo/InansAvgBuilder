@@ -18,8 +18,11 @@ namespace VISUALNOVEL
             {
                 instance = this;
 
+                
                 VNDatabaseLinkSetup linkSetup = GetComponent<VNDatabaseLinkSetup>();
                 linkSetup.SetupExternalLinks();
+
+                VNGameSave.activeFile = new VNGameSave();
             }
             else
             {

@@ -44,8 +44,35 @@ public class SaveLoadSlot : MonoBehaviour
         }
         else
         {
-
+            titleText.text = $"{fileNumber}.{file.timestamp}";
+            deleteButton.gameObject.SetActive(true);
+            loadButton.gameObject.SetActive(function == SaveAndLoadMenu.MenuFunction.load);
+            saveButton.gameObject.SetActive(function == SaveAndLoadMenu.MenuFunction.save);
+            PreviewImage.texture = null;
         }
+    }
+
+    public void Delete()
+    {
+
+    }
+
+    public void Load()
+    {
+        VNGameSave file = VNGameSave.Load(filePath, true);
+
+        SaveAndLoadMenu.instance.Close(closeAllMenus:true);
+    }
+
+    public void Save()
+    {
+        var activeSave = VNGameSave.activeFile;
+
+        activeSave.slotNumber = fileNumber;
+        
+        activeSave.Save();
+
+        populatgeDetailsFromFile(SaveAndLoadMenu.instance.menuFunction, activeSave);
     }
 
 }
