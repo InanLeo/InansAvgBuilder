@@ -6,6 +6,8 @@ using UnityEngine;
 public class VNMenuManager : MonoBehaviour
 {
     public static VNMenuManager instance;
+
+
     private MenuPage activePage = null;
     private bool isOpen = false;
     

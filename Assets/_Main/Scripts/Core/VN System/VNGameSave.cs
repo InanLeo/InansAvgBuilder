@@ -5,6 +5,7 @@ using System.Linq;
 using History;
 using UnityEngine;
 using DIALOGUE;
+using Unity.Collections;
 
 namespace VISUALNOVEL
 {
@@ -18,6 +19,7 @@ namespace VISUALNOVEL
         public const string FILE_TYPE = ".vns";
         public const string SCREENSHOT_FILT_TYPE = ".jpg";
         public const bool ENCRYPT = true;
+        public const float SCREENSHOT_DOWNSCALE = 0.25f;
 
         public string filePath => $"{FilePaths.gameSaves}{slotNumber}{FILE_TYPE}";
 
@@ -53,7 +55,8 @@ namespace VISUALNOVEL
             variables = GetVariableData();
 
             timestamp = DateTime.Now.ToString("yy-MM-dd HH:mm:ss");
-            
+
+            ScreenShotMaster.CaptureScreenshot(VNManager.instance.mainCamera, Screen.width, Screen.height, SCREENSHOT_DOWNSCALE , screenshotPath);
 
             string SaveJSON = JsonUtility.ToJson(this);
             FileManager.Save(filePath, SaveJSON, ENCRYPT);

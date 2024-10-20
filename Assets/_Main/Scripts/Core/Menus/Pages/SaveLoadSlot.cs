@@ -48,7 +48,12 @@ public class SaveLoadSlot : MonoBehaviour
             deleteButton.gameObject.SetActive(true);
             loadButton.gameObject.SetActive(function == SaveAndLoadMenu.MenuFunction.load);
             saveButton.gameObject.SetActive(function == SaveAndLoadMenu.MenuFunction.save);
-            PreviewImage.texture = null;
+
+            byte[] data = File.ReadAllBytes(file.screenshotPath);
+
+            Texture2D screenshotPreview = new Texture2D(1, 1);
+            ImageConversion.LoadImage(screenshotPreview, data);
+            PreviewImage.texture = screenshotPreview;
         }
     }
 
