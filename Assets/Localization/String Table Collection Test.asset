@@ -27,7 +27,28 @@ MonoBehaviour:
       data:
         m_Collection: {fileID: 11400000}
         m_SheetsServiceProvider: {fileID: 11400000, guid: bee065fd3ccbc4f6daecf2ea940d8866, type: 2}
-        m_SpreadsheetId: 
+        m_SpreadsheetId: 1Jbvc7eEd-5Qnp-CpipyonrKaoA4TlZtGL-xi4p6-5Qc
         m_SheetId: 0
-        m_Columns: []
+        m_Columns:
+        - rid: 2712759560753119273
+        - rid: 2712759560753119274
+        - rid: 2712759560753119275
         m_RemoveMissingPulledKeys: 1
+    - rid: 2712759560753119273
+      type: {class: KeyColumn, ns: UnityEditor.Localization.Plugins.Google.Columns, asm: Unity.Localization.Editor}
+      data:
+        m_Column: A
+    - rid: 2712759560753119274
+      type: {class: LocaleColumn, ns: UnityEditor.Localization.Plugins.Google.Columns, asm: Unity.Localization.Editor}
+      data:
+        m_Column: B
+        m_LocaleIdentifier:
+          m_Code: en
+        m_IncludeComments: 0
+    - rid: 2712759560753119275
+      type: {class: LocaleColumn, ns: UnityEditor.Localization.Plugins.Google.Columns, asm: Unity.Localization.Editor}
+      data:
+        m_Column: C
+        m_LocaleIdentifier:
+          m_Code: zh-Hans
+        m_IncludeComments: 0
