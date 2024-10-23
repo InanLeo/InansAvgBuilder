@@ -146,7 +146,7 @@ public class ConfigMenu : MenuPage
         if (int.TryParse(values[0], out int width) && int.TryParse(values[1], out int height))
         {
             Screen.SetResolution(width,height, Screen.fullScreen);
-            VN_Configuration.activeConfig.display_resolution = resolution;
+            config.display_resolution = resolution;
         }
         else
         {
