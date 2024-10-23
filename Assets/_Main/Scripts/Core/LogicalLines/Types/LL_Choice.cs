@@ -39,7 +39,14 @@ namespace DIALOGUE.LogicalLines
             DialogueSystem.instance.conversationManager.conversation.SetProgress(data.endingIndex - currentConversation.fileStartIndex);
             DialogueSystem.instance.conversationManager.EnqueuePriority(newcConversation);
 
-            
+            AutoReader autoReader = DialogueSystem.instance.autoReader;
+            if (autoReader != null && autoReader.isOn && autoReader.skip)
+            {
+                if (VN_Configuration.activeConfig != null && !VN_Configuration.activeConfig.continueSkippingAfterChoice)
+                {
+                    autoReader.Disable();
+                }
+            }
         }
 
 

@@ -53,6 +53,14 @@ public class VN_Configuration
 
         }
         ui.resolution.value = res_index;
+
+        //set continue after skipping option
+        ui.SetButtonColor(ui.StopSkipBeforeChoice,continueSkippingAfterChoice);
+        ui.SetButtonColor(ui.skipUnreadText, skipUnreadText);
+
+        //set the value of the architect and auto reader speed
+        ui.architectspeed.value = dialogueTextSpeed;
+        ui.autoreadSpeed.value = dialogueAutoReadSpeed;
     }
 
     public void Save()

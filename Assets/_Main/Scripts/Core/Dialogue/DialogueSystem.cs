@@ -17,7 +17,7 @@ namespace DIALOGUE
         public ConversationManager conversationManager { get; private set; }
 
         private TextArchitect architect;
-        private AutoReader autoReader;
+        public AutoReader autoReader { get; private set; }
 
         [SerializeField] private CanvasGroup mainCanvas;
         [SerializeField] private CanvasGroup dialogueCanvas;
@@ -65,7 +65,8 @@ namespace DIALOGUE
 
             dialogueContainer.Initialize();
 
-            if(TryGetComponent(out autoReader))
+            autoReader = GetComponent<AutoReader>();
+            if(autoReader != null)
             {
                 autoReader.Initialize(conversationManager);
             }

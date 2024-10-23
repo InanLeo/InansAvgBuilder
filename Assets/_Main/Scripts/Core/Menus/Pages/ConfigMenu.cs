@@ -5,10 +5,8 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.UIElements;
-using Button = UnityEngine.UI.Button;
-using Image = UnityEngine.UI.Image;
-using Slider = UnityEngine.UI.Slider;
+using DIALOGUE;
+
 
 public class ConfigMenu : MenuPage
 {
@@ -58,6 +56,7 @@ public class ConfigMenu : MenuPage
     private void OnApplicationQuit()
     {
         VN_Configuration.activeConfig.Save(); // questionable 
+        VN_Configuration.activeConfig = null;
     }
 
     public void OpenPanel(string panelName)
@@ -116,6 +115,7 @@ public class ConfigMenu : MenuPage
 
         public TMP_Dropdown resolution;
         public Button skipUnreadText;
+        public Button StopSkipBeforeChoice;
         public Slider architectspeed, autoreadSpeed;
 
         [Header("Audio")]
@@ -126,16 +126,27 @@ public class ConfigMenu : MenuPage
         public void SetButtonColors(Button A, Button B, bool selectedA)
         {
             A.GetComponent<Image>().color = selectedA ? button_selectedColor : button_UnselectedColor;
-            A.GetComponent<Image>().color = !selectedA ? button_selectedColor : button_UnselectedColor;
+            B.GetComponent<Image>().color = !selectedA ? button_selectedColor : button_UnselectedColor;
 
             A.GetComponentInChildren<TextMeshProUGUI>().color = selectedA ? Text_selectedColor : Text_UnselectedColor;
-            A.GetComponentInChildren<TextMeshProUGUI>().color = !selectedA ? Text_selectedColor : Text_UnselectedColor;
+            B.GetComponentInChildren<TextMeshProUGUI>().color = !selectedA ? Text_selectedColor : Text_UnselectedColor;
         }
+
+        public void SetButtonColor(Button A, bool selectedA)
+        {
+            A.GetComponent<Image>().color = selectedA ? button_selectedColor : button_UnselectedColor;
+           
+
+            A.GetComponentInChildren<TextMeshProUGUI>().color = selectedA ? Text_selectedColor : Text_UnselectedColor;
+            
+        }
+
     }
     //ui Callable functions
     public void SetDisplayToFullscreen(bool fullscreen)
     {
         Screen.fullScreen = fullscreen;
+        ui.SetButtonColors(ui.Fullscreen, ui.windowed, fullscreen);
     }
 
     public void SetDisplayResolution()
@@ -151,6 +162,39 @@ public class ConfigMenu : MenuPage
         else
         {
             Debug.LogError($"parsing error for screen resolution [{resolution}] could not be parsed into widthxHeight");
+        }
+    }
+
+    public void SetSkipUnread()
+    {
+      
+        config.skipUnreadText = !config.skipUnreadText;
+        
+        ui.SetButtonColor(ui.skipUnreadText,config.skipUnreadText);
+    }
+
+    public void SetContinueSkippingAfterChoice()
+    {
+        config.continueSkippingAfterChoice = !config.continueSkippingAfterChoice;
+
+
+        ui.SetButtonColor(ui.StopSkipBeforeChoice, config.continueSkippingAfterChoice);
+    }
+
+    public void SetTextSpeed()
+    {
+        config.dialogueTextSpeed = ui.architectspeed.value;
+        DialogueSystem.instance.conversationManager.architect.speed = config.dialogueTextSpeed; // the speed is a multiplier
+    }
+
+    public void SetAutoSpeed()
+    {
+        config.dialogueAutoReadSpeed = ui.autoreadSpeed.value;
+
+        AutoReader autoReader = DialogueSystem.instance.autoReader;
+        if (autoReader != null)
+        {
+            autoReader.speed = config.dialogueAutoReadSpeed; // the speed is the reversed.
         }
     }
 }
