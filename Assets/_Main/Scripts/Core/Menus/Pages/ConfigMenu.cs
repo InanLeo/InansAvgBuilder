@@ -184,17 +184,28 @@ public class ConfigMenu : MenuPage
     public void SetTextSpeed()
     {
         config.dialogueTextSpeed = ui.architectspeed.value;
-        DialogueSystem.instance.conversationManager.architect.speed = config.dialogueTextSpeed; // the speed is a multiplier
+
+        if (DialogueSystem.instance != null)
+        {
+            DialogueSystem.instance.conversationManager.architect.speed = config.dialogueTextSpeed; // the speed is a multiplier
+        }
+        
     }
 
     public void SetAutoSpeed()
     {
         config.dialogueAutoReadSpeed = ui.autoreadSpeed.value;
 
-        AutoReader autoReader = DialogueSystem.instance.autoReader;
-        if (autoReader != null)
+        if (DialogueSystem.instance != null)
         {
-            autoReader.speed = config.dialogueAutoReadSpeed; // the speed is the reversed.
+            AutoReader autoReader = DialogueSystem.instance.autoReader;
+
+            if (autoReader != null)
+            {
+                autoReader.speed = config.dialogueAutoReadSpeed; // the speed is the reversed.
+            }
         }
+
+       
     }
 }
