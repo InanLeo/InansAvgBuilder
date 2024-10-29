@@ -4,9 +4,9 @@ wait(1)
 playSong(Happy)
 playAmbience(RainyMood)
 
-CreateCharacter(Raelin -enable true)
-Raelin.Show()
-Raelin.Move(0.5 0.5)
+CreateCharacter(Natasha -enable true)
+Natasha.Show()
+Natasha.Move(0.5 0.5)
 SetLayerMedia(background StreetNight -i true )
 
 narrator "Hello!"

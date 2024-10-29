@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Character Configuration Asset
   m_EditorClassIdentifier: 
   characters:
-  - name: <mainChar>
-    alias: mc
+  - name: Natasha
+    alias: NAT
     characterType: 2
     nameColor: {r: 0.8862745, g: 0.86342704, b: 0, a: 1}
     dialogueColor: {r: 0.120016046, g: 0.8294809, b: 0.8773585, a: 1}
@@ -24,7 +24,7 @@ MonoBehaviour:
     dialogueFontSize: 30
     sprites:
       _serializedList: []
-  - name: inan
+  - name: Yuri
     alias: i
     characterType: 1
     nameColor: {r: 0.17254902, g: 0.3647059, b: 0.5294118, a: 1}
@@ -35,7 +35,7 @@ MonoBehaviour:
     dialogueFontSize: 18
     sprites:
       _serializedList: []
-  - name: Eric
+  - name: Tsumugi
     alias: E
     characterType: 0
     nameColor: {r: 0.990566, g: 0.4532307, b: 0.4532307, a: 1}
@@ -46,7 +46,7 @@ MonoBehaviour:
     dialogueFontSize: 18
     sprites:
       _serializedList: []
-  - name: Mimu
+  - name: Honda
     alias: M
     characterType: 0
     nameColor: {r: 0.5846044, g: 0.8962264, b: 0.35933605, a: 1}
