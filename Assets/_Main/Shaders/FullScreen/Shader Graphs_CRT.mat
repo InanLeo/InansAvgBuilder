@@ -41,5 +41,7 @@ Material:
     - _NumberOflines: 200
     - _Scan_Lines_Speed: -0.0013
     m_Colors:
+    - _Blue: {r: 0, g: 0.003921509, b: 1, a: 0}
     - _Color: {r: 1.9999999, g: 1.9999999, b: 1.9999999, a: 0}
+    - _Red: {r: 0.6981132, g: 0.13501245, b: 0.13501245, a: 0}
   m_BuildTextureStacks: []

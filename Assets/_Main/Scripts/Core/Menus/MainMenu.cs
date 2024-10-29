@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using VISUALNOVEL;
 
 public class MainMenu : MonoBehaviour
 {
@@ -12,8 +13,9 @@ public class MainMenu : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    public void StartNewGame()
     {
-        
+        VNGameSave.activeFile = new VNGameSave();
+        UnityEngine.SceneManagement.SceneManager.LoadScene("Game Scene");
     }
 }
