@@ -101,4 +101,13 @@ public class VNMenuManager : MonoBehaviour
         isOpen = false;
     }
     //
+    public void Click_Home()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene("Main Menu");
+    }
+
+    public void Click_Quit()
+    {
+        Application.Quit();
+    }
 }
