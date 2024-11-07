@@ -30559,6 +30559,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Character - [Yuri]
       objectReference: {fileID: 0}
+    - target: {fileID: 5793216580422806895, guid: 69cec9a0dca6fab48a8d8cefb83550db, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6657412765162612639, guid: 69cec9a0dca6fab48a8d8cefb83550db, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
