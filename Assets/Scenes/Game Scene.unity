@@ -30435,6 +30435,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Character - [Honda]
       objectReference: {fileID: 0}
+    - target: {fileID: 6751405660433416557, guid: c514754f836a7674f8a2e7f003232148, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
