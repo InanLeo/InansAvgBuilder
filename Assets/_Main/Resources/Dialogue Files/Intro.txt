@@ -1,7 +1,1 @@
-$Money = 50
-
-The Rsi "give me ur money"
-
-$Money -= 55
-
-narrator "you have '$Money' money"
+narrator "本多敲响了咨询室的门。不一会，门被打开了，昏暗的室内传来刺鼻的消毒水气味。"
