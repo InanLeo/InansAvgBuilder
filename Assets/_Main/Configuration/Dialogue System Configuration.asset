@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterConfigurationAsset: {fileID: 11400000, guid: cfc693f0e42464c92bee85d99a13f797, type: 2}
   defaultTextColor: {r: 1, g: 1, b: 1, a: 1}
-  defaultFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  defualtDialogueFontSize: 30
+  defaultFont: {fileID: 11400000, guid: 0157d62f1843f7a49bf9f3fb150e753b, type: 2}
+  defualtDialogueFontSize: 36
   defualtNameFontSize: 30

@@ -29,10 +29,10 @@ MonoBehaviour:
     characterType: 0
     nameColor: {r: 0.5846044, g: 0.8962264, b: 0.35933605, a: 1}
     dialogueColor: {r: 0.0990566, g: 0.89478755, b: 1, a: 1}
-    nameFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-    dialogueFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-    nameFontSize: 22
-    dialogueFontSize: 18
+    nameFont: {fileID: 11400000, guid: 0157d62f1843f7a49bf9f3fb150e753b, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 0157d62f1843f7a49bf9f3fb150e753b, type: 2}
+    nameFontSize: 36
+    dialogueFontSize: 36
     sprites:
       _serializedList: []
   - name: Tsumugi
