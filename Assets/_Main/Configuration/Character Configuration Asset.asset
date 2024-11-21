@@ -18,13 +18,13 @@ MonoBehaviour:
     characterType: 2
     nameColor: {r: 0.8862745, g: 0.86342704, b: 0, a: 1}
     dialogueColor: {r: 0.120016046, g: 0.8294809, b: 0.8773585, a: 1}
-    nameFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-    dialogueFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    nameFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
     nameFontSize: 32
     dialogueFontSize: 30
     sprites:
       _serializedList: []
-  - name: Honda
+  - name: Honda Yuuichiro
     alias: M
     characterType: 0
     nameColor: {r: 0.5846044, g: 0.8962264, b: 0.35933605, a: 1}
@@ -35,13 +35,13 @@ MonoBehaviour:
     dialogueFontSize: 36
     sprites:
       _serializedList: []
-  - name: Tsumugi
+  - name: Takano Tsumugi
     alias: E
     characterType: 0
     nameColor: {r: 0.990566, g: 0.4532307, b: 0.4532307, a: 1}
     dialogueColor: {r: 1, g: 0.19339621, b: 0.19339621, a: 1}
-    nameFont: {fileID: 11400000, guid: 9f8e49fcc1e614148bd202a2eac8314d, type: 2}
-    dialogueFont: {fileID: 11400000, guid: 9f8e49fcc1e614148bd202a2eac8314d, type: 2}
+    nameFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
     nameFontSize: 22
     dialogueFontSize: 18
     sprites:
@@ -51,8 +51,8 @@ MonoBehaviour:
     characterType: 2
     nameColor: {r: 0.8862745, g: 0, b: 0.35986307, a: 1}
     dialogueColor: {r: 0.52770483, g: 0.09803921, b: 1, a: 1}
-    nameFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-    dialogueFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    nameFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
     nameFontSize: 22
     dialogueFontSize: 18
     sprites:
@@ -62,13 +62,13 @@ MonoBehaviour:
     characterType: 2
     nameColor: {r: 0.17254902, g: 0.3647059, b: 0.5294118, a: 1}
     dialogueColor: {r: 1, g: 1, b: 1, a: 1}
-    nameFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-    dialogueFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    nameFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
     nameFontSize: 22
     dialogueFontSize: 18
     sprites:
       _serializedList: []
-  - name: Touko
+  - name: Sugawa Touko
     alias: Touko
     characterType: 2
     nameColor: {r: 0.8862745, g: 0, b: 0.35986307, a: 1}
@@ -77,6 +77,17 @@ MonoBehaviour:
     dialogueFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
     nameFontSize: 36
     dialogueFontSize: 36
+    sprites:
+      _serializedList: []
+  - name: Generic
+    alias: gen
+    characterType: 2
+    nameColor: {r: 0, g: 0.05560325, b: 0.8862745, a: 1}
+    dialogueColor: {r: 1, g: 0.09803921, b: 0.67238057, a: 1}
+    nameFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
+    nameFontSize: 22
+    dialogueFontSize: 18
     sprites:
       _serializedList: []
   - name: Raelin
