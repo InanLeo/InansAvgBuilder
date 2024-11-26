@@ -10,9 +10,13 @@ Natasha.Move(0.5 0.5)
 SetLayerMedia(background StreetNight -i true )
 
 narrator "Hello!"
+narrator "Hello!"
+narrator "Hello!"
+narrator "Hello!"
+narrator "Hello!"
 narrator "how are you?"
 
-input "What is your name?"
+
 
 SetPlayerName(<input>)
 

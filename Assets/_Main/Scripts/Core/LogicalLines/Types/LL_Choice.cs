@@ -22,7 +22,9 @@ namespace DIALOGUE.LogicalLines
 
             List<Choice> choices = GetChoiceFromData(data);
 
-            string title = line.dialoguesData.rawData;
+
+            string title = string.IsNullOrWhiteSpace(line.dialoguesData?.rawData) ? string.Empty : line.dialoguesData.rawData;
+
             ChoicePanel panel = ChoicePanel.instance;
             string[] ChoiceTitles = choices.Select(c => c.title).ToArray();
 

@@ -1,12 +1,12 @@
-wait(1)
-
-playSong(Happy)
-playAmbience(RainyMood)
 
 
-SetLayerMedia(background Nebula -i true ),SetLayerMedia(background -l 1 SpaceShipInterior -i true)
 
 
-narrator DOGs are cute"
+narrator "然而没等本多来得及道歉，侑里就继续说了下去。"
+narrator "然而没等本多来得及道歉，侑里就继续说了下去。"
 
-
+choice " 1"
+{
+- '你哭了，侑里。'
+- 递给侑里纸巾。
+}
