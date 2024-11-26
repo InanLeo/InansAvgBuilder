@@ -81,7 +81,7 @@ namespace History
                 entry.isFaceingLeft = character.isFacingLeft;
                 entry.isHighlighted = character.highlighted;
                 entry.position = character.targetPosition;
-                Debug.Log($"Capturing Position: {character.targetPosition}");
+                //Debug.Log($"Capturing Position: {character.targetPosition}");
                 entry.characterConfig = new CharacterConfigCache(character.config);
                 entry.animationJSON = GetAnimationData(character);
 

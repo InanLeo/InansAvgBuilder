@@ -42,6 +42,9 @@ Honda "请进！"
 
 
 narrator "没等本多说完，门便打开了。尾田孝文那张笑眯眯的面孔从屏风后出现。"
+CreateCharacter(Oda -enable true)
+Oda.Show()
+
 Touko "早上好，尾田主任。"
 Honda "主任，早上好。"
 
