@@ -1,3 +1,11 @@
 narrator "五月二日下午一点，栖川敲响了咨询室的门，本多立刻应门。"
 
+CreateCharacter(Touko -enable true)
+Touko.Show()
 
+Honda "中午好，来访呢？"
+
+Touko "中午好，侑里在这里。"
+
+CreateCharacter(Yuri -enable true)
+Yuri.Show()
