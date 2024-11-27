@@ -62,10 +62,10 @@ MonoBehaviour:
     characterType: 2
     nameColor: {r: 0.17254902, g: 0.3647059, b: 0.5294118, a: 1}
     dialogueColor: {r: 1, g: 1, b: 1, a: 1}
-    nameFont: {fileID: 0}
-    dialogueFont: {fileID: 0}
-    nameFontSize: 22
-    dialogueFontSize: 18
+    nameFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
+    nameFontSize: 36
+    dialogueFontSize: 36
     sprites:
       _serializedList: []
   - name: Touko
