@@ -27,6 +27,8 @@ namespace History
         [SerializeField] private Animator anim;
         [SerializeField] private GameObject logPrefab;
 
+        public ScrollRect scrollRect;
+
         private HistoryManager manager => HistoryManager.instance;
 
         private List<HistoryLog> logs = new List<HistoryLog>();
@@ -47,6 +49,7 @@ namespace History
             anim.Play("Open");
 
             isOpen = true;
+            ScrollToBottom();
         }
 
         public void Close()
@@ -153,6 +156,13 @@ namespace History
             {
                 CreateLog(state);
             }
+        }
+
+        public void ScrollToBottom()
+        {
+            // 设置滚动视图的垂直位置到 0（最下方）
+            Canvas.ForceUpdateCanvases();
+            scrollRect.verticalNormalizedPosition = 0f;
         }
     }
 }
