@@ -10576,7 +10576,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.06933396}
+  m_AnchoredPosition: {x: 0, y: -0.0000048991624}
   m_SizeDelta: {x: 0, y: 606.37}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &612375386
@@ -11304,7 +11304,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1444389259}
   m_Direction: 2
   m_Value: 0
-  m_Size: 0.98250216
+  m_Size: 0.9999974
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -14824,6 +14824,7 @@ MonoBehaviour:
   TextLogDefaultScaling: 1
   anim: {fileID: 2018265708}
   logPrefab: {fileID: 1233034467}
+  scrollRect: {fileID: 1164464034}
   logScaleSlider: {fileID: 1464638835}
 --- !u!1 &913260183
 GameObject:
