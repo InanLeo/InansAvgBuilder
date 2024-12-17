@@ -24,6 +24,7 @@ public class CopyRectTransform : MonoBehaviour
 
     void CopyProperties()
     {
+        
         // ¸´ÖÆÃªµã
         rectTransform.anchorMin = target.anchorMin;
         rectTransform.anchorMax = target.anchorMax;
@@ -43,7 +44,7 @@ public class CopyRectTransform : MonoBehaviour
     void Update()
     {
         
-         //CopyProperties();
+         CopyProperties();
     }
 }
 
