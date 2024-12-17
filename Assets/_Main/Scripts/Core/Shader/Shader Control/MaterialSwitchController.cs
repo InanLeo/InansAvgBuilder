@@ -18,6 +18,14 @@ public class MaterialSwitchController : MonoBehaviour
         CRT.SetActive(false);
     }
 
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.O))
+        {
+            CRT.SetActive(!CRT.isActive);
+        }
+    }
+
     // 方法：启用指定的 Renderer Feature，禁用其他
     public void SetFeatureActive(FullScreenPassRendererFeature feature)
     {
