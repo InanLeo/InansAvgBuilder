@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using DG.Tweening;
 
 public class FullNameTage : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
@@ -17,7 +16,6 @@ public class FullNameTage : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     };
 
     private string originalName = ""; // 保存悬停前的名字
-    [SerializeField] private CanvasGroup canvas;
 
     void Start()
     {
@@ -40,8 +38,6 @@ public class FullNameTage : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
             if (nameMapping.TryGetValue(originalName, out string fullName))
             {
                 tmpText.text = fullName; // 显示全名
-                canvas.alpha = 0;
-                canvas.DOFade(1, 2).SetEase(Ease.InOutQuad);
             }
             else
             {
@@ -55,8 +51,6 @@ public class FullNameTage : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         if (tmpText != null)
         {
             tmpText.text = originalName; // 恢复原始名字
-            canvas.alpha = 0;
-            canvas.DOFade(1, 2).SetEase(Ease.InOutQuad);
         }
     }
 }
