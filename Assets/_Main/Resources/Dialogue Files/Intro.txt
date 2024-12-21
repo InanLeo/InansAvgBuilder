@@ -8,8 +8,11 @@ Touko "早上好，本多科长。昨晚我写完病例后直接在黑屋里过�
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> parent of 169364f (cmd for the shader controll)
 =======
 >>>>>>> parent of 169364f (cmd for the shader controll)
 =======
