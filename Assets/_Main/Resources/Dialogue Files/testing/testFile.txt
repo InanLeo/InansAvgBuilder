@@ -11,10 +11,8 @@ SetLayerMedia(background StreetNight -i true )
 
 narrator "Hello!"
 narrator "Hello!"
-narrator "Hello!"
-narrator "Hello!"
-narrator "Hello!"
-narrator "how are you?"
+
+input "What is your name"
 
 
 
