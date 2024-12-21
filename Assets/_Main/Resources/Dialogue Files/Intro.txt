@@ -6,8 +6,11 @@ Touko.Show()
 Honda "早上好，栖川。房间里怎么这么暗？"
 Touko "早上好，本多科长。昨晚我写完病例后直接在黑屋里过夜了，我这就去拉开窗帘。"
 
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> parent of 169364f (cmd for the shader controll)
 narrator "栖川向落地窗走去，她是本多岳负责的心理咨询科室里唯二的常驻医师"
 
 Honda "为什么有股消毒水的味道？"

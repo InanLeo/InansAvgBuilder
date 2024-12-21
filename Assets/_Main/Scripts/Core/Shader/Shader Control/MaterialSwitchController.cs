@@ -1,9 +1,6 @@
-using CHARACTERS;
-using COMMANDS;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
-using static VariableStore;
 
 public class MaterialSwitchController : MonoBehaviour
 {
@@ -12,24 +9,9 @@ public class MaterialSwitchController : MonoBehaviour
 
     [SerializeField] private FullScreenPassRendererFeature CRT;
     [SerializeField] private FullScreenPassRendererFeature XXX;
-    public static MaterialSwitchController instance { get; private set; }
 
     private FullScreenPassRendererFeature activeFeature;
 
-    private void Awake()
-    {
-        if (instance == null)
-        {
-            instance = this;
-
-      
-        }
-        else
-        {
-            DestroyImmediate(gameObject);
-        }
-
-    }
     void Start()
     {
         // 初始化时禁用所有特效
@@ -40,7 +22,7 @@ public class MaterialSwitchController : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.O))
         {
-            
+            CRT.SetActive(!CRT.isActive);
         }
     }
 
@@ -80,16 +62,6 @@ public class MaterialSwitchController : MonoBehaviour
     public void DisableAllMaterials()
     {
         SetFeatureActive(null);
-    }
-
-    public void SetCRTActive()
-    {
-        CRT.SetActive(true);
-    }
-
-    public void SetCRTInactive()
-    {
-        CRT.SetActive(false);
     }
 
 }
