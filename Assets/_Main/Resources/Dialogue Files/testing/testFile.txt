@@ -15,7 +15,6 @@ narrator "Hello!"
 input "What is your name"
 
 
-
 SetPlayerName(<input>)
 
 if ($VN.mainCharName == "Spiderman")
