@@ -46,7 +46,7 @@ MonoBehaviour:
     dialogueFontSize: 36
     sprites:
       _serializedList: []
-  - name: Small Tsumugi
+  - name: Little Tsumugi
     alias: ST
     characterType: 2
     nameColor: {r: 0.8862745, g: 0, b: 0.35986307, a: 1}
@@ -112,95 +112,47 @@ MonoBehaviour:
     dialogueFontSize: 36
     sprites:
       _serializedList: []
-  - name: Generic
+  - name: male patient
     alias: gen
     characterType: 2
-    nameColor: {r: 0, g: 0.05560325, b: 0.8862745, a: 1}
-    dialogueColor: {r: 1, g: 0.09803921, b: 0.67238057, a: 1}
-    nameFont: {fileID: 0}
-    dialogueFont: {fileID: 0}
-    nameFontSize: 22
-    dialogueFontSize: 18
+    nameColor: {r: 0.8862745, g: 0.3520269, b: 0, a: 1}
+    dialogueColor: {r: 0.09803921, g: 1, b: 0.96504176, a: 1}
+    nameFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
+    nameFontSize: 36
+    dialogueFontSize: 36
     sprites:
       _serializedList: []
-  - name: Raelin
-    alias: R
+  - name: Takano Shou
+    alias: TS
     characterType: 2
-    nameColor: {r: 0.36895755, g: 0.8867924, b: 0, a: 1}
-    dialogueColor: {r: 1, g: 0.43361145, b: 0.09803921, a: 1}
-    nameFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-    dialogueFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-    nameFontSize: 22
-    dialogueFontSize: 18
-    sprites:
-      _serializedList:
-      - Key: Raelin_0
-        Value: {fileID: -539901293, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_4
-        Value: {fileID: 877658820, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_1
-        Value: {fileID: 371039983, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_2
-        Value: {fileID: 2143271235, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_3
-        Value: {fileID: -984643779, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_5
-        Value: {fileID: 1533307292, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_6
-        Value: {fileID: -231494423, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_7
-        Value: {fileID: 455040721, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_8
-        Value: {fileID: -861763730, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_9
-        Value: {fileID: 1731016576, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_10
-        Value: {fileID: 1799884572, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_11
-        Value: {fileID: -1818594040, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_12
-        Value: {fileID: 752875108, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_13
-        Value: {fileID: -810301392, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_14
-        Value: {fileID: 1930344441, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_15
-        Value: {fileID: -1720575887, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_16
-        Value: {fileID: 1148731873, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_17
-        Value: {fileID: 2089198746, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_18
-        Value: {fileID: -819501888, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_19
-        Value: {fileID: -1330446141, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_20
-        Value: {fileID: -12134526, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_21
-        Value: {fileID: -899087398, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_22
-        Value: {fileID: -831843799, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-      - Key: Raelin_23
-        Value: {fileID: 2079976379, guid: 418997cd131ebf84fac6b738543fe03f, type: 3}
-  - name: Female Student 2
-    alias: FS2
-    characterType: 1
-    nameColor: {r: 0.8862745, g: 0, b: 0.35986307, a: 1}
-    dialogueColor: {r: 0.52770483, g: 0.09803921, b: 1, a: 1}
-    nameFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-    dialogueFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-    nameFontSize: 22
-    dialogueFontSize: 18
+    nameColor: {r: 0.8862745, g: 0.3520269, b: 0, a: 1}
+    dialogueColor: {r: 0.09803921, g: 1, b: 0.96504176, a: 1}
+    nameFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
+    nameFontSize: 36
+    dialogueFontSize: 36
     sprites:
       _serializedList: []
-  - name: Generic
-    alias: gen
+  - name: Takano Yoshiko
+    alias: TY
     characterType: 2
-    nameColor: {r: 0.8862745, g: 0, b: 0.35986307, a: 1}
-    dialogueColor: {r: 0.52770483, g: 0.09803921, b: 1, a: 1}
-    nameFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-    dialogueFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-    nameFontSize: 22
-    dialogueFontSize: 18
+    nameColor: {r: 1, g: 0, b: 0.010103226, a: 1}
+    dialogueColor: {r: 0.40205592, g: 0.6132076, b: 0.6049451, a: 1}
+    nameFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
+    nameFontSize: 36
+    dialogueFontSize: 36
+    sprites:
+      _serializedList: []
+  - name: Honda Yuuichiro
+    alias: HY
+    characterType: 2
+    nameColor: {r: 0.5195095, g: 0.7264151, b: 0.4488697, a: 1}
+    dialogueColor: {r: 0.09487361, g: 0.49056602, b: 0.4750824, a: 1}
+    nameFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
+    nameFontSize: 36
+    dialogueFontSize: 36
     sprites:
       _serializedList: []
