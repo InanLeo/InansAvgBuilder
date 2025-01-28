@@ -8,6 +8,8 @@ public class FullNameTage : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 {
     [SerializeField] private TMP_Text tmpText; // 引用 TextMeshPro 组件
 
+    private bool didChange = false;
+
     // 名字和全名的映射表
     private Dictionary<string, string> nameMapping = new Dictionary<string, string>
     {
@@ -42,6 +44,8 @@ public class FullNameTage : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
                 tmpText.text = fullName; // 显示全名
                 canvas.alpha = 0;
                 canvas.DOFade(1, 2).SetEase(Ease.InOutQuad);
+                
+                didChange = true;
             }
             else
             {
@@ -55,8 +59,13 @@ public class FullNameTage : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         if (tmpText != null)
         {
             tmpText.text = originalName; // 恢复原始名字
-            canvas.alpha = 0;
-            canvas.DOFade(1, 2).SetEase(Ease.InOutQuad);
+
+            if (didChange == true)
+            {
+                canvas.alpha = 0;
+                canvas.DOFade(1, 2).SetEase(Ease.InOutQuad);
+            }
+           
         }
     }
 }
