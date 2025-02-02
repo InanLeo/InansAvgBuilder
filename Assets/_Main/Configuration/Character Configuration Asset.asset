@@ -23,7 +23,21 @@ MonoBehaviour:
     nameFontSize: 36
     dialogueFontSize: 36
     sprites:
-      _serializedList: []
+      _serializedList:
+      - Key: Natasha 01
+        Value: {fileID: 21300000, guid: 014a2305bab50b54eb49c853a8a17014, type: 3}
+      - Key: Natasha 02
+        Value: {fileID: 21300000, guid: 249967489df951a46a116e36e6e706aa, type: 3}
+      - Key: Natasha_03
+        Value: {fileID: 21300000, guid: 893ff208874e05d43b04f64c778a8363, type: 3}
+      - Key: Natasha 04
+        Value: {fileID: 21300000, guid: 5c62edc65dc4021448a6059d0bbc0920, type: 3}
+      - Key: Natasha 05
+        Value: {fileID: 21300000, guid: bea8985817e23ed419f47e2ae7aee7b7, type: 3}
+      - Key: Natasha 06
+        Value: {fileID: 21300000, guid: dbabb42a9cf5c03459394df8b70b0245, type: 3}
+      - Key: Natasha Body
+        Value: {fileID: 21300000, guid: 71576a23a9db4bf4cb5ac3b0401ff615, type: 3}
   - name: Honda
     alias: M
     characterType: 0
