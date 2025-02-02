@@ -83,38 +83,7 @@ namespace CHARACTERS
                     return sprite;
             }
 
-            if(config.characterType == CharacterType.spriteSheet)
-            {
-                string[] data = spriteName.Split(SPRITESHEET_TEX_SPRITE_DILIMIITER);
-                Sprite[] spriteArray = new Sprite[0];
-
-                if(data.Length == 2)
-                {
-                    string texturename = data[0];
-                    spriteName = data[1];
-                    spriteArray = Resources.LoadAll<Sprite>($"{artAssetDircetory}/{texturename}");
-
-                  
-                }
-                else
-                {
-                    spriteArray = Resources.LoadAll<Sprite>($"{artAssetDircetory}/{SPRITSHEET_DEFAULT_SHEETNAME}");
-                }
-
-                if (spriteArray.Length == 0)
-                    {
-                        Debug.LogWarning($"character '{name}' does not have a default art asset called '{SPRITSHEET_DEFAULT_SHEETNAME}'");
-                    }
-
-                    return Array.Find(spriteArray, sprite => sprite.name == spriteName);
-                
-            }
-            else
-            {
-                Sprite sprite = Resources.Load<Sprite>($"{artAssetDircetory}/{spriteName}");
-                return sprite;
-  
-            }
+            throw new KeyNotFoundException($"Sprite '{spriteName}' not found.");
         }
 
         public Coroutine TransitionSpreite(Sprite sprite, int layer = 0, float speed = 1)

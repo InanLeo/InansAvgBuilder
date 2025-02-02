@@ -1,0 +1,20 @@
+
+
+narrtor "move"
+
+createcharacter("Little Tsumugi" true false )
+
+
+Little Tsumugi "move"
+
+
+
+Little Tsumugi.Move(0.4 0 -i true)
+
+
+Little Tsumugi "CHANGE"
+
+Little Tsumugi.SetSprite(xxc_Face_02 -l 1)
+
+
+
