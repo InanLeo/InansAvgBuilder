@@ -83,7 +83,7 @@ namespace CHARACTERS
                     return sprite;
             }
 
-            throw new KeyNotFoundException($"Sprite '{spriteName}' not found.");
+           throw new KeyNotFoundException($"Sprite '{spriteName}' not found.");
         }
 
         public Coroutine TransitionSpreite(Sprite sprite, int layer = 0, float speed = 1)
