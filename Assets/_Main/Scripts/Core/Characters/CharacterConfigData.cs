@@ -42,6 +42,8 @@ namespace CHARACTERS
             result.nameFontSize = nameFontSize;
             result.dialogueFontSize = dialogueFontSize;
 
+            result.sprites = sprites;
+
             return result;
         }
 

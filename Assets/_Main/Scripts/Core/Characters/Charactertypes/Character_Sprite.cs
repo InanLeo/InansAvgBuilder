@@ -79,11 +79,12 @@ namespace CHARACTERS
         {
             if (config.sprites.Count > 0)
             {
-                if(config.sprites.TryGetValue(spriteName, out Sprite sprite))
+                if (config.sprites.TryGetValue(spriteName, out Sprite sprite))
                     return sprite;
+
             }
 
-           throw new KeyNotFoundException($"Sprite '{spriteName}' not found.");
+            throw new KeyNotFoundException($"Sprite '{spriteName}' not found.");
         }
 
         public Coroutine TransitionSpreite(Sprite sprite, int layer = 0, float speed = 1)

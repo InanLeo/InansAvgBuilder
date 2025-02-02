@@ -3,11 +3,11 @@
 narrtor "move"
 
 createcharacter("Little Tsumugi" true false )
-createcharacter(Natasha true false )
+
 
 
 Little Tsumugi "move"
-Natasha.SetSprite(Natasha_03 -l 1)
+
 
 
 Little Tsumugi.Move(0.4 0 -i true)
