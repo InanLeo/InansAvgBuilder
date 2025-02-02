@@ -23,21 +23,7 @@ MonoBehaviour:
     nameFontSize: 36
     dialogueFontSize: 36
     sprites:
-      _serializedList:
-      - Key: Natasha 01
-        Value: {fileID: 21300000, guid: 014a2305bab50b54eb49c853a8a17014, type: 3}
-      - Key: Natasha 02
-        Value: {fileID: 21300000, guid: 249967489df951a46a116e36e6e706aa, type: 3}
-      - Key: Natasha_03
-        Value: {fileID: 21300000, guid: 893ff208874e05d43b04f64c778a8363, type: 3}
-      - Key: Natasha 04
-        Value: {fileID: 21300000, guid: 5c62edc65dc4021448a6059d0bbc0920, type: 3}
-      - Key: Natasha 05
-        Value: {fileID: 21300000, guid: bea8985817e23ed419f47e2ae7aee7b7, type: 3}
-      - Key: Natasha 06
-        Value: {fileID: 21300000, guid: dbabb42a9cf5c03459394df8b70b0245, type: 3}
-      - Key: Natasha Body
-        Value: {fileID: 21300000, guid: 71576a23a9db4bf4cb5ac3b0401ff615, type: 3}
+      _serializedList: []
   - name: Honda
     alias: M
     characterType: 0
@@ -61,7 +47,7 @@ MonoBehaviour:
     sprites:
       _serializedList: []
   - name: Little Tsumugi
-    alias: LTasfaf
+    alias: LT
     characterType: 1
     nameColor: {r: 0.8862745, g: 0, b: 0.35986307, a: 1}
     dialogueColor: {r: 0.52770483, g: 0.09803921, b: 1, a: 1}
@@ -71,42 +57,46 @@ MonoBehaviour:
     dialogueFontSize: 36
     sprites:
       _serializedList:
-      - Key: xxc_body_Happy
-        Value: {fileID: 21300000, guid: 0f8e7301356e5be4a8f8b1107c760875, type: 3}
-      - Key: xxc_body_Cover
-        Value: {fileID: 21300000, guid: 7bfa9dafa319645438ada0e9fb9d6c67, type: 3}
-      - Key: xxc_body_Hand
-        Value: {fileID: 21300000, guid: 2bb178ba59edfdd45b7180fa3327db24, type: 3}
-      - Key: xxc_body_Stand
-        Value: {fileID: 21300000, guid: b11a734422e8c814c9aaa637f480d5dc, type: 3}
-      - Key: xxc_Face_tyzk
-        Value: {fileID: 21300000, guid: 9a48df593a0072c4b9e9e73f51004935, type: 3}
-      - Key: xxc_Face_tyzy
-        Value: {fileID: 21300000, guid: c499ce105be82f14b8796cb48ecdf2b2, type: 3}
-      - Key: xxc_Face_01
+      - Key: xxc_face_00
         Value: {fileID: 21300000, guid: e1c4721605a9a5849b3404e8c3e9c7ea, type: 3}
-      - Key: xxc_Face_02
+      - Key: xxc_face_01
+        Value: {fileID: 21300000, guid: 555fbd6c02a1c5c418b594c9c261c485, type: 3}
+      - Key: xxc_face_02
         Value: {fileID: 21300000, guid: 5dd87fd6769e3d4439646c1c43d42cd9, type: 3}
-      - Key: xxc_Face_03
+      - Key: xxc_face_03
         Value: {fileID: 21300000, guid: 59e6d44e4251c5d4ebc2e00af66dae00, type: 3}
-      - Key: xxc_Face_04
+      - Key: xxc_face_04
         Value: {fileID: 21300000, guid: 483eb205d4808de428872a0851eada0d, type: 3}
-      - Key: xxc_Face_05
+      - Key: xxc_face_05
         Value: {fileID: 21300000, guid: c909b614da56fdb4baf251d7a3c52550, type: 3}
-      - Key: xxc_Face_06
+      - Key: xxc_face_06
         Value: {fileID: 21300000, guid: 734bf6737927071409269435e0fd64da, type: 3}
-      - Key: xxc_Face_07
+      - Key: xxc_face_07
         Value: {fileID: 21300000, guid: d9f0279e7945f874aa81531481c5ab96, type: 3}
-      - Key: xxc_Face_08
+      - Key: xxc_face_08
         Value: {fileID: 21300000, guid: a4ea8e324ea18274eaae6c49ab974d8b, type: 3}
-      - Key: xxc_Face_09
+      - Key: xxc_face_09
         Value: {fileID: 21300000, guid: 3ec5c9d6a8189ec48aac7099ff281954, type: 3}
-      - Key: xxc_Face_10
+      - Key: xxc_face_10
         Value: {fileID: 21300000, guid: e9c8ee760066be04aae353fb30ef7059, type: 3}
-      - Key: xxc_Face_11
+      - Key: xxc_face_11
         Value: {fileID: 21300000, guid: 8878c326b446fe44eb89b844d5631722, type: 3}
-      - Key: xxc_Face_12
+      - Key: xxc_face_12
         Value: {fileID: 21300000, guid: f76dd5d5e9be3c54fa51fa77c79055cc, type: 3}
+      - Key: xxc_face_mouth
+        Value: {fileID: 21300000, guid: 9a48df593a0072c4b9e9e73f51004935, type: 3}
+      - Key: xxc_body_shy
+        Value: {fileID: 21300000, guid: 0f8e7301356e5be4a8f8b1107c760875, type: 3}
+      - Key: xxc_body_happy
+        Value: {fileID: 21300000, guid: d8497ecaaa7656743879b661ad5f07f1, type: 3}
+      - Key: xxc_body_sleep
+        Value: {fileID: 21300000, guid: 7bfa9dafa319645438ada0e9fb9d6c67, type: 3}
+      - Key: xxc_body_hand
+        Value: {fileID: 21300000, guid: 2bb178ba59edfdd45b7180fa3327db24, type: 3}
+      - Key: xxc_body_stand
+        Value: {fileID: 21300000, guid: b11a734422e8c814c9aaa637f480d5dc, type: 3}
+      - Key: xxc_face_blink
+        Value: {fileID: 21300000, guid: c499ce105be82f14b8796cb48ecdf2b2, type: 3}
   - name: Yuri
     alias: Yuri
     characterType: 2

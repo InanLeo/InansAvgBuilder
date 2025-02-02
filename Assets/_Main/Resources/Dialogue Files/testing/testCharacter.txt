@@ -15,7 +15,7 @@ Little Tsumugi.Move(0.4 0 -i true)
 
 Little Tsumugi "CHANGE"
 
-Little Tsumugi.SetSprite(xxc_Face_02 -l 1)
+Little Tsumugi.SetSprite(xxc_face_02 -l 1)
 
 
 
