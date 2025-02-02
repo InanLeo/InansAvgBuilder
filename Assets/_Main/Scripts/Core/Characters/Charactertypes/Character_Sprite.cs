@@ -104,7 +104,7 @@ namespace CHARACTERS
             while(self.alpha != targetAlpha)
             {
                
-                self.DOFade(targetAlpha, 0.2f);
+                self.DOFade(targetAlpha, 0.4f);
                 yield return null;
             }
 

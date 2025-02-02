@@ -97,6 +97,8 @@ MonoBehaviour:
         Value: {fileID: 21300000, guid: b11a734422e8c814c9aaa637f480d5dc, type: 3}
       - Key: xxc_face_blink
         Value: {fileID: 21300000, guid: c499ce105be82f14b8796cb48ecdf2b2, type: 3}
+      - Key: xxc_face_fade
+        Value: {fileID: 21300000, guid: 7b2dfc3bcc5212d4d961ddbc3b71ef78, type: 3}
   - name: Yuri
     alias: Yuri
     characterType: 2

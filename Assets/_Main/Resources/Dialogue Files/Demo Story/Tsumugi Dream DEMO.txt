@@ -91,9 +91,12 @@ Little Tsumugi "本多哥果然也好无聊！"
 
 
 narrator "紬说罢，竟然撒腿跑了。"
+
+Little Tsumugi.SetSprite(xxc_face_fade -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
 Little Tsumugi.Hide();
 narrator "若是让孩子跑出去弄伤自己，这将会是本多天大的失职。"
 narrator "回过神来，本多也赶紧跟上紬的脚步。"
+Little Tsumugi.SetSprite(xxc_face_08 -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
 Little Tsumugi.Show();
 narrator "年幼的女孩脚步并不算快，但是本多顾忌周围，只是慢慢地跟在紬身后。"
 narrator "二人不紧不慢地从宴会厅的侧门离开，眼看着到了冷清的过道上。"
