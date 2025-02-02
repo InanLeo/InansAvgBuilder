@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System;
 using System.Linq;
+using DG.Tweening;
 
 namespace CHARACTERS
 {
@@ -102,7 +103,8 @@ namespace CHARACTERS
 
             while(self.alpha != targetAlpha)
             {
-                self.alpha = Mathf.MoveTowards(self.alpha, targetAlpha, 3f * Time.deltaTime); //place to do the dotween animation dotwwen动画
+               
+                self.DOFade(targetAlpha, 0.2f);
                 yield return null;
             }
 
