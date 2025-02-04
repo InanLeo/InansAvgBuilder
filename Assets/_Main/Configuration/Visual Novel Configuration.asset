@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Visual Novel Configuration
   m_EditorClassIdentifier: 
   StartingFile: {fileID: 4900000, guid: b27e220ca9c1168499b24000b4b8720c, type: 3}
+  FlowChartChoice: {fileID: 4900000, guid: d6cbd121200c446ee869c5d904b1dcac, type: 3}

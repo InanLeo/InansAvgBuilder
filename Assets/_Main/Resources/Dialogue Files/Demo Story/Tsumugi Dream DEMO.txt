@@ -155,5 +155,5 @@ Little Tsumugi.SetSprite(xxc_face_03 -l 1), Little Tsumugi.SetSprite(xxc_body_ha
 Little Tsumugi "本多哥……"
 
 narrator "本多正想回答，但紬的双眼紧闭，看来是从睡梦中发出呼唤。"
-narrator "本多提息屏气，可紬无意再向他透露更多，只有乌黑的秀发与布料间的摩擦声如海浪从远方传来般，同孩童那轻巧但实在的重量一道占据了本多的感觉。"
+narrator "本多提息屏气，可紬无意再向他透露更多，只有栗色的秀发与布料间的摩擦声如海浪从远方传来般，同孩童那轻巧但实在的重量一道占据了本多的感觉。"
 

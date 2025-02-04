@@ -7,4 +7,6 @@ public class VisualNovelSO : ScriptableObject
 {
     // Start is called before the first frame update
     public TextAsset StartingFile;
+
+    public TextAsset FlowChartChoice;
 }
