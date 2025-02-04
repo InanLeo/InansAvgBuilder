@@ -18,4 +18,14 @@ public class MainMenu : MonoBehaviour
         VNGameSave.activeFile = new VNGameSave();
         UnityEngine.SceneManagement.SceneManager.LoadScene("Game Scene");
     }
+
+    public void StartGameOnSave()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene("Game Scene");
+    }
+
+    public void StartGameOnflowChart()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene("Game Scene");
+    }
 }
