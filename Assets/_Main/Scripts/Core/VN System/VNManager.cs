@@ -11,7 +11,9 @@ namespace VISUALNOVEL
     public class VNManager : MonoBehaviour
     {
         public static VNManager instance { get; private set; }
-        [SerializeField] private TextAsset startingFile;
+
+        [SerializeField] private VisualNovelSO config;
+
         public Camera mainCamera;
 
         private void Awake()
@@ -42,9 +44,13 @@ namespace VISUALNOVEL
         {
             if (VNGameSave.activeFile.newGame)
             {
-                List<string> lines = FileManager.ReadTextAsset(startingFile);
+                List<string> lines = FileManager.ReadTextAsset(config.StartingFile);
                 Conversation start = new Conversation(lines);
                 DialogueSystem.instance.Say(start);
+            }
+            else if (VNGameSave.activeFile.newGame)
+            {
+
             }
             else
             {

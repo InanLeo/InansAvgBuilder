@@ -1,22 +1,41 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using VISUALNOVEL;
 
 public class MainMenu : MonoBehaviour
 {
-    // Start is called before the first frame update
+
+    public const string MAIN_MENU_SCENE = "Main Menu";
+
+    public static MainMenu instance { get; private set; }
+
+    public bool pureNewGame = false;
+    public bool FlowChartNewgame = false;
+
     public AudioClip menuMusic;
+    public CanvasGroup mainPanel;
+    private CanvasGroupController mainCG;
+
+    private void Awake()
+    {
+        instance = this;
+    }
+
+    
     void Start()
     {
-        AudioManager.instance.PlayTrack(menuMusic, startingVolume: 1);
+        mainCG = new CanvasGroupController(this, mainPanel);
+        AudioManager.instance.PlayTrack(menuMusic,channel:0, startingVolume: 1);
     }
 
     // Update is called once per frame
     public void StartNewGame()
     {
         VNGameSave.activeFile = new VNGameSave();
-        UnityEngine.SceneManagement.SceneManager.LoadScene("Game Scene");
+        StartCoroutine(StartingGame());
+        
     }
 
     public void ContinueGame()
@@ -24,13 +43,27 @@ public class MainMenu : MonoBehaviour
         UnityEngine.SceneManagement.SceneManager.LoadScene("Game Scene");
     }
 
-    public void StartGameOnSave()
+    public void LoadGame(VNGameSave file)
     {
-        UnityEngine.SceneManagement.SceneManager.LoadScene("Game Scene");
+        VNGameSave.activeFile = file;
+        StartCoroutine(StartingGame());
     }
 
     public void StartGameOnflowChart()
     {
+        UnityEngine.SceneManagement.SceneManager.LoadScene("Game Scene");
+    }
+
+    private IEnumerator StartingGame()
+    {
+        mainCG.Hide(speed: 0.5f);
+        AudioManager.instance.StopTrack(0);
+
+        while (mainCG.isVisable)
+        {
+            yield return null;
+        }
+
         UnityEngine.SceneManagement.SceneManager.LoadScene("Game Scene");
     }
 }
