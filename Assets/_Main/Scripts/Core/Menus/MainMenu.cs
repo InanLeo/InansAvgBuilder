@@ -33,6 +33,7 @@ public class MainMenu : MonoBehaviour
     // Update is called once per frame
     public void StartNewGame()
     {
+        pureNewGame = true;
         VNGameSave.activeFile = new VNGameSave();
         StartCoroutine(StartingGame());
         
@@ -51,7 +52,9 @@ public class MainMenu : MonoBehaviour
 
     public void StartGameOnflowChart()
     {
-        UnityEngine.SceneManagement.SceneManager.LoadScene("Game Scene");
+        FlowChartNewgame = true;
+        VNGameSave.activeFile = new VNGameSave();
+        StartCoroutine(StartingGame());
     }
 
     private IEnumerator StartingGame()
