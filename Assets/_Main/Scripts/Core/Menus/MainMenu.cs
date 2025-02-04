@@ -19,6 +19,11 @@ public class MainMenu : MonoBehaviour
         UnityEngine.SceneManagement.SceneManager.LoadScene("Game Scene");
     }
 
+    public void ContinueGame()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene("Game Scene");
+    }
+
     public void StartGameOnSave()
     {
         UnityEngine.SceneManagement.SceneManager.LoadScene("Game Scene");

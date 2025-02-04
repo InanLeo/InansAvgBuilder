@@ -11,42 +11,45 @@ namespace VISUALNOVEL
     public class VNManager : MonoBehaviour
     {
         public static VNManager instance { get; private set; }
+        [SerializeField] private TextAsset startingFile;
         public Camera mainCamera;
 
         private void Awake()
         {
-            if (instance == null)
-            {
+           
                 instance = this;
 
                 
                 VNDatabaseLinkSetup linkSetup = GetComponent<VNDatabaseLinkSetup>();
                 linkSetup.SetupExternalLinks();
 
-                VNGameSave.activeFile = new VNGameSave();
+                if (VNGameSave.activeFile == null)
+                {
+                    VNGameSave.activeFile = new VNGameSave();
+                }
+
+
+               
+           
+        }
+
+        private void Start()
+        {
+            LoadGame();
+        }
+
+        private void LoadGame()
+        {
+            if (VNGameSave.activeFile.newGame)
+            {
+                List<string> lines = FileManager.ReadTextAsset(startingFile);
+                Conversation start = new Conversation(lines);
+                DialogueSystem.instance.Say(start);
             }
             else
             {
-                DestroyImmediate(gameObject);
+                VNGameSave.activeFile.Activate();
             }
-        }
-
-        public void LoadFile(string filePath)
-        {
-            List<string> lines = new List<string>();
-            TextAsset file = Resources.Load<TextAsset>(filePath);
-
-            try
-            {
-                lines = FileManager.ReadTextAsset(file);
-            }
-            catch
-            {
-                Debug.LogError($"Dialogue file at path Resource/{filePath} does not exist");
-                return;
-            }
-
-            DialogueSystem.instance.Say(lines, filePath);
         }
     }
 }
