@@ -2324,7 +2324,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   visualNovelConfig: {fileID: 11400000, guid: 5f7f7d7fb8e6ac94db2595af5da2ee2c, type: 2}
   changeButtonHonda: {fileID: 452642827}
-  HondAsset: {fileID: 4900000, guid: d6cbd121200c446ee869c5d904b1dcac, type: 3}
+  HondAsset: {fileID: 4900000, guid: 4bbd1ac74a8676f4b9cf22a751abc2c2, type: 3}
 --- !u!1 &963194225
 GameObject:
   m_ObjectHideFlags: 0
