@@ -12,7 +12,7 @@ Yamashita san "(山本的迟钝有时候令人难以置信。)"
 
 Yamashita san "上午的工作意外的顺利。{a} 快到午餐时间，我一边收拾桌面一边用座机给客户打了电话。'是的。有关敝社前几日提供的演示资料……'"
 
-Playsfx(Demo娜塔莎：震动声)
+Playsfx(Demo娜塔莎_Vib2t)
 Yamashita san "手机在口袋里短短地振动了两下，意味着有消息来了。我几乎不怎么社交，因此会发到这部手机上的消息寥寥无几。"
 
 Yamashita san "我唤醒手机，心不在焉地扫向屏幕。"
@@ -28,7 +28,7 @@ Kiyooka Chiemi "我乘上前往京都的希望号新干线。{a} 离我的座位
 Kiyooka Chiemi "我既无耐心也无余力，只是让自己的脊背尽可能贴着椅子，闭着眼睛思考。{a} 话虽如此，因为车内暖气而冒汗的额头薄薄地接触着空气，反而感到丝丝寒意，仿佛连想法都会随着汗水悄悄渗出般。"
 Kiyooka Chiemi "清岗昂是我母亲的姐姐，也是我的恩人。她在我的母亲失踪以后主动担起了抚养我的责任。"
 
-Playsfx(Demo娜塔莎：震动声)
+Playsfx(Demo娜塔莎_Vib3t)
 narrator ".{a} .{a} .{a}   .{a} .{a} ."
 
 Kiyooka Subaru "'你们都把真那的女儿当作灾星，唯恐避之不及，连表情都不多掩饰了。把这种冷漠的样子展现给孩子看，不觉得羞耻吗？'"
@@ -47,7 +47,7 @@ Kiyooka Chiemi "所以当娜塔莎的消息发来时，我毫无犹豫地放下�
 Kiyooka Chiemi "我隐约感觉到自己似乎正处于某个重大的时刻，但只能痛恨自己迟钝的感觉无法从错综复杂的现实的线缕中挖掘出属于昂的那一条。"
 Kiyooka Chiemi "我对于死亡太过无知了，所以只能期望从逝者的面容中得到直接的领悟。"
 
-Playsfx(Demo娜塔莎：震动声)
+Playsfx(Demo娜塔莎_Vib3t)
 narrator ".{a} .{a} .{a}   .{a} .{a} ."
 
 narrator "感谢您的乘坐，前方即将到达京都站。"
@@ -58,7 +58,7 @@ Passenger "不好意思。不好意思。"
 narrator ""
 Kiyooka Chiemi "一个人用蹩脚的日语向车掌道歉。"
 
-Playsfx(Demo娜塔莎：震动声)
+Playsfx(Demo娜塔莎_Vib3t)
 narrator ".{a} .{a} .{a}   .{a} .{a} ."
 
 Kiyooka Chiemi "请问这位小姐是？"
@@ -90,7 +90,7 @@ Kiyooka Subaru "'我们今晚在哪家饭店定个位置吧，这间老房子实
 Kiyooka Chiemi "我肯定没藏住惊讶的神情，昂从来没有如此为我大费周章过。{a} 昂潇洒地笑了笑，这大概也是表演吧。"
 Kiyooka Subaru "'下次等到千惠美毕业的时候，我们三个人一起去银座帮你挑一身新衣服吧。'"
 
-Playsfx(Demo娜塔莎：震动声)
+Playsfx(Demo娜塔莎_Vib3t)
 narrator ".{a} .{a} .{a}   .{a} .{a} ."
 
 Kiyooka Chiemi "我跟随着人流，向市内电车的方向走去。{a} 从新干线的车站到电车中间需要穿过一条与铁轨并行的马路，我同刚才那些外国人一道，等待着红灯转绿。"
@@ -107,13 +107,13 @@ Kiyooka Chiemi "蓝色的眼睛……实际上，娜塔莎的眼睛也是漂亮�
 Kiyooka Chiemi "我一阵眩晕。{a} 死体、蓝色的眼睛还有我，眼前的景象似乎就是我应该到达的目的地；"
 Kiyooka Chiemi "莎并没有说过昂是如何去世的，那么她也完全有可能就是在这里遭遇了车祸，在救护车将她接走后，好事的人为了留下警示而在原地惟妙惟肖地用猫仿制了一具尸体吧？"
 Kiyooka Chiemi "既然如此，我到这里便也足够了吧？那为什么我仍然感到巨大的空虚？"
-Playsfx(Demo娜塔莎：震动声)
+Playsfx(Demo娜塔莎_vib1L)
 Kiyooka Chiemi "从碾碎一半的昂的头颅投来的视线中既不是俗套的懊悔或者不甘，也不是具有昂风格的嘲笑和玩味。我感到的仅仅是某种警告的视线，其中蕴含的冷漠令我想要拔腿就逃。"
 
 Kiyooka Chiemi "我的眼泪不受控制地流了下来。"
 Kiyooka Chiemi "周遭突然变得格外安静。外国人们蓝色的眼睛也目不转睛地盯着我。"
 
-Playsfx(Demo娜塔莎：震动声)
+Playsfx(Demo娜塔莎_Vib3t)
 narrator ".{a} .{a} .{a}   .{a} .{a} ."
 
 Kiyooka Natasha "'原来如此，看来昂奶奶真的是个很偏心的人啊。'"
@@ -135,7 +135,7 @@ Kiyooka Chiemi "我轻轻地抚了抚额头，薄薄的汗水沾在手指上，�
 Kiyooka Natasha "'千惠美姐姐，你还好吗？'"
 Kiyooka Chiemi "'我怎么会在这里……'"
 
-Kiyooka Natasha "千惠美姐姐睡糊涂了吧。今天一早接到消息就赶过来，帮忙联系寺庙那边，晚上还要彻夜守灵。真是辛苦你了。"
+Kiyooka Natasha "'千惠美姐姐睡糊涂了吧。今天一早接到消息就赶过来，帮忙联系寺庙那边，晚上还要彻夜守灵。真是辛苦你了。"
 
 Kiyooka Chiemi "娜塔莎的笑容亲切，几乎让我怀疑刚才的都是梦中的景象。"
 Kiyooka Chiemi "'娜塔莎，我们刚才说到哪里了？'"
@@ -161,4 +161,4 @@ Kiyooka Chiemi "我看向娜塔莎身后。{a} 打理得整整齐齐的院子渐
 Kiyooka Chiemi "缺少修剪的枝叶与旁边的路灯几乎是紧紧地依偎在一起，夺走光线的同时继续向上贪婪地延伸。"
 Kiyooka Chiemi "周遭黯淡的景象赋予了只此一棵大树水底生物般的特质，仿佛只有它拥有着梦幻的特权似的。"
 
-Playsfx(Demo娜塔莎：震动声)
+Playsfx(Demo娜塔莎_Vib3t)
