@@ -16,7 +16,7 @@ MonoBehaviour:
   - name: Natasha
     alias: NAT
     characterType: 2
-    nameColor: {r: 0.8862745, g: 0.86342704, b: 0, a: 1}
+    nameColor: {r: 0.04071733, g: 0.047092356, b: 0.5754717, a: 1}
     dialogueColor: {r: 1, g: 0, b: 0, a: 1}
     nameFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
     dialogueFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
@@ -181,6 +181,39 @@ MonoBehaviour:
     characterType: 2
     nameColor: {r: 0.8490566, g: 0.028034903, b: 0.028034903, a: 1}
     dialogueColor: {r: 0.8962264, g: 0.8857746, b: 0, a: 1}
+    nameFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
+    nameFontSize: 36
+    dialogueFontSize: 36
+    sprites:
+      _serializedList: []
+  - name: Kiyooka Natasha
+    alias: HY
+    characterType: 2
+    nameColor: {r: 0, g: 0.6836567, b: 1, a: 1}
+    dialogueColor: {r: 0.09487361, g: 0.49056602, b: 0.4750824, a: 1}
+    nameFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
+    nameFontSize: 36
+    dialogueFontSize: 36
+    sprites:
+      _serializedList: []
+  - name: Kiyooka Chiemi
+    alias: HY
+    characterType: 2
+    nameColor: {r: 0.8584906, g: 0.85179883, b: 0.21462265, a: 1}
+    dialogueColor: {r: 0.09487361, g: 0.49056602, b: 0.4750824, a: 1}
+    nameFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
+    nameFontSize: 36
+    dialogueFontSize: 36
+    sprites:
+      _serializedList: []
+  - name: Kiyooka Subaru
+    alias: HY
+    characterType: 2
+    nameColor: {r: 0.4811321, g: 0, b: 0.32305896, a: 1}
+    dialogueColor: {r: 0.09487361, g: 0.49056602, b: 0.4750824, a: 1}
     nameFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
     dialogueFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
     nameFontSize: 36
