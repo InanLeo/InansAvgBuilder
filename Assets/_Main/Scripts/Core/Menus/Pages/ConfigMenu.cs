@@ -114,8 +114,8 @@ public class ConfigMenu : MenuPage
         public Button windowed;
 
         public TMP_Dropdown resolution;
-        public Button skipUnreadText;
-        public Button StopSkipBeforeChoice;
+        public Toggle skipUnreadText;
+        public Toggle StopSkipBeforeChoice;
         public Slider architectspeed, autoreadSpeed;
 
         [Header("Audio")]
@@ -170,7 +170,7 @@ public class ConfigMenu : MenuPage
       
         config.skipUnreadText = !config.skipUnreadText;
         
-        ui.SetButtonColor(ui.skipUnreadText,config.skipUnreadText);
+        
     }
 
     public void SetContinueSkippingAfterChoice()
@@ -178,7 +178,7 @@ public class ConfigMenu : MenuPage
         config.continueSkippingAfterChoice = !config.continueSkippingAfterChoice;
 
 
-        ui.SetButtonColor(ui.StopSkipBeforeChoice, config.continueSkippingAfterChoice);
+        
     }
 
     public void SetTextSpeed()

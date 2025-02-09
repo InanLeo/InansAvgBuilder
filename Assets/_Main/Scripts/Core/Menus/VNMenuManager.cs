@@ -11,6 +11,7 @@ public class VNMenuManager : MonoBehaviour
     private MenuPage activePage = null;
     private bool isOpen = false;
     
+   
     [SerializeField] private CanvasGroup root;
     [SerializeField] private MenuPage[] pages;
 
@@ -56,11 +57,25 @@ public class VNMenuManager : MonoBehaviour
 
     }
 
+
     public void OpenConfigPage()
     {
         var page = GetPage(MenuPage.PageType.Config);
         OpenPage(page);
     }
+
+    public void OpenGarllyPage()
+    {
+        var page = GetPage(MenuPage.PageType.Config);
+        OpenPage(page);
+    }
+
+    public void OpenFlowchartPage()
+    {
+        var page = GetPage(MenuPage.PageType.Config);
+        OpenPage(page);
+    }
+
 
     public void OpenHelpPage()
     {
