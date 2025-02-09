@@ -40,7 +40,7 @@ public class SaveLoadSlot : MonoBehaviour
             loadButton.gameObject.SetActive(false);
 
             saveButton.gameObject.SetActive(function == SaveAndLoadMenu.MenuFunction.save);
-            
+            PreviewImage.texture = SaveAndLoadMenu.instance.emptyFileImage;
         }
         else
         {
