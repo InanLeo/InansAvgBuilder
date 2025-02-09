@@ -89,14 +89,14 @@ public class VNMenuManager : MonoBehaviour
 
     private void OpenRoot()
     {
-        rootCG.Show();
+        rootCG.Show(immediate:true);
         rootCG.SetInteractabelState(true);
         isOpen = true;
     }
 
     public void CloseRoot()
     {
-        rootCG.Hide();
+        rootCG.Hide(immediate: true);
         rootCG.SetInteractabelState(false);
         isOpen = false;
     }
