@@ -42,7 +42,7 @@ Little Tsumugi.Move(0.3 0 -i true)
 narrator "母亲招呼着把本多带到了喜子和紬面前，本多一板一眼地向喜子行了礼。"
 Takano Yoshiko "岳君不必那么严肃，刚才令堂还和我们提到你呢。"
 Mom "让您见笑了。"
-Takano Yoshiko "哪里的事。要是能有岳君这样的儿子，就是拿世界一切金银财宝我也不换。紬，来跟本多哥哥打招呼。"
+Takano Yoshiko "“哪里的事。要是能有岳君这样的儿子，就是拿世间一切金银财宝我也不换。紬，来跟本多哥哥打招呼。"
 
 Little Tsumugi.SetSprite(xxc_body_shy -l 0 ), Little Tsumugi.SetSprite(xxc_face_01 -l 1 )
 narrator "紬微微低着头，有些羞涩。"
@@ -66,7 +66,7 @@ Stopsfx(Demo高野紬：哈欠声)
 
 Little Tsumugi.SetSprite(xxc_face_00 -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
 narrator "喜子轻轻地抚了抚紬的肩膀，示意她挺直腰背；紬顺从地抬起脸，眨巴着眼睛望向本多。在本多看来紬似乎不怎么倦怠。"
-Takano Shou "该去向殿下致意了。本多先生要一起来吗？"
+Takano Shou "我们该去向殿下致意了。本多先生要一起来吗？"
 
 narrator "高野翔放下酒杯起身，他站直身子的样子在岳看来不怎么注重风度，倒像是要去道场练习一般。"
 
@@ -123,19 +123,20 @@ Honda "那么紬要不要和我在这附近走走？我可以稍微讲解一些�
 
 Little Tsumugi.SetSprite(xxc_face_00 -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
 narrator "好在紬对本多并不厌烦，二人在会馆中闲逛起来。"
-narrator "作为上世纪初兴建的诸多欧式建筑之一，迎宾馆在整体采用新巴洛克风格的同时又糅杂了大量的本土传统元素，使得这座宏伟的宫殿式建筑成为当时和洋融合的典范。"
-narrator "主馆内拥有五个主要的厅室，方才岳和紬所处的便是其中最大的宴会厅。"
+narrator "作为上世纪初兴建的诸多欧式建筑之一，迎宾馆在整体采用新巴洛克风格的同时又糅杂了大量的本土传统元素作为点缀，使得这座宏伟的宫殿式建筑成为当时和洋融合的典范。"
+narrator "主馆内拥有五个主要的厅室，方才岳和紬所处的便是其中作宴会厅用的最大的花鸟间。"
 
 narrator "二人在复杂的走廊中有些迷路，无意中到了原本用作舞厅的羽衣间。"
-narrator "厅内同样人数众多，上方悬吊数盏豪华吊灯照明，灯光摇曳间照亮了根据谣曲《羽衣》而创作的巨幅天顶壁画。"
+narrator "本多看到厅内人头攒动，停下了脚步。羽衣间的天顶上悬吊数盏豪华吊灯照明，灯光摇曳间照亮了根据谣曲《羽衣》而创作的巨幅天顶壁画。"
 narrator "正面最深处则是供交响乐团演出用的包厢，此刻乐手们不知所踪，只有白色的三角钢琴反射出昏黄的光。"
 
 Little Tsumugi.SetSprite(xxc_face_07 -l 1), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
-narrator "紬看够了天女飞翔的身姿，拉着本多离开，于是二人又回到走廊上。"
+narrator "紬踮起脚，但怎么也看不清天女在空中舞蹈的身姿，有些气恼地撅起嘴拉着本多离开，于是二人又回到了走廊上。"
 Little Tsumugi.SetSprite(xxc_face_00 -l 1), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
-narrator "这里到处以法国帝政风格的华丽立柱作为装饰，墙壁效仿凡尔赛宫用红色的大理石铺设，紬似乎终于看够了走廊里豪华的装饰，稍稍沉静了下来。"
+narrator "走廊里到处以法国帝政风格的华丽立柱作为装饰，墙壁效仿凡尔赛宫用红色的大理石铺设。"
+narrator "二人闲逛了十多分钟，紬终于看够了馆内令人目眩的豪华装饰，稍稍沉静了下来。"
 
-narrator "本多说得起劲，半晌才意识到紬默默牵住了自己的袖子，他忍不住低头看了看紬的侧脸。"
+narrator "本多意识到紬默默牵住了自己的袖子，不禁低头看了看她的侧脸。"
 Little Tsumugi.SetSprite(xxc_face_05 -l 1), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
 narrator "紬似乎走累了，刚才一对大眼睛还滴溜溜地四处探视，此刻显得有些倦怠；"
 narrator "长长的睫毛扑闪，仿佛某种小巧的鸟类振翅欲飞；"
@@ -143,7 +144,7 @@ Little Tsumugi.SetSprite(xxc_face_01 -l 1), Little Tsumugi.SetSprite(xxc_body_ha
 narrator "两颊仍然保留着孩童的稚气，微微泛红，这抹红晕从脸颊一直延伸到齐肩发下若隐若现的耳朵尖。"
 narrator "难道刚才有人开玩笑，给小孩子灌了酒？"
 Little Tsumugi.SetSprite(xxc_face_05 -l 1), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
-narrator "眼见紬开始犯困，本多又不便背着小姑娘返回宴会厅，只好带着紬在走道的沙发上暂歇。"
+narrator "眼见紬开始犯困，本多又不便背着她返回宴会厅，只好带着紬在走道的沙发上暂歇。"
 Little Tsumugi.SetSprite(xxc_face_00 -l 1), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
 narrator "他拦住了过路的侍者，请对方去宴会厅中告知喜子。"
 
@@ -153,7 +154,7 @@ narrator "待本多打点妥当，紬已在沙发上因困意而不住地点头�
 
 narrator "馆内暖气设施年数已久，害怕紬着凉，本多脱下了羽织，披在紬身上。"
 Little Tsumugi.SetSprite(xxc_face_02 -l 1), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
-narrator "紬感受到外套的重量，轻轻地摇晃了一下，顺势枕着本多的胳膊，睡着了。"
+narrator "紬感受到外套的重量，轻轻地摇晃了一下，顺势枕着本多的胳膊，睡着了。本多抱着兄长似的怜爱心情，一动不动，任由紬向他撒娇。"
 narrator "本多抱着代理监护人般的怜爱心情，一动不动，任由紬向他撒娇。"
 
 narrator "紬的头发齐肩修剪，留成了孩子中常见的尼姑发；"
@@ -163,5 +164,5 @@ Little Tsumugi.SetSprite(xxc_face_03 -l 1), Little Tsumugi.SetSprite(xxc_body_ha
 Little Tsumugi "本多哥……"
 
 narrator "本多正想回答，但紬的双眼紧闭，看来是从睡梦中发出呼唤。"
-narrator "本多提息屏气，可紬无意再向他透露更多，只有栗色的秀发与布料间的摩擦声如海浪从远方传来般，同孩童那轻巧但实在的重量一道占据了本多的感觉。"
+narrator "本多提息屏气，可紬无意再向他透露更多。只有栗色的秀发与布料间的摩擦声如海浪从远方传来般，同孩童那轻巧但实在的重量一道占据了本多的感觉。"
 
