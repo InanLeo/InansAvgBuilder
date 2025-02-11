@@ -66,22 +66,18 @@ public class VNMenuManager : MonoBehaviour
 
     public void OpenGarllyPage()
     {
-        var page = GetPage(MenuPage.PageType.Config);
+        var page = GetPage(MenuPage.PageType.Gallery);
         OpenPage(page);
     }
 
     public void OpenFlowchartPage()
     {
-        var page = GetPage(MenuPage.PageType.Config);
+        var page = GetPage(MenuPage.PageType.Flowchart);
         OpenPage(page);
     }
 
 
-    public void OpenHelpPage()
-    {
-        var page = GetPage(MenuPage.PageType.Help);
-        OpenPage(page);
-    }
+  
 
     private void OpenPage(MenuPage page)
     {

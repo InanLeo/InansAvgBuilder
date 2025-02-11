@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class MenuPage : MonoBehaviour
 {
-    public enum PageType { SaveAndLoad, Config,Help }
+    public enum PageType { SaveAndLoad, Config, Gallery, Flowchart }
     public PageType pageType;
 
     private const string OPEN = "Open";
