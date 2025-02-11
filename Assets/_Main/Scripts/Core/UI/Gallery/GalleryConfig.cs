@@ -1,18 +1,66 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System.IO;
 
-public class GalleryConfig : MonoBehaviour
+
+
+[System.Serializable]
+public class GalleryConfig
 {
-    // Start is called before the first frame update
-    void Start()
+    public static GalleryConfig activeConfig;
+    public const bool ENCRYPT = false;
+    public static string filePath => $"{FilePaths.root}gallery.vng";
+
+    public List<string> unlockedImages = new List<string>();
+
+    public static void Load()
     {
-        
+        if (File.Exists(filePath))
+        {
+            activeConfig = FileManager.Load<GalleryConfig>(filePath, ENCRYPT);
+        }
+        else
+        {
+            activeConfig = new GalleryConfig();
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    public static void Save() => FileManager.Save(filePath, JsonUtility.ToJson(activeConfig), encrypt: ENCRYPT);
+
+    public static void Erase()
     {
-        
+        if (activeConfig == null)
+        {
+            activeConfig = new GalleryConfig();
+        }
+
+        activeConfig.unlockedImages = new List<string>();
+
+        Save();
+    }
+
+    public static void UnlockImage(string imageName)
+    {
+        if (activeConfig == null)
+        {
+            Load();
+        }
+
+        if (!activeConfig.unlockedImages.Contains(imageName))
+        {
+            activeConfig.unlockedImages.Add(imageName);
+
+            Save();
+        }
+    }
+
+    public static bool ImageIsUnlocked(string imageName)
+    {
+        if (activeConfig == null) 
+            Load();
+
+        return activeConfig.unlockedImages.Contains(imageName);
     }
 }
