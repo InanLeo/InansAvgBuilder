@@ -18,6 +18,8 @@ public class FilePaths
     public static readonly string resources_backgroundImages = $"{resources_graphics}BG Images/";
     public static readonly string resources_backgroundVideos = $"{resources_graphics}BG Videos/";
     public static readonly string resources_blendTextures = $"{resources_graphics}Transition Effects/";
+    public static readonly string resources_gallery = $"{resources_graphics}Gallery/";
+    public static readonly string resources_galleryIcon = $"{resources_graphics}GalleryIcon/";
 
 
     public static readonly string resources_audio = "Audio/";
