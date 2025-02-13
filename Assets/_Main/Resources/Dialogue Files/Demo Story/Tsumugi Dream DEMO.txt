@@ -73,8 +73,13 @@ narrator "高野翔放下酒杯起身，他站直身子的样子在岳看来不�
 Takano Yoshiko "方才荻原家的夫人领着我去向两位殿下打过招呼了，妃殿下还亲切地摸了摸紬的脸蛋呢。"
 Takano Shou "那便再陪我去一趟吧。不过紬看起来有些疲乏了，与其让她在殿下面前失礼，还是找个地方休息下比较好。这本来也不是儿童该来的场合。"
 
-Honda Yuuichiro "不嫌弃的话便让犬子留下吧。他年岁尚浅，若是言语上冒犯了两位殿下可不好，留在此处倒是能给令嫒做个玩伴。"
-Takano Shou "我倒是觉得令郎谦恭沉稳，不过悉听尊便。"
+Little Tsumugi "爸爸"
+Takano Shou "好了,听话。"
+
+narrator "高野翔伸手招呼不远处的侍者，此时本多雄一郎借机插话了。"
+
+Honda Yuuichiro "不嫌弃的话便让犬子留下吧。他年岁尚浅，若是言语上冒犯了两位殿下可不好，留在此处姑且能给令嫒做个玩伴。"
+Takano Shou "我觉得令郎谦恭沉稳，不过悉听尊便。"
 Takano Yoshiko "我也觉得，殿下肯定会欣赏这般青年才俊。不过既然本多先生愿意便有劳岳君了。"
 
 narrator "高野夫妇和本多夫妇结伴离开了，留下本多岳和高野紬作伴。"
@@ -119,7 +124,12 @@ Little Tsumugi "可以叫我紬哦。"
 Honda "紬。"
 Little Tsumugi.SetSprite(xxc_face_00 -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
 Little Tsumugi "本多哥不觉得里面又吵又无聊吗？"
-Honda "那么紬要不要和我在这附近走走？我可以稍微讲解一些这里的建筑风格给紬解闷。"
+
+Honda "那么紬喜欢什么样的地方？"
+Little Tsumugi "和爸爸在一起。"
+
+
+Honda "高野先生看来一时半会回不来了。紬要不要和我在这附近走走？我可以做向导，直到大人们回来之前给紬解闷。"
 
 Little Tsumugi.SetSprite(xxc_face_00 -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
 narrator "好在紬对本多并不厌烦，二人在会馆中闲逛起来。"
@@ -155,7 +165,7 @@ narrator "待本多打点妥当，紬已在沙发上因困意而不住地点头�
 narrator "馆内暖气设施年数已久，害怕紬着凉，本多脱下了羽织，披在紬身上。"
 Little Tsumugi.SetSprite(xxc_face_02 -l 1), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
 narrator "紬感受到外套的重量，轻轻地摇晃了一下，顺势枕着本多的胳膊，睡着了。本多抱着兄长似的怜爱心情，一动不动，任由紬向他撒娇。"
-narrator "本多抱着代理监护人般的怜爱心情，一动不动，任由紬向他撒娇。"
+
 
 narrator "紬的头发齐肩修剪，留成了孩子中常见的尼姑发；"
 narrator "但眉眼间眼看着已渐渐舒展开来，想来要不了几年便会成长为亭亭玉立的少女，到那时头发也该留长了……"
