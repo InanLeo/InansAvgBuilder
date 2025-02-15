@@ -2034,7 +2034,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 182383008}
   m_Direction: 0
   m_Value: 0
-  m_Size: 0.98715806
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -7508,7 +7508,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5155003678342690293, guid: adef569bee20a1743a05eea0a98443fa, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5192062871755632550, guid: adef569bee20a1743a05eea0a98443fa, type: 3}
       propertyPath: m_IsActive
@@ -7602,6 +7602,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -37.92874
       objectReference: {fileID: 0}
+    - target: {fileID: 9112528792243348182, guid: adef569bee20a1743a05eea0a98443fa, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 2100000, guid: 732e7116ffea12d47bd200392f6afc38, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
