@@ -16,6 +16,7 @@ MonoBehaviour:
   - name: Natasha
     alias: NAT
     characterType: 2
+    C_baseSpeed: 1
     nameColor: {r: 0.04071733, g: 0.047092356, b: 0.5754717, a: 1}
     dialogueColor: {r: 1, g: 0, b: 0, a: 1}
     nameFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
@@ -27,6 +28,7 @@ MonoBehaviour:
   - name: Honda
     alias: M
     characterType: 0
+    C_baseSpeed: 1.1
     nameColor: {r: 0.5846044, g: 0.8962264, b: 0.35933605, a: 1}
     dialogueColor: {r: 0.0990566, g: 0.89478755, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -38,6 +40,7 @@ MonoBehaviour:
   - name: Tsumugi
     alias: E
     characterType: 0
+    C_baseSpeed: 1
     nameColor: {r: 0.990566, g: 0.4532307, b: 0.4532307, a: 1}
     dialogueColor: {r: 1, g: 0.19339621, b: 0.19339621, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -49,6 +52,7 @@ MonoBehaviour:
   - name: Little Tsumugi
     alias: LT
     characterType: 1
+    C_baseSpeed: 1.15
     nameColor: {r: 0.8862745, g: 0, b: 0.35986307, a: 1}
     dialogueColor: {r: 0.52770483, g: 0.09803921, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -102,6 +106,7 @@ MonoBehaviour:
   - name: Yuri
     alias: Yuri
     characterType: 2
+    C_baseSpeed: 1.25
     nameColor: {r: 0.8862745, g: 0, b: 0.35986307, a: 1}
     dialogueColor: {r: 0.52770483, g: 0.09803921, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -113,6 +118,7 @@ MonoBehaviour:
   - name: Asako
     alias: Asako
     characterType: 2
+    C_baseSpeed: 0.9
     nameColor: {r: 0.17254902, g: 0.3647059, b: 0.5294118, a: 1}
     dialogueColor: {r: 1, g: 1, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -124,6 +130,7 @@ MonoBehaviour:
   - name: Touko
     alias: Touko
     characterType: 2
+    C_baseSpeed: 1
     nameColor: {r: 0.8862745, g: 0, b: 0.35986307, a: 1}
     dialogueColor: {r: 0.52770483, g: 0.09803921, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -135,6 +142,7 @@ MonoBehaviour:
   - name: Oda
     alias: gen
     characterType: 2
+    C_baseSpeed: 1
     nameColor: {r: 0.8862745, g: 0, b: 0.35986307, a: 1}
     dialogueColor: {r: 0.52770483, g: 0.09803921, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -146,6 +154,7 @@ MonoBehaviour:
   - name: Takano Shou
     alias: TS
     characterType: 2
+    C_baseSpeed: 1.1
     nameColor: {r: 0.8862745, g: 0.3520269, b: 0, a: 1}
     dialogueColor: {r: 0.09803921, g: 1, b: 0.96504176, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -157,6 +166,7 @@ MonoBehaviour:
   - name: Takano Yoshiko
     alias: TY
     characterType: 2
+    C_baseSpeed: 1
     nameColor: {r: 1, g: 0, b: 0.010103226, a: 1}
     dialogueColor: {r: 0.40205592, g: 0.6132076, b: 0.6049451, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -168,6 +178,7 @@ MonoBehaviour:
   - name: Honda Yuuichiro
     alias: HY
     characterType: 2
+    C_baseSpeed: 0.8
     nameColor: {r: 0.5195095, g: 0.7264151, b: 0.4488697, a: 1}
     dialogueColor: {r: 0.09487361, g: 0.49056602, b: 0.4750824, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -179,6 +190,7 @@ MonoBehaviour:
   - name: Tamazaki Mayumi
     alias: Tm
     characterType: 2
+    C_baseSpeed: 1
     nameColor: {r: 0.8490566, g: 0.028034903, b: 0.028034903, a: 1}
     dialogueColor: {r: 0.8962264, g: 0.8857746, b: 0, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -190,6 +202,7 @@ MonoBehaviour:
   - name: Kiyooka Natasha
     alias: HY
     characterType: 2
+    C_baseSpeed: 1
     nameColor: {r: 0, g: 0.6836567, b: 1, a: 1}
     dialogueColor: {r: 0.09487361, g: 0.49056602, b: 0.4750824, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -201,6 +214,7 @@ MonoBehaviour:
   - name: Kiyooka Chiemi
     alias: HY
     characterType: 2
+    C_baseSpeed: 0.9
     nameColor: {r: 0.8584906, g: 0.85179883, b: 0.21462265, a: 1}
     dialogueColor: {r: 0.09487361, g: 0.49056602, b: 0.4750824, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -212,7 +226,32 @@ MonoBehaviour:
   - name: Kiyooka Subaru
     alias: HY
     characterType: 2
+    C_baseSpeed: 0.9
     nameColor: {r: 0.4811321, g: 0, b: 0.32305896, a: 1}
+    dialogueColor: {r: 0.09487361, g: 0.49056602, b: 0.4750824, a: 1}
+    nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
+    nameFontSize: 36
+    dialogueFontSize: 36
+    sprites:
+      _serializedList: []
+  - name: ' Yuri Dad '
+    alias: HY
+    characterType: 2
+    C_baseSpeed: 1.15
+    nameColor: {r: 0.42492697, g: 0.9811321, b: 0.23602703, a: 1}
+    dialogueColor: {r: 0.03551086, g: 0.13207549, b: 0.12825115, a: 1}
+    nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
+    nameFontSize: 36
+    dialogueFontSize: 36
+    sprites:
+      _serializedList: []
+  - name: DR.Honda
+    alias: HY
+    characterType: 2
+    C_baseSpeed: 0.9
+    nameColor: {r: 0.5195095, g: 0.7264151, b: 0.4488697, a: 1}
     dialogueColor: {r: 0.09487361, g: 0.49056602, b: 0.4750824, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -223,6 +262,7 @@ MonoBehaviour:
   - name: random
     alias: HY
     characterType: 2
+    C_baseSpeed: 1
     nameColor: {r: 0.5195095, g: 0.7264151, b: 0.4488697, a: 1}
     dialogueColor: {r: 0.09487361, g: 0.49056602, b: 0.4750824, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}

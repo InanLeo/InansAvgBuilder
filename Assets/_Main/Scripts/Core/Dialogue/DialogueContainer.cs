@@ -22,6 +22,9 @@ namespace DIALOGUE
 
         private CanvasGroupController cgController;
 
+        private ConversationManager conversationManager;
+        public TextArchitect textArchitect => DialogueSystem.instance.conversationManager.architect;
+
         
 
         public void SetDialogueColor(Color color) => dialogueText.color = color;
@@ -29,6 +32,9 @@ namespace DIALOGUE
         public void SetDialogueFont(TMP_FontAsset font) => dialogueText.font = font;
 
         public void SetDialogueFontSize(float size) => dialogueText.fontSize = size;
+
+        public void SetDialogueCharacterBaseSpeakingSpeed(float C_baseSpeed) =>
+            textArchitect.baseSpeed = C_baseSpeed;
 
         private bool initialized = false;
 

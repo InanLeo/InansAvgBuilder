@@ -13,7 +13,7 @@ namespace DIALOGUE
         public string rawData { get; private set; } = string.Empty;
         public List<DIALOGUE_SEGMENT> segments;
 
-        private const string segmentIdentifierPattern = @"\{[ca]\}|{w[ca]\s\d*\.?\d*\}";
+        private const string segmentIdentifierPattern = @"\{[ca](\s\d*\.?\d*)?\}|\{w[ca](\s\d*\.?\d*){0,2}\}";
 
         public bool hasDialogue => segments.Count > 0;
 
@@ -28,12 +28,12 @@ namespace DIALOGUE
             List<DIALOGUE_SEGMENT> segments = new List<DIALOGUE_SEGMENT>();
             MatchCollection matches = Regex.Matches(rawDialogue, segmentIdentifierPattern);
 
-            int lastIdex = 0;
-            //find the first or only segment in the file
+            int lastIndex = 0;
             DIALOGUE_SEGMENT segment = new DIALOGUE_SEGMENT();
             segment.dialogues = (matches.Count == 0 ? rawDialogue : rawDialogue.Substring(0, matches[0].Index));
             segment.startSignal = DIALOGUE_SEGMENT.StartSignal.NONE;
             segment.signalDelay = 0;
+            segment.speechSpeed = 1.0f; // 默认语速
             segments.Add(segment);
 
             if (matches.Count == 0)
@@ -42,7 +42,7 @@ namespace DIALOGUE
             }
             else
             {
-                lastIdex = matches[0].Index;
+                lastIndex = matches[0].Index;
             }
 
             for (int i = 0; i < matches.Count; i++)
@@ -50,28 +50,41 @@ namespace DIALOGUE
                 Match match = matches[i];
                 segment = new DIALOGUE_SEGMENT();
 
-                //get the start signal for the segment
-                string signalMatch = match.Value; //{A}
-                signalMatch = signalMatch.Substring(1, match.Length - 2);
+                // 解析标记内容
+                string signalMatch = match.Value.Substring(1, match.Length - 2);
                 string[] signalSplit = signalMatch.Split(' ');
 
                 segment.startSignal = (DIALOGUE_SEGMENT.StartSignal)Enum.Parse(typeof(DIALOGUE_SEGMENT.StartSignal), signalSplit[0].ToUpper());
 
-                //get sinal delay
-                if (signalSplit.Length > 1)
+                // 解析延迟和语速
+                segment.signalDelay = 0;
+                segment.speechSpeed = 1.0f; // 默认语速
+
+                if (signalSplit.Length == 2)
                 {
+                    // 如果只有一个参数，判断是不是 WA/WC 类型
+                    if (segment.startSignal == DIALOGUE_SEGMENT.StartSignal.WA || segment.startSignal == DIALOGUE_SEGMENT.StartSignal.WC)
+                    {
+                        float.TryParse(signalSplit[1], out segment.signalDelay);
+                    }
+                    else
+                    {
+                        float.TryParse(signalSplit[1], out segment.speechSpeed);
+                    }
+                }
+                else if (signalSplit.Length == 3)
+                {
+                    // 如果有两个参数，分别解析 delay 和 speech speed
                     float.TryParse(signalSplit[1], out segment.signalDelay);
+                    float.TryParse(signalSplit[2], out segment.speechSpeed);
                 }
 
-                //get the dialogue for the segment
+                // 获取对话文本
                 int nextIndex = i + 1 < matches.Count ? matches[i + 1].Index : rawDialogue.Length;
-                segment.dialogues = rawDialogue.Substring(lastIdex + match.Length, nextIndex - (lastIdex + match.Length));
-                lastIdex = nextIndex;
+                segment.dialogues = rawDialogue.Substring(lastIndex + match.Length, nextIndex - (lastIndex + match.Length));
+                lastIndex = nextIndex;
 
                 segments.Add(segment);
-
-
-
             }
             return segments;
         }
@@ -81,6 +94,7 @@ namespace DIALOGUE
             public string dialogues;
             public StartSignal startSignal;
             public float signalDelay;
+            public float speechSpeed;
 
             public enum StartSignal { NONE, C, A, WA, WC }
 

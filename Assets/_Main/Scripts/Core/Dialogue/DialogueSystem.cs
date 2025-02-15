@@ -122,6 +122,7 @@ namespace DIALOGUE
             dialogueContainer.SetDialogueColor(config.dialogueColor);
             dialogueContainer.SetDialogueFont(config.dialogueFont);
             dialogueContainer.SetDialogueFontSize(config.dialogueFontSize);
+            dialogueContainer.SetDialogueCharacterBaseSpeakingSpeed(config.C_baseSpeed);
 
             dialogueContainer.nameContainer.SetNameColor(config.nameColor);
             dialogueContainer.nameContainer.SetNameFont(config.nameFont);

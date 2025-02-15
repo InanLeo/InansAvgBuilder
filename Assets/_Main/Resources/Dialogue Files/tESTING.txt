@@ -1,11 +1,9 @@
 
-narrator "然而没等本多来得及道歉，侑里就继续说了下去。"
-narrator "然而没等本多来得及道歉，侑里就继续说了下去。"
+narrator "Detinue Wrongfully retaining goods without permission. Ex. If a art contractor at EA refused to return the table which issued by EA will be consider as a detinue. {a 0.1} asfaf"
 
-choice ""
-{
-- '你哭了，侑里。'
-- 递给侑里纸巾。
-}多立刻应门。"
+
+
+
+
 
 

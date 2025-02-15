@@ -23,9 +23,42 @@ public class TextArchitect
 
     public Color textColor { get { return tmpro.color; }set { tmpro.color = value; } }
 
-    public float speed { get { return baseSpeed * speedMultiplier; } set { speedMultiplier = value; } }
-    private const float baseSpeed = 1;
-    private float speedMultiplier = 1;
+    private float _speed; // 缓存值
+    private bool _needsUpdate = true; // 追踪是否需要更新
+
+    public float baseSpeed
+    {
+        get => _baseSpeed;
+        set { _baseSpeed = value; _needsUpdate = true; }
+    }
+    private float _baseSpeed = 1f;
+
+    public float speedMultiplier
+    {
+        get => _speedMultiplier;
+        set { _speedMultiplier = value; _needsUpdate = true; }
+    }
+    private float _speedMultiplier = 1f;
+
+    public float CharacterMod
+    {
+        get => _CharacterMod;
+        set { _CharacterMod = value; _needsUpdate = true; }
+    }
+    private float _CharacterMod = 1f;
+
+    public float speed
+    {
+        get
+        {
+            if (_needsUpdate)
+            {
+                _speed = _baseSpeed * _speedMultiplier * _CharacterMod;
+                _needsUpdate = false;
+            }
+            return _speed;
+        }
+    }
 
     public int characterPerCycle { get { return speed <= 2f ? characterMultiplier : speed <= 2.5f ? characterMultiplier * 2 : characterMultiplier * 3; } }
     public int characterMultiplier = 1;

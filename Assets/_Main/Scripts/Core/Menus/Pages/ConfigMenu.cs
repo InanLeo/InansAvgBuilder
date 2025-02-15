@@ -187,7 +187,7 @@ public class ConfigMenu : MenuPage
 
         if (DialogueSystem.instance != null)
         {
-            DialogueSystem.instance.conversationManager.architect.speed = config.dialogueTextSpeed; // the speed is a multiplier
+            DialogueSystem.instance.conversationManager.architect.speedMultiplier = config.dialogueTextSpeed; // the speed is a multiplier
         }
         
     }

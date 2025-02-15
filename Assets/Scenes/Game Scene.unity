@@ -2034,7 +2034,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 182383008}
   m_Direction: 0
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.98715806
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -8508,7 +8508,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 222cf598f004748c3a7903890e3c9fa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fileRoad: {fileID: 4900000, guid: cdee4ac37bed13d4c92b6e913a79e3af, type: 3}
+  fileRoad: {fileID: 4900000, guid: 6b952db1c7623124499cf662352a375b, type: 3}
 --- !u!114 &2098155154
 MonoBehaviour:
   m_ObjectHideFlags: 0

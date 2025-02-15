@@ -16,6 +16,8 @@ namespace DIALOGUE
 
         private DialogueSystem dialogueSystem => DialogueSystem.instance;
 
+        
+
         private Coroutine process = null;
         public bool isRunning => process != null;
         public bool isOnLogicalLine { get; private set; } = false;
@@ -252,19 +254,24 @@ namespace DIALOGUE
             switch (segment.startSignal)
             {
                 case DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.C:
+                    architect.CharacterMod = segment.speechSpeed;
                     yield return WaitForUserInput();
                     dialogueSystem.OnSystemPrompt_Clear();
                     break;
                 case DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.A:
+                    architect.CharacterMod = segment.speechSpeed;
                     yield return WaitForUserInput();
                     break;
                 case DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.WA:
+                    architect.CharacterMod = segment.speechSpeed;
                     isWaitingOnAutuTimer = true;
+                    
                     yield return new WaitForSeconds(segment.signalDelay);
                     isWaitingOnAutuTimer = false;
                     dialogueSystem.OnSystemPrompt_Clear();
                     break;
                 case DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.WC:
+                    architect.CharacterMod = segment.speechSpeed;
                     isWaitingOnAutuTimer = true;
                     yield return new WaitForSeconds(segment.signalDelay);
                     isWaitingOnAutuTimer = false;
