@@ -13,6 +13,7 @@ namespace CHARACTERS
         public string name;
         public string alias;
         public Character.CharacterType characterType;
+        public float CharacterSpeakingSpeed;
 
         public Color nameColor;
         public Color dialogueColor;
@@ -22,6 +23,7 @@ namespace CHARACTERS
 
         public float nameFontSize;
         public float dialogueFontSize;
+        
 
         [SerializedDictionary("Path/ID", "Sprite")]
         public SerializedDictionary<string, Sprite> sprites = new SerializedDictionary<string, Sprite>();
@@ -35,6 +37,7 @@ namespace CHARACTERS
             result.characterType = characterType;
             result.nameFont = nameFont;
             result.dialogueFont = dialogueFont;
+            result.CharacterSpeakingSpeed = CharacterSpeakingSpeed;
 
             result.nameColor = new Color(nameColor.r, nameColor.g, nameColor.b,nameColor.a);
             result.dialogueColor = new Color(dialogueColor.r, dialogueColor.g, dialogueColor.b, dialogueColor.a);
@@ -63,6 +66,7 @@ namespace CHARACTERS
 
                 result.nameFont = defaultFont;
                 result.dialogueFont = defaultFont;
+                result.CharacterSpeakingSpeed = 1;
 
                 result.nameColor = defaultColor;
                 result.dialogueColor = defaultColor;
