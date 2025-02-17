@@ -4,6 +4,9 @@ using TMPro;
 
 public class TextArchitect
 {
+    private enum FadeMode {LefeToRight, CenterOutWards}
+    [SerializeField] private FadeMode fademode = FadeMode.LefeToRight;
+
     private TextMeshProUGUI tmpro_ui;
     private TextMeshPro tmpro_world;
 
