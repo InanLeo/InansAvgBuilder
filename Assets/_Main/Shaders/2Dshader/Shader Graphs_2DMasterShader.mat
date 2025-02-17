@@ -56,13 +56,13 @@ Material:
     m_Ints: []
     m_Floats:
     - _DISTORTION: 0
-    - _Distortion: 0
+    - _Distortion: 1
     - _DistortionScale: 10
     - _DistortionScale_1: 0
     - _DistortionStrength: 0.104
     - _PIXELATION: 1
-    - _Pixel_Resolution: 59
+    - _Pixel_Resolution: 70
     - _Pixelation: 0
     m_Colors:
-    - _DistortionScrollDir: {r: 0, g: 0, b: 0, a: 0}
+    - _DistortionScrollDir: {r: 0.15, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
