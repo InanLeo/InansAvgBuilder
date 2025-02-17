@@ -55,14 +55,34 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _Brightness: 0
+    - _BrightnessAmount: -0.26
+    - _Contrast: 0
+    - _ContrastAmount: 1.21
     - _DISTORTION: 0
-    - _Distortion: 1
+    - _Distortion: 0
     - _DistortionScale: 10
     - _DistortionScale_1: 0
-    - _DistortionStrength: 0.104
+    - _DistortionStrength: 0.15
+    - _Emission: 0
+    - _EmissionMultiplier: 1
+    - _HItEffect: 0
+    - _HitEffectBlend: 0
+    - _HitEffectGLow: 1.61
+    - _LineThickNess: 0.2
+    - _Negative: 0
+    - _NegativeAmount: 0.363
+    - _Outline: 0
     - _PIXELATION: 1
-    - _Pixel_Resolution: 70
+    - _Pixel_Resolution: 153
     - _Pixelation: 0
+    - _Saturation: 0
+    - _SaturationAmont: 16.9
+    - _Use8Directions: 1
     m_Colors:
+    - _Direction: {r: 0, g: 0, b: 0, a: 0}
     - _DistortionScrollDir: {r: 0.15, g: 0, b: 0, a: 0}
+    - _HitEffectColor: {r: 1, g: 1, b: 1, a: 0}
+    - _Outline_color: {r: 0.16037738, g: 0.035555363, b: 0.035555363, a: 0}
+    - _UV: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []

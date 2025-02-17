@@ -12,6 +12,7 @@ namespace CHARACTERS
     {
         public string name;
         public string alias;
+        
         public Character.CharacterType characterType;
         public float C_baseSpeed;
 
@@ -27,6 +28,9 @@ namespace CHARACTERS
 
         [SerializedDictionary("Path/ID", "Sprite")]
         public SerializedDictionary<string, Sprite> sprites = new SerializedDictionary<string, Sprite>();
+
+        [SerializedDictionary("Path/ID", "Material")]
+        public SerializedDictionary<string, Material> material = new SerializedDictionary<string, Material>();
 
         public CharacterConfigData Copy()
         {
@@ -46,6 +50,8 @@ namespace CHARACTERS
             result.dialogueFontSize = dialogueFontSize;
 
             result.sprites = sprites;
+
+            result.material = material;
 
             return result;
         }

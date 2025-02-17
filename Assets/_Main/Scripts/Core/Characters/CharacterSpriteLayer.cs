@@ -18,6 +18,7 @@ namespace CHARACTERS
 
         public Image renderer { get; private set; } = null;
 
+
         public CanvasGroup rendererCG => renderer.GetComponent<CanvasGroup>();
 
         private List<CanvasGroup> oldRenderers = new List<CanvasGroup>();
@@ -44,6 +45,11 @@ namespace CHARACTERS
         public void SetSprite(Sprite sprite)
         {
             renderer.sprite = sprite;
+        }
+
+        public void SetMaterial(Material material)
+        {
+            renderer.material = material;
         }
 
         public Coroutine TransitionSprite(Sprite sprite, float speed = 1)

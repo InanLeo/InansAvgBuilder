@@ -2,12 +2,30 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
+using COMMANDS;
+using static VariableStore;
 
 public class DarkenFaceController : MonoBehaviour
 {
     public Material faceMaterial; // 角色的材质
     public float intensity = 0.0f; // 当前变黑程度 (0-1)
     private Coroutine fadeCoroutine; // 存储渐变 Coroutine
+
+    public static DarkenFaceController instance { get; private set; }
+
+    private void Awake()
+    {
+        if (instance == null)
+        {
+            instance = this;
+
+        }
+        else
+        {
+            DestroyImmediate(gameObject);
+        }
+
+    }
 
     private void Start()
     {

@@ -19,6 +19,7 @@ namespace CHARACTERS
         public RectTransform root = null;
         public Animator animator;
 
+
         //color related
         public Color color { get; protected set; } = Color.white;
         protected Color DisplayColor => highlighted ? highlightedColor : unHighlightedColor;

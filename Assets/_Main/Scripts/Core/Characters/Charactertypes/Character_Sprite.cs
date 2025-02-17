@@ -76,6 +76,11 @@ namespace CHARACTERS
             layers[layer].SetSprite(sprite);
         }
 
+        public void SetMaterial(Material material, int layer = 0)
+        {
+            layers[layer].SetMaterial(material);
+        }
+
         public Sprite GetSprite(string spriteName)
         {
             if (config.sprites.Count > 0)
@@ -86,6 +91,18 @@ namespace CHARACTERS
             }
 
             throw new KeyNotFoundException($"Sprite '{spriteName}' not found.");
+        }
+
+        public Material GetMaterial(string materialName)
+        {
+            if (config.material.Count > 0)
+            {
+                if (config.material.TryGetValue(materialName, out Material material))
+                    return material;
+
+            }
+
+            throw new KeyNotFoundException($"Sprite '{materialName}' not found.");
         }
 
         public Coroutine TransitionSpreite(Sprite sprite, int layer = 0, float speed = 1)

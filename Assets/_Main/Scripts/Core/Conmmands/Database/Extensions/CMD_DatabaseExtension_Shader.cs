@@ -1,3 +1,4 @@
+using CHARACTERS;
 using COMMANDS;
 using System;
 using System.Collections;
@@ -13,10 +14,16 @@ namespace COMMANDS
     {
         // Start is called before the first frame update
         private static string[] PARAM_ENABLE => new string[] { "-e", "-enabled" };
-        new public static void Extend(CommandDatabase datebase)
+
+        private static string[] PARAM_IMMEDIATE => new string[] { "-i", "-immediate" };
+
+        private static string[] PARAM_SPEED => new string[] { "-spd", "-speed" };
+        new public static void Extend(CommandDatabase database)
         {
             //variable assignment
-            datebase.AddCommand("ToggleCRT", new Action<string[]>(ToggleCRT));
+            database.AddCommand("ToggleCRT", new Action<string[]>(ToggleCRT));
+            
+
         }
 
         private static void ToggleCRT(string[] data)
@@ -35,6 +42,9 @@ namespace COMMANDS
                 MaterialSwitchController.instance.SetCRTActive();
             }
         }
+
         
+
+
     }
 }
