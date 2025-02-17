@@ -4,8 +4,7 @@ using TMPro;
 
 public class TextArchitect
 {
-    private enum FadeMode {LefeToRight, CenterOutWards}
-    [SerializeField] private FadeMode fademode = FadeMode.LefeToRight;
+  
 
     private TextMeshProUGUI tmpro_ui;
     private TextMeshPro tmpro_world;
@@ -22,7 +21,15 @@ public class TextArchitect
     public string fulltargetText => preText + targetText;
 
     public enum Buildmethod { instant, typewriter, fade}
-    public Buildmethod buildmethod = Buildmethod.typewriter;
+    public Buildmethod buildmethod = Buildmethod.fade;
+
+    public enum FadeMode
+    {
+        LeftToRight,
+        CenterOutWards,
+    }
+
+    public FadeMode fadeMode = FadeMode.LeftToRight;
 
     public Color textColor { get { return tmpro.color; }set { tmpro.color = value; } }
 
