@@ -4,7 +4,7 @@ using TMPro;
 
 public class TextArchitect
 {
-  
+
 
     private TextMeshProUGUI tmpro_ui;
     private TextMeshPro tmpro_world;
@@ -20,18 +20,28 @@ public class TextArchitect
 
     public string fulltargetText => preText + targetText;
 
-    public enum Buildmethod { instant, typewriter, fade}
+    public enum Buildmethod
+    {
+        instant,
+        typewriter,
+        fade
+    }
+
     public Buildmethod buildmethod = Buildmethod.fade;
 
     public enum FadeMode
     {
         LeftToRight,
-        CenterOutWards,
+        CenterOutward,
     }
 
     public FadeMode fadeMode = FadeMode.LeftToRight;
 
-    public Color textColor { get { return tmpro.color; }set { tmpro.color = value; } }
+    public Color textColor
+    {
+        get { return tmpro.color; }
+        set { tmpro.color = value; }
+    }
 
     private float _speed; // 缓存值
     private bool _needsUpdate = true; // 追踪是否需要更新
@@ -39,22 +49,37 @@ public class TextArchitect
     public float baseSpeed
     {
         get => _baseSpeed;
-        set { _baseSpeed = value; _needsUpdate = true; }
+        set
+        {
+            _baseSpeed = value;
+            _needsUpdate = true;
+        }
     }
+
     private float _baseSpeed = 1f;
 
     public float speedMultiplier
     {
         get => _speedMultiplier;
-        set { _speedMultiplier = value; _needsUpdate = true; }
+        set
+        {
+            _speedMultiplier = value;
+            _needsUpdate = true;
+        }
     }
+
     private float _speedMultiplier = 1f;
 
     public float CharacterMod
     {
         get => _CharacterMod;
-        set { _CharacterMod = value; _needsUpdate = true; }
+        set
+        {
+            _CharacterMod = value;
+            _needsUpdate = true;
+        }
     }
+
     private float _CharacterMod = 1f;
 
     public float speed
@@ -66,13 +91,22 @@ public class TextArchitect
                 _speed = _baseSpeed * _speedMultiplier * _CharacterMod;
                 _needsUpdate = false;
             }
+
             return _speed;
         }
     }
 
-    public int characterPerCycle { get { return speed <= 2f ? characterMultiplier : speed <= 2.5f ? characterMultiplier * 2 : characterMultiplier * 3; } }
+    public int characterPerCycle
+    {
+        get
+        {
+            return speed <= 2f ? characterMultiplier :
+                speed <= 2.5f ? characterMultiplier * 2 : characterMultiplier * 3;
+        }
+    }
+
     public int characterMultiplier = 1;
-    
+
 
     public bool hurryUp = false;
 
@@ -99,7 +133,7 @@ public class TextArchitect
 
     public Coroutine Append(string text)
     {
-        preText = tmpro.text ;
+        preText = tmpro.text;
         targetText = text;
 
         Stop();
@@ -134,8 +168,9 @@ public class TextArchitect
                 break;
 
         }
+
         OnComplete();
-        
+
     }
 
     private void OnComplete()
@@ -176,7 +211,7 @@ public class TextArchitect
             case Buildmethod.fade:
                 Prepare_Fade();
                 break;
-                
+
         }
     }
 
@@ -194,7 +229,7 @@ public class TextArchitect
         tmpro.maxVisibleCharacters = 0;
         tmpro.text = preText;
 
-        if(tmpro.text != "")
+        if (tmpro.text != "")
         {
             tmpro.ForceMeshUpdate();
             tmpro.maxVisibleCharacters = tmpro.textInfo.characterCount;
@@ -214,8 +249,8 @@ public class TextArchitect
         }
         else
             preTextLength = 0;
-        
-        
+
+
         tmpro.text += targetText;
 
         tmpro.maxVisibleCharacters = int.MaxValue;
@@ -235,9 +270,9 @@ public class TextArchitect
             if (!charInfo.isVisible)
                 continue;
 
-            if(i < preTextLength)
+            if (i < preTextLength)
             {
-                for(int v = 0; v < 4; v++)
+                for (int v = 0; v < 4; v++)
                 {
                     vertexColors[charInfo.vertexIndex + v] = colorVisable;
                 }
@@ -256,9 +291,9 @@ public class TextArchitect
 
     private IEnumerator Build_Typewriter()
     {
-        while(tmpro.maxVisibleCharacters < tmpro.textInfo.characterCount)
+        while (tmpro.maxVisibleCharacters < tmpro.textInfo.characterCount)
         {
-            tmpro.maxVisibleCharacters += hurryUp? characterPerCycle * 5 : characterPerCycle;
+            tmpro.maxVisibleCharacters += hurryUp ? characterPerCycle * 5 : characterPerCycle;
 
             yield return new WaitForSeconds(0.015f / speed);
         }
@@ -266,62 +301,85 @@ public class TextArchitect
 
     private IEnumerator Build_Fade()
     {
-
         int minRange = preTextLength;
         int maxRange = minRange + 1;
+        int currentRadius = 0;
 
         byte alphaThreshold = 15;
-
         TMP_TextInfo textInfo = tmpro.textInfo;
-
         Color32[] vertexColors = textInfo.meshInfo[textInfo.characterInfo[0].materialReferenceIndex].colors32;
         float[] alphas = new float[textInfo.characterCount];
 
-        while (true)
+        while (minRange < textInfo.characterCount) // 确保所有字符最终都会显现
         {
-            
-            float fadespeed = ((hurryUp ? characterPerCycle * 5 : characterPerCycle)*speed) * 4f;
+            float fadeSpeed = ((hurryUp ? characterPerCycle * 5 : characterPerCycle) * speed) * 4f;
 
-            for (int i = minRange; i < maxRange; i++)
+            if (fadeMode == FadeMode.CenterOutward)
             {
-                TMP_CharacterInfo charInfo = textInfo.characterInfo[i];
+                int center = (preTextLength + textInfo.characterCount) / 2;
+                int leftIndex = center - currentRadius;
+                int rightIndex = center + currentRadius;
 
-                if (!charInfo.isVisible)
-                    continue;
-
-                int vertexIndex = textInfo.characterInfo[i].vertexIndex;
-                alphas[i] = Mathf.MoveTowards(alphas[i], 255, fadespeed);
-
-                for (int v = 0; v < 4; v++)
+                bool fadedAny = false;
+                if (leftIndex >= preTextLength)
                 {
-                    vertexColors[charInfo.vertexIndex + v].a = (byte)alphas[i];
-
+                    fadedAny |= FadeCharacter(leftIndex, fadeSpeed, vertexColors, alphas, ref minRange);
                 }
 
-                if (alphas[i] >= 255)
+                if (rightIndex < textInfo.characterCount)
                 {
-                    minRange++;
+                    fadedAny |= FadeCharacter(rightIndex, fadeSpeed, vertexColors, alphas, ref minRange);
+                }
+
+                if (fadedAny)
+                {
+                    currentRadius++; // 只有当字符淡入时，才增加半径
+                }
+            }
+            else // 默认从左到右
+            {
+                for (int i = minRange; i < maxRange; i++)
+                {
+                    FadeCharacter(i, fadeSpeed, vertexColors, alphas, ref minRange);
                 }
             }
 
             tmpro.UpdateVertexData(TMP_VertexDataUpdateFlags.Colors32);
 
-            bool lastCharacterIsInvisiable = !textInfo.characterInfo[maxRange - 1].isVisible;
-            if (alphas[maxRange-1] > alphaThreshold || lastCharacterIsInvisiable)
+            bool lastCharacterIsInvisible = !textInfo.characterInfo[maxRange - 1].isVisible;
+            if (alphas[maxRange - 1] > alphaThreshold || lastCharacterIsInvisible)
             {
                 if (maxRange < textInfo.characterCount)
                 {
                     maxRange++;
                 }
-                else if (alphas[maxRange - 1] >= 255 || lastCharacterIsInvisiable)
+                else if (alphas[maxRange - 1] >= 255 || lastCharacterIsInvisible)
                 {
                     break;
                 }
             }
+
             yield return new WaitForEndOfFrame();
         }
-
-
     }
 
+    private bool FadeCharacter(int index, float fadeSpeed, Color32[] vertexColors, float[] alphas, ref int minRange)
+    {
+        TMP_CharacterInfo charInfo = tmpro.textInfo.characterInfo[index];
+        if (!charInfo.isVisible) return false;
+
+        alphas[index] = Mathf.MoveTowards(alphas[index], 255, fadeSpeed);
+        for (int v = 0; v < 4; v++)
+        {
+            vertexColors[charInfo.vertexIndex + v].a = (byte)alphas[index];
+        }
+
+        if (alphas[index] >= 255)
+        {
+            minRange++;
+            return true;
+        }
+
+        return false;
+    }
 }

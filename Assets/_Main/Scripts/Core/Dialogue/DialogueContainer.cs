@@ -13,6 +13,7 @@ namespace DIALOGUE
 
     public class DialogueContainer
     {
+       
         
         public GameObject root;
 
@@ -32,6 +33,8 @@ namespace DIALOGUE
         public void SetDialogueFont(TMP_FontAsset font) => dialogueText.font = font;
 
         public void SetDialogueFontSize(float size) => dialogueText.fontSize = size;
+
+       
 
         public void SetDialogueCharacterBaseSpeakingSpeed(float C_baseSpeed) =>
             textArchitect.baseSpeed = C_baseSpeed;

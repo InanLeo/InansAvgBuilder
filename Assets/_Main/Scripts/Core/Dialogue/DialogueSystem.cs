@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using CHARACTERS;
+using UnityEditor.Localization.Plugins.XLIFF.V12;
 
 namespace DIALOGUE
 {
@@ -10,7 +11,7 @@ namespace DIALOGUE
 
     public class DialogueSystem : MonoBehaviour
     {
-        [SerializeField]private DialogueSystemConfigurationSO _config;
+        [SerializeField] private DialogueSystemConfigurationSO _config;
         public DialogueSystemConfigurationSO config => _config;
 
         public DialogueContainer dialogueContainer = new DialogueContainer();
@@ -22,9 +23,10 @@ namespace DIALOGUE
         [SerializeField] private CanvasGroup mainCanvas;
         [SerializeField] private CanvasGroup dialogueCanvas;
 
-        public static DialogueSystem instance { get; private set;}
+        public static DialogueSystem instance { get; private set; }
 
         public delegate void DialoguesystemEvent();
+
         public event DialoguesystemEvent onUserPrompt_Next;
         public event DialoguesystemEvent onClear;
 
@@ -66,7 +68,7 @@ namespace DIALOGUE
             dialogueContainer.Initialize();
 
             autoReader = GetComponent<AutoReader>();
-            if(autoReader != null)
+            if (autoReader != null)
             {
                 autoReader.Initialize(conversationManager);
             }
@@ -109,10 +111,13 @@ namespace DIALOGUE
             conversationManager.allowUserprompts = true;
 
         }
+
         public void ApplySpeakerDataToDialogueContainer(string speakerName)
         {
             Character character = CharacterManager.instance.GetCharacter(speakerName);
-            CharacterConfigData config = character != null ? character.config : CharacterManager.instance.GetCharacterConfig(speakerName);
+            CharacterConfigData config = character != null
+                ? character.config
+                : CharacterManager.instance.GetCharacterConfig(speakerName);
 
             ApplySpeakerDataToDialogueContainer(config);
         }
@@ -142,9 +147,10 @@ namespace DIALOGUE
                 HideSpeakerName();
                 dialogueContainer.nameContainer.nameText.text = "";
             }
-            
-            
+
+
         }
+
         public void HideSpeakerName() => dialogueContainer.nameContainer.Hide();
 
         public Coroutine Say(string speaker, string dialogues)
@@ -166,14 +172,88 @@ namespace DIALOGUE
 
         public bool isVisiable => CGController.isVisable;
 
-        public Coroutine Show(float speed = 1f, bool immediate = false) => CGController.Show(speed,immediate);
+        public Coroutine Show(float speed = 1f, bool immediate = false) => CGController.Show(speed, immediate);
 
 
-        public Coroutine Hide(float speed = 1f, bool immediate = false) => CGController.Hide(speed,immediate);
+        public Coroutine Hide(float speed = 1f, bool immediate = false) => CGController.Hide(speed, immediate);
 
 
         public Coroutine ShowDL(float speed = 1f, bool immediate = false) => CGDGboxController.Show(speed, immediate);
 
         public Coroutine HideDL(float speed = 1f, bool immediate = false) => CGDGboxController.Hide(speed, immediate);
+
+        public void SetSpacingOptions(string field, float number)
+        {
+            switch (field.ToLower())
+            {
+                case "character":
+                    dialogueContainer.dialogueText.characterSpacing = number;
+                    break;
+                case "word":
+                    dialogueContainer.dialogueText.wordSpacing = number;
+                    break;
+                case "line":
+                    dialogueContainer.dialogueText.lineSpacing = number;
+                    break;
+                case "paragraph":
+                    dialogueContainer.dialogueText.paragraphSpacing = number;
+                    break;
+                default:
+                    Debug.LogWarning($"无效的 spacing 选项: {field}");
+                    break;
+            }
+        }
+
+        public void SetAlignment(int option)
+        {
+            if (option == 1)
+            {
+                dialogueContainer.dialogueText.alignment = TextAlignmentOptions.Center;
+            }
+            
+            else if (option == 2)
+            {
+                dialogueContainer.dialogueText.alignment = TextAlignmentOptions.MidlineJustified;
+            }
+            else
+            {
+                dialogueContainer.dialogueText.alignment = TextAlignmentOptions.TopLeft;
+            }
+        }
+
+        public void SetFontStyle(int styleCode, bool toggle = true)
+        {
+            FontStyles style = GetFontStyle(styleCode);
+
+            if (style == FontStyles.Normal)
+            {
+                dialogueContainer.dialogueText.fontStyle = FontStyles.Normal;
+            }
+            else
+            {
+                if (toggle)
+                {
+                    dialogueContainer.dialogueText.fontStyle ^= style;
+                }
+                else
+                {
+                    dialogueContainer.dialogueText.fontStyle = style;
+                }
+            }
+        }
+
+        private FontStyles GetFontStyle(int code)
+        {
+            switch (code)
+            {
+                case 1: return FontStyles.Bold;
+                case 2: return FontStyles.Italic;
+                case 3: return FontStyles.Underline;
+                case 4: return FontStyles.Strikethrough;
+                case 5: return FontStyles.Normal;
+                default:
+                    return FontStyles.Normal;
+            }
+        }
     }
 }
