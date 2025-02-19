@@ -253,6 +253,9 @@ namespace DIALOGUE
         {
             switch (segment.startSignal)
             {
+                case DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.S:
+                    architect.CharacterMod = segment.speechSpeed;
+                    break;
                 case DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.C:
                     architect.CharacterMod = segment.speechSpeed;
                     yield return WaitForUserInput();

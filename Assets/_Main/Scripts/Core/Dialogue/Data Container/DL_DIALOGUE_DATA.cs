@@ -13,7 +13,7 @@ namespace DIALOGUE
         public string rawData { get; private set; } = string.Empty;
         public List<DIALOGUE_SEGMENT> segments;
 
-        private const string segmentIdentifierPattern = @"\{[ca](\s\d*\.?\d*)?\}|\{w[ca](\s\d*\.?\d*){0,2}\}";
+        private const string segmentIdentifierPattern = @"\{[cas](\s\d*\.?\d*)?\}|\{w[ca](\s\d*\.?\d*){0,2}\}";
 
         public bool hasDialogue => segments.Count > 0;
 
@@ -56,25 +56,31 @@ namespace DIALOGUE
 
                 segment.startSignal = (DIALOGUE_SEGMENT.StartSignal)Enum.Parse(typeof(DIALOGUE_SEGMENT.StartSignal), signalSplit[0].ToUpper());
 
-                // 解析延迟和语速
+                // 默认值
                 segment.signalDelay = 0;
-                segment.speechSpeed = 1.0f; // 默认语速
+                segment.speechSpeed = 1.0f;
 
                 if (signalSplit.Length == 2)
                 {
-                    // 如果只有一个参数，判断是不是 WA/WC 类型
-                    if (segment.startSignal == DIALOGUE_SEGMENT.StartSignal.WA || segment.startSignal == DIALOGUE_SEGMENT.StartSignal.WC)
+                    // 针对 S 标记，只解析语速
+                    if (segment.startSignal == DIALOGUE_SEGMENT.StartSignal.S)
+                    {
+                        float.TryParse(signalSplit[1], out segment.speechSpeed);
+                    }
+                    // WA 或 WC 类型，解析 delay
+                    else if (segment.startSignal == DIALOGUE_SEGMENT.StartSignal.WA || segment.startSignal == DIALOGUE_SEGMENT.StartSignal.WC)
                     {
                         float.TryParse(signalSplit[1], out segment.signalDelay);
                     }
                     else
                     {
+                        // 其他类型，解析语速
                         float.TryParse(signalSplit[1], out segment.speechSpeed);
                     }
                 }
                 else if (signalSplit.Length == 3)
                 {
-                    // 如果有两个参数，分别解析 delay 和 speech speed
+                    // 有两个参数时，分别解析 delay 和 speech speed
                     float.TryParse(signalSplit[1], out segment.signalDelay);
                     float.TryParse(signalSplit[2], out segment.speechSpeed);
                 }
@@ -96,9 +102,9 @@ namespace DIALOGUE
             public float signalDelay;
             public float speechSpeed;
 
-            public enum StartSignal { NONE, C, A, WA, WC }
+            public enum StartSignal { NONE, C, A, WA, WC,S}
 
-            public bool appendText => (startSignal == StartSignal.A || startSignal == StartSignal.WA);
+            public bool appendText => (startSignal == StartSignal.A || startSignal == StartSignal.WA || startSignal == StartSignal.S);
 
         }
     }

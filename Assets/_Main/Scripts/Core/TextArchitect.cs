@@ -27,7 +27,7 @@ public class TextArchitect
         fade
     }
 
-    public Buildmethod buildmethod = Buildmethod.fade;
+    public Buildmethod buildmethod = Buildmethod.typewriter;
 
     public enum FadeMode
     {
@@ -68,7 +68,7 @@ public class TextArchitect
         }
     }
 
-    private float _speedMultiplier = 1f;
+    private float _speedMultiplier = 0.4f;
 
     public float CharacterMod
     {

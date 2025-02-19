@@ -5,20 +5,20 @@ Playsfx(Demo高野紬：男脚步)
 narrator "彼时高野仍是一副阴郁而威严的武道家模样；"
 
 
-narrator "他与本多的父亲闲谈起来，二人嘲笑着会上那些游手好闲的无能之辈。"
+narrator "他与本多{s 10}的父亲闲谈起来，二人嘲笑着会上那些游手好闲的无能之辈。"
 Stopsfx(Demo高野紬：男脚步)
 
 Takano Shou "正在向殿下献殷勤的那人是谁？"
 Honda Yuuichiro "听说是新近流行的画家，他靠着和当红歌星玉崎真由美的合作出了不少风头。"
 Takano Shou "殿下居然满面笑容地任由这种人胡诌，这真是令人惋惜的场面"
 Honda Yuuichiro "殿下多半也有苦衷，听说那位沉迷流行文化的小公主殿下一直让他头疼不已。"
-Takano Shou "所谓的当代艺术家，就是一群懒散而傲慢的人罢了。他们贪婪地享受着被权力守卫的幸福，即便在蛀虫之中也是首屈一指的。"
+Takano Shou "所{a 1.2}谓的当代艺术家，就是一群懒散而傲慢的人罢了。他们贪婪地享受着被权力守卫的幸福，即便在蛀虫之中也是首屈一指的。"
 Honda Yuuichiro "从您的角度来看多半是这样吧，我倒是觉得他们像孩子一样，习惯了向权力献媚，沉浸在甜美又温馨的怠惰氛围中。"
-Honda Yuuichiro "不过说到如今的风潮，我院内的同事们前段时间还发表了一篇论文，论证流行音乐之于现代人健康的必要性呢。"
+Honda Yuuichiro "不过{wa 0.5}说到如今的风潮，我院内的同事们前段时间还发表了一篇论文，论证流行音乐之于现代人健康的必要性呢。"
 Takano Shou "在您看来呢？"
 
 narrator "本多雄一郎仅仅是用三根指头捏着郁金香形的酒杯，既不饮酒也不放下。他盯着杯壁上顽固的气泡，用不易分辨的轻蔑语气说到："
-Honda Yuuichiro "是啊，要是每个人都像那样生活的话，确实会大大提高社会整体的健康程度。"
+Honda Yuuichiro "是啊，{wa 0.5}要是每个人都像那样生活的话，确实能够大大提高社会整体的健康程度。"
 
 narrator "本多岳沉默地侍立一旁，两个中年人有一搭没一搭的讨论内容如同桌上的冷餐点心般无趣。"
 narrator "据父亲所言，高野不久后将要从弓道协会引退，转而继承他家族在当地的政治遗产。"
@@ -36,7 +36,7 @@ narrator "反倒是夫人喜子近年来私下里求医问药，希望能再诞�
 
 Stopsfx(Demo高野紬：女脚步)
 narrator "两位女士带着孩子从宴会厅的另一头穿过人群，不时停下同其他人寒暄，良久才到面前。"
-Mom "岳，快来问好。"
+Mom "{c 1.2}岳，快来问好。"
 
 createcharacter("Little Tsumugi" true false )
 Little Tsumugi.Move(0.3 0 -i true)
@@ -49,20 +49,21 @@ Little Tsumugi.SetSprite(xxc_body_shy -l 0 ), Little Tsumugi.SetSprite(xxc_face_
 narrator "紬微微低着头，有些羞涩。"
 
 Little Tsumugi.SetSprite(xxc_face_05 -l 1 )
-Little Tsumugi "……本多哥。"
+wait(0.5)
+Little Tsumugi "本多哥。"
 
 Little Tsumugi.SetSprite(xxc_face_00 -l 1 )
-Takano Yoshiko "太失礼了，不要用那种轻浮的方式称呼别人。"
+Takano Yoshiko "{c 1.25}太失礼了，{a 1}不要用那种轻浮的方式称呼别人。"
 
 
-Honda "没事的，伯母。只要高野小姐喜欢就好。"
+Honda "{c 1.25}没事的，伯母。只要高野小姐喜欢就好。"
 Takano Yoshiko "岳君太贴心了，但是这样宠溺孩子可不好哦。紬，我们去跟本多先生打招呼。"
 
 Little Tsumugi.SetSprite(xxc_face_07 -l 1), Little Tsumugi.SetSprite(xxc_body_sleep -l 0)
 narrator "喜子的问候巧妙又不失礼节，好像经过精心安排一般。本多在心里揣摩着，这时轮到喜子身旁的紬行礼了，她却对着本多雄一郎打了个呵欠。"
 Playsfx(Demo高野紬：哈欠声)
 
-Takano Yoshiko "紬，注意仪态。本多先生您多见谅，小女今天一直跟着我四处走动，此刻该是有些累了。"
+Takano Yoshiko "{c 1.25}紬，注意仪态。本多先生您多见谅，小女今天一直跟着我四处走动，此刻该是有些累了。"
 Stopsfx(Demo高野紬：哈欠声)
 
 Little Tsumugi.SetSprite(xxc_face_00 -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
@@ -74,14 +75,14 @@ narrator "高野翔放下酒杯起身，他站直身子的样子在岳看来不�
 Takano Yoshiko "方才荻原家的夫人领着我去向两位殿下打过招呼了，妃殿下还亲切地摸了摸紬的脸蛋呢。"
 Takano Shou "那便再陪我去一趟吧。不过紬看起来有些疲乏了，与其让她在殿下面前失礼，还是找个地方休息下比较好。这本来也不是儿童该来的场合。"
 
-Little Tsumugi "爸爸"
-Takano Shou "好了,听话。"
+Little Tsumugi "{c 1.2}爸爸"
+Takano Shou "{c 0.8}好了,听话。"
 
 narrator "高野翔伸手招呼不远处的侍者，此时本多雄一郎借机插话了。"
 
 Honda Yuuichiro "不嫌弃的话便让犬子留下吧。他年岁尚浅，若是言语上冒犯了两位殿下可不好，留在此处姑且能给令嫒做个玩伴。"
 Takano Shou "我觉得令郎谦恭沉稳，不过悉听尊便。"
-Takano Yoshiko "我也觉得，殿下肯定会欣赏这般青年才俊。不过既然本多先生愿意便有劳岳君了。"
+Takano Yoshiko "我也觉得，殿下肯定会欣赏这般青年才俊。{wa 0.4}不过既然本多先生愿意便有劳岳君了。"
 
 narrator "高野夫妇和本多夫妇结伴离开了，留下本多岳和高野紬作伴。"
 narrator "本多当时将要从高中毕业，业已决定赴德继续深造；"
@@ -122,12 +123,11 @@ Little Tsumugi "本多哥干嘛要一直这样叫我。"
 Honda "那么……"
 Little Tsumugi.SetSprite(xxc_face_01 -l 1), Little Tsumugi.SetSprite(xxc_body_shy -l 0)
 Little Tsumugi "可以叫我紬哦。"
-Honda "紬。"
 Little Tsumugi.SetSprite(xxc_face_00 -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
-Little Tsumugi "本多哥不觉得里面又吵又无聊吗？"
 
-Honda "那么紬喜欢什么样的地方？"
-Little Tsumugi "和爸爸在一起。"
+
+Honda "那么紬想去什么地方？"
+Little Tsumugi "我想去爸爸身边。"
 
 
 Honda "高野先生看来一时半会回不来了。紬要不要和我在这附近走走？我可以做向导，直到大人们回来之前给紬解闷。"
@@ -172,7 +172,7 @@ narrator "紬的头发齐肩修剪，留成了孩子中常见的尼姑发；"
 narrator "但眉眼间眼看着已渐渐舒展开来，想来要不了几年便会成长为亭亭玉立的少女，到那时头发也该留长了……"
 
 Little Tsumugi.SetSprite(xxc_face_03 -l 1), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
-Little Tsumugi "本多哥……"
+Little Tsumugi "{C 0.5}本多哥……"
 
 narrator "本多正想回答，但紬的双眼紧闭，看来是从睡梦中发出呼唤。"
 narrator "本多提息屏气，可紬无意再向他透露更多。只有栗色的秀发与布料间的摩擦声如海浪从远方传来般，同孩童那轻巧但实在的重量一道占据了本多的感觉。"
