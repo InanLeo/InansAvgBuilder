@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using COMMANDS;
@@ -255,6 +255,13 @@ namespace DIALOGUE
             {
                 case DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.S:
                     architect.CharacterMod = segment.speechSpeed;
+                    break;
+                case DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.N:
+                    architect.ForceComplete();
+                    yield return new WaitForSeconds(0.5f);
+                   
+                       DialogueSystem.instance.OnSystemPrompt_next();
+                   
                     break;
                 case DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.C:
                     architect.CharacterMod = segment.speechSpeed;

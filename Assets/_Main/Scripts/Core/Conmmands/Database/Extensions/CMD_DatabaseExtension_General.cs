@@ -12,6 +12,8 @@ namespace COMMANDS
         private static string[] PARAM_IMMEDIATE => new string[] { "-i", "-immediate" };
         private static string[] PARAM_FILEPATH => new string[] { "-f", "-filepath" };
         private static string[] PARAM_ENQUEUE => new string[] { "-e", "-enqueue" };
+
+        private static string[] PARAM_TIME => new string[] { "-T", "-time" };
         new public static void Extend(CommandDatabase database)
         {
             database.AddCommand("wait", new Func<string, IEnumerator>(Wait));
@@ -23,6 +25,24 @@ namespace COMMANDS
             database.AddCommand("hideui", new Func<string[],IEnumerator>(HideDialogueSystem));
 
             database.AddCommand("load", new Action<string[]>(LoadNewDialogueFile));
+            database.AddCommand("next", new Action(NextLine));
+            
+        }
+
+        private static void NextLine()
+        {
+            /*
+            float waitTime = 0;
+
+            var parameters = ConvertDataToParameters(data);
+
+            parameters.TryGetValue(PARAM_TIME, out waitTime);
+
+            yield return new WaitForSeconds(waitTime);
+            DialogueSystem.instance.OnSystemPrompt_next();
+            */
+
+            DialogueSystem.instance.autoReader.Enable_QuickAutoRead();
         }
 
         private static void LoadNewDialogueFile(string[] data)

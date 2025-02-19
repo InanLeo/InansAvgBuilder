@@ -27,6 +27,8 @@ namespace DIALOGUE
         public bool isOn => co_running != null;
         private Coroutine co_running = null;
 
+        public DialogueContinuePrormpt dialoguePrompt;
+
         [SerializeField] private TextMeshProUGUI StatusText;
         [HideInInspector] public bool allowToggle = true;
 
@@ -93,7 +95,7 @@ namespace DIALOGUE
                     float timeToRead = Mathf.Clamp((float)architect.tmpro.textInfo.characterCount/DEFAULT_CHARACTER_READ_PER_SECOND, MIN_READ_TIME, MAX_READ_TIME);
                     timeToRead = Mathf.Clamp(timeToRead - (Time.time - timeStart), MIN_READ_TIME, MAX_READ_TIME);
 
-                    timeToRead = (timeToRead / speed) + READ_TIME_PADDING;
+                    timeToRead = (timeToRead ) + READ_TIME_PADDING;
 
                     yield return new WaitForSeconds(timeToRead);
                 }
@@ -166,6 +168,55 @@ namespace DIALOGUE
         public void ButtonTester()
         {
             Debug.Log("This button is functioning");
+        }
+
+        public void Enable_QuickAutoRead()
+        {
+            if (co_running != null)
+            {
+                StopCoroutine(co_running);
+            }
+            co_running = StartCoroutine(QuickAutoRead());
+        }
+
+        public IEnumerator QuickAutoRead()
+        {
+            if (!conversationManager.isRunning)
+            {
+                Disable();
+                yield break;
+            }
+
+            dialoguePrompt.CanShowPrormpt = false;
+
+            if (!skip)
+            {
+                while (!architect.isBuilding && !conversationManager.isWaitingOnAutuTimer)
+                {
+                    yield return null;
+                }
+
+                float timeStart = Time.time;
+
+                while (architect.isBuilding || conversationManager.isWaitingOnAutuTimer)
+                    yield return null;
+
+                float timeToRead = Mathf.Clamp((float)architect.tmpro.textInfo.characterCount / (DEFAULT_CHARACTER_READ_PER_SECOND+80f), MIN_READ_TIME, MAX_READ_TIME);
+                timeToRead = Mathf.Clamp(timeToRead - (Time.time - timeStart), MIN_READ_TIME, MAX_READ_TIME);
+
+                timeToRead = (timeToRead / speed) - 2f;
+
+                yield return new WaitForSeconds(timeToRead);
+            }
+            else
+            {
+                architect.ForceComplete();
+                yield return new WaitForSeconds(0.05f);
+            }
+
+            DialogueSystem.instance.OnSystemPrompt_next();
+            dialoguePrompt.CanShowPrormpt = true;
+            co_running = null; // QuickAutoRead只运行一次
         }
     }
 }

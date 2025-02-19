@@ -13,7 +13,7 @@ namespace DIALOGUE
         public string rawData { get; private set; } = string.Empty;
         public List<DIALOGUE_SEGMENT> segments;
 
-        private const string segmentIdentifierPattern = @"\{[cas](\s\d*\.?\d*)?\}|\{w[ca](\s\d*\.?\d*){0,2}\}";
+        private const string segmentIdentifierPattern = @"\{[cas](\s\d*\.?\d*)?\}|\{w[ca](\s\d*\.?\d*){0,2}\}|\{n\}";
 
         public bool hasDialogue => segments.Count > 0;
 
@@ -102,7 +102,7 @@ namespace DIALOGUE
             public float signalDelay;
             public float speechSpeed;
 
-            public enum StartSignal { NONE, C, A, WA, WC,S}
+            public enum StartSignal { NONE, C, A, WA, WC,S,N}
 
             public bool appendText => (startSignal == StartSignal.A || startSignal == StartSignal.WA || startSignal == StartSignal.S);
 

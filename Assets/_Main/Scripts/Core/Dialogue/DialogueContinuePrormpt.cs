@@ -11,6 +11,7 @@ namespace DIALOGUE
 
         [SerializeField] private Animator anim;
         [SerializeField] private TextMeshProUGUI tmpro;
+        public bool CanShowPrormpt = true;
 
         public bool isShowing => anim.gameObject.activeSelf;
 
@@ -27,26 +28,31 @@ namespace DIALOGUE
 
         public void Show()
         {
-            if(tmpro.text == string.Empty)
+            if (CanShowPrormpt)
             {
-                if (isShowing)
-                    Hide();
-                return;
+
+
+                if (tmpro.text == string.Empty)
+                {
+                    if (isShowing)
+                        Hide();
+                    return;
+                }
+
+                tmpro.ForceMeshUpdate();
+
+                anim.gameObject.SetActive(true);
+                root.transform.SetParent(tmpro.transform);
+
+                TMP_CharacterInfo finalCharacter = tmpro.textInfo.characterInfo[tmpro.textInfo.characterCount - 1];
+
+                Vector3 targetPos = finalCharacter.bottomRight;
+                float characterWidth = finalCharacter.pointSize * 0.5f;
+
+                targetPos = new Vector3(targetPos.x + characterWidth, targetPos.y, 0);
+
+                root.localPosition = targetPos;
             }
-
-            tmpro.ForceMeshUpdate();
-
-            anim.gameObject.SetActive(true);
-            root.transform.SetParent(tmpro.transform);
-
-            TMP_CharacterInfo finalCharacter = tmpro.textInfo.characterInfo[tmpro.textInfo.characterCount - 1];
-
-            Vector3 targetPos = finalCharacter.bottomRight;
-            float characterWidth = finalCharacter.pointSize * 0.5f;
-
-            targetPos = new Vector3(targetPos.x + characterWidth, targetPos.y, 0);
-
-            root.localPosition = targetPos;
         }
 
         public void Hide()

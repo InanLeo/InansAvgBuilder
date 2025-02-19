@@ -307,7 +307,7 @@ MonoBehaviour:
         Value: {fileID: 2100000, guid: ae89d9e26a278fa40be36d38a6fec1c8, type: 2}
       - Key: Master
         Value: {fileID: 2100000, guid: 8ffe21e18ede3c34e9611dfa5932cf26, type: 2}
-  - name: ' Yuri Dad '
+  - name: 'Yuri Dad '
     alias: HY
     characterType: 2
     C_baseSpeed: 1.15
@@ -357,21 +357,3 @@ MonoBehaviour:
       _serializedList: []
     material:
       _serializedList: []
-  - name: Tsumugi
-    alias: E
-    characterType: 0
-    C_baseSpeed: 1
-    nameColor: {r: 0.990566, g: 0.4532307, b: 0.4532307, a: 1}
-    dialogueColor: {r: 1, g: 0.19339621, b: 0.19339621, a: 1}
-    nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
-    dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
-    nameFontSize: 36
-    dialogueFontSize: 36
-    sprites:
-      _serializedList: []
-    material:
-      _serializedList:
-      - Key: FaceD
-        Value: {fileID: 2100000, guid: ae89d9e26a278fa40be36d38a6fec1c8, type: 2}
-      - Key: Master
-        Value: {fileID: 2100000, guid: 8ffe21e18ede3c34e9611dfa5932cf26, type: 2}
