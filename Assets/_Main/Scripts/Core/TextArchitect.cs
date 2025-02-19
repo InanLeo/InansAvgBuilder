@@ -27,7 +27,7 @@ public class TextArchitect
         fade
     }
 
-    public Buildmethod buildmethod = Buildmethod.typewriter;
+    public Buildmethod buildmethod = Buildmethod.fade;
 
     public enum FadeMode
     {
