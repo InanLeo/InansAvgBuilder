@@ -30,7 +30,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _DarkRange: 0.976
-    - _Intensity: 0.9
+    - _Intensity: 0.1804173
     m_Colors:
     - _DarkColor: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
