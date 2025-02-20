@@ -68,7 +68,7 @@ Playsfx(Demo高野紬：哈欠声)
 Takano Yoshiko "{s 1.25}紬，注意仪态。{s 1}本多先生您多见谅，小女今天一直跟着我四处走动，此刻该是有些累了。"
 Stopsfx(Demo高野紬：哈欠声)
 
-Little Tsumugi.SetSprite(xxc_face_00 -l 11), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
+Little Tsumugi.SetSprite(xxc_face_00 -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
 narrator "喜子轻轻地抚了抚紬的肩膀，示意她挺直腰背；紬顺从地抬起脸，眨巴着眼睛望向本多。在本多看来紬似乎不怎么倦怠。"
 Takano Shou "我们该去向殿下致意了。本多先生要一起来吗？"
 
@@ -136,7 +136,7 @@ Little Tsumugi "我想去爸爸身边。"
 
 Honda "高野先生看来一时半会回不来了。紬要不要和我在这附近走走？我可以做向导，直到大人们回来之前给紬解闷。"
 
-Little Tsumugi.SetSprite(xxc_face_00 -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
+
 narrator "好在紬对本多并不厌烦，二人在会馆中闲逛起来。"
 narrator "作为上世纪初兴建的诸多欧式建筑之一，迎宾馆在整体采用新巴洛克风格的同时又糅杂了大量的本土传统元素作为点缀，使得这座宏伟的宫殿式建筑成为当时和洋融合的典范。"
 narrator "主馆内拥有五个主要的厅室，方才岳和紬所处的便是其中作宴会厅用的最大的花鸟间。"
@@ -145,9 +145,9 @@ narrator "二人在复杂的走廊中有些迷路，无意中到了原本用作�
 narrator "本多看到厅内人头攒动，停下了脚步。羽衣间的天顶上悬吊数盏豪华吊灯照明，灯光摇曳间照亮了根据谣曲《羽衣》而创作的巨幅天顶壁画。"
 narrator "正面最深处则是供交响乐团演出用的包厢，此刻乐手们不知所踪，只有白色的三角钢琴反射出昏黄的光。"
 
-Little Tsumugi.SetSprite(xxc_face_07 -l 1), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
+
 narrator "紬踮起脚，但怎么也看不清天女在空中舞蹈的身姿，有些气恼地撅起嘴拉着本多离开，于是二人又回到了走廊上。"
-Little Tsumugi.SetSprite(xxc_face_00 -l 1), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
+
 narrator "走廊里到处以法国帝政风格的华丽立柱作为装饰，墙壁效仿凡尔赛宫用红色的大理石铺设。"
 narrator "二人闲逛了十多分钟，紬终于看够了馆内令人目眩的豪华装饰，稍稍沉静了下来。"
 
