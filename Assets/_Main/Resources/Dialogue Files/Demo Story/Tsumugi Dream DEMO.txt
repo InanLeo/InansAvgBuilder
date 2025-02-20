@@ -45,11 +45,12 @@ Takano Yoshiko "岳君不必那么严肃，刚才令堂还和我们提到你呢�
 Mom "让您见笑了。"
 Takano Yoshiko "“哪里的事。要是能有岳君这样的儿子，就是拿世间一切金银财宝我也不换。紬，来跟本多哥哥打招呼。"
 
-Little Tsumugi.SetSprite(xxc_body_shy -l 0 ), Little Tsumugi.SetSprite(xxc_face_01 -l 1 )
+Little Tsumugi.SetSprite(xxc_body_shy -l 0 ), Little Tsumugi.SetSprite(xxc_face_06 -l 1 )
 narrator "紬微微低着头，有些羞涩。"
 
-Little Tsumugi.SetSprite(xxc_face_05 -l 1 )
+
 wait(0.5)
+Little Tsumugi.SetSprite(xxc_face_05 -l 1 )
 Little Tsumugi "本多哥。{s 1.25}"
 
 Little Tsumugi.SetSprite(xxc_face_00 -l 1 )
@@ -67,7 +68,7 @@ Playsfx(Demo高野紬：哈欠声)
 Takano Yoshiko "{s 1.25}紬，注意仪态。{s 1}本多先生您多见谅，小女今天一直跟着我四处走动，此刻该是有些累了。"
 Stopsfx(Demo高野紬：哈欠声)
 
-Little Tsumugi.SetSprite(xxc_face_00 -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
+Little Tsumugi.SetSprite(xxc_face_00 -l 11), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
 narrator "喜子轻轻地抚了抚紬的肩膀，示意她挺直腰背；紬顺从地抬起脸，眨巴着眼睛望向本多。在本多看来紬似乎不怎么倦怠。"
 Takano Shou "我们该去向殿下致意了。本多先生要一起来吗？"
 
@@ -90,24 +91,25 @@ narrator "本多当时将要从高中毕业，业已决定赴德继续深造；"
 narrator "而紬只有八岁，正是孩童刚刚开始成长的年纪。"
 narrator "年龄相差小十岁的二人坐在供宾客取用点心的餐桌旁，本多虽说隐隐察觉到父亲的想法，但一时间不知道该怎样应对第一次见面的小女孩。"
 
-Little Tsumugi.SetSprite(xxc_face_08 -l 1), Little Tsumugi.SetSprite(xxc_body_happy -l 0)
+Little Tsumugi.SetSprite(xxc_face_00 -l 1), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
 narrator "紬却没有那么多顾虑，方才在母亲身旁时她文静得不像个孩子，此时却活泼了起来。"
+Little Tsumugi.SetSprite(xxc_face_09 -l 1), Little Tsumugi.SetSprite(xxc_body_happy -l 0)
 narrator "紬从略高的椅子上跳下，轻轻地抓住了本多的衣袖。"
 
-
+Little Tsumugi.SetSprite(xxc_face_08 -l 1)
 Little Tsumugi "本多哥，我想出去玩。"
 Honda "{s 0.6}这会外面很冷吧，而且高野小姐刚才不是还有点犯困吗？先坐着休息一会好了。{s 1}"
-Little Tsumugi.SetSprite(xxc_face_11 -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
+Little Tsumugi.SetSprite(xxc_face_12 -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
 Little Tsumugi "本多哥也把我当成小孩吗？"
 Honda "怎么会。但是今天跟着妈妈走了不少路，还和很多叔叔阿姨打招呼了吧？"
-Little Tsumugi.SetSprite(xxc_face_12 -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
+Little Tsumugi.SetSprite(xxc_face_11 -l 1), Little Tsumugi.SetSprite(xxc_body_sleep -l 0)
 Little Tsumugi "本多哥果然也好无聊！"
 
-
+Little Tsumugi.SetSprite(xxc_face_06 -l 1), Little Tsumugi.SetSprite(xxc_body_sleep -l 0)
 narrator "紬说罢，竟然撒腿跑了。"
 Playsfx(Demo高野紬：儿童跑声)
 
-Little Tsumugi.SetSprite(xxc_face_fade -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
+Little Tsumugi.SetSprite(xxc_face_fade -l 1), Little Tsumugi.SetSprite(xxc_body_happy -l 0)
 Little Tsumugi.Hide();
 narrator "若是让孩子跑出去弄伤自己，这将会是本多天大的失职。"
 narrator "回过神来，本多也赶紧跟上紬的脚步。"
@@ -119,15 +121,16 @@ narrator "二人不紧不慢地从宴会厅的侧门离开，眼看着到了冷�
 
 
 Honda "高野小姐。"
-Little Tsumugi.SetSprite(xxc_face_10 -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
+Little Tsumugi.SetSprite(xxc_face_10 -l 1), Little Tsumugi.SetSprite(xxc_body_shy -l 0)
 Little Tsumugi "本多哥干嘛要一直这样叫我。"
 Honda "那么……"
-Little Tsumugi.SetSprite(xxc_face_01 -l 1), Little Tsumugi.SetSprite(xxc_body_shy -l 0)
+Little Tsumugi.SetSprite(xxc_face_00 -l 1), Little Tsumugi.SetSprite(xxc_body_sleep -l 0)
 Little Tsumugi "可以叫我紬哦。"
-Little Tsumugi.SetSprite(xxc_face_00 -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
+
 
 
 Honda "那么紬想去什么地方？"
+Little Tsumugi.SetSprite(xxc_face_00 -l 1), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
 Little Tsumugi "我想去爸爸身边。"
 
 
