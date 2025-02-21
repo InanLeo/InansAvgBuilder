@@ -204,7 +204,7 @@ namespace DIALOGUE
                 float timeToRead = Mathf.Clamp((float)architect.tmpro.textInfo.characterCount / (DEFAULT_CHARACTER_READ_PER_SECOND+80f), MIN_READ_TIME, MAX_READ_TIME);
                 timeToRead = Mathf.Clamp(timeToRead - (Time.time - timeStart), MIN_READ_TIME, MAX_READ_TIME);
 
-                timeToRead = (timeToRead / speed) - 2f;
+                timeToRead = (timeToRead / speed) - 0.5f;
 
                 yield return new WaitForSeconds(timeToRead);
             }
