@@ -68,7 +68,7 @@ public class TextArchitect
         }
     }
 
-    private float _speedMultiplier = 0.5f;
+    private float _speedMultiplier = 0.3f;
 
     public float CharacterMod
     {
