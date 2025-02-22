@@ -5560,7 +5560,7 @@ GameObject:
   - component: {fileID: 962536262}
   - component: {fileID: 962536264}
   m_Layer: 5
-  m_Name: Text (TMP) (1)
+  m_Name: "\u97F3\u9891Text (TMP) (1)"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7413,7 +7413,7 @@ GameObject:
   - component: {fileID: 1228968599}
   - component: {fileID: 1228968601}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: "\u603B\u4F53\u8BBE\u7F6EText (TMP)"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12455,7 +12455,7 @@ GameObject:
   - component: {fileID: 2086282439}
   - component: {fileID: 2086282438}
   m_Layer: 5
-  m_Name: Text (TMP) (2)
+  m_Name: "\u5185\u5BB9Text (TMP) (2)"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16351,7 +16351,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2808115063889930142}
   m_Enabled: 1
-  m_Alpha: 1
+  m_Alpha: 0
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
@@ -21869,7 +21869,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 347403372027508126}
   m_Enabled: 1
-  m_Alpha: 1
+  m_Alpha: 0
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
