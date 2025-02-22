@@ -17,14 +17,15 @@ public class TMPNameTranslator : MonoBehaviour
         { "Yuri", "侑里" },
         { "Asako", "浅子" },
         { "Takano Shou", "高野 翔" },
-        { "Takano Yoshiko", "高野 翔" },
-        { "Takano Tsumugi", "高野 翔" },
+        { "Takano Yoshiko", "高野 喜子" },
+        { "Little Tsumugi", "高野 紬" },
         { "Kiyooka Natasha", "清岡 娜塔莎" },
         { "Kiyooka Subaru", "清岡 昴" },
         { "Kiyooka Chiemi", "清岡 千恵美" },
         { "Honda Gaku", "本多 岳" },
         { "Honda Yuuichiro", "本多 岳" },
         { "Sugawa Touko", "栖川 透子" },
+        { "Yuri Dad", "侑里 爹" },
         { "Oda Takafumi", "尾田 孝文" }
     };
 
