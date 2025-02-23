@@ -3,7 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using DIALOGUE;
 using TMPro;
-using UnityEngine.UIElements;
+using DG.Tweening;
+
 
 namespace CHARACTERS
 {
@@ -167,6 +168,18 @@ namespace CHARACTERS
 
 
         }
+
+        public virtual void MovetoScale(Vector3 size)
+        {
+            if (root == null)
+            {
+                return;
+            }
+
+            root.DOScale(size, 1);
+        }
+
+
 
         public virtual Coroutine MovetoPosition(Vector2 position, float speed = 2f, bool smooth = false)
         {

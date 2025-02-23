@@ -122,14 +122,24 @@ namespace COMMANDS
 
             float scaleNumber;
             Vector3 scale;
+            bool immediate;
 
             var parameters = ConvertDataToParameters(data);
 
             parameters.TryGetValue(PARAM_SCALE, out scaleNumber);
+            parameters.TryGetValue(PARAM_IMMEDIATE, out immediate,defaultValue:true);
 
             scale = new Vector3(scaleNumber, scaleNumber, scaleNumber);
 
-            character.SetScale(scale);
+            if (immediate)
+            {
+                character.SetScale(scale);
+            }
+            else
+            {
+                character.MovetoScale(scale);
+            }
+            
         }
 
         private static IEnumerator MoveCharacter(string[] data)
