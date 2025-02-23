@@ -85,6 +85,7 @@ namespace CHARACTERS
         
         public Coroutine Say(List<string> dialogue)
         {
+            CharacterHighlighter.Instance.DetectSpeakerAndHighlight(name);
             dialogueSystem.ShowSpeakerName(displayName);
             UpdateTextCustomizationOnScreen();
             return dialogueSystem.Say(dialogue);

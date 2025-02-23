@@ -51,22 +51,52 @@ wait(1)
 SetLayerMedia(Cinematic Shot00 -i -s 0.3)
 narrator ".{wa 0.3} .{wa 0.3} .{wa 0.3}   .{wa 0.3} .{wa 0.3} ."
 
-SetLayerMedia(Backgournd Background05 -i -s 0.3)
+createcharacter("Yuri" false false )
+
+createcharacter("Asako" false false )
+
+Asako.setRight()
+
+Asako.setposition(-x 0.22 -y 0.1)
+Asako.setscale(1.1)
+Yuri.setposition(-x 1.73 -y -0.6)
+Yuri.setscale(1.6)
+
+Yuri.Show()
+
+ClearLayerMedia(Cinematic Shot00 -i -s 0.3)
+SetLayerMedia(Background Background05 -i -s 0.3)
 Yuri "“来了！”"
+
+Asako.move(-x 0.22 -y 0.1)
+Asako.setscale(1.1)
+Asako.Show()
+Yuri.setposition(-x 0.73 -y -0.6)
+Yuri.setscale(1.6)
+
+
 Yuri "“啊！浅子姐，欢迎回来！你怎么出了一身汗啊？是不是今天工作特别忙？”"
 
 Asako "“欸，我出汗了吗？{wa 0.3}啊，怎么这么夸张。”"
 Yuri "“给你纸巾，赶紧擦一下。”"
 Asako "“谢谢，侑里。”"
 Yuri "“好了好了，别像初中男生一样在门口擦脖子了。快进来吧。”"
+
+Asako.setscale(1.45 -i false)
+Asako.move(0.35  -0.2 -i false)
 Asako "“好。{wa 0.3}哦对了，这是今天园里卖剩下的便当。我有员工折扣，用很便宜的价钱买了两盒。”"
 
-SetLayerMedia(Cinematic Shot20 -i -s 0.3)
+SetLayerMedia(Cinematic Shot21 -i -s 0.3)
 Yuri "“我看看,{wa 0.3}哇，看上去好高级的样子，动物园居然会卖这么漂亮的食物吗？”"
 Asako "“哼哼，这可是园里的‘鱼天国’餐厅里的高级货。给你看我之前拍的照片，这是里面的样子。这个<b>鱼子</b>是<b>黑色</b>的对吧，听说原价超级贵哦？还有还有……”"
 ClearLayerMedia(Cinematic Shot20 -i -s 0.3)
 
-ClearLayerMedia(Backgournd Background06 -i -s 0.3)
+Asako.setposition(-x 0.22 -y -0.4)
+Asako.setscale(1.37)
+Yuri.setposition(-x 0.88 -y -0.4)
+Yuri.setscale(1.28)
+
+SetLayerMedia(Background Background06 -i -s 0.3)
 
 Yuri "“{s 0.8}欸——。{s 1.2}说是有折扣，但光是这照片里的几样东西看起来就不可能便宜啊。浅子姐你是不是又乱花钱了……”"
 Asako "“什么叫乱花钱，今天明明是侑里搬来满一个月好吗？这可是值得庆祝的好日子。侑里你别抱怨了，赶紧挑一盒吧。”"
@@ -77,7 +107,11 @@ Asako "“那个花了好多钱，给我留一点啊！”"
 Yuri "“果然还是很贵啊，下个月不许浅子姐管钱了！”"
 narrator "{s 0.7}…………"
 
-ClearLayerMedia(Backgournd Background07 -i -s 0.3)
+Asako.setposition(-x 0.32 -y -1.2)
+Asako.setscale(1.82)
+Yuri.setposition(-x 0.75 -y -1)
+Yuri.setscale(1.66)
+SetLayerMedia(Background Background07 -i -s 0.3)
 Yuri "{s 1}“我吃饱了。”"
 Asako "“我吃饱了。{wa 0.3}侑里，先不要急着收拾。我有件事要和你说。”"
 Yuri "“……{wa 0.3}浅子姐？你的表情好严肃。钱的事情只是开玩笑啦。”"
@@ -94,9 +128,19 @@ Yuri "“你为什么会知道他的地址？”"
 Asako "“侑里你的脸色好吓人……”"
 Yuri "“……”"
 Asako "“……{s 1}我之前无意中看到你随身带着的那些检查报告，以为你被诈骗了，所以就去了一趟那个研究所。{s 0.8}我觉得研究所确实是没问题的，但是那个戴眼镜的医生告诉我了一些关于侑里的事……”"
+
 narrator ".{wa 0.3} .{wa 0.3} .{wa 0.3}   .{wa 0.3} .{wa 0.3} ."
 
-ClearLayerMedia(Backgournd Background09 -i -s 0.3)
+Yuri.Hide()
+Asako.setLeft()
+Asako.setposition(-x 0.78 -y -1.36)
+createcharacter(Honda true false )
+Honda.setRight()
+Honda.setscale(1.68)
+Honda.setposition(-x -0.05 -y -0.6)
+
+
+SetLayerMedia(Background Background09 -i -s 0.3)
 Honda "“高仓小姐，您现在应该能够理解本所的‘漩涡’项目完全是合法合规、出于科学研究和人道主义的精神开展的医疗科研项目吧？”"
 Asako "“{wa 0.3}是的，本多医生。很抱歉刚才出言不逊。”"
 Honda "“不必道歉。不如说事实上，我非常理解您的心情。”"
@@ -171,8 +215,15 @@ Honda "“在这种情况下出现的您……{wa 0.3}或许您不知道，但�
 Honda "“从那时起我就开始思考这其中的利害关系，而现在见过您之后我终于确信，您或许就是能帮助侑里的人。”"
 
 Asako "“……{wa 0.3}你真奇怪，医生都是这么热心的人吗？”"
+Honda.Hide()
 
+Asako.setRight()
 
+Asako.setposition(-x 0.32 -y -1.2)
+Asako.setscale(1.82)
+Yuri.setposition(-x 0.75 -y -1)
+Yuri.setscale(1.66)
+SetLayerMedia(Background Background07 -i -s 0.3)
 
 Asako "“……{s 0.8}总之，我就擅自照着纸上的地址去找你父亲了。”"
 Yuri "{s 1}“本多医生老是做一些多余的事情。”"
