@@ -4,6 +4,7 @@ using System;
 using System.Linq;
 using UnityEngine;
 using CHARACTERS;
+using UnityEngine.UIElements;
 
 
 
@@ -21,6 +22,8 @@ namespace COMMANDS
         private static string[] PARAM_COLOR => new string[] { "-c", "-color" };
         private static string[] PARAM_ONLY => new string[] { "-o", "-only" };
         private static string[] PARAM_SPRITE => new string[] { "-s", "-sprite" };
+
+        private static string[] PARAM_FACE => new string[] { "-f", "-face" };
 
         private static string[] PARAM_SCALE => new string[] { "-sc", "-scale" };
 
@@ -47,11 +50,17 @@ namespace COMMANDS
             baseCommand.AddCommand("show", new Func<string[], IEnumerator>(Show));
             baseCommand.AddCommand("hide", new Func<string[], IEnumerator>(Hide));
             baseCommand.AddCommand("setpriority", new Action<string[]>(SetPriority));
+            baseCommand.AddCommand("setposition", new Action<string[]>(SetPosition));
             baseCommand.AddCommand("setscale", new Action<string[]>(SetScale));
+            baseCommand.AddCommand("setLeft", new Action<string[]>(SetLeft));
+            baseCommand.AddCommand("setRight", new Action<string[]>(SetRight));
+
+
             baseCommand.AddCommand("setColor", new Func<string[], IEnumerator>(SetColor));
             baseCommand.AddCommand("highlight", new Func<string[], IEnumerator>(Highlight));
             baseCommand.AddCommand("unhighlight", new Func<string[], IEnumerator>(UnHighlight));
             
+
 
             //add cammands for sprite character
             CommandDatabase spriteCommand = CommandManager.instance.CreateSubDataBase(CommandManager.DATABASE_CHARACTERS_SPRITE);
@@ -141,6 +150,31 @@ namespace COMMANDS
             }
             
         }
+
+        private static void SetLeft(string[] data)
+        {
+            string characterName = data[0];
+            Character character = CharacterManager.instance.GetCharacter(characterName, createIfDoesNotExist: false);
+
+            bool faceleft = true;
+
+            character.FaceLeft(immediate:true);
+
+
+        }
+
+
+        private static void SetRight(string[] data)
+        {
+            string characterName = data[0];
+            Character character = CharacterManager.instance.GetCharacter(characterName, createIfDoesNotExist: false);
+
+            bool faceleft = false;
+            character.FaceRight(immediate: true);
+
+        }
+
+
 
         private static IEnumerator MoveCharacter(string[] data)
         {
@@ -320,6 +354,21 @@ namespace COMMANDS
                 while (characters.Any(c => c.isUnHighlighting) || (handleUnspecifiedCharacters && unSpecifiedCharacters.Any(uc => uc.isUnHighlighting)))
                 yield return null;
             }
+        }
+
+        public static void SetPosition(string[] data)
+        {
+            Character character = CharacterManager.instance.GetCharacter(data[0], createIfDoesNotExist: false);
+            float x=0, y =0;
+
+            if(character == null || data.Length < 2)
+                return;
+
+            var parameters = ConvertDataToParameters(data, 1);
+            parameters.TryGetValue(PARAM_XPOS, out x, defaultValue: 0);
+            parameters.TryGetValue(PARAM_YPOS, out y, defaultValue: 0);
+
+            character.SetPosition(new Vector2(x,y));
         }
 
         //base commands

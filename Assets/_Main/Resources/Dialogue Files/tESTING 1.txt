@@ -1,0 +1,22 @@
+
+narrator "asffffffffffffffffffffffffffffffff"
+createcharacter("Yuri" true false )
+
+createcharacter("Asako" true false )
+
+narrator "asffffffffffffffffffffffffffffffff"
+
+Asako.setLeft()
+
+
+
+narrator "asffffffffffffffffffffffffffffffff"
+
+
+
+
+Asako.setRight()
+
+narrator "asfffffffffffffffffffffffffffasffaafsfffff"
+
+Asako.unhighlight(false 1 true)
