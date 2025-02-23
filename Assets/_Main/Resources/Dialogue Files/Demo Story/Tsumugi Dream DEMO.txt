@@ -22,30 +22,42 @@ Honda Yuuichiro "从您的角度来看多半是这样吧，我倒是觉得他们
 Honda Yuuichiro "不过{wa 0.8}说到如今的风潮，我院内的同事们前段时间还发表了一篇论文，论证流行音乐之于现代人健康的必要性呢。"
 Takano Shou "{s 0.5}在您看来呢？{s 1}"
 
+SetLayerMedia(Cinematic Shot03 -s -i true)
 narrator "本多雄一郎仅仅是用三根指头捏着郁金香形的酒杯，既不饮酒也不放下。他盯着杯壁上顽固的气泡，用不易分辨的轻蔑语气说到："
+ClearLayerMedia(Cinematic Shot03 -s -i true)
 Honda Yuuichiro "是啊，{wa 0.5}要是每个人都像那样生活的话，确实能够大大提高社会整体的健康程度。"
 
+SetLayerMedia(Cinematic Shot06 -s -i true)
 narrator "本多岳沉默地侍立一旁，两个中年人有一搭没一搭的讨论内容如同桌上的冷餐点心般无趣。"
 narrator "据父亲所言，高野不久后将要从弓道协会引退，转而继承他家族在当地的政治遗产。"
 narrator "这样一个严格而好讥讽的中年男人竟也要投身到政治中去，本多稍稍想象了一下高野在大街上发表演讲的样子，实在不觉得他的议员生涯有成功的可能。"
 
+SetLayerMedia(Cinematic Shot06 -s -i true)
 narrator "本多撇去心头的厌烦，四处张望。"
+
 
 Playsfx(Demo高野紬：女脚步)
 narrator "游离的视线瞥到母亲和高野翔的夫人喜子正向这边走来。"
 
+SetLayerMedia(Cinematic Shot09 -s -i true)
 narrator "喜子身穿印染唐草牡丹花纹的礼服，一只手牵着一个身高刚及腰带的女童，那该是父亲所说的高野的女儿紬吧。"
 
 narrator "据说原本满心期望拥有一个继承人的高野在女儿出世后一反常态，再也没有公开讨论过儿女的话题；"
 narrator "反倒是夫人喜子近年来私下里求医问药，希望能再诞下一个儿子，高野翔与本多雄一郎的结识也正是源于此中种种。"
 
 Stopsfx(Demo高野紬：女脚步)
+SetLayerMedia(Cinematic Shot08 -s 0.3)
 narrator "两位女士带着孩子从宴会厅的另一头穿过人群，不时停下同其他人寒暄，良久才到面前。"
+SetLayerMedia(Cinematic Shot10 -i true)
 Mom "{s 1.2}岳，快来问好。{s 1}"
 
 createcharacter("Little Tsumugi" true false )
 Little Tsumugi.Move(0.3 0 -i true)
 narrator "母亲招呼着把本多带到了喜子和紬面前，本多一板一眼地向喜子行了礼。"
+ClearLayerMedia(Cinematic Shot10 -s -i true)
+
+ClearLayerMedia(background banquet01 -i true)
+SetLayerMedia(background banquet03 -i true)
 Takano Yoshiko "岳君不必那么严肃，刚才令堂还和我们提到你呢。"
 Mom "让您见笑了。"
 Takano Yoshiko "“哪里的事。要是能有岳君这样的儿子，就是拿世间一切金银财宝我也不换。紬，来跟本多哥哥打招呼。"
@@ -75,6 +87,9 @@ Stopsfx(Demo高野紬：哈欠声)
 
 Little Tsumugi.SetSprite(xxc_face_00 -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
 narrator "喜子轻轻地抚了抚紬的肩膀，示意她挺直腰背；紬顺从地抬起脸，眨巴着眼睛望向本多。在本多看来紬似乎不怎么倦怠。"
+
+ClearLayerMedia(background banquet03 -i true)
+SetLayerMedia(background banquet01 -i true)
 Takano Shou "我们该去向殿下致意了。本多先生要一起来吗？"
 
 narrator "高野翔放下酒杯起身，他站直身子的样子在岳看来不怎么注重风度，倒像是要去道场练习一般。"
@@ -91,6 +106,8 @@ Honda Yuuichiro "不嫌弃的话便让犬子留下吧。他年岁尚浅，若是
 Takano Shou "我觉得令郎谦恭沉稳，不过悉听尊便。"
 Takano Yoshiko "我也觉得，殿下肯定会欣赏这般青年才俊。{wa 0.4}不过既然本多先生愿意便有劳岳君了。"
 
+ClearLayerMedia(background -i true)
+SetLayerMedia(background banquet04 -i true)
 narrator "高野夫妇和本多夫妇结伴离开了，留下本多岳和高野紬作伴。"
 narrator "本多当时将要从高中毕业，业已决定赴德继续深造；"
 narrator "而紬只有八岁，正是孩童刚刚开始成长的年纪。"
@@ -124,18 +141,21 @@ Little Tsumugi.Show();
 narrator "年幼的女孩脚步并不算快，但是本多顾忌周围，只是慢慢地跟在紬身后。"
 narrator "二人不紧不慢地从宴会厅的侧门离开，眼看着到了冷清的过道上。"
 
-
+SetLayerMedia(Cinematic Shot13 -i true)
 Honda "高野小姐。"
-Little Tsumugi.SetSprite(xxc_face_10 -l 1), Little Tsumugi.SetSprite(xxc_body_shy -l 0)
+
+SetLayerMedia(Cinematic Shot14 -i true)
 Little Tsumugi "本多哥干嘛要一直这样叫我。"
 Honda "那么……"
-Little Tsumugi.SetSprite(xxc_face_00 -l 1), Little Tsumugi.SetSprite(xxc_body_sleep -l 0)
+
+SetLayerMedia(Cinematic Shot11 -i true)
 Little Tsumugi "可以叫我紬哦。"
 
 
 
 Honda "那么紬想去什么地方？"
-Little Tsumugi.SetSprite(xxc_face_00 -l 1), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
+
+SetLayerMedia(Cinematic Shot14 -i true)
 Little Tsumugi "我想去爸爸身边。"
 
 
@@ -143,29 +163,39 @@ Honda "高野先生看来一时半会回不来了。紬要不要和我在这附�
 
 
 narrator "好在紬对本多并不厌烦，二人在会馆中闲逛起来。"
+
+SetLayerMedia(Cinematic banquetWhole -i true)
 narrator "作为上世纪初兴建的诸多欧式建筑之一，迎宾馆在整体采用新巴洛克风格的同时又糅杂了大量的本土传统元素作为点缀，使得这座宏伟的宫殿式建筑成为当时和洋融合的典范。"
 narrator "主馆内拥有五个主要的厅室，方才岳和紬所处的便是其中作宴会厅用的最大的花鸟间。"
 
 narrator "二人在复杂的走廊中有些迷路，无意中到了原本用作舞厅的羽衣间。"
-narrator "本多看到厅内人头攒动，停下了脚步。羽衣间的天顶上悬吊数盏豪华吊灯照明，灯光摇曳间照亮了根据谣曲《羽衣》而创作的巨幅天顶壁画。"
+narrator "本多看到厅内人头攒动，停下了脚步。"
+
+SetLayerMedia(Cinematic Shot01 -i true)
+narrator "羽衣间的天顶上悬吊数盏豪华吊灯照明，灯光摇曳间照亮了根据谣曲《羽衣》而创作的巨幅天顶壁画。"
+
+SetLayerMedia(Cinematic Shot17 -i true)
 narrator "正面最深处则是供交响乐团演出用的包厢，此刻乐手们不知所踪，只有白色的三角钢琴反射出昏黄的光。"
 
+SetLayerMedia(Cinematic Shot15 -i true)
+narrator "紬踮起脚，但怎么也看不清天女在空中舞蹈的身姿，有些气恼地撅起嘴拉着本多离开;。"
 
-narrator "紬踮起脚，但怎么也看不清天女在空中舞蹈的身姿，有些气恼地撅起嘴拉着本多离开，于是二人又回到了走廊上。"
-
-narrator "走廊里到处以法国帝政风格的华丽立柱作为装饰，墙壁效仿凡尔赛宫用红色的大理石铺设。"
+SetLayerMedia(Cinematic Shot16 -i true)
+narrator "于是二人又回到了走廊上,走廊里到处以法国帝政风格的华丽立柱作为装饰，墙壁效仿凡尔赛宫用红色的大理石铺设。"
 narrator "二人闲逛了十多分钟，紬终于看够了馆内令人目眩的豪华装饰，稍稍沉静了下来。"
 
+SetLayerMedia(Cinematic Shot00 -i true)
+
 narrator "本多意识到紬默默牵住了自己的袖子，不禁低头看了看她的侧脸。"
-Little Tsumugi.SetSprite(xxc_face_05 -l 1), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
+
 narrator "紬似乎走累了，刚才一对大眼睛还滴溜溜地四处探视，此刻显得有些倦怠；"
 narrator "长长的睫毛扑闪，仿佛某种小巧的鸟类振翅欲飞；"
-Little Tsumugi.SetSprite(xxc_face_01 -l 1), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
+
 narrator "两颊仍然保留着孩童的稚气，微微泛红，这抹红晕从脸颊一直延伸到齐肩发下若隐若现的耳朵尖。"
 narrator "难道刚才有人开玩笑，给小孩子灌了酒？"
-Little Tsumugi.SetSprite(xxc_face_05 -l 1), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
+
 narrator "眼见紬开始犯困，本多又不便背着她返回宴会厅，只好带着紬在走道的沙发上暂歇。"
-Little Tsumugi.SetSprite(xxc_face_00 -l 1), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
+
 narrator "他拦住了过路的侍者，请对方去宴会厅中告知喜子。"
 
 narrator "待本多打点妥当，紬已在沙发上因困意而不住地点头，他轻手轻脚地靠着犯困的紬坐下。"
@@ -173,14 +203,14 @@ narrator "待本多打点妥当，紬已在沙发上因困意而不住地点头�
 
 
 narrator "馆内暖气设施年数已久，害怕紬着凉，本多脱下了羽织，披在紬身上。"
-Little Tsumugi.SetSprite(xxc_face_02 -l 1), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
+
 narrator "紬感受到外套的重量，轻轻地摇晃了一下，顺势枕着本多的胳膊，睡着了。本多抱着兄长似的怜爱心情，一动不动，任由紬向他撒娇。"
 
 
 narrator "紬的头发齐肩修剪，留成了孩子中常见的尼姑发；"
 narrator "但眉眼间眼看着已渐渐舒展开来，想来要不了几年便会成长为亭亭玉立的少女，到那时头发也该留长了……"
 
-Little Tsumugi.SetSprite(xxc_face_03 -l 1), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
+
 Little Tsumugi "{s 0.5}本多哥……{s 1}"
 
 narrator "本多正想回答，但紬的双眼紧闭，看来是从睡梦中发出呼唤。"
