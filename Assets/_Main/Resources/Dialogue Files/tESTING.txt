@@ -1,4 +1,10 @@
 
+
+createcharacter("Takano Shou" true false )
+Takano Shou.setscale(1)
+createcharacter("Honda Yuuichiro" true false )
+
+
 narrator "Detinue Wrongfully retaining goods without permission. Ex. If a art contractor at EA refused to return the table which issued by EA will be consider as a detinue. {a 0.1} asfaf"
 
 

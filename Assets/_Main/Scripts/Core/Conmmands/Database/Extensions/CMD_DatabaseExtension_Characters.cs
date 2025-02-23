@@ -4,7 +4,9 @@ using System;
 using System.Linq;
 using UnityEngine;
 using CHARACTERS;
-using System.Security.Cryptography;
+
+
+
 
 namespace COMMANDS
 {
@@ -19,6 +21,8 @@ namespace COMMANDS
         private static string[] PARAM_COLOR => new string[] { "-c", "-color" };
         private static string[] PARAM_ONLY => new string[] { "-o", "-only" };
         private static string[] PARAM_SPRITE => new string[] { "-s", "-sprite" };
+
+        private static string[] PARAM_SCALE => new string[] { "-sc", "-scale" };
 
         private static string[] PARAM_MATERIAL => new string[] { "-m", "-material" };
         private static string[] PARAM_LAYER => new string[] { "-l", "-layer" };
@@ -43,6 +47,7 @@ namespace COMMANDS
             baseCommand.AddCommand("show", new Func<string[], IEnumerator>(Show));
             baseCommand.AddCommand("hide", new Func<string[], IEnumerator>(Hide));
             baseCommand.AddCommand("setpriority", new Action<string[]>(SetPriority));
+            baseCommand.AddCommand("setscale", new Action<string[]>(SetScale));
             baseCommand.AddCommand("setColor", new Func<string[], IEnumerator>(SetColor));
             baseCommand.AddCommand("highlight", new Func<string[], IEnumerator>(Highlight));
             baseCommand.AddCommand("unhighlight", new Func<string[], IEnumerator>(UnHighlight));
@@ -108,6 +113,23 @@ namespace COMMANDS
             }
 
             character.SetPriority(priority);
+        }
+
+        private static void SetScale(string[] data)
+        {
+            string characterName = data[0];
+            Character character = CharacterManager.instance.GetCharacter(characterName, createIfDoesNotExist: false);
+
+            int scaleNumber;
+            Vector3 scale;
+
+            var parameters = ConvertDataToParameters(data);
+
+            parameters.TryGetValue(PARAM_SCALE, out scaleNumber);
+
+            scale = new Vector3(scaleNumber, scaleNumber, scaleNumber);
+
+            character.SetScale(scale);
         }
 
         private static IEnumerator MoveCharacter(string[] data)

@@ -28,6 +28,7 @@ namespace CHARACTERS
         public bool highlighted { get; protected set; } = true;
         private bool facingLeft = DEFAULT_ORIENTION_IS_FACEING_LEFT;
 
+        
         //layer related
         public int priority { get; protected set; }
 
@@ -152,6 +153,19 @@ namespace CHARACTERS
             root.anchorMax = maxAnchortarget;
 
             targetPosition = position;
+        }
+
+        
+        public virtual void SetScale(Vector3 size)
+        {
+            if (root == null)
+            {
+                return;
+            }
+
+            root.localScale = size;
+
+
         }
 
         public virtual Coroutine MovetoPosition(Vector2 position, float speed = 2f, bool smooth = false)

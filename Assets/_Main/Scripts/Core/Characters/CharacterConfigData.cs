@@ -24,6 +24,8 @@ namespace CHARACTERS
 
         public float nameFontSize;
         public float dialogueFontSize;
+
+        public float spriteScale = 1;
         
 
         [SerializedDictionary("Path/ID", "Sprite")]
@@ -53,6 +55,8 @@ namespace CHARACTERS
 
             result.material = material;
 
+            result.spriteScale = spriteScale;
+
             return result;
         }
 
@@ -76,6 +80,8 @@ namespace CHARACTERS
 
                 result.nameColor = defaultColor;
                 result.dialogueColor = defaultColor;
+
+                result.spriteScale = 1;
 
                 result.dialogueFontSize = DialogueSystem.instance.config.defualtDialogueFontSize;
                 result.nameFontSize = DialogueSystem.instance.config.defualtNameFontSize;

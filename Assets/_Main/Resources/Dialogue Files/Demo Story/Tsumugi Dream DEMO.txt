@@ -1,6 +1,11 @@
 
-narrator "本多在留洋前曾与高野翔有过一面之缘。那是正月初诣后的宴会上，本多跟随父亲参加，更多地是从父亲那里学习如何与权贵们周旋的技巧。"
+SetLayerMedia(Cinematic Shot00 -s 0.3)
+narrator "本多在留洋前曾与高野翔有过一面之缘。"
+SetLayerMedia(Cinematic Shot01 -s 0.3)
+narrator "那是正月初诣后的宴会上，本多跟随父亲参加，更多地是从父亲那里学习如何与权贵们周旋的技巧。"
+ClearLayerMedia(Cinematic Shot01 -i true)
 
+SetLayerMedia(background banquet01 -i true)
 Playsfx(Demo高野紬：男脚步)
 narrator "彼时高野仍是一副阴郁而威严的武道家模样；"
 

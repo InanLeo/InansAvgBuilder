@@ -132,12 +132,12 @@ namespace COMMANDS
             parameters.TryGetValue(PARAM_USEVIDEOAUDIO, out useAudio, defaultValue: false);
 
             //now run the logic
-            pathToGraphic = GetPathToGraphic(FilePaths.resources_backgroundImages, mediaName);
+            pathToGraphic = FilePaths.GetPathToResources(FilePaths.resources_backgroundImages, mediaName);
             graphic = Resources.Load<Texture>(pathToGraphic);
 
             if(graphic == null)
             {
-                pathToGraphic = GetPathToGraphic(FilePaths.resources_backgroundVideos, mediaName);
+                pathToGraphic = FilePaths.GetPathToResources(FilePaths.resources_backgroundVideos, mediaName);
                 graphic = Resources.Load<VideoClip>(pathToGraphic);
             }
 
@@ -173,11 +173,6 @@ namespace COMMANDS
             }
         }
         //
-        private static string GetPathToGraphic(string defaultPath, string graphicName)
-        {
-            if (graphicName.StartsWith(HOMEDIRECTORY_SYMBOL))
-                return graphicName.Substring(HOMEDIRECTORY_SYMBOL.Length);
-            return defaultPath + graphicName;
-        }
+        
     }
 }
