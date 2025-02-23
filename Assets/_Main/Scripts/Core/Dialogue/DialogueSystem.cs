@@ -3,7 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using CHARACTERS;
-using UnityEditor.Localization.Plugins.XLIFF.V12;
+
+
+using UnityEngine.UI;
+
 
 namespace DIALOGUE
 {
@@ -18,11 +21,14 @@ namespace DIALOGUE
         public ConversationManager conversationManager { get; private set; }
 
         private TextArchitect architect;
+        public bool ischaracter;
+        public bool isnarrator;
         public AutoReader autoReader { get; private set; }
 
         [SerializeField] private CanvasGroup mainCanvas;
         [SerializeField] private CanvasGroup dialogueCanvas;
-
+        [SerializeField] private RawImage narratorK;
+        [SerializeField] private RawImage characterK;
         public static DialogueSystem instance { get; private set; }
 
         public delegate void DialoguesystemEvent();
@@ -49,7 +55,7 @@ namespace DIALOGUE
             {
                 DestroyImmediate(gameObject);
             }
-
+            
         }
 
         bool _initialized = false;
@@ -141,10 +147,16 @@ namespace DIALOGUE
             if (speakerName.ToLower() != "narrator")
             {
                 dialogueContainer.nameContainer.Show(speakerName);
+                ischaracter = true;
+                isnarrator = false;
+
             }
             else
             {
+                ischaracter = false;
+                isnarrator = true;
                 HideSpeakerName();
+                
                 dialogueContainer.nameContainer.nameText.text = "";
             }
 

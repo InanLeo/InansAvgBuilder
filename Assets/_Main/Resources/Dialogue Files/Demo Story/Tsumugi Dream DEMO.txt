@@ -138,6 +138,12 @@ Honda Yuuichiro "不嫌弃的话便让犬子留下吧。他年岁尚浅，若是
 Takano Shou "我觉得令郎谦恭沉稳，不过悉听尊便。"
 Takano Yoshiko "我也觉得，殿下肯定会欣赏这般青年才俊。{wa 0.4}不过既然本多先生愿意便有劳岳君了。"
 
+Honda Yuuichiro.Hide(-spd 0.5)
+Takano Shou.Hide(-spd 0.5)
+Takano Yoshiko.Hide(-spd 0.5)
+Honda Mom.Hide(-spd 0.5)
+wait(5);
+
 ClearLayerMedia(background -i true)
 SetLayerMedia(background banquet04 -i true)
 Little Tsumugi.setscale(-sc 1.3)
@@ -173,8 +179,9 @@ narrator "若是让孩子跑出去弄伤自己，这将会是本多天大的失�
 narrator "回过神来，本多也赶紧跟上紬的脚步。"
 Stopsfx(Demo高野紬：儿童跑声)
 Little Tsumugi.SetSprite(xxc_face_08 -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
-Little Tsumugi.Show();
+
 narrator "年幼的女孩脚步并不算快，但是本多顾忌周围，只是慢慢地跟在紬身后。"
+Little Tsumugi.Show();
 narrator "二人不紧不慢地从宴会厅的侧门离开，眼看着到了冷清的过道上。"
 
 SetLayerMedia(Cinematic Shot13 -i true)

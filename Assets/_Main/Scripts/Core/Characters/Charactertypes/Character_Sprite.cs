@@ -121,7 +121,7 @@ namespace CHARACTERS
             while(self.alpha != targetAlpha)
             {
                
-                self.DOFade(targetAlpha, 0.4f).SetAutoKill(true);
+                self.DOFade(targetAlpha, 0.3f).SetAutoKill(true);
                 yield return null;
             }
             
