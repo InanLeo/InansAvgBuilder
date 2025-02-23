@@ -51,7 +51,7 @@ MonoBehaviour:
         Value: {fileID: 21300000, guid: 8878c326b446fe44eb89b844d5631722, type: 3}
       - Key: xxc_face_12
         Value: {fileID: 21300000, guid: f76dd5d5e9be3c54fa51fa77c79055cc, type: 3}
-      - Key: xxc_face_mouth
+      - Key: xxc_M_00
         Value: {fileID: 21300000, guid: 9a48df593a0072c4b9e9e73f51004935, type: 3}
       - Key: xxc_body_shy
         Value: {fileID: 21300000, guid: 0f8e7301356e5be4a8f8b1107c760875, type: 3}
@@ -67,6 +67,8 @@ MonoBehaviour:
         Value: {fileID: 21300000, guid: c499ce105be82f14b8796cb48ecdf2b2, type: 3}
       - Key: xxc_face_fade
         Value: {fileID: 21300000, guid: 7b2dfc3bcc5212d4d961ddbc3b71ef78, type: 3}
+      - Key: xxc_empty
+        Value: {fileID: 21300000, guid: 68bbb7880fc534647a568daa8698664d, type: 3}
     material:
       _serializedList:
       - Key: FaceD
@@ -84,7 +86,15 @@ MonoBehaviour:
     nameFontSize: 30
     dialogueFontSize: 27.68
     sprites:
-      _serializedList: []
+      _serializedList:
+      - Key: Shou_empty
+        Value: {fileID: 21300000, guid: 68bbb7880fc534647a568daa8698664d, type: 3}
+      - Key: Shou_body
+        Value: {fileID: 21300000, guid: acb89af46f61e7c41be5c96d3ac7c1fd, type: 3}
+      - Key: Shou_mouth
+        Value: {fileID: 21300000, guid: 400d9b81ecd775a40ae0f3743942f1dc, type: 3}
+      - Key: Shou_face_00
+        Value: {fileID: 21300000, guid: 60a3fe7ddb6963a4d937eb8ca877cc40, type: 3}
     material:
       _serializedList:
       - Key: FaceD
@@ -102,7 +112,25 @@ MonoBehaviour:
     nameFontSize: 30
     dialogueFontSize: 27.68
     sprites:
-      _serializedList: []
+      _serializedList:
+      - Key: empty
+        Value: {fileID: 21300000, guid: 68bbb7880fc534647a568daa8698664d, type: 3}
+      - Key: Yoshiko_face_01
+        Value: {fileID: 21300000, guid: f999c555b3c654144821f337bd0a233f, type: 3}
+      - Key: Yoshiko_face_02
+        Value: {fileID: 21300000, guid: bddbf564b6a9c7e4f806bd61906fc8a0, type: 3}
+      - Key: Yoshiko_face_03
+        Value: {fileID: 21300000, guid: 64979fbe8afd7894390829b6a5bed1d2, type: 3}
+      - Key: Yoshiko_face_04
+        Value: {fileID: 21300000, guid: beb2611fe2171c4469a3b4ce3cd28fc3, type: 3}
+      - Key: Yoshiko_face_05
+        Value: {fileID: 21300000, guid: 77a798450f54637449ab9d520dba9d78, type: 3}
+      - Key: Yoshiko_face_06
+        Value: {fileID: 21300000, guid: 4c48c8f462351ff49adbc5a1e5736024, type: 3}
+      - Key: Yoshiko_body
+        Value: {fileID: 21300000, guid: 3904440ccbb131146994f9f6b33c4f8e, type: 3}
+      - Key: Yoshiko_M_00
+        Value: {fileID: 21300000, guid: 6a375a5e04b1b3442bd0fed557ab7725, type: 3}
     material:
       _serializedList:
       - Key: FaceD
@@ -121,63 +149,65 @@ MonoBehaviour:
     dialogueFontSize: 27.68
     sprites:
       _serializedList:
-      - Key: "images\\bd16_0000s_0000_\u9ED8\u8BA4"
+      - Key: empty
+        Value: {fileID: 21300000, guid: 68bbb7880fc534647a568daa8698664d, type: 3}
+      - Key: Honda16_face_00
         Value: {fileID: 21300000, guid: 258338a9dbface1468003d8610ba5e65, type: 3}
-      - Key: "images\\bd16_0000s_0001_\u521A\u9192"
+      - Key: Honda16_face_01
         Value: {fileID: 21300000, guid: dd179e4d4099dc74880a8f195e5a310a, type: 3}
-      - Key: "images\\bd16_0000s_0002_\u5927\u773C\u89C2\u5BDF"
+      - Key: Honda16_face_02
         Value: {fileID: 21300000, guid: 2741c1910b9faaf478844aa7694f8718, type: 3}
-      - Key: "images\\bd16_0000s_0003_\u7D27\u5F20"
+      - Key: Honda16_face_03
         Value: {fileID: 21300000, guid: 4fe5c40b301d23d499d5674363225dc8, type: 3}
-      - Key: "images\\bd16_0000s_0004_\u4E0D\u5B89"
+      - Key: Honda16_face_04
         Value: {fileID: 21300000, guid: 635d3b3ae31ac2e4897ffc433589d851, type: 3}
-      - Key: "images\\bd16_0000s_0005_\u60CA\u9192"
+      - Key: Honda16_face_05
         Value: {fileID: 21300000, guid: 3f6a8f441f05b974894afcdb2c6679ca, type: 3}
-      - Key: "images\\bd16_0000s_0006_\u9ED1\u773C\u5708"
+      - Key: Honda16_face_06
         Value: {fileID: 21300000, guid: 19bf4d6c50ee99046978e2c21efdecf5, type: 3}
-      - Key: "images\\bd16_0000s_0007_\u51B3\u5FC3\uFF1F"
+      - Key: Honda16_face_07
         Value: {fileID: 21300000, guid: 0126069baf8d52e4cae27c7f8985f950, type: 3}
-      - Key: "images\\bd16_0000s_0008_\u54BD\u53E3\u6C34"
+      - Key: Honda16_face_08
         Value: {fileID: 21300000, guid: 34633249f9a0feb4f94509b70da673f1, type: 3}
-      - Key: "images\\bd16_0000s_0009_\u7761\u68A6"
+      - Key: Honda16_face_09
         Value: {fileID: 21300000, guid: cc8c6fd10cea2934ab68a1b381d6441c, type: 3}
-      - Key: "images\\bd16_0000s_0010_\u8FF7\u832B"
+      - Key: Honda16_face_10
         Value: {fileID: 21300000, guid: 68d887c7ca4c31d4ba971f3398e6c254, type: 3}
-      - Key: "images\\bd16_0000s_0011_\u6C89\u9ED8"
+      - Key: Honda16_face_11
         Value: {fileID: 21300000, guid: 2ca34b6bb71a17f4893b954d3930cf88, type: 3}
-      - Key: "images\\bd16_0000s_0012_\u59A5\u534F"
+      - Key: Honda16_face_12
         Value: {fileID: 21300000, guid: d0ade5e5e931c1a40a181e146e01e740, type: 3}
-      - Key: "images\\bd16_0000_\u901A\u7528\u5F20\u53E3"
+      - Key: Honda16_M_00
         Value: {fileID: 21300000, guid: b8049beb7cc2dc84b916dc8b7099ca4c, type: 3}
-      - Key: "images\\bd16_0001_\u8EAB\u4F53"
+      - Key: Honda16_body
         Value: {fileID: 21300000, guid: 08096a4dc84bb6c479f8a765cdbccdb1, type: 3}
-      - Key: "images\\bd20_0000s_0000_\u6C89\u9ED8"
+      - Key: Honda20_face_00
         Value: {fileID: 21300000, guid: 2c55162b36beec946a269a13d35d8ee4, type: 3}
-      - Key: "images\\bd20_0000s_0001_\u793C\u8C8C\u5FAE\u7B11"
+      - Key: Honda20_face_01
         Value: {fileID: 21300000, guid: 0b8f871436d15814094860ede5e488ab, type: 3}
-      - Key: "images\\bd20_0000s_0002_\u5FAE\u7B11"
+      - Key: Honda20_face_02
         Value: {fileID: 21300000, guid: b84efd8725c833c468a523d8891c709c, type: 3}
-      - Key: "images\\bd20_0000s_0003_\u76B1\u7709"
+      - Key: Honda20_face_03
         Value: {fileID: 21300000, guid: 73e0f938b4518e54fb8772701a116da6, type: 3}
-      - Key: "images\\bd20_0000s_0004_\u9707\u60CA"
+      - Key: Honda20_face_04
         Value: {fileID: 21300000, guid: 64e8e3b4885fbfb4cb9d048dbf993cfd, type: 3}
-      - Key: "images\\bd20_0000_\u901A\u7528\u5F20\u53E3"
+      - Key: Honda20_M_00
         Value: {fileID: 21300000, guid: e30634701293e2745a4520a15248ec84, type: 3}
-      - Key: "images\\bd20_0001_\u8EAB\u4F53"
+      - Key: Honda20_body
         Value: {fileID: 21300000, guid: ff29f6764468dc64f85ca04ed19462f0, type: 3}
-      - Key: "images\\bd30_0000s_0000_\u5FAE\u7B11"
+      - Key: Honda30_face_00
         Value: {fileID: 21300000, guid: 77dfc9cd33944164ebd8bf47247e2c3c, type: 3}
-      - Key: "images\\bd30_0000s_0001_\u4F4E\u843D"
+      - Key: Honda30_face_01
         Value: {fileID: 21300000, guid: 3732be1c9185b994791d7ea35943b790, type: 3}
-      - Key: "images\\bd30_0000s_0002_\u6B63\u7ECF"
+      - Key: Honda30_face_02
         Value: {fileID: 21300000, guid: 3b6f6908fcf215445833f9da04e30488, type: 3}
-      - Key: "images\\bd30_0000s_0003_\u793C\u8C8C\u7B11\u5BB9"
+      - Key: Honda30_face_03
         Value: {fileID: 21300000, guid: 6d9171e51e00b71449915b99b6cc52b7, type: 3}
-      - Key: "images\\bd30_0000_\u5305"
+      - Key: Honda30_head_00
         Value: {fileID: 21300000, guid: 07e29ac3e7e3dde4b8bb071b285a1a42, type: 3}
-      - Key: "images\\bd30_0001_\u901A\u7528\u5F20\u53E3"
+      - Key: Honda30_M_00
         Value: {fileID: 21300000, guid: d708105dd76068c41a3b296b14473ffd, type: 3}
-      - Key: "images\\bd30_0002_\u8EAB\u4F53"
+      - Key: Honda30_body
         Value: {fileID: 21300000, guid: fe0cd94c71d59ad438b9b9273705271d, type: 3}
     material:
       _serializedList:
@@ -185,6 +215,48 @@ MonoBehaviour:
         Value: {fileID: 2100000, guid: ae89d9e26a278fa40be36d38a6fec1c8, type: 2}
       - Key: Master
         Value: {fileID: 2100000, guid: 8ffe21e18ede3c34e9611dfa5932cf26, type: 2}
+  - name: Honda Yuuichiro
+    alias: HY
+    characterType: 2
+    C_baseSpeed: 0.9
+    nameColor: {r: 0.5195095, g: 0.7264151, b: 0.4488697, a: 1}
+    dialogueColor: {r: 0.09487361, g: 0.49056602, b: 0.4750824, a: 1}
+    nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
+    nameFontSize: 30
+    dialogueFontSize: 27.68
+    sprites:
+      _serializedList:
+      - Key: OYuuichiro_empty
+        Value: {fileID: 21300000, guid: 68bbb7880fc534647a568daa8698664d, type: 3}
+      - Key: OYuuichiro_face_00
+        Value: {fileID: 21300000, guid: 656e9c9d0601d56409bce4df6d671996, type: 3}
+      - Key: OYuuichiro_face_01
+        Value: {fileID: 21300000, guid: e9776616dd65d224c89a0a5f507bf481, type: 3}
+      - Key: OYuuichiro_face_02
+        Value: {fileID: 21300000, guid: 19a21d3b180f0064b8cd6728fcc7338b, type: 3}
+      - Key: OYuuichiro_face_03
+        Value: {fileID: 21300000, guid: 2df6d20d36fae91498151a351fbc8d2b, type: 3}
+      - Key: OYuuichiro_face_04
+        Value: {fileID: 21300000, guid: 458a1c1cbd6f0ca42b9130bd51cf65c7, type: 3}
+      - Key: OYuuichiro_face_05
+        Value: {fileID: 21300000, guid: 4e3c4be74a66a9346919e431bf84cc84, type: 3}
+      - Key: OYuuichiro_M_00
+        Value: {fileID: 21300000, guid: aef1c154a9ac0664ebdffd728aa0954e, type: 3}
+      - Key: OYuuichiro_body
+        Value: {fileID: 21300000, guid: 204cc4da962b0d9418cd334b3544d76c, type: 3}
+      - Key: YYuuichiro_face_00
+        Value: {fileID: 21300000, guid: 7906b494b3925394bb8d1f86136a447d, type: 3}
+      - Key: YYuuichiro_face_01
+        Value: {fileID: 21300000, guid: e1a36efb9a9c7ed429abca341161315e, type: 3}
+      - Key: YYuuichiro_face_02
+        Value: {fileID: 21300000, guid: baca79824a8acc74c9572d3bca451866, type: 3}
+      - Key: YYuuichiro_M_00
+        Value: {fileID: 21300000, guid: e62c3da1a3adb984abde8883bf17342d, type: 3}
+      - Key: YYuuichiro_body
+        Value: {fileID: 21300000, guid: 95439d7ed72806d41901ff31bf6f0a87, type: 3}
+    material:
+      _serializedList: []
   - name: Yuri
     alias: Yuri
     characterType: 2
@@ -197,35 +269,37 @@ MonoBehaviour:
     dialogueFontSize: 27.68
     sprites:
       _serializedList:
-      - Key: "yuri_0000s_0000_\u901A\u7528\u5F20\u53E3-\u5F00\u5FC3\u65F6"
+      - Key: empty
+        Value: {fileID: 21300000, guid: 68bbb7880fc534647a568daa8698664d, type: 3}
+      - Key: yuri_M_01
         Value: {fileID: 21300000, guid: a7b9aaaa010541a4283f277938813b2b, type: 3}
-      - Key: "yuri_0000s_0001_\u901A\u7528\u5F20\u53E3"
+      - Key: yuri_M_00
         Value: {fileID: 21300000, guid: aa9620f0322beb64a8bf4493ebe9e9f2, type: 3}
-      - Key: "yuri_0001s_0000_\u9ED8\u8BA4"
+      - Key: yuri_face_00
         Value: {fileID: 21300000, guid: f45f60812e43f9b4fbd6faff934129ff, type: 3}
-      - Key: "yuri_0001s_0001_\u5FAE\u7B11"
+      - Key: yuri_face_01
         Value: {fileID: 21300000, guid: c106c24f7a6212b4b87ce38c27442e0f, type: 3}
-      - Key: "yuri_0001s_0002_\u5927\u7B11"
+      - Key: yuri_face_02
         Value: {fileID: 21300000, guid: 1b696a1e571119246a01d5a9bbfd4c74, type: 3}
-      - Key: yuri_0001s_0003_wink
+      - Key: yuri_face_03
         Value: {fileID: 21300000, guid: 5cdd761510be57a4c94d1a35929a2d33, type: 3}
-      - Key: "yuri_0001s_0004_\u76B1\u7709"
+      - Key: yuri_face_04
         Value: {fileID: 21300000, guid: 91a01ce465c063f4b9eb129e4dde0b54, type: 3}
-      - Key: "yuri_0001s_0005_\u751F\u6C14"
+      - Key: yuri_face_05
         Value: {fileID: 21300000, guid: c98d306f4a9d782439030cd9590e4cd2, type: 3}
-      - Key: "yuri_0001s_0006_\u4E25\u8083"
+      - Key: yuri_face_06
         Value: {fileID: 21300000, guid: a2dd6fb50b914f64bb28f024ada42ccb, type: 3}
-      - Key: "yuri_0001s_0007_\u96BE\u8FC7"
+      - Key: yuri_face_07
         Value: {fileID: 21300000, guid: 8f0edcf08de2ee5479cbc901f194fd7d, type: 3}
-      - Key: "yuri_0001s_0008_\u4F4E\u843D"
+      - Key: yuri_face_08
         Value: {fileID: 21300000, guid: f6d0e49fe5a63424ab71039b60b14359, type: 3}
-      - Key: "yuri_0001s_0009_\u54ED\u6CE3"
+      - Key: yuri_face_09
         Value: {fileID: 21300000, guid: 1e556878e12cae4459e0cb6fac81eae8, type: 3}
-      - Key: "yuri_0002s_0000_\u56F4\u88D9"
+      - Key: yuri_C_0000
         Value: {fileID: 21300000, guid: ad3e27cd895c32e408fd48ade0b6673a, type: 3}
-      - Key: "yuri_0003s_0000_\u53C9\u8170"
+      - Key: yuri_body_00
         Value: {fileID: 21300000, guid: b553ff6b87b92d6499dc974d27fda4cd, type: 3}
-      - Key: "yuri_0003s_0001_\u6B63\u7ACB"
+      - Key: yuri_body_01
         Value: {fileID: 21300000, guid: 7d349cb07e441bb499466b267d90b1c3, type: 3}
     material:
       _serializedList:
@@ -245,31 +319,33 @@ MonoBehaviour:
     dialogueFontSize: 27.68
     sprites:
       _serializedList:
-      - Key: "asako_0000s_0000_\u9ED8\u8BA4"
+      - Key: asako_empty
+        Value: {fileID: 21300000, guid: 68bbb7880fc534647a568daa8698664d, type: 3}
+      - Key: asako_face_01
         Value: {fileID: 21300000, guid: fb301d3de9aaf284ea8fc3771aaf91d1, type: 3}
-      - Key: "asako_0000s_0001_\u5FAE\u7B11"
+      - Key: asako_face_02
         Value: {fileID: 21300000, guid: adf18865ad8b2c846bf56529ed122c37, type: 3}
-      - Key: "asako_0000s_0002_\u5927\u7B11"
+      - Key: asako_face_03
         Value: {fileID: 21300000, guid: e409c42fe268c694fb0a40a5dfce33a1, type: 3}
-      - Key: asako_0000s_0003_wink
+      - Key: asako_face_04
         Value: {fileID: 21300000, guid: 82a940bc4cdeab747bbac6db5cacc968, type: 3}
-      - Key: "asako_0000s_0004_\u62C5\u5FC3"
+      - Key: asako_face_05
         Value: {fileID: 21300000, guid: 84e66a8e1151b01428569efe4ccb4da8, type: 3}
-      - Key: "asako_0000s_0005_\u751F\u6C14"
+      - Key: asako_face_06
         Value: {fileID: 21300000, guid: 86399b7b9c41c4a4ba172a2436de2a2a, type: 3}
-      - Key: "asako_0000s_0006_\u6124\u6012"
+      - Key: asako_face_07
         Value: {fileID: 21300000, guid: ff9de73d9c7806e4ca984a7d40be026c, type: 3}
-      - Key: "asako_0000s_0007_\u95ED\u76EE\u751F\u6C14"
+      - Key: asako_face_08
         Value: {fileID: 21300000, guid: c707802239e62f14e8ff8fe4ffa8a03c, type: 3}
-      - Key: "asako_0000s_0008_\u5927\u6012"
+      - Key: asako_face_09
         Value: {fileID: 21300000, guid: 565d959935e1bd245bbd90179c847ca7, type: 3}
-      - Key: "asako_0000_\u9970\u54C1"
+      - Key: asako_addon_00
         Value: {fileID: 21300000, guid: 63497d32e43691a47a73ab287649f557, type: 3}
-      - Key: "asako_0001_\u901A\u7528\u5F20\u53E3"
+      - Key: asako_M_01
         Value: {fileID: 21300000, guid: c2c1246de3ebcc14ea8b1ca3f68cc110, type: 3}
-      - Key: "asako_0002_\u5927\u58F0\u5F20\u53E3"
+      - Key: asako_M_02
         Value: {fileID: 21300000, guid: e06db609238a8a448a731c1da05a9244, type: 3}
-      - Key: "asako_0003_\u8EAB\u4F53"
+      - Key: asako_body
         Value: {fileID: 21300000, guid: bd28507441354724f93116a8f5875fa6, type: 3}
     material:
       _serializedList:
@@ -289,56 +365,40 @@ MonoBehaviour:
     dialogueFontSize: 27.68
     sprites:
       _serializedList:
-      - Key: "ntsq_0000s_0000_\u9ED8\u8BA4"
+      - Key: ntsq_empty
+        Value: {fileID: 21300000, guid: 68bbb7880fc534647a568daa8698664d, type: 3}
+      - Key: ntsq_face_00
         Value: {fileID: 21300000, guid: b9abe150aedf75a43a7358958cb92797, type: 3}
-      - Key: "ntsq_0000s_0001_\u793C\u8C8C\u5FAE\u7B11"
+      - Key: ntsq_face_01
         Value: {fileID: 21300000, guid: 4c2bed734e6c56342bed46b4f53b8825, type: 3}
-      - Key: "ntsq_0000s_0002_\u6E29\u67D4\u5FAE\u7B11"
+      - Key: ntsq_face_02
         Value: {fileID: 21300000, guid: 38436810a317ecd4b9616aee7efc3d89, type: 3}
-      - Key: "ntsq_0000s_0003_\u5F20\u53E3\u7B11"
+      - Key: ntsq_face_03
         Value: {fileID: 21300000, guid: 382d5baa9fd58424ca0d456fb075fcce, type: 3}
-      - Key: "ntsq_0000s_0004_\u63D0\u95EE"
+      - Key: ntsq_face_04
         Value: {fileID: 21300000, guid: ca9e0d0454dc2e04d829fb21ef5ef9bf, type: 3}
-      - Key: "ntsq_0000s_0005_\u76EE\u79FB"
+      - Key: ntsq_face_05
         Value: {fileID: 21300000, guid: fc509a5dfcf12554d8806ab04bc84bee, type: 3}
-      - Key: "ntsq_0000s_0006_\u96BE\u8FC7"
+      - Key: ntsq_face_06
         Value: {fileID: 21300000, guid: d670f3dccd7cd624f85ccad3c1d1b43d, type: 3}
-      - Key: "ntsq_0000s_0007_\u95ED\u76EE\u8BF4\u8BDD"
+      - Key: ntsq_face_07
         Value: {fileID: 21300000, guid: 0d1ab6c0502a6de47881e0cf377cfa5b, type: 3}
-      - Key: "ntsq_0000s_0008_\u6C89\u9ED8"
+      - Key: ntsq_face_08
         Value: {fileID: 21300000, guid: 4ecf5c2ece5e6924e801a936c98d661e, type: 3}
-      - Key: "ntsq_0000_\u901A\u7528\u5F20\u53E3"
+      - Key: ntsq_M_00
         Value: {fileID: 21300000, guid: 12a602d3b60e35e468a68a88f0203705, type: 3}
-      - Key: "ntsq_0001_\u8EAB\u4F53"
+      - Key: ntsq_body
         Value: {fileID: 21300000, guid: 7632e0a9af68a1149bd3e08a43b7ba98, type: 3}
-      - Key: "xnts_0000_\u901A\u7528\u5F20\u53E3"
+      - Key: xnts_M_00
         Value: {fileID: 21300000, guid: d691db34ea4b5b54992570884b32d38a, type: 3}
-      - Key: "xnts_0001_\u5FAE\u7B11"
+      - Key: xnts_face_01
         Value: {fileID: 21300000, guid: 13fa36fa5df247b4faa6e857dded87fd, type: 3}
-      - Key: "xnts_0002_\u559D\u8336"
+      - Key: xnts_face_02
         Value: {fileID: 21300000, guid: 9481bdd0277710d409e9a9d9555895b5, type: 3}
-      - Key: "xnts_0003_\u65E0\u8868\u60C5"
+      - Key: xnts_face_03
         Value: {fileID: 21300000, guid: f3878e4de248e934db4ed6fc4511f696, type: 3}
-      - Key: "xnts_0004_\u8EAB\u4F53"
+      - Key: xnts_face_04
         Value: {fileID: 21300000, guid: 199bdbef1abf70a45b7290c8ed7fa821, type: 3}
-    material:
-      _serializedList:
-      - Key: FaceD
-        Value: {fileID: 2100000, guid: ae89d9e26a278fa40be36d38a6fec1c8, type: 2}
-      - Key: Master
-        Value: {fileID: 2100000, guid: 8ffe21e18ede3c34e9611dfa5932cf26, type: 2}
-  - name: Tamazaki Mayumi
-    alias: Tm
-    characterType: 2
-    C_baseSpeed: 1
-    nameColor: {r: 0.8490566, g: 0.028034903, b: 0.028034903, a: 1}
-    dialogueColor: {r: 0.8962264, g: 0.8857746, b: 0, a: 1}
-    nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
-    dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
-    nameFontSize: 30
-    dialogueFontSize: 27.68
-    sprites:
-      _serializedList: []
     material:
       _serializedList:
       - Key: FaceD
@@ -374,7 +434,53 @@ MonoBehaviour:
     nameFontSize: 30
     dialogueFontSize: 27.68
     sprites:
-      _serializedList: []
+      _serializedList:
+      - Key: qhm_empty
+        Value: {fileID: 21300000, guid: 68bbb7880fc534647a568daa8698664d, type: 3}
+      - Key: Chiemi_M_00
+        Value: {fileID: 21300000, guid: 6acfdd1c481db4f4e89254a14dabaa95, type: 3}
+      - Key: Chiemi_M_01
+        Value: {fileID: 21300000, guid: 9b3e102674c557b4da6664f32befc54d, type: 3}
+      - Key: Chiemi_face_00
+        Value: {fileID: 21300000, guid: 750d30bfbde5794409643d03d129ae21, type: 3}
+      - Key: "\u5343\u60E0\u7F8E_body_bag"
+        Value: {fileID: 21300000, guid: 1e9d31080614ebc468a0bfeac7d568d1, type: 3}
+      - Key: Chiemi_face_01
+        Value: {fileID: 21300000, guid: 3c88115dbd78f5148891bdb291ba8c9b, type: 3}
+      - Key: Chiemi_face_02
+        Value: {fileID: 21300000, guid: 0553591cfcadaf24b8e61b27bef2ecac, type: 3}
+      - Key: Chiemi_face_03
+        Value: {fileID: 21300000, guid: 6d612e58471fecc44bacc3395f1eabcb, type: 3}
+      - Key: Chiemi_face_04
+        Value: {fileID: 21300000, guid: 53f9e42b5df5d7b4989757f3540ebc20, type: 3}
+      - Key: Chiemi_face_05
+        Value: {fileID: 21300000, guid: 25d6bca07f6ecb147ba273af2f57ad6d, type: 3}
+      - Key: Chiemi_face_06
+        Value: {fileID: 21300000, guid: 1bff7420bcf1e0f46b8a6eccf8bc7cc8, type: 3}
+      - Key: Chiemi_face_07
+        Value: {fileID: 21300000, guid: bad58f732655d1a49bdd137616fc349a, type: 3}
+      - Key: Chiemi_face_08
+        Value: {fileID: 21300000, guid: 3ff326213a1cbc84fb3f92f1e7d66479, type: 3}
+      - Key: Chiemi_body
+        Value: {fileID: 21300000, guid: c35138c764c8bb541a50752cd10d1d87, type: 3}
+      - Key: LChiemi_face_00
+        Value: {fileID: 21300000, guid: 71ef95c88f8b90e49bc891c2accb2a53, type: 3}
+      - Key: LChiemi_face_01
+        Value: {fileID: 21300000, guid: 743b637901c02f549ae86a51d2ad0438, type: 3}
+      - Key: LChiemi_face_02
+        Value: {fileID: 21300000, guid: 423f1e930d402ee47b4c3ce12c6c5e7f, type: 3}
+      - Key: LChiemi_face_03
+        Value: {fileID: 21300000, guid: d51cb352056b11040a76b1060dcf4ddc, type: 3}
+      - Key: LChiemi_face_04
+        Value: {fileID: 21300000, guid: 812272d02beba19409e01d56d88d078f, type: 3}
+      - Key: LChiemi_face_05
+        Value: {fileID: 21300000, guid: 90557990602b4e549aaf4f273c631b03, type: 3}
+      - Key: LChiemi_face_06
+        Value: {fileID: 21300000, guid: 157203c8de1e6224c9d63a78e32d855a, type: 3}
+      - Key: LChiemi_face_07
+        Value: {fileID: 21300000, guid: 378a6b1e455fb854095ad0e8eedfc3df, type: 3}
+      - Key: LChiemi_body
+        Value: {fileID: 21300000, guid: 19db25a5eb3ce994295ed03a74431e7d, type: 3}
     material:
       _serializedList:
       - Key: FaceD
@@ -392,7 +498,23 @@ MonoBehaviour:
     nameFontSize: 30
     dialogueFontSize: 27.68
     sprites:
-      _serializedList: []
+      _serializedList:
+      - Key: A_empty
+        Value: {fileID: 21300000, guid: 68bbb7880fc534647a568daa8698664d, type: 3}
+      - Key: Subaru_face_01
+        Value: {fileID: 21300000, guid: f987b1588ae52fb468f204d896467132, type: 3}
+      - Key: Subaru_face_02
+        Value: {fileID: 21300000, guid: 45877d43774d8bb4c8c73a170120fb96, type: 3}
+      - Key: Subaru_face_03
+        Value: {fileID: 21300000, guid: 85830d3f8b0d1ab48b3648c0a03b3bdf, type: 3}
+      - Key: Subaru_face_04
+        Value: {fileID: 21300000, guid: b81f5a7c3b9f13345ba812a7da376595, type: 3}
+      - Key: Subaru_face_05
+        Value: {fileID: 21300000, guid: 53db7ae469aad804099625312440f577, type: 3}
+      - Key: Subaru_face_06
+        Value: {fileID: 21300000, guid: 19d4539c13b6d034a8ec52b8d3b25c86, type: 3}
+      - Key: Subaru_body
+        Value: {fileID: 21300000, guid: 68ad000d120e88845a9881a63df44db0, type: 3}
     material:
       _serializedList:
       - Key: FaceD
@@ -417,20 +539,6 @@ MonoBehaviour:
         Value: {fileID: 2100000, guid: ae89d9e26a278fa40be36d38a6fec1c8, type: 2}
       - Key: Master
         Value: {fileID: 2100000, guid: 8ffe21e18ede3c34e9611dfa5932cf26, type: 2}
-  - name: random
-    alias: HY
-    characterType: 2
-    C_baseSpeed: 1
-    nameColor: {r: 0.5195095, g: 0.7264151, b: 0.4488697, a: 1}
-    dialogueColor: {r: 0.09487361, g: 0.49056602, b: 0.4750824, a: 1}
-    nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
-    dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
-    nameFontSize: 36
-    dialogueFontSize: 27.68
-    sprites:
-      _serializedList: []
-    material:
-      _serializedList: []
   - name: Touko
     alias: Touko
     characterType: 2
@@ -505,3 +613,35 @@ MonoBehaviour:
         Value: {fileID: 2100000, guid: ae89d9e26a278fa40be36d38a6fec1c8, type: 2}
       - Key: Master
         Value: {fileID: 2100000, guid: 8ffe21e18ede3c34e9611dfa5932cf26, type: 2}
+  - name: Tamazaki Mayumi
+    alias: Tm
+    characterType: 2
+    C_baseSpeed: 1
+    nameColor: {r: 0.8490566, g: 0.028034903, b: 0.028034903, a: 1}
+    dialogueColor: {r: 0.8962264, g: 0.8857746, b: 0, a: 1}
+    nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
+    nameFontSize: 30
+    dialogueFontSize: 27.68
+    sprites:
+      _serializedList: []
+    material:
+      _serializedList:
+      - Key: FaceD
+        Value: {fileID: 2100000, guid: ae89d9e26a278fa40be36d38a6fec1c8, type: 2}
+      - Key: Master
+        Value: {fileID: 2100000, guid: 8ffe21e18ede3c34e9611dfa5932cf26, type: 2}
+  - name: random
+    alias: HY
+    characterType: 2
+    C_baseSpeed: 1
+    nameColor: {r: 0.5195095, g: 0.7264151, b: 0.4488697, a: 1}
+    dialogueColor: {r: 0.09487361, g: 0.49056602, b: 0.4750824, a: 1}
+    nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
+    nameFontSize: 36
+    dialogueFontSize: 27.68
+    sprites:
+      _serializedList: []
+    material:
+      _serializedList: []
