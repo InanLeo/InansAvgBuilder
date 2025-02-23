@@ -1,11 +1,43 @@
 
 
 createcharacter("Takano Shou" true false )
-Takano Shou.setscale(1)
+Takano Shou.Hide()
 createcharacter("Honda Yuuichiro" true false )
+Honda Yuuichiro.Hide()
 
 
-narrator "Detinue Wrongfully retaining goods without permission. Ex. If a art contractor at EA refused to return the table which issued by EA will be consider as a detinue. {a 0.1} asfaf"
+
+createcharacter("Honda" true false )
+createcharacter("Honda Mom" true false )
+createcharacter("Takano Yoshiko" true false )
+createcharacter("Little Tsumugi" true false )
+narrator "Detinue Wrongfully retaining goods without permission. "
+Takano Shou.Show()
+Honda Yuuichiro.Show()
+
+Takano Shou.setscale(-sc 1.32)
+Honda Yuuichiro.setscale(-sc 1.32)
+Takano Shou.setpriority(3)
+
+Takano Shou.Move(0.67 1)
+Honda Yuuichiro.Move(0.86 1)
+
+Honda.setscale(-sc 1.1)
+Honda.move(-0.22 0.33)
+
+Honda Mom.setscale(-sc 1)
+Honda Mom.move(0.54 0.33)
+Takano Yoshiko.move(0.58 -0.2)
+Little Tsumugi.move(0.33 -0.2)
+
+narrator "Detinue Wrongfully retaining goods without permission. "
+
+Little Tsumugi.setscale(-sc 1.3)
+Little Tsumugi.move(-x 0.54 -y -0.1)
+Honda.setscale(-sc 1.66)
+Honda.move(0.53 -0.46)
+
+narrator "Detinue Wrongfully retaining goods without permission. "
 
 
 

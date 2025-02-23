@@ -121,10 +121,10 @@ namespace CHARACTERS
             while(self.alpha != targetAlpha)
             {
                
-                self.DOFade(targetAlpha, 0.4f);
+                self.DOFade(targetAlpha, 0.4f).SetAutoKill(true);
                 yield return null;
             }
-
+            
             co_revealing = null;
             co_hiding = null;
         }

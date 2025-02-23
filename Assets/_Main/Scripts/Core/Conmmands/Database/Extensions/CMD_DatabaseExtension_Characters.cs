@@ -120,7 +120,7 @@ namespace COMMANDS
             string characterName = data[0];
             Character character = CharacterManager.instance.GetCharacter(characterName, createIfDoesNotExist: false);
 
-            int scaleNumber;
+            float scaleNumber;
             Vector3 scale;
 
             var parameters = ConvertDataToParameters(data);
