@@ -42,7 +42,7 @@ public class CharacterHighlighter : MonoBehaviour
 
     public void DetectSpeakerAndHighlight(string speakerName)
     {
-        if (!isHighlightingEnabled) return; // 如果禁用高亮，则不进行任何操作
+       
         StartCoroutine(HandleSpeakerHighlight(speakerName));
     }
 

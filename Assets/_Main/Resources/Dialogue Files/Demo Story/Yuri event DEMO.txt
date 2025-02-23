@@ -74,9 +74,14 @@ Asako.Show()
 Yuri.setposition(-x 0.73 -y -0.6)
 Yuri.setscale(1.6)
 
+highlist(Asako)
+highlist(Yuri)
 
+
+Asako.Unhighlight();
+Yuri.SetSprite(yuri_body_01 -l 0 ),Yuri.SetSprite(xxc_face_00 -l 2 ),Yuri.SetSprite(yuri_M_01 -l 3 )
 Yuri "“啊！浅子姐，欢迎回来！你怎么出了一身汗啊？是不是今天工作特别忙？”"
-
+Asako.Unhighlight();
 Asako "“欸，我出汗了吗？{wa 0.3}啊，怎么这么夸张。”"
 Yuri "“给你纸巾，赶紧擦一下。”"
 Asako "“谢谢，侑里。”"
@@ -138,7 +143,7 @@ createcharacter(Honda true false )
 Honda.setRight()
 Honda.setscale(1.68)
 Honda.setposition(-x -0.05 -y -0.6)
-
+highlist(Honda)
 
 SetLayerMedia(Background Background09 -i -s 0.3)
 Honda "“高仓小姐，您现在应该能够理解本所的‘漩涡’项目完全是合法合规、出于科学研究和人道主义的精神开展的医疗科研项目吧？”"

@@ -5,6 +5,7 @@ using System.Linq;
 using UnityEngine;
 using CHARACTERS;
 using UnityEngine.UIElements;
+using Unity.VisualScripting.Antlr3.Runtime.Collections;
 
 
 
@@ -44,6 +45,8 @@ namespace COMMANDS
             database.AddCommand("highlight", new Func<string[], IEnumerator>(HighlightAll));
             database.AddCommand("unhighlight", new Func<string[], IEnumerator>(UnHighlightAll));
 
+            database.AddCommand("highlist", new Action<string[]>(highList));
+
             //add cammands to characters
             CommandDatabase baseCommand = CommandManager.instance.CreateSubDataBase(CommandManager.DATABASE_CHARACTERS_BASE);
             baseCommand.AddCommand("move", new Func<string[], IEnumerator>(MoveCharacter));
@@ -70,6 +73,14 @@ namespace COMMANDS
         }
 
         //database commands
+
+        private static void highList(string[] data)
+        {
+            string characterName = data[0];
+            Character character = CharacterManager.instance.GetCharacter(characterName, createIfDoesNotExist: false);
+
+            CharacterHighlighter.Instance.RegisterCharacter(character);
+        }
         private static void CreateCharacter(string[] data)
         {
             string characterName = data[0];

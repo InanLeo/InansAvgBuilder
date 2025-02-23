@@ -147,6 +147,7 @@ namespace DIALOGUE
             if (speakerName.ToLower() != "narrator")
             {
                 dialogueContainer.nameContainer.Show(speakerName);
+                CharacterHighlighter.Instance.DetectSpeakerAndHighlight(speakerName);
                 ischaracter = true;
                 isnarrator = false;
 
