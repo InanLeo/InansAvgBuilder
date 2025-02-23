@@ -176,7 +176,7 @@ namespace CHARACTERS
                 return;
             }
 
-            root.DOScale(size, 1);
+            root.DOScale(size, 0.5f);
         }
 
 

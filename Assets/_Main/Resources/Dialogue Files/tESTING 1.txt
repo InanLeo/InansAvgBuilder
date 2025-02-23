@@ -8,11 +8,35 @@ narrator "asffffffffffffffffffffffffffffffff"
 
 Asako.setRight()
 
-Asako.setposition(-x 0.22 -y -0.1)
+Asako.setposition(-x 0.22 -y 0.1)
 Asako.setscale(1.1)
-Yuri.setposition(-x 0.73 -y -0.3)
+Yuri.setposition(-x 0.73 -y -0.6)
 Yuri.setscale(1.6)
 
 narrator "asfffffffffffffffffffffffffffasffaafsfffff"
 
-Asako.setscale(1.2)
+Asako.setscale(1.45 -i false)
+Asako.move(0.35  -0.2 -i false)
+
+narrator "asfffffffffffffffffffffffffffasffaafsfffff"
+
+Asako.setposition(-x 0.22 -y -0.4)
+Asako.setscale(1.37)
+Yuri.setposition(-x 0.88 -y -0.4)
+Yuri.setscale(1.28)
+
+narrator "asfffffffffffffffffffffffffffasffaafsfffff"
+
+Asako.setposition(-x 0.32 -y -1.2)
+Asako.setscale(1.82)
+Yuri.setposition(-x 0.75 -y -1)
+Yuri.setscale(1.66)
+
+narrator "asfffffffffffffffffffffffffffasffaafsfffff"
+
+Asako.setLeft()
+Asako.setposition(-x 0.78 -y -1.36)
+createcharacter(Honda true false )
+Honda.setRight()
+Honda.setscale(1.68)
+Honda.setposition(-x -0.05 -y -0.6)
