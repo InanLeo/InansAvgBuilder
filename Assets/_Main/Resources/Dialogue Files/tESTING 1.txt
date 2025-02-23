@@ -6,17 +6,12 @@ createcharacter("Asako" true false )
 
 narrator "asffffffffffffffffffffffffffffffff"
 
-Asako.setLeft()
-
-
-
-narrator "asffffffffffffffffffffffffffffffff"
-
-
-
-
 Asako.setRight()
+
+Asako.setposition(-x 0.2 -y 0.4)
+Asako.setscale(1.2)
+Yuri.setposition(-x 0.72 -y 0)
+Yuri.setscale(1.4)
 
 narrator "asfffffffffffffffffffffffffffasffaafsfffff"
 
-Asako.unhighlight(false 1 true)
