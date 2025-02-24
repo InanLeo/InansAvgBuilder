@@ -68,18 +68,24 @@ ClearLayerMedia(Cinematic Shot00 -i -s 0.3)
 SetLayerMedia(Background Background05 -i -s 0.3)
 Yuri "“来了！”"
 
+Yuri.SetSprite(yuri_body_00 -l 0),Yuri.SetSprite(empty -l 2),Yuri.SetSprite(yuri_face_02 -l 3),Yuri.SetSprite(yuri_M_01 -l 4)
+Asako.SetSprite(asako_body -l 0),Asako.SetSprite(empty -l 2),Asako.SetSprite(asako_face_01 -l 3),Asako.SetSprite(empty -l 04)
+
+Yuri.move(-x 0.73 -y -0.6)
+Yuri.setscale(1.6)
+
 Asako.move(-x 0.22 -y 0.1)
 Asako.setscale(1.1)
 Asako.Show()
-Yuri.setposition(-x 0.73 -y -0.6)
-Yuri.setscale(1.6)
+
 
 highlist(Asako)
 highlist(Yuri)
 
 
 Asako.Unhighlight();
-Yuri.SetSprite(yuri_body_01 -l 0 ),Yuri.SetSprite(xxc_face_00 -l 2 ),Yuri.SetSprite(yuri_M_01 -l 3 )
+
+
 Yuri "“啊！浅子姐，欢迎回来！你怎么出了一身汗啊？是不是今天工作特别忙？”"
 Asako.Unhighlight();
 Asako "“欸，我出汗了吗？{wa 0.3}啊，怎么这么夸张。”"

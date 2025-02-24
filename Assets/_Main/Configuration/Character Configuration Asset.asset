@@ -341,7 +341,7 @@ MonoBehaviour:
     spriteScale: 1
     sprites:
       _serializedList:
-      - Key: asako_empty
+      - Key: empty
         Value: {fileID: 21300000, guid: 68bbb7880fc534647a568daa8698664d, type: 3}
       - Key: asako_face_01
         Value: {fileID: 21300000, guid: fb301d3de9aaf284ea8fc3771aaf91d1, type: 3}

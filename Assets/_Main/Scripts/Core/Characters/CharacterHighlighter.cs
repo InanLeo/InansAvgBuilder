@@ -2,6 +2,8 @@ using CHARACTERS;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 
 public class CharacterHighlighter : MonoBehaviour
 {
@@ -56,7 +58,45 @@ public class CharacterHighlighter : MonoBehaviour
         {
             yield return speaker.Highlight();
         }
+
+        Character_Sprite character = CharacterManager.instance.GetCharacter(speakerName,false) as Character_Sprite;
+
+        if (character != null)
+        {
+            CharacterConfigData configData = character.config; // 假设角色有一个configData
+
+            // 查找包含 '_m_' 的所有表情
+            List<string> expressions = new List<string>();
+            foreach (var key in configData.sprites.Keys)
+            {
+                if (key.ToLower().Contains("_m_"))
+                {
+                    expressions.Add(key);
+                }
+            }
+
+            // 如果有表情
+            if (expressions.Count > 0)
+            {
+                // 随机选择一个表情
+                string randomExpression = expressions[Random.Range(0, expressions.Count)];
+                Sprite expressionSprite = configData.sprites[randomExpression];
+
+                Sprite emptySprite = character.GetSprite("empty");
+
+                // 设置表情
+                character.TransitionSpreite(expressionSprite, 03);
+
+                // 等待1-2秒
+                float waitTime = Random.Range(1f, 3f);
+                yield return new WaitForSeconds(waitTime);
+
+                // 取消表情
+                character.TransitionSpreite(emptySprite, 03);
+            }
+        }
     }
+
 
     public void DehighlightAll()
     {
@@ -70,4 +110,6 @@ public class CharacterHighlighter : MonoBehaviour
     {
         return string.Format(format, name);
     }
+
+
 }
