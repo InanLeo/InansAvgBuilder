@@ -140,8 +140,58 @@ MonoBehaviour:
         Value: {fileID: 2100000, guid: ae89d9e26a278fa40be36d38a6fec1c8, type: 2}
       - Key: Master
         Value: {fileID: 2100000, guid: 8ffe21e18ede3c34e9611dfa5932cf26, type: 2}
-  - name: Honda
-    alias: M
+  - name: HondaL
+    alias: 
+    characterType: 1
+    C_baseSpeed: 1.1
+    nameColor: {r: 0.5846044, g: 0.8962264, b: 0.35933605, a: 1}
+    dialogueColor: {r: 0.0990566, g: 0.89478755, b: 1, a: 1}
+    nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
+    nameFontSize: 30
+    dialogueFontSize: 34.39
+    spriteScale: 1
+    sprites:
+      _serializedList:
+      - Key: empty
+        Value: {fileID: 21300000, guid: 68bbb7880fc534647a568daa8698664d, type: 3}
+      - Key: Honda30_face_00
+        Value: {fileID: 21300000, guid: 77dfc9cd33944164ebd8bf47247e2c3c, type: 3}
+      - Key: Honda30_face_01
+        Value: {fileID: 21300000, guid: 3732be1c9185b994791d7ea35943b790, type: 3}
+      - Key: Honda30_face_02
+        Value: {fileID: 21300000, guid: 3b6f6908fcf215445833f9da04e30488, type: 3}
+      - Key: Honda30_face_03
+        Value: {fileID: 21300000, guid: 6d9171e51e00b71449915b99b6cc52b7, type: 3}
+      - Key: Honda30_head_00
+        Value: {fileID: 21300000, guid: 07e29ac3e7e3dde4b8bb071b285a1a42, type: 3}
+      - Key: Honda30_M_00
+        Value: {fileID: 21300000, guid: d708105dd76068c41a3b296b14473ffd, type: 3}
+      - Key: Honda30_body
+        Value: {fileID: 21300000, guid: fe0cd94c71d59ad438b9b9273705271d, type: 3}
+    material:
+      _serializedList:
+      - Key: FaceD
+        Value: {fileID: 2100000, guid: ae89d9e26a278fa40be36d38a6fec1c8, type: 2}
+      - Key: Master
+        Value: {fileID: 2100000, guid: 8ffe21e18ede3c34e9611dfa5932cf26, type: 2}
+  - name: Honda Mom
+    alias: HY
+    characterType: 2
+    C_baseSpeed: 1
+    nameColor: {r: 0.5195095, g: 0.7264151, b: 0.4488697, a: 1}
+    dialogueColor: {r: 0.09487361, g: 0.49056602, b: 0.4750824, a: 1}
+    nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
+    nameFontSize: 30
+    dialogueFontSize: 34.39
+    spriteScale: 1
+    sprites:
+      _serializedList: []
+    material:
+      _serializedList: []
+  - name: HondaS
+    alias: 
     characterType: 1
     C_baseSpeed: 1.1
     nameColor: {r: 0.5846044, g: 0.8962264, b: 0.35933605, a: 1}
@@ -185,55 +235,63 @@ MonoBehaviour:
         Value: {fileID: 21300000, guid: b8049beb7cc2dc84b916dc8b7099ca4c, type: 3}
       - Key: Honda16_body
         Value: {fileID: 21300000, guid: 08096a4dc84bb6c479f8a765cdbccdb1, type: 3}
-      - Key: Honda20_face_00
-        Value: {fileID: 21300000, guid: 2c55162b36beec946a269a13d35d8ee4, type: 3}
-      - Key: Honda20_face_01
-        Value: {fileID: 21300000, guid: 0b8f871436d15814094860ede5e488ab, type: 3}
-      - Key: Honda20_face_02
-        Value: {fileID: 21300000, guid: b84efd8725c833c468a523d8891c709c, type: 3}
-      - Key: Honda20_face_03
-        Value: {fileID: 21300000, guid: 73e0f938b4518e54fb8772701a116da6, type: 3}
-      - Key: Honda20_face_04
-        Value: {fileID: 21300000, guid: 64e8e3b4885fbfb4cb9d048dbf993cfd, type: 3}
-      - Key: Honda20_M_00
-        Value: {fileID: 21300000, guid: e30634701293e2745a4520a15248ec84, type: 3}
-      - Key: Honda20_body
-        Value: {fileID: 21300000, guid: ff29f6764468dc64f85ca04ed19462f0, type: 3}
-      - Key: Honda30_face_00
-        Value: {fileID: 21300000, guid: 77dfc9cd33944164ebd8bf47247e2c3c, type: 3}
-      - Key: Honda30_face_01
-        Value: {fileID: 21300000, guid: 3732be1c9185b994791d7ea35943b790, type: 3}
-      - Key: Honda30_face_02
-        Value: {fileID: 21300000, guid: 3b6f6908fcf215445833f9da04e30488, type: 3}
-      - Key: Honda30_face_03
-        Value: {fileID: 21300000, guid: 6d9171e51e00b71449915b99b6cc52b7, type: 3}
-      - Key: Honda30_head_00
-        Value: {fileID: 21300000, guid: 07e29ac3e7e3dde4b8bb071b285a1a42, type: 3}
-      - Key: Honda30_M_00
-        Value: {fileID: 21300000, guid: d708105dd76068c41a3b296b14473ffd, type: 3}
-      - Key: Honda30_body
-        Value: {fileID: 21300000, guid: fe0cd94c71d59ad438b9b9273705271d, type: 3}
     material:
       _serializedList:
       - Key: FaceD
         Value: {fileID: 2100000, guid: ae89d9e26a278fa40be36d38a6fec1c8, type: 2}
       - Key: Master
         Value: {fileID: 2100000, guid: 8ffe21e18ede3c34e9611dfa5932cf26, type: 2}
-  - name: Honda Mom
-    alias: HY
-    characterType: 2
-    C_baseSpeed: 1
-    nameColor: {r: 0.5195095, g: 0.7264151, b: 0.4488697, a: 1}
-    dialogueColor: {r: 0.09487361, g: 0.49056602, b: 0.4750824, a: 1}
+  - name: HondaM
+    alias: 
+    characterType: 1
+    C_baseSpeed: 1.1
+    nameColor: {r: 0.5846044, g: 0.8962264, b: 0.35933605, a: 1}
+    dialogueColor: {r: 0.0990566, g: 0.89478755, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     nameFontSize: 30
     dialogueFontSize: 34.39
     spriteScale: 1
     sprites:
-      _serializedList: []
+      _serializedList:
+      - Key: empty
+        Value: {fileID: 21300000, guid: 68bbb7880fc534647a568daa8698664d, type: 3}
+      - Key: Honda16_face_00
+        Value: {fileID: 21300000, guid: 258338a9dbface1468003d8610ba5e65, type: 3}
+      - Key: Honda16_face_01
+        Value: {fileID: 21300000, guid: dd179e4d4099dc74880a8f195e5a310a, type: 3}
+      - Key: Honda16_face_02
+        Value: {fileID: 21300000, guid: 2741c1910b9faaf478844aa7694f8718, type: 3}
+      - Key: Honda16_face_03
+        Value: {fileID: 21300000, guid: 4fe5c40b301d23d499d5674363225dc8, type: 3}
+      - Key: Honda16_face_04
+        Value: {fileID: 21300000, guid: 635d3b3ae31ac2e4897ffc433589d851, type: 3}
+      - Key: Honda16_face_05
+        Value: {fileID: 21300000, guid: 3f6a8f441f05b974894afcdb2c6679ca, type: 3}
+      - Key: Honda16_face_06
+        Value: {fileID: 21300000, guid: 19bf4d6c50ee99046978e2c21efdecf5, type: 3}
+      - Key: Honda16_face_07
+        Value: {fileID: 21300000, guid: 0126069baf8d52e4cae27c7f8985f950, type: 3}
+      - Key: Honda16_face_08
+        Value: {fileID: 21300000, guid: 34633249f9a0feb4f94509b70da673f1, type: 3}
+      - Key: Honda16_face_09
+        Value: {fileID: 21300000, guid: cc8c6fd10cea2934ab68a1b381d6441c, type: 3}
+      - Key: Honda16_face_10
+        Value: {fileID: 21300000, guid: 68d887c7ca4c31d4ba971f3398e6c254, type: 3}
+      - Key: Honda16_face_11
+        Value: {fileID: 21300000, guid: 2ca34b6bb71a17f4893b954d3930cf88, type: 3}
+      - Key: Honda16_face_12
+        Value: {fileID: 21300000, guid: d0ade5e5e931c1a40a181e146e01e740, type: 3}
+      - Key: Honda16_M_00
+        Value: {fileID: 21300000, guid: b8049beb7cc2dc84b916dc8b7099ca4c, type: 3}
+      - Key: Honda16_body
+        Value: {fileID: 21300000, guid: 08096a4dc84bb6c479f8a765cdbccdb1, type: 3}
     material:
-      _serializedList: []
+      _serializedList:
+      - Key: FaceD
+        Value: {fileID: 2100000, guid: ae89d9e26a278fa40be36d38a6fec1c8, type: 2}
+      - Key: Master
+        Value: {fileID: 2100000, guid: 8ffe21e18ede3c34e9611dfa5932cf26, type: 2}
   - name: Honda Yuuichiro
     alias: HY
     characterType: 2

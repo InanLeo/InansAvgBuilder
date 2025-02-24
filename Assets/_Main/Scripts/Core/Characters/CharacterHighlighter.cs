@@ -1,6 +1,7 @@
 using CHARACTERS;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
@@ -48,6 +49,8 @@ public class CharacterHighlighter : MonoBehaviour
         StartCoroutine(HandleSpeakerHighlight(speakerName));
     }
 
+
+
     private IEnumerator HandleSpeakerHighlight(string speakerName)
     {
         DehighlightAll();
@@ -60,10 +63,12 @@ public class CharacterHighlighter : MonoBehaviour
         }
 
         Character_Sprite character = CharacterManager.instance.GetCharacter(speakerName,false) as Character_Sprite;
-
-        if (character != null)
+      
+   
+        if (character != null && characters.Contains(character))
         {
-            CharacterConfigData configData = character.config; // 假设角色有一个configData
+           
+            CharacterConfigData configData = character.config; 
 
             // 查找包含 '_m_' 的所有表情
             List<string> expressions = new List<string>();

@@ -1,5 +1,12 @@
 
-wait(1)
+
+HondaL as Honda "没事的，伯母。只要高野小姐喜欢就好。"
+
+
+createcharacter(HondaM true false )
+
+HondaL as Honda "没事的，伯母。只要高野小姐喜欢就好。"
+wait(5)
 SetLayerMedia(Cinematic Shot20 -i -s 0.3)
 wait(1)
 SetLayerMedia(Cinematic Shot19 -i -s 0.3)
