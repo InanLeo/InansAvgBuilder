@@ -44,6 +44,8 @@ namespace DIALOGUE
 
         private CanvasGroupController CGDGboxController;
 
+
+
         private void Awake()
         {
             if (instance == null)
@@ -149,12 +151,13 @@ namespace DIALOGUE
                 dialogueContainer.nameContainer.Show(speakerName);
                 if (speakerName == "Honda")
                 {
-                    
                     CharacterHighlighter.Instance.DetectSpeakerAndHighlight("HondaL");
-                    CharacterHighlighter.Instance.DetectSpeakerAndHighlight("HondaM");
-                    CharacterHighlighter.Instance.DetectSpeakerAndHighlight("HondaS");
                 }
-                CharacterHighlighter.Instance.DetectSpeakerAndHighlight(speakerName);
+                else
+                {
+                    CharacterHighlighter.Instance.DetectSpeakerAndHighlight(speakerName);
+                }
+                
                 ischaracter = true;
                 isnarrator = false;
 
