@@ -68,8 +68,8 @@ ClearLayerMedia(Cinematic Shot00 -i -s 0.3)
 SetLayerMedia(Background Background05 -i -s 0.3)
 Yuri "“来了！”"
 
-Yuri.SetSprite(yuri_body_00 -l 0),Yuri.SetSprite(empty -l 2),Yuri.SetSprite(yuri_face_02 -l 3),Yuri.SetSprite(yuri_M_01 -l 4)
-Asako.SetSprite(asako_body -l 0),Asako.SetSprite(empty -l 2),Asako.SetSprite(asako_face_01 -l 3),Asako.SetSprite(empty -l 04)
+Yuri.SetSprite(yuri_body_00 -l 0),Yuri.SetSprite(empty -l 1),Yuri.SetSprite(yuri_face_02 -l 2)
+Asako.SetSprite(asako_body -l 0),Asako.SetSprite(empty -l 1),Asako.SetSprite(asako_face_01 -l 2)
 
 Yuri.move(-x 0.73 -y -0.6)
 Yuri.setscale(1.6)

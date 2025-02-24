@@ -220,7 +220,7 @@ namespace CHARACTERS
                 yield return null;
             }
 
-            Debug.Log("done moving");
+            //Debug.Log("done moving");
 
             co_moving = null; 
         }

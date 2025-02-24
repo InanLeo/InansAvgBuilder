@@ -45,7 +45,7 @@ namespace CHARACTERS
 
             GetLayers();
 
-            Debug.Log($"created a sprite character '{name}'");
+            // Debug.Log($"created a sprite character '{name}'");
         }
 
         private void GetLayers()
