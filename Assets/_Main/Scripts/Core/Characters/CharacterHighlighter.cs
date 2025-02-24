@@ -93,7 +93,7 @@ public class CharacterHighlighter : MonoBehaviour
                 character.TransitionSpreite(expressionSprite, 03);
 
                 // 等待1-2秒
-                float waitTime = Random.Range(1f, 3f);
+                float waitTime = Random.Range(1f, 2f);
                 yield return new WaitForSeconds(waitTime);
 
                 // 取消表情

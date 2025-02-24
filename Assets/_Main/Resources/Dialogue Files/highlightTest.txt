@@ -1,11 +1,11 @@
 
 
-HondaL as Honda "没事的，伯母。只要高野小姐喜欢就好。"
 
 
-createcharacter(HondaM true false )
 
-HondaL as Honda "没事的，伯母。只要高野小姐喜欢就好。"
+createcharacter(HondaL true false )
+
+
 wait(5)
 SetLayerMedia(Cinematic Shot20 -i -s 0.3)
 wait(1)
@@ -46,6 +46,12 @@ Asako "“欸，我出汗了吗？{wa 0.3}啊，怎么这么夸张。”"
 
 highlist(Asako)
 highlist(Yuri)
+highlist(HondaL)
+
+HondaL as Honda "{s 1}“不过总之，在本所的医疗记录里有这么一桩案例：”"
+HondaL as Honda "“大约十八年前，XX地方医院接收了一个患有严重的新生儿戒断综合征（NAS）的婴儿。”"
+HondaL as Honda "“所谓的新生儿戒断综合征简单来说就是婴儿在子宫内就接触到了成瘾品，比如……LPD，{wa 0.3}进而在脱离母体环境后发生的戒断反应。”"
+HondaL as Honda "“这个婴儿在母亲的住处接生，等到医院接收时已经表现出了明显的戒断症状——持续的哭闹、神经性颤抖、吐出任何喂食的营养物……如此等等。”"
 
 Yuri "“给你纸巾，赶紧擦一下。”"
 Asako "“谢谢，侑里。”"
