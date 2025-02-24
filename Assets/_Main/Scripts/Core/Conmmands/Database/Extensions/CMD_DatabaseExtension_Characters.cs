@@ -46,6 +46,7 @@ namespace COMMANDS
             database.AddCommand("unhighlight", new Func<string[], IEnumerator>(UnHighlightAll));
 
             database.AddCommand("highlist", new Action<string[]>(highList));
+            database.AddCommand("unhighlist", new Action<string[]>(UnhighList));
 
             //add cammands to characters
             CommandDatabase baseCommand = CommandManager.instance.CreateSubDataBase(CommandManager.DATABASE_CHARACTERS_BASE);
@@ -80,6 +81,14 @@ namespace COMMANDS
             Character character = CharacterManager.instance.GetCharacter(characterName, createIfDoesNotExist: false);
 
             CharacterHighlighter.Instance.RegisterCharacter(character);
+        }
+
+        private static void UnhighList(string[] data)
+        {
+            string characterName = data[0];
+            Character character = CharacterManager.instance.GetCharacter(characterName, createIfDoesNotExist: false);
+
+            CharacterHighlighter.Instance.UnregisterCharacter(character);
         }
         private static void CreateCharacter(string[] data)
         {
