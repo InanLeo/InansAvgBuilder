@@ -213,18 +213,18 @@ Honda Yuuichiro.SetSprite(Yuuichiro_face_03 -l 2)
 Honda Yuuichiro "{s 1.8}不要随口糊弄我！"
 Honda Yuuichiro.SetSprite(Yuuichiro_face_05 -l 2)
 
-unhighlightall()
+unhighlight()
 narrator "{s 1}本多从未见过父亲如此发飙，即便在爆发中，父亲的动作也保持着镇定，只有情绪如同深灰色的冬天的海，一浪复一浪，向本多汹涌地袭来。"
 narrator "本多本能地感到畏惧，然而心底明白这是父亲对于他的考验。本多努力地站稳脚跟，父子二人以目光默默地较量着。"
 narrator "整个二楼安静得令人不安，小学欢快的体操音乐方才还听得真切，此时只剩下了几个闷响的音符。"
 
-highlightall()
+highlight()
 Honda Yuuichiro.SetSprite(Yuuichiro_face_00 -l 2)
 narrator "终于，父亲紧绷的嘴角放松了，最可怕的时候已经过去了。"
 HondaS.SetSprite(Honda16_face_02 -l 2 )
 Honda Yuuichiro "很好。"
 
-unhighlightall()
+unhighlight()
 
 narrator "父亲的认同简洁得不近人情，但这便是本多从此有资格踏入成人世界的证明。"
 
@@ -304,7 +304,7 @@ narrator "本多的父亲吐露了这一番惊人的真相，却只是一副沉�
 narrator "本多觉得父亲在等待自己开口。"
 
 autohighlight()
-highlightall()
+highlight()
 Honda "{s 0.7}父亲，您觉得这是我们家必须要走的路吗？"
 HondaS.SetSprite(Honda16_face_10 -l 2 )
 
@@ -328,7 +328,7 @@ Honda Yuuichiro "放弃那些对错的想法，本多。如果你不能接受，
 Honda Yuuichiro.SetSprite(Yuuichiro_face_01 -l 2)
 narrator "这次轮到本多沉默了。父亲注视着本多，电灯明晃晃地照在这张因熬夜而失去棱角的浮肿面孔上，让它看起来几乎带着慈爱的神情。"
 
-unhighlightall()
+unhighlight()
 narrator "本多回想着父亲过去的种种，那对于绝望和渴求的人们来说简直如同神一般可怖而伟岸的形象渐次浮现又消去;"
 narrator "好似目睹了威严的神像从御神体上的衣冠装束开始朽烂、渐渐连面容都萎缩发黑的不堪景象。"
 narrator "幻象黯淡了下去，最终只剩下面前的本多雄一郎：一个熬夜数周的疲倦的中年人，站在气味刺鼻的麻醉室内，祈求着儿子的体谅。"
