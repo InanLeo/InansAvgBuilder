@@ -1,0 +1,49 @@
+
+narrator "asffffffffffffffffffffffffffffffff"
+
+
+createcharacter("Kiyooka Chiemi" false false )
+
+createcharacter("Takano Tsumugi" false false )
+
+createcharacter("Kiyooka Natasha" false false )
+
+
+
+HondaS.setRight()
+HondaS.setscale(2.22)
+HondaS.setposition(-x 0.22 -y -3.4)
+
+Honda Yuuichiro.setscale(2.1)
+Honda Yuuichiro.setposition(-x 0.73 -y -1.15)
+
+HondaS.Show()
+Honda Yuuichiro.Show()
+
+
+
+narrator "asfffffffffffffffffffffffffffasffaafsfffff"
+
+HondaS.setscale(1.1)
+HondaS.setposition(-x -0.09  -y -0.6)
+
+Honda Yuuichiro.setscale(1)
+Honda Yuuichiro.setposition(-x 0.74 -y 1.7)
+
+
+narrator "asfffffffffffffffffffffffffffasffaafsfffff"
+
+HondaS.move(-x 0.22 -y -0.6 -spe 0.5 -sm true)
+
+narrator "asfffffffffffffffffffffffffffasffaafsfffff"
+
+HondaS.setscale(1.8)
+HondaS.setposition(-x 0.23 -y -2.5)
+
+Honda Yuuichiro.setscale(1.8)
+Honda Yuuichiro.setposition(-x 0.67 -y -0.3)
+
+
+narrator "asfffffffffffffffffffffffffffasffaafsfffff"
+
+
