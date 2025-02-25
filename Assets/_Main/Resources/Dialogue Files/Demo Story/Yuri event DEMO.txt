@@ -282,7 +282,7 @@ Yuri "“浅子姐。”"
 Asako "“嗯？为什么要按我的头。{wa 0.3}噢、{wa 0.3}喔。{wa 0.3}侑里的大腿好软……”"
 Yuri "“{s 0.6}好了，不许说怪话，头不要乱动，我会觉得痒的。浅子姐今天辛苦了，就这样枕着休息一会吧。”"
 Asako "“{s 0.2}嗯……” {s 1}"
-unhighlight(Asako)
-unhighlight(Yuri)
-unhighlight(HondaL)
+unhighlist(Asako)
+unhighlist(Yuri)
+unhighlist(HondaL)
 

@@ -1,0 +1,2654 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: LocalTable_en
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: cba48d8a1325f4668921b05b44ce0e7c, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 13454558617600
+    m_Localized: DJK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712506138624
+    m_Localized: Before Honda Gaku went abroad, he had a brief encounter with Takano
+      Sho. It was about ten years ago, at a New Year's banquet after the first shrine
+      visit. Honda attended with his parents, primarily to learn from his father
+      the art of socializing with the powerful.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081664
+    m_Localized: At that time, Takano still had the somber and imposing demeanor
+      of a martial artist.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081665
+    m_Localized: "He and Honda\u2019s father, Honda Yuichiro, engaged in light conversation,
+      mocking the idle and incompetent people at the party."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081666
+    m_Localized: Who is the person currently fawning over His Highness?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081667
+    m_Localized: I heard he is a newly popular artist, who made a name for himself
+      through collaborations with the famous singer Tamazaki Mayumi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081668
+    m_Localized: "It\u2019s truly a pitiful sight to see His Highness smiling and
+      allowing such a person to babble."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081669
+    m_Localized: "His Highness probably has a reason; I\u2019ve heard the young princess,
+      who\u2019s obsessed with pop culture, has been quite a headache for him."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081670
+    m_Localized: So-called contemporary artists are just a group of lazy and arrogant
+      people. They greedily feast upon the happiness guarded by power, even stand
+      out among the parasites.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081671
+    m_Localized: "From your perspective, that may be true, but I actually think they\u2019re
+      like children, used to fawning over power, immersed in a sweet and cozy atmosphere
+      of laziness."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081672
+    m_Localized: But, speaking of current trends, my colleagues in the department
+      recently published a paper arguing the necessity of pop music for modern health.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081673
+    m_Localized: What do you think of that?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081674
+    m_Localized: 'Honda Yuichiro merely pinched his tulip-shaped wine glass with
+      three fingers, neither drinking nor setting it down. He stared at the stubborn
+      bubbles clinging to the glass, speaking with an imperceptible tone of disdain:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081675
+    m_Localized: Yeah, if everyone lived like that, it would definitely improve the
+      overall health of society.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081676
+    m_Localized: Honda Gaku silently stood by the side. The conversation between
+      the two middle-aged men, which lacked any real substance, was as uninteresting
+      as the cold appetizers on the table.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081677
+    m_Localized: "According to his father, Takano would soon retire from the Kyudo
+      Association and inherit his family\u2019s political legacy."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081678
+    m_Localized: This strict and sarcastic man was going to enter politics? Honda
+      frowned, briefly imagining Takano giving speeches on the street and doubting
+      his success as a politician.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081679
+    m_Localized: Honda shook off his distaste and glanced around.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081680
+    m_Localized: "His wandering gaze landed on his mother and Takano Sho\u2019s wife,
+      Yoshiko, approaching. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081681
+    m_Localized: "Yoshiko was wearing a kimono of houmongi with an indigo and peony
+      pattern, holding a girl just at waist height. The little girl, Tsumugi as Yuichiro
+      mentioned to be Takano\u2019s daughter, seemed to be about eight years old."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081682
+    m_Localized: "It\u2019s said that Takano had once hoped for a son to be his inheritor,
+      but after his daughter was born, he never spoke of children again."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081683
+    m_Localized: Instead, his wife Yoshiko had been quietly reaching for medical
+      helps in hopes of having a son. It was from these circumstances that Takano
+      Sho and Honda Yuichiro became acquainted.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081684
+    m_Localized: The two women walked through the crowd across the hall, pausing
+      occasionally to exchange pleasantries before finally reaching Honda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081685
+    m_Localized: Gaku, come and greet the ladies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081687
+    m_Localized: His mother waved him over to Yoshiko and Tsumugi. Honda gave a formal
+      bow to Yoshiko.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081688
+    m_Localized: "You don\u2019t have to be so formal, Gaku-kun. Your mother just
+      mentioned you to us."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081689
+    m_Localized: My apologies for that.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081690
+    m_Localized: "Not at all. If I had a son like you, I wouldn\u2019t trade him
+      for all the gold and treasures in the world. Tsumugi, come greet Honda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081691
+    m_Localized: Tsumugi slightly lowered her head, shyly.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081692
+    m_Localized: Gaku-nii.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081693
+    m_Localized: "How impolite! Don\u2019t call someone like that."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081694
+    m_Localized: "Ma'am, it\u2019s fine as long as Ojou-sama likes it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081695
+    m_Localized: "Gaku-kun, you\u2019re too kind, but spoiling children like this
+      isn\u2019t good. Tsumugi, let\u2019s go greet Honda-sama."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081696
+    m_Localized: "Yoshiko\u2019s greeting exhibited her respect with well-prepared
+      graceful movements. Honda wondered to himself if it was now Tsumugi\u2019s
+      turn to bow, but instead, she yawned in front of his father."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081697
+    m_Localized: "Tsumugi, watch your manners. Honda-sama, please forgive my daughter\u2019s
+      rudeness. She has been following me around all day and must be tired now."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081698
+    m_Localized: "Yoshiko gently patted Tsumugi on the shoulder, signaling her to
+      straighten up. Tsumugi obediently raised her face, blinking up at Honda. To
+      him, she didn\u2019t seem particularly tired."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081699
+    m_Localized: We should go greet Their Highness now. Would you like to join us,
+      Mr. Honda?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081700
+    m_Localized: "Takano Sho stood up, setting down his glass. His posture seemed
+      more like going to a dojo for practice rather than attending a banquet in Honda\u2019s
+      eyes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081701
+    m_Localized: "Lady Ogiwara led me to greet Their Highness earlier. Her Highness
+      even patted Tsumugi\u2019s cheek with her grace."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081702
+    m_Localized: "We still need to pay respect on our family\u2019s behalf. But Tsumugi
+      seems a little tired. Rather than letting her be rude in front of the princes,
+      it would be better to find a place for her to rest. This isn\u2019t really
+      a place for children."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081703
+    m_Localized: Father.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081704
+    m_Localized: Alright, behave yourself.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081705
+    m_Localized: Takano Sho waved to a nearby servant, at which point Honda Yuichiro
+      took the opportunity to speak up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081706
+    m_Localized: "If you don\u2019t mind, perhaps you can let my son stay with her.
+      He\u2019s still young, and most inappropriate if he says something rude to
+      Their Highness, it could cause a scene. At least here, he could keep Tsumugi
+      company."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081707
+    m_Localized: "I believe your son is polite and composed, but I\u2019ll defer
+      to you."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081708
+    m_Localized: "I agree. The prince will surely appreciate such a promising young
+      man. Since Mr. Honda insists, then I\u2019ll leave it to Honda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081709
+    m_Localized: With that, Takano Sho and his wife left with Honda Yuichiro, leaving
+      Honda and Tsumugi behind.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081710
+    m_Localized: 'At the time, Honda was about to graduate from high school and had
+      already decided to continue his studies in Germany. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081711
+    m_Localized: 'Tsumugi, on the other hand, was only eight, just beginning to grow. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081712
+    m_Localized: The ten-year age gap between them made Honda unsure how to engage
+      with this young girl he had just met, though he vaguely sensed his father's
+      intentions.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081713
+    m_Localized: "Tsumugi, however, had no such hesitations. She had been quiet by
+      her mother\u2019s side but now seemed more vivid. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081714
+    m_Localized: "She jumped off her chair with a little leap and lightly grabbed
+      Honda\u2019s sleeve."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081715
+    m_Localized: 'Gaku-nii, I want to go play. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081716
+    m_Localized: "It\u2019s cold outside, and didn\u2019t you feel a bit worn out
+      earlier? Let\u2019s rest here for a while. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081717
+    m_Localized: "Does Gaku-nii also think I\u2019m just a kid?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081718
+    m_Localized: "Of course not. But Ojou-sama, you\u2019ve been walking with your
+      mother and greeting all those uncles and aunts, haven\u2019t you?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081719
+    m_Localized: Gaku-nii is so boring!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081720
+    m_Localized: Tsumugi said this in a pouting face and suddenly ran off.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081721
+    m_Localized: "If she hurt herself while running, it would be a huge mistake on
+      Honda\u2019s part. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081722
+    m_Localized: He quickly followed her.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081723
+    m_Localized: "The young girl\u2019s steps weren\u2019t particularly fast, so
+      Honda kept his pace slow, carefully following her. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081724
+    m_Localized: They made their way from the side door of the banquet hall into
+      a quiet corridor.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081725
+    m_Localized: Ojou-sama.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081726
+    m_Localized: Why do you keep calling me that?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081727
+    m_Localized: "Well\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081728
+    m_Localized: You can just call me Tsumugi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081729
+    m_Localized: Then where would Tsumugi like to go?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081730
+    m_Localized: I wanted to be with my father.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081731
+    m_Localized: "It seems like Takano-san won\u2019t be back for a while. Would
+      you like to walk around here with me? I can show you around and help pass the
+      time until our parents return."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081732
+    m_Localized: "Fortunately, Tsumugi wasn\u2019t tired of Honda\u2019s company,
+      and the two wandered through the venue."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712548081733
+    m_Localized: As one of the many European-style buildings constructed at the beginning
+      of the last century, Hinomaru Hotel used a Baroque style blended with many
+      local traditional elements, making it a perfect example of Western and Japanese
+      fusion architecture.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275968
+    m_Localized: The main building had five major rooms, and the Kachou hall was
+      where Honda and Tsumugi had been earlier.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275969
+    m_Localized: 'They got a bit lost in the maze-like corridors and unexpectedly
+      entered the Hagoromo Room, once used as a ballroom. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275970
+    m_Localized: Honda stopped when he saw the crowd inside. Several luxurious chandeliers
+      hung from the ceiling, casting light on the giant mural depicting the celestial
+      dancers from the Noh play "Hagoromo".
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275971
+    m_Localized: In the deepest part of the room was a box for the symphony orchestra,
+      but the musicians were nowhere to be seen, and only the white grand piano reflected
+      the dim light.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275972
+    m_Localized: "Tsumugi stood on tiptoe but couldn\u2019t quite see the Tenyo in
+      the painting, pouting in frustration as she pulled Honda away."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275973
+    m_Localized: They returned to the hallway, where the walls were adorned with
+      ornate French Empire-style columns and red marble imitating the Palace of Versailles.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275974
+    m_Localized: After more than ten minutes of wandering, Tsumugi finally seemed
+      to have had enough of the dazzling luxury and calmed down.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275975
+    m_Localized: Honda realized that Tsumugi had quietly grabbed his sleeve, and
+      he looked down at her profile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275976
+    m_Localized: 'She seemed a bit tired now, her big eyes no longer darting around
+      but looking weary. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275977
+    m_Localized: Long lashes fluttered like a little bird about to take flight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275978
+    m_Localized: as her childly innocent cheeks flushing with rose color that extended
+      to the tips of her ears, hidden under her shoulder-length hair.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275979
+    m_Localized: Could someone has joked around and given the child alcohol?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275980
+    m_Localized: 'Seeing that Tsumugi was growing drowsy, Honda gathered it was better
+      not to carry her back to the banquet hall by himself. He decided to rest with
+      her on a nearby sofa. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275981
+    m_Localized: Honda stopped a passing servant and asked them to inform Yoshiko.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275982
+    m_Localized: 'By the time he had it arranged, Tsumugi was already nodding off
+      on the sofa. Honda sat beside her, being careful not to disturb. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275983
+    m_Localized: "The hotel\u2019s heating was old, and Honda worried that Tsumugi
+      might catch a chill, so he took off his haori and draped it over her."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275984
+    m_Localized: "Feeling the weight of the coat, Tsumugi gently shook it off, then
+      snuggled against Honda\u2019s arm and fell deeper into sleep. Honda, with a
+      brotherly affection, sat motionless, indulging her to rest on him."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275985
+    m_Localized: "Tsumugi\u2019s hair was cut to shoulder length, the common \u2018Amasogi\u2019
+      style for children."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275986
+    m_Localized: "Tsumugi\u2019s hair was cut to shoulder length, the common \u2018Amasogi\u2019
+      style for children. But Honda could see her face gradually relaxing, and in
+      a few more years, she would turn into a graceful young lady with her chestnut
+      hair like a waterfall\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275987
+    m_Localized: "Gaku-nii\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275988
+    m_Localized: "Honda\u2019s reply was on tip of his tongue, but he saw that Tsumugi\u2019s
+      eyes were shut, as though the call came from her dreams."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275989
+    m_Localized: "Honda held his breath, only to realize that Tsumugi had no intention
+      for another word. Only the sound of her brown hair brushing against the fabric,
+      like the distant waves of the sea, filled Honda\u2019s senses. Along with the
+      slight but real weight of the child, it all became his world."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275990
+    m_Localized: Yuri, you little brat, how dare you come back so late...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275991
+    m_Localized: Greetings.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275992
+    m_Localized: What, you salesman?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275993
+    m_Localized: My name is Takakura Asako.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275994
+    m_Localized: "There\u2019s no TV, and we don't need anything. Go away."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275995
+    m_Localized: I'm here for your daughter, Yuri.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275996
+    m_Localized: No. Let me make this clear, if that brat caused any trouble, it's
+      not my concern. Don't expect me to pay for anything
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275997
+    m_Localized: Wait. Please take this. I hope you can sign this guardian consent
+      form.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275998
+    m_Localized: Huh? Are you fooling me?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552275999
+    m_Localized: I am here to help Yuri find a part-time job before she comes of
+      age. You previously refused to provide guardian consent, so I wanted to convey
+      this to you in person.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276000
+    m_Localized: "\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276001
+    m_Localized: Will you sign it?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276002
+    m_Localized: ...Are you from some government agency?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276003
+    m_Localized: No.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276004
+    m_Localized: Are you from the school?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276005
+    m_Localized: From that... whatever hospital?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276006
+    m_Localized: Then what's your relationship with Yuri?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276007
+    m_Localized: I'm Yuri's friend.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276008
+    m_Localized: Friend?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276009
+    m_Localized: Yes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276010
+    m_Localized: Get lost. If I see your face again, I'll call the police.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276011
+    m_Localized: "Of course, but also let the police search for LPD in your house\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276012
+    m_Localized: Shut up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276013
+    m_Localized: What are you doing? If you dare lay a finger on me, I'll call the
+      police right away.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276014
+    m_Localized: I said shut up. You and Yuri are just brats. Shitting on you only
+      makes me look like some kind of monster.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276015
+    m_Localized: Prove it then.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276016
+    m_Localized: Shut up. Just the signature, right? Oi, do you have a pen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276017
+    m_Localized: Here.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276018
+    m_Localized: 'Done, take it and go. Listen. I don''t care who you are, but don''t
+      you ever use that brat to threaten me again, understand? I don''t know who
+      fed you that nonsense, but what you''re talking about doesn''t exist. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276019
+    m_Localized: 'It. Doesn''t. Exist. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276020
+    m_Localized: If you think this is a toy you can play with, you'll regret it,
+      for that kid's sake. I heard someone turned themselves in over this last time,
+      snitched on a few pumps, and their wife and kids went missing right away. If
+      you keep acting so cocky, someone will come after her.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276021
+    m_Localized: Don't worry, I'm only here for Yuri. But I also need Yuri's My Number
+      Card.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276022
+    m_Localized: "...Damn it, don\u2019t you ever push me again. Hey! Where's that
+      brat's My Number Card? Common, chop chop...What do you mean it's lost? I knew
+      it was lost; can't you just sniff it out? "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276023
+    m_Localized: Tch, whatever. Bring the family register. ...Yes, the family register,
+      hurry up. Quickly! ...Here, take it, and don't come back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276024
+    m_Localized: How can I prove her identity if you tear out just her page?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276025
+    m_Localized: Not my business. With that shit face of yours, you'll figure something
+      out. Now, get out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276026
+    m_Localized: "...It\u2019s Yuri, you scumbag."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276027
+    m_Localized: ......
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276028
+    m_Localized: Coming! ...Ah! Asa-nee, you're all sweaty! Was work really busy
+      today?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276029
+    m_Localized: Eh? Am I sweaty? ...Aw, it's that bad?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276030
+    m_Localized: Here's a tissue, wipe it off.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276031
+    m_Localized: Thanks, Yuri.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276032
+    m_Localized: Alright, alright, don't stand at the door wiping your neck like
+      a school boy. Come in.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276033
+    m_Localized: Okay. Oh, by the way, I bought some leftover bento from work today.
+      I got a staff discount, so I bought two boxes for cheap.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276034
+    m_Localized: Let me see... Wow, they look so fancy! Does the zoo really sell
+      such pretty food?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276035
+    m_Localized: "Hehe, this is from the 'Osakana Tengoku' restaurant in the zoo.
+      Look at the photo I took earlier, this is what it looks like inside. See the
+      black fish roe? I heard it's super expensive! And also\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276036
+    m_Localized: "Eh\u2014. Even with a discount, just the few things in this photo
+      look way too expensive. Asa-nee, did you spend too much again...?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276037
+    m_Localized: What do you mean 'spent too much'? Today marks the first full month
+      since Yuri moved in! That's worth celebrating already. Yuri, stop complaining
+      and just pick a box.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276038
+    m_Localized: Fine, fine, it's not that big of a deal... But since you've already
+      bought it, I'll enjoy it gratefully.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276039
+    m_Localized: Yuri, wait, I'll go wash my face first. I also bought some drinks;
+      you can try them first.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276040
+    m_Localized: Hurry back! If you take too long, I might eat all the black fish
+      roe!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276041
+    m_Localized: Wait! That cost a lot, save some for me!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276042
+    m_Localized: I knew it! Next month, Asa-nee isn't allowed to make the budget!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276043
+    m_Localized: ......
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276044
+    m_Localized: Gochisou-sama.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276045
+    m_Localized: Gochisou-sama. Yuri, don't rush to clean up. I need to talk to you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276046
+    m_Localized: ...Asa-nee? You look so serious. The money thing was just a joke.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276047
+    m_Localized: "It's not about the money\u2014well, actually, it is about money.
+      Didn't you say you wanted to become independent soon and save up by working
+      part-time?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276048
+    m_Localized: Yes. But right now, it might be a little, just a little difficult...
+      If things get better, I'll definitely work hard to earn money and pay back
+      what I owe Asa-nee!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276049
+    m_Localized: What I mean is, let's go to the ward office during our next day
+      off and get you a new My Number Card? You can use it as an ID when you work
+      part-time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276050
+    m_Localized: Eh? But don't you need an ID already to get a replacement?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276051
+    m_Localized: I got what we need, um... Anyway, it should be enough. I also got
+      the guardian consent form. Once you start earning, you can still live with
+      me until you come of age. So, there shouldn't be any other issues.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276052
+    m_Localized: Consent form?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276053
+    m_Localized: Oh, right, I can recommend you to the zoo. We might even work together!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276054
+    m_Localized: Eh, wait... Asa-nee, did you meet... my dad?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276055
+    m_Localized: Yes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276056
+    m_Localized: How did you know his address?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276057
+    m_Localized: "Yuri, you look really pale\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276058
+    m_Localized: "\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276059
+    m_Localized: "Well...I accidentally saw those medical reports you carry around
+      and thought you were being scammed, so I went to that research institute. It
+      turned out that the institute was fine, but the doctor with glasses told me
+      some things about Yuri\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276060
+    m_Localized: Ms. Takakura, you should now acknowledge that the U.Z.U. project
+      of our institute is completely legal and conducted with the spirit of scientific
+      research and humanitarianism, right?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276061
+    m_Localized: Yes, Dr. Honda. I apologize for my earlier rudeness.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276062
+    m_Localized: No need to apologize. In fact, I completely understand how you feel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276063
+    m_Localized: What do you mean?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276064
+    m_Localized: 'Please understand, as a medical professional, I am bound by patient
+      confidentiality. Any personal information provided by Yuri is strictly for
+      consultation and treatment purposes only. However, the environment Yuri has
+      grown up in is beyond treacherous, and she has endured many trials she shouldn''t
+      have had to face. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276065
+    m_Localized: ' From a societal perspective, I truly hope someone can lend her
+      a hand, at least giving her a chance to integrate into society.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276066
+    m_Localized: Are you saying I can help her?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276067
+    m_Localized: You're quite sharp, that's a big help. Simply put, I can't disclose
+      any patient information, but I can share some observations of mine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276068
+    m_Localized: Can I take voice notes?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276069
+    m_Localized: Please, just keep it in mind. Yuri is very meticulous, and if she
+      finds out, she probably wouldn't like what you will do.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276070
+    m_Localized: Don't worry, I won't tell Yuri.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276071
+    m_Localized: I gather that whether you tell Yuri or not is up to her.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276072
+    m_Localized: "Uh, well\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276073
+    m_Localized: 'Anyway, in our medical records, there''s this case:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276074
+    m_Localized: About eighteen years ago, a local hospital admitted an infant suffering
+      from severe Neonatal Abstinence Syndrome.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276075
+    m_Localized: NAS occurs when a baby is exposed to addictive substances in the
+      womb, such as... LPD, and experiences withdrawal symptoms after birth.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276076
+    m_Localized: "This baby was delivered at the mother's home and showed clear withdrawal
+      symptoms upon admission\u2014constant crying, neurological tremors, vomiting
+      any nutrients fed... and so on."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276077
+    m_Localized: Fortunately, and unfortunately, the child survived. The attending
+      doctor quickly identified the addictive substance from the mother (a certain
+      prescription drug) and,
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276078
+    m_Localized: considering the baby's NAS score was far beyond the danger threshold,
+      immediately initiated treatment using the same drug to gradually wean the baby
+      off the addiction.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276079
+    m_Localized: The hospital reported the case to the police, who confirmed the
+      situation but didn't take the mother away. The father was never present.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276080
+    m_Localized: Five days later, the hospital declared the baby out of danger. The
+      mother immediately took the child home."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276081
+    m_Localized: The police just let her go?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276082
+    m_Localized: When a mother cries out, 'Are you going to take my child away?'
+      it would be hard for anyone to arrest her. After all, this is a compassionate
+      society, and she is needed to fulfill her parental duties.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276083
+    m_Localized: ...For your mental health, I'll summarize the rest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276084
+    m_Localized: Yu... the subject grew up to be 17 years old. Limited research suggests
+      that most NAS patients' sensory issues improve around adolescence.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276085
+    m_Localized: "Although the subject's medical records are nearly blank during
+      this period, based on her accounts at our institute, things seemed to be improving\u2014until
+      the pandemic hit."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276086
+    m_Localized: "Are you saying Yuri started wandering from that time\u2026?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276087
+    m_Localized: "The subject\u2019s experiences of homelessness coincide highly
+      with episodes of sensory dysfunction and dissociative symptoms, making it difficult
+      for our institute to determine the causal relationship, or even pinpoint the
+      exact time when the subject began wandering."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712552276088
+    m_Localized: "So Yuri\u2019s strange behaviors are all because of those two animals\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470272
+    m_Localized: "So much for case sharing here. Before meeting you, Miss Yuri\u2019s
+      situation was much worse. I believe her life of homelessness and the pandemic
+      had a very negative impact on her."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470273
+    m_Localized: "Isn\u2019t this domestic abuse?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470274
+    m_Localized: "To my knowledge, Yuri\u2019s running away was attributed to hallucinations,
+      and identifying abuse in such cases is always subtle."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470275
+    m_Localized: "In any case, if Yuri, a high school dropout who is still a minor,
+      wants to take on part-time work, she would at least need to provide identification,
+      a guardian\u2019s consent form, a bank account in her own name, and so on.
+      The most crucial of these is the guardian\u2019s consent. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470276
+    m_Localized: "If the consent form is forged, the guardian has the right to invalidate
+      the employment contract at any time, leaving Yuri without a source of income.
+      So, to ensure her future isn\u2019t controlled by her guardian, she at least
+      needs to make sure this consent form is genuine and valid."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470277
+    m_Localized: "Then, why don\u2019t the clever doctors just let the government
+      handle this?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470278
+    m_Localized: "This case should have been resolved through the joint efforts of
+      all sectors of society. Unfortunately, the facts alone aren\u2019t enough for
+      the relevant government departments to intervene effectively. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470279
+    m_Localized: "Whether it\u2019s ignoring the issue, sending the parents to correctional
+      facilities, or placing the child in welfare institutions, as long as the parents
+      object, there\u2019s no way to help the child become independent before adulthood."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470280
+    m_Localized: Then what should I do?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470281
+    m_Localized: I think that appealing to neither parental love nor morality would
+      lead to cooperation. But you could make suggestions about calling the police
+      to investigate or sending them to correctional facilities. That should be enough
+      to make the timid addicts concede.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470282
+    m_Localized: "So, you\u2019re suggesting that I should use this to negotiate
+      with them? But what if their brains are too rotted to reason with?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470283
+    m_Localized: "Where there\u2019s a will, there\u2019s a way. Didn\u2019t that
+      girl survive the influence of such parents?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470284
+    m_Localized: "No need to provoke me, I\u2019ll go no matter what."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470285
+    m_Localized: Please prioritize your safety.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470286
+    m_Localized: Thanks. Can I ask one more question?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470287
+    m_Localized: Go ahead.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470288
+    m_Localized: "You\u2019re a psychologist, right? Rather than beating around the
+      bush, it would be more beneficial to arrange for Yuri to attend a suitable
+      social welfare institution, right?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470289
+    m_Localized: "Because I\u2019ve studied many adolescent cases. Some drop out
+      with their families\u2019 consent, some run away, and some live in social welfare
+      institutions."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470290
+    m_Localized: "Though it may sound ridiculous, these rescued youths actually have
+      a higher tendency to form exclusive groups by \u2018background\u2019 and \u2018ability,\u2019"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470291
+    m_Localized: even establishing hierarchies and discriminatory systems based on
+      their traumas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470292
+    m_Localized: In my view, directly transferring Yuri from her current life to
+      another discriminatory environment would be a last resort.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470293
+    m_Localized: "In this context, your appearance... Perhaps you don\u2019t realize,
+      but Yuri often talks about you, about her dependency and the strength she draws
+      from you. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470294
+    m_Localized: "That\u2019s when I started considering the pros and cons. And after
+      meeting you, I\u2019m convinced you might be the one to help Yuri."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470295
+    m_Localized: ...You are strange, are doctors all like you?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470296
+    m_Localized: "...Anyway, I went to your dad\u2019s address on my own."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470297
+    m_Localized: "Dr. Honda told you, didn\u2019t he? He always does unnecessary
+      things."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470298
+    m_Localized: No, I asked him to tell me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470299
+    m_Localized: "I guess Asa-nee was probably swayed by the doctor\u2019s sweet
+      talk. Though I should thank him, making Asa-nee do the dirty work is hard to
+      forgive\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470300
+    m_Localized: "He\u2019s not a bad person, but I wish he were more straightforward\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470301
+    m_Localized: "Asa-nee, you\u2019re one to say that."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470302
+    m_Localized: "...I\u2019m sorry."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470303
+    m_Localized: Did my dad... give you a hard time?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470304
+    m_Localized: No.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470305
+    m_Localized: Really?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470306
+    m_Localized: "Well, he did say a lot of nasty things, but I talked back, and
+      things didn\u2019t escalate, so it\u2019s fine."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470307
+    m_Localized: Asa-nee, thank you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470308
+    m_Localized: I still feel like I should apologize.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470309
+    m_Localized: I know everything Asa-nee did was for my sake. But you also know
+      I tried so hard to hide these things, right?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470310
+    m_Localized: "Yes\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470311
+    m_Localized: If you knew, why did you still expose them?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470312
+    m_Localized: Because I thought it would help you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470313
+    m_Localized: Asa-nee.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470314
+    m_Localized: "Well. Actually, I struggled for days, feeling you must be hiding
+      something. But remembering how you suffered when we first met, thinking I\u2019d
+      have to watch you endure these injustices alone, I decided to help you through
+      this, even if it meant you might hate me."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470315
+    m_Localized: "You\u2019re so silly, it would be much easier for everyone to just
+      leave me alone...But I won\u2019t hate Asa-nee for anything."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470316
+    m_Localized: "Yuri, you are so kind\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470317
+    m_Localized: "It\u2019s me who should be thankful. But you still don\u2019t get
+      why I hid all this, do you?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470318
+    m_Localized: Eh. Maybe not.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470319
+    m_Localized: "Please don\u2019t admit it so easily, I\u2019m still sad right
+      now."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470320
+    m_Localized: "Then let\u2019s eat out next time. You could use the nourishment
+      of some good food."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470321
+    m_Localized: "Sigh. Asa-nee found out my secret and is still obsessed with food\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470322
+    m_Localized: That makes me sound so cold-hearted.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470323
+    m_Localized: Is that not?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470324
+    m_Localized: "Sorry\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470325
+    m_Localized: "So what Asa-nee said earlier about working together, it\u2019s
+      true?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470326
+    m_Localized: "100% true. The zoo\u2019s souvenir shop gets a lot of families
+      with kids every day. A cute girl like Yuri would be very popular, and I\u2019m
+      not great with kids\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470327
+    m_Localized: Haha.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470328
+    m_Localized: "I\u2019m not just flattering. You can see for yourself next time."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470329
+    m_Localized: "Asa-nee is so funny. If you\u2019re not good at zoo work, why not
+      just quit and focus on music? I think Asa-nee could make a living solely from
+      those live performances and support band gigs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470330
+    m_Localized: "Nah, it\u2019s not that simple. Maybe it requires practicing an
+      instrument to resonate with, so I will save those big talks. But anyway, it\u2019s
+      not just about money\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470331
+    m_Localized: "Yes? Why are you patting my head? Oh, wow. Your lap is soft\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470332
+    m_Localized: Alright, no strange comment, no sudden movement of your head, it
+      tickles. Asa-nee worked hard today, just rested like this for a while.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470333
+    m_Localized: "Hmmm\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470334
+    m_Localized: The origins of the Honda family trace back to that great ancestor
+      who was renowned as the undefeated gatekeeper.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470335
+    m_Localized: However, when it came to Meiji Restoration, the head of this branch
+      family, desperate to continue the family line, had his second son adopted into
+      another family, losing the family name that had been passed down from their
+      ancestors.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470336
+    m_Localized: It wasn't until Honda Gaku's great-grandfather (who at the time
+      had taken the surname Kuwahara upon adoption) that the family began to regain
+      prominence. Through his courage and intelligence, he earned a government scholarship
+      to study advanced Western medicine in Germany.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470337
+    m_Localized: After returning to Japan, he worked at the University of Tokyo's
+      Medical School Hospital, and was soon appointed as a professor, gradually accumulating
+      both connections and wealth.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470338
+    m_Localized: 'It is said that this respected great-grandfather only left behind
+      one final word: "Revive the Honda family," then passed away shortly after,
+      without saying anything further.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470339
+    m_Localized: "After the war, Honda Gaku's grandfather devoted himself to the
+      restoration of the family tree and the revival of ancestral rites, which had
+      been interrupted for nearly a century, thus taking it as an opportunity to
+      restore the Honda surname. His offerings to Gaku\u2019s great-grandfather were
+      made in the family hall, hoping that the great ancestor would bless the descendants
+      from now on."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470340
+    m_Localized: "Honda\u2019s father, Yuichiro, further expanded the family wealth
+      and reputation during his over twenty years working at the University of Tokyo
+      Medical School Hospital."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470341
+    m_Localized: "With the family\u2019s revival, distant relatives and sycophants
+      began to return in flocks. However, due to various factors such as war and
+      the unpredictable fate, each generation only had one son to inherit the family
+      legacy."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470342
+    m_Localized: 'Yet, these family records were not passed on during the solemn
+      ancestral rites, amidst the incense smoke and the chants of offerings. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470343
+    m_Localized: "Rather, they were conveyed in a scene that was in stark contrast
+      to solemnity and reflection\u2014"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470344
+    m_Localized: "The Honda residence was located between Meguro and Shinagawa, with
+      Yuichiro\u2019s personal clinic set back-to-back with a door leading to the
+      house yard. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470345
+    m_Localized: "Since Honda\u2019s father was constantly busy traveling between
+      the school and the hospital, the clinic's front door was often shut, leaving
+      it quiet and desolate."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470346
+    m_Localized: 'On an autumn night, '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470347
+    m_Localized: when Honda was sixteen, he woke up in the middle of the night due
+      to the urge to urinate. As he left his second-floor bedroom, making his way
+      in the dark toward the northern bathroom, his sharp senses detected the muffled
+      sound of an engine and low voices coming from downstairs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470348
+    m_Localized: Honda remembered rumors among his classmates about thieves who targeted
+      wealthy homes. Though he wasn't frightened, he moved quietly and peered outside
+      through the window facing the street. In the dim light, only a few streetlights
+      faintly illuminated a distant intersection.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470350
+    m_Localized: 'Looking out, Honda saw a spacious business SUV parked outside,
+      with several indistinct figures unloading something from the car. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470351
+    m_Localized: One person was standing by, directing the others. Honda saw a female
+      face, pale like the moonlight. He realized that the men were moving a stretcher
+      with a woman on it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470352
+    m_Localized: "Surrounded by dark trench coats, the men\u2019s figure formed a
+      barrier around the stretcher. The woman's face, contorted with pain, was captured
+      in fleeting side profiles. The vehicle drove away silently like a ghost. Images
+      that would have appeared absurd and lonely became eerily harmonious through
+      Honda's secret glance."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470353
+    m_Localized: 'Honda even thought he heard a low, agonized groan, '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470354
+    m_Localized: though from the second floor, such a faint sound would have been
+      inaudible.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470355
+    m_Localized: 'The men worked in synchrony and quickly carried the stretcher into
+      the Honda residence. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470356
+    m_Localized: It was only then that Honda realized the person who had been directing
+      and opening the door was wearing the double-breasted coat his father had worn
+      that morning.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470357
+    m_Localized: Honda anxiously pressed his ear against the door leading inside,
+      but there was no sound from downstairs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470358
+    m_Localized: He remembered that about a month prior, his father had suddenly
+      laid thick wool carpets throughout the first floor, from the entrance to the
+      reception room.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470359
+    m_Localized: For a long while, there was no sound.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470360
+    m_Localized: Honda quietly returned to his bed and dozed off in a hazy sleep
+      just before dawn.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470361
+    m_Localized: 'In his shallow sleep, Honda dreamed. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470362
+    m_Localized: 'He dreamed of men in black setting up equipment, hurriedly moving
+      the woman onto an operating table that had been set up in the dining room. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470363
+    m_Localized: Honda stood nervously in the shadow outside the room, peering through
+      the half-open door. One of the men passed so close to him that Honda instinctively
+      held his breath.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470364
+    m_Localized: At his father's silent gesture, everyone gathered around, their
+      restless eyes focused on the gleaming scalpel in his father's hand. The operation
+      began with his father's silent motions.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470365
+    m_Localized: 'Honda tried to get a clearer look but his body froze in place.
+      Surrounded by people at the operating table, he could only see the occasional
+      movement of the woman''s hand, posting a gesture of pain. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470366
+    m_Localized: These brief, blurry impressions, along with the flashing lights
+      from the tools being passed, the spurting fluids, and the muddled groans and
+      low conversations, heightened Honda's imagination. In his fear, he imagined
+      the woman's face, cold and distorted.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470367
+    m_Localized: The rest of the dream became more and more blurred, blending with
+      the sound of an alarm clock and his mother's calls from outside the door.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470368
+    m_Localized: Honda suddenly woke up, the light from the gap in the curtains shining
+      brightly on his pillow. He still tasted a rust-like aftertaste on his tongue,
+      and his pulse raced in his ears.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470369
+    m_Localized: "\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470370
+    m_Localized: 'The Honda family had strict rules. At seven o''clock every morning,
+      the family gathered in the dining room on the first floor for breakfast. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470371
+    m_Localized: As Honda descended the stairs, he briefly glanced at the dark wool
+      carpet, trying to notice the disarray of footprints in the waves of wool.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470372
+    m_Localized: 'His father, as always, sat at the head of the table, his hair neatly
+      styled. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470373
+    m_Localized: "Honda feared his father might notice his lack of sleep, so he didn\u2019t
+      dare to look up closely. He only saw his father holding a newspaper with one
+      hand and a cup of coffee with the other, bringing it to his lips."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470374
+    m_Localized: Just as his father's right hand lifted the mug, Honda noticed a
+      bruise on the edge of his father's palm.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470375
+    m_Localized: "Secrets and bruises\u2014his father didn\u2019t seem to fear these.
+      But what had happened last night? Who was that woman?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470376
+    m_Localized: 'At that time, Honda was busy preparing for exams in the new semester,
+      yet every day, when he returned from extracurricular courses, his father was
+      nowhere to be seen. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470377
+    m_Localized: "Honda attempted but only to fail in imagining the weighty secret
+      to be unfolded, neither by recreating the scene of the car\u2019s parking position
+      nor imagining the ghost-like figures of the men as they walked from the front
+      door to the living room; "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470378
+    m_Localized: Honda grew desperate in feeling the answer vanished under his very
+      nose.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470379
+    m_Localized: "It wasn\u2019t until the leaves began to fall that Honda's father
+      reappeared at the dinner table."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470380
+    m_Localized: "Another week later, Honda\u2019s father took the initiative to
+      reveal everything."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470381
+    m_Localized: 'On that day, the two Hondas both had a day off, and the father
+      called his son into the study. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470382
+    m_Localized: They casually talked about Honda's recent experiences at school.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470383
+    m_Localized: When Honda noticed the inquisitive look in his father's eyes, he
+      hesitated briefly before deciding to ask.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470384
+    m_Localized: Father, the other night I woke up and saw multiple people carrying
+      a woman into our house.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470385
+    m_Localized: "Honda\u2019s father remained serious, as usual."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470386
+    m_Localized: Honda, come with me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470387
+    m_Localized: 'Without a word, they left the study and crossed the first-floor
+      reception room, heading towards the backyard. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470388
+    m_Localized: "Honda\u2019s nerves tightened as he thought about the people from
+      that night possibly having passed through the same course."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470389
+    m_Localized: 'Once in the backyard, '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470390
+    m_Localized: "his father unlocked a gate separating the house from the clinic\u2019s
+      back door, silently waiting for Honda to pass through before locking the gate
+      back to its norm."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470391
+    m_Localized: "The steel lock glinted sharply under the pale sunlight, stinging
+      Honda\u2019s eyes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470392
+    m_Localized: Inside the clinic, there was no light, but he faintly heard the
+      sound of music from a nearby elementary school.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470393
+    m_Localized: "His father didn\u2019t stop, continuing to walk in the dark towards
+      the second floor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470394
+    m_Localized: 'They stopped in front of a room on the second floor of the clinic. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470395
+    m_Localized: Honda had never been here before, but he could already smell the
+      strong scent of disinfectant coming from the room.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470396
+    m_Localized: His father turned on the light and gestured for Honda to enter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470397
+    m_Localized: Honda stepped inside and saw the equipment in one corner of the
+      room, immediately realizing that he had entered an anesthesia room. He looked
+      at his father, who nodded in acknowledgment.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470398
+    m_Localized: "It was an operation\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470399
+    m_Localized: Honda muttered. The greasily gray sensation left over from his nightmare
+      weeks ago passed through his heart.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470400
+    m_Localized: This is currently an unused operating area. But in a few days, it
+      will just be a storage room.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470401
+    m_Localized: His father said with a serious tone, though his gaze softened slightly
+      towards Honda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470402
+    m_Localized: Seeing Honda remain silent, his father spoke again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470403
+    m_Localized: Gaku, tell me, do you have the resolve to be my inheritor?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470404
+    m_Localized: I do, Father.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470405
+    m_Localized: Once you say that, there will be no turning back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470406
+    m_Localized: Yes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470407
+    m_Localized: "Don\u2019t just say whatever comes to mind!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470408
+    m_Localized: Honda had never seen his father lose his temper like this before.
+      Even in the outburst, his father's actions remained calm, while his emotions
+      surged like deep gray waves crashing over Honda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470409
+    m_Localized: "Honda instinctively felt fear, but deep down he understood that
+      this was his father\u2019s test. He stood firm, and the two of them locked
+      eyes in silent battle. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470410
+    m_Localized: The entire second floor was unsettlingly quiet, with the once-lively
+      school music now reduced to a few dull notes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470411
+    m_Localized: "Finally, his father\u2019s taut lips relaxed. The worst of it had
+      passed."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470412
+    m_Localized: Good.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470413
+    m_Localized: "His father\u2019s approval was brief and impersonal, but it was
+      a sign that Honda was now qualified to enter the adult world."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470414
+    m_Localized: 'In April this year, a certain nobleman sent a message through an
+      intermediary requesting my service. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470415
+    m_Localized: "The message was vague, simply saying, \u2018It\u2019s the season
+      for cherry blossoms, shall we cherish the beautiful scene at my residence.\u2019"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470416
+    m_Localized: 'At first glance, it seemed harmless, but the timing of the message
+      was suspicious, suggesting the person had an unwelcome request. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470417
+    m_Localized: I immediately set out alone to the designated location.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470418
+    m_Localized: "When I arrived, the cherry blossoms in Karuizawa hadn\u2019t fully
+      bloomed yet, and there were few tourists. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470419
+    m_Localized: "I entered the intermediary\u2019s villa and waited a long time
+      in the reception room until the house steward finally led me in. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470420
+    m_Localized: It was only after I arrived that I understood what needed to be
+      done.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470421
+    m_Localized: "Gaku, I\u2019m telling you all of this clearly. Do you know why?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470422
+    m_Localized: Father, are you trying to introduce me to the family business?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470423
+    m_Localized: No, I want you to understand that every business has its own approach.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470424
+    m_Localized: "Honda\u2019s father casually pushed a chair towards him. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470425
+    m_Localized: "Honda didn\u2019t sit down."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470426
+    m_Localized: 'I followed that gray-haired, gloomy man through several places,
+      eventually reaching the innermost room. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470427
+    m_Localized: 'There, the nobleman stood by the window, with an elegant and cheerful
+      young lady sitting beside him. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470428
+    m_Localized: The nobleman greeted me warmly and introduced his daughter, the
+      young lady, to me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470429
+    m_Localized: Honda unconsciously swallowed, already understanding. That face
+      of moonlight emerged once more in his mind.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470430
+    m_Localized: His father looked at him, as if deep in thought, and after a brief
+      silence, continued.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470431
+    m_Localized: 'Although they both made small talk and avoided the main issue,
+      I immediately knew why they had summoned me in such a way. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470432
+    m_Localized: "Needless to say, such a scandal would not be tolerated by the media.
+      Even the slightest suspicion couldn\u2019t be allowed."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470433
+    m_Localized: "From then on, I regularly traveled between Tokyo and Kyoto, occasionally
+      bringing along the most trusted attending physician from my department (don\u2019t
+      be surprised, everyone left in my department worthy of my trust). "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470434
+    m_Localized: "In the end, the conclusion was this\u2014because the woman had
+      concealed the truth, she missed the optimal window for the procedure, and it
+      was now too late for an abortion."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470435
+    m_Localized: From that moment on, I was in charge of handling the situation.
+      Honda, do you remember when this clinic was established?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470436
+    m_Localized: "I don\u2019t remember, but it seems like you\u2019ve never treated
+      anyone here."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470437
+    m_Localized: Twelve years ago. I had left this clinic idle because of the busy
+      hospital and university work, and that was the official reason. In reality,
+      over the past twelve years, this clinic has served fourteen other clients,
+      most of whom had similar needs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470438
+    m_Localized: Is that lady still here?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470439
+    m_Localized: She stayed here for six days, cared for by one of her personal maids
+      and your mother. It was publicly stated that she was recovering from a seasonal
+      flu, and she has since returned to where she belongs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470440
+    m_Localized: "There\u2019s nothing else to say. You already know everything."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470441
+    m_Localized: "You didn\u2019t say where the child went."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470442
+    m_Localized: The mother took the child with her.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470443
+    m_Localized: Father and son fell into silence for a moment. Honda suddenly realized
+      that the unnatural silence on the second floor was due to soundproofing measures.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470444
+    m_Localized: "Honda\u2019s father had revealed an astonishing truth, yet he remained
+      calm, the storm-like emotions from earlier completely gone."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470445
+    m_Localized: Honda felt his father was waiting for him to speak.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470446
+    m_Localized: Father, do you think this is the path our family must take?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470447
+    m_Localized: "If you don\u2019t want to face your future descendants like I do
+      now."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470448
+    m_Localized: I always thought medicine was... was a great lifelong career, just
+      like you taught me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470449
+    m_Localized: "Honda\u2019s father scoffed."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470450
+    m_Localized: Do you think some people are born more noble than others? Or do
+      you want to start a revolution here?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470451
+    m_Localized: "No\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470452
+    m_Localized: Then if a criminal comes for treatment, would you instead judge
+      them? If curing the king made you a prime minister, would you allow your descendants
+      to pursue another opportunistic careers?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470453
+    m_Localized: "Forget about right and wrong, Honda. If you can\u2019t accept it,
+      try walking your own path, like your great-grandfather did."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470454
+    m_Localized: "Now it was Honda\u2019s turn to fall silent. His father gazed at
+      him, the bright light of the lamp casting harsh shadows on his swollen face,
+      which seemed almost filled with a kind of fatherly compassion."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470455
+    m_Localized: "Honda reflected on his father\u2019s past. The once formidable,
+      godlike image that struck fear and awe into those desperate and yearning now
+      faded, "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470456
+    m_Localized: like witnessing an august statue  started crumbling into corrupted
+      wood pieces from its base.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470457
+    m_Localized: "The illusion faded, leaving only Honda Yuichiro: a weary, middle-aged
+      man who had not slept in weeks, standing in the suffocating operating room,
+      pleading for his son\u2019s understanding."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470458
+    m_Localized: Honda finally understood what he needed to say.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470459
+    m_Localized: Your grace of raising is carved into my mind. From now on I will
+      learn and strive to become a pillar of strength.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470460
+    m_Localized: With that, Honda bowed deeply towards his father, as if offering
+      incense to a deity during an ancestral ceremony.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470461
+    m_Localized: 'February 8th. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470462
+    m_Localized: The weather was dreadful. Dark clouds churning like a winter sea,
+      blanketing the entire sky.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470463
+    m_Localized: On my commute, I looked up towards the direction of Tokyo Tower,
+      but all I could see were the flickering warning lights. Gray skyscrapers stretched,
+      blending seamlessly with the gloomy sky. The faint, uneven stains on the building
+      exteriors formed a subtle grid-like pattern.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470464
+    m_Localized: 'My colleague Yamashita, who sat next to me, was a talkative man.
+      As soon as he saw me enter the office, he cheerfully exclaimed:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470465
+    m_Localized: "The weather\u2019s terrible today! Did you bring an umbrella, Ms.
+      Kiyooka?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470466
+    m_Localized: Thank you for your concern. I checked the forecast before leaving.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470467
+    m_Localized: "That\u2019s good to hear. I was worried you\u2019d have to get
+      wet to reach the railway station."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470468
+    m_Localized: "Yamashita\u2019s obliviousness was sometimes astonishing."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470469
+    m_Localized: "The morning work went surprisingly well. As lunchtime approached,
+      I tidied my table and called a client using the office phone.\n\u201CYes. Regarding
+      the demo materials our company provided the other day\u2026\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470470
+    m_Localized: My phone vibrated briefly in my pocket, signaling a new message.
+      I hardly socialized, so messages on this phone were rare.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470471
+    m_Localized: I woke the phone and glanced at the screen absentmindedly.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470472
+    m_Localized: 'Chiemi:
+
+      Grandma Subaru has passed away.
+
+      Natasha.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470473
+    m_Localized: The message was brutally brief, almost like a code.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470474
+    m_Localized: "\u2026Ms. Kiyooka? Are you still there?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470475
+    m_Localized: "I\u2019m sorry, but please discuss the rest with my colleague Yamashita.
+      I have an urgent matter to attend to. My apologies."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470476
+    m_Localized: I boarded the Nozomi Shinkansen bound for Kyoto. Not far from my
+      seat was a group of foreign tourists. They chattered in a strange tongue, making
+      unusual noise in the carriage before we departed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470477
+    m_Localized: "I had neither the patience nor the energy to care. I leaned back
+      in my seat, closed my eyes, and tried to recall. The train\u2019s heating caused
+      a thin layer of sweat to form on my forehead, making me feel a slight chill,
+      as if my thoughts were seeping out with the sweat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470478
+    m_Localized: "Kiyooka Subaru was my mother\u2019s elder sister and my benefactor.
+      After my mother disappeared, she took it upon herself to raise me."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470479
+    m_Localized: "You all treat Mana\u2019s daughter like a curse, avoiding her without
+      even bothering to hide your disdain. Aren\u2019t you ashamed to show such coldness
+      to a child?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470480
+    m_Localized: "She scolded our relatives like this before taking me away. Even
+      by the time I left her to start working, they hadn\u2019t reconciled."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470481
+    m_Localized: 'But life after being adopted made me doubt whether her act of kindness
+      was just a whim. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470482
+    m_Localized: 'In fact, Subaru spent an unusual amount of time on her hobbies,
+      like stage plays, over me, even skipping my high school graduation to watch
+      her favorite troupe perform. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470483
+    m_Localized: Most of the time, we only exchanged limited words at breakfast or
+      before bed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470484
+    m_Localized: Subaru would sometimes tease me on purpose.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470485
+    m_Localized: "Chiemi, you always pinch your fingers when you\u2019re shy. Just
+      like Mana. So adorable."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470486
+    m_Localized: But more often, she would just subtly mock me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470487
+    m_Localized: "Chiemi, you should find a hobby. Don\u2019t you get bored staying
+      home every day?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470488
+    m_Localized: I just want to be with Aunt Subaru.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470489
+    m_Localized: Even when I managed to cobble together a response, it only resulted
+      in more ridicule.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470490
+    m_Localized: "That\u2019s no good. If you were at a girls\u2019 school like I
+      was, it might be a different topic, but beauty like you must have plenty of
+      suitors, no? "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470491
+    m_Localized: "If your classmates found out you\u2019re such a homebody, they\u2019d
+      laugh at you. Kids at this age are always more than ready to hurt others."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470492
+    m_Localized: Subaru always wore a flawless smile when she said these things,
+      while I could only clench my jaw with sweat under my arms. Thus, everything
+      became my fault for being dull.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470493
+    m_Localized: "In all these ways, Subaru\u2019s coldness and passion lacked any
+      natural transition. Or perhaps she wore her coldness like a pair of gloves,
+      in order not to be tainted by my monotony and orderliness while dealing with."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470494
+    m_Localized: "I faithfully fulfilled my duties, taking care of Subaru\u2019s
+      daily life until I graduated from high school."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712556470495
+    m_Localized: "So when Natasha\u2019s message arrived, I didn\u2019t hesitate
+      to drop everything and rush to Kyoto. I had been waiting for this day for a
+      long time, so long that I had grown accustomed to drifting aimlessly in my
+      hopeless new life. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664576
+    m_Localized: "I vaguely felt that I was on the brink of a significant moment,
+      but between the ghostly pain in my stomach and the damp winter air, some poignant
+      possibility was slipping away\u2026 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664577
+    m_Localized: "I hated how my dull senses couldn\u2019t untangle the thread that
+      belonged to Subaru from the complex web of reality. I knew too little about
+      death, so that I could only hope to gain some direct revelation from the face
+      of the deceased."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664578
+    m_Localized: Thank you for riding with us. We will soon arrive at Kyoto Station.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664579
+    m_Localized: The announcement interrupted my thoughts.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664580
+    m_Localized: "The man\u2019s voice repeated the message in English, and the foreign
+      tourists began to stir. Someone stood up, nearly colliding with the conductor
+      who was passing by in a hurry."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664581
+    m_Localized: Sumi-masen. Sumi-masen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664582
+    m_Localized: One of the tourists apologized to the conductor in broken Japanese.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664583
+    m_Localized: And whom may I know is this young lady?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664584
+    m_Localized: "Chiemi, don\u2019t be so cold. This is the adopted daughter of
+      the Ruskin family. Me and my husband knew them from our time at the trading
+      company. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664585
+    m_Localized: 'The Ruskins passed away in an accident while traveling half a year
+      ago. I thought I should do something within my power to help, and after much
+      effort, I finally managed to bring Natasha home from the orphanage. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664586
+    m_Localized: "Come on, say hello to Natasha. Don\u2019t let her silence fool
+      you; her Japanese is quite good."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664587
+    m_Localized: "\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664588
+    m_Localized: Chiemi, nice to meet you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664589
+    m_Localized: Chiemi, if you have time today, could you show Natasha around the
+      house?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664590
+    m_Localized: Sure.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664591
+    m_Localized: "Subaru\u2019s house was preserved by the second-to-last head of
+      the Kiyooka family after the war. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664592
+    m_Localized: 'At the time, the house was in good condition and therefore taken
+      over by the U.S. military, which spared it from the impossible taxation and
+      even upgraded the electrical lights and heating. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664593
+    m_Localized: "The last head of the family, Subaru\u2019s uncle, moved to the
+      property which is currently located in Nagasaka, Azabu, and considered selling
+      the hard-to-maintain old house multiple times, but he couldn\u2019t resist
+      Subaru\u2019s repeated pleas to keep it. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664594
+    m_Localized: But the property was not inherited until Subaru divorced her husband,
+      which ended up with her moving back to Kyoto and settling in this house thereafter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664595
+    m_Localized: 'Subaru explained all this to me bit by bit when I first moved in.
+      I faithfully mimicked her pace, showing Natasha around the house room by room,
+      starting with the living room. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664596
+    m_Localized: "My footsteps, even more monotonous than my narration, seeped into
+      the aged, darkened tatami and walkway, but Natasha didn\u2019t seem to care.
+      She just watched me."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664597
+    m_Localized: "We finished the tour and returned to the tea room, but Subaru was
+      nowhere to be seen. I handed Natasha a cushion and brewed some oolong tea,
+      it was Subaru\u2019s favorite. Natasha tucked her legs to the side and sipped
+      the hot tea in small gulps."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664598
+    m_Localized: 'The broken midday sun funneled down through the untrimmed shrubs
+      in the yard that I failed to tend alone. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664599
+    m_Localized: " My uniform was stuck on my back from sweat, but the dim light
+      in the tea room barely grazed Natasha\u2019s features, casting a shadow from
+      her nose that obscured the shifting emotions in her light blue eyes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664600
+    m_Localized: "Subaru\u2026 Aunt Subaru, was she good to you?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664601
+    m_Localized: I blurted out the question, fueled by a sudden surge of emotion,
+      laced with blatant jealousy. But Natasha simply mirrored my shamelessness in
+      her smile, elegantly tossing it back at me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664602
+    m_Localized: "Wasn\u2019t Grandma Subaru a wonderful person? She often spoke
+      of you."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664603
+    m_Localized: "You\u2019re lying, aren\u2019t you?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664604
+    m_Localized: I wanted to say that, but that moment, Natasha was gently blowing
+      on her tea to cool it. Her full lips puckered slightly, as if some animalistic
+      residue of flirtation lingered in the motion.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664605
+    m_Localized: My heart trembled, and I clenched my teeth, swallowing my words
+      down.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664606
+    m_Localized: Subaru returned soon after, now dressed in a glamorous mauve gown.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664607
+    m_Localized: "Let\u2019s book a table at a restaurant tonight. This old house
+      isn\u2019t suitable for welcoming Natasha."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664608
+    m_Localized: "I must have failed to hide my surprise. Subaru had never gone to
+      such lengths for me. She seemed to figure out something and gave me a carefree
+      smile\u2014probably another performance."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664609
+    m_Localized: Next time, when Chiemi graduates, the three of us will go to Ginza
+      to pick out a new outfit for you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664610
+    m_Localized: After getting off the train, I followed the crowd toward the city
+      tram. To get from the Shinkansen station to the tram, I had to cross a road
+      running parallel to the tracks. Along with the foreigners from earlier, I waited
+      for the traffic light to turn green.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664611
+    m_Localized: I belatedly realized that the weather in Kyoto was beautiful. The
+      sky had cleared, and leisurely, elongated cumulus clouds occupied a corner
+      of the sky, stretching all the way to the distant mountains.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664612
+    m_Localized: The foreigners beside me suddenly grew restless again. This time,
+      one of the women was speaking excitedly, pointing at something on the road
+      not far away. The men in the group laughed and comforted her.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664613
+    m_Localized: I followed the direction of her plump, pale finger and saw the crushed
+      corpse of a cat lying in the middle of the road.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664614
+    m_Localized: "Torn fur and flesh surrounded a jelly-like substance that had been
+      split in two by the wheels. Upon closer inspection, I saw that half of the
+      cat\u2019s head was also staring straight at me."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664615
+    m_Localized: 'How could I identify it? Its abdomen was crushed, with fat and
+      organs smeared across the asphalt in two radiating lines, as if someone had
+      added a bold stroke of dirty paint between the white lines. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664616
+    m_Localized: One leg was tangled with the rest of the remains, unrecognizable,
+      while the other leg was slightly raised, its straightened posture hinting at
+      either physiological pain or the languor of an afternoon nap.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664617
+    m_Localized: The mangled corpse of a cat lay quietly on a dark red pedestal,
+      with only what seemed to be brain matter slowly oozing from its half-shattered
+      skull. A round, blue eye, unwilling to be merely observed, coldly returned
+      my stare.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664618
+    m_Localized: Blue eyes... In fact, Natasha's eyes were also a beautiful blue.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664619
+    m_Localized: "The corpse, the blue eyes, and I\u2014it seemed as though I had
+      reached my intended destination. "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664620
+    m_Localized: Natasha had never mentioned how Subaru had died, so it was entirely
+      possible that she had been involved in a car accident here. After the ambulance
+      took her away, perhaps some well-meaning person had meticulously placed a cat's
+      corpse here as a warning, right?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664621
+    m_Localized: If that was the case, then my journey should end here, right? If
+      this was the case, then why did I still feel an overwhelming emptiness?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664622
+    m_Localized: Reason had reached its limit; from here on, only the leap of imagination
+      could carry me forward.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664623
+    m_Localized: If only I could see through Natasha's eyes... For the first time
+      in my life, I felt the sin of imagination growing within me, and tears streamed
+      down uncontrollably, driven by surging emotions.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664624
+    m_Localized: 'Thus, through my blurred vision, I clearly saw Subaru walking along
+      this road towards the station, heading to Osaka to watch the latest stage play. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664625
+    m_Localized: As she walked, she envisioned in her mind how her favorite actor
+      would use a prop dagger to stab her own throat on stage as well as crossing
+      the street quickly just as she had done for decades.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664626
+    m_Localized: 'Shimizu Aoi is truly the fastest-rising star of the past two years. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664627
+    m_Localized: 'Her aloofness towards her fans in private has only fueled their
+      fanaticism. Such a relationship is bound to turn into a farce sooner or later,
+      but perhaps she''s already planned her exit. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664628
+    m_Localized: "It's getting harder and harder to find acting worth dying for nowadays\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664629
+    m_Localized: 'Subaru would surely mutter such commentary-like words to herself,
+      pondering what dialogues she would witness both on and off the stage today. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664630
+    m_Localized: She would undoubtedly ignore the zebra crossing near my feet and
+      instead stride boldly across from the spot closest to the ticket gate. Subaru
+      always liked to prove she was never wrong in this way.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664631
+    m_Localized: "And so, a truck, as if in jest, sped towards Subaru, both sides
+      momentarily forgetting the laws of the world. Subaru was sent flying, fell,
+      and was crushed under the truck's massive tires before it vanished in a dusty
+      cloud\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664632
+    m_Localized: 'There were no screams from bystanders, no remorse from the driver.
+      The morning air vainly tried to soothe the splattered, steaming blood. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664633
+    m_Localized: "From the crushed eye socket of the elderly woman came neither clich\xE9d
+      regret nor resentment, nor the mocking, playful gaze characteristic of Kiyooka
+      Subaru. What existed here was only a warning gaze."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664634
+    m_Localized: To prepare such a corpse for a memorial service would be nearly
+      impossible. The shattered limbs could only be barely placed in a coffin, discreetly
+      hidden in a manner conducive to education, and quickly cremated.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664635
+    m_Localized: 'Only then could everyone breathe a sigh of relief, reassuring each
+      other in comforting tones:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664636
+    m_Localized: Kiyooka Subaru was truly a good person in life!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664637
+    m_Localized: Lost in my fervent gaze, I ignored the foreigners staring intently
+      at me, their eyes blue.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664638
+    m_Localized: "Natasha\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664639
+    m_Localized: Natasha smiled at me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664640
+    m_Localized: So it seems Grandma Subaru was quite a biased person, wasn't she?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664641
+    m_Localized: ...What?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664642
+    m_Localized: I suddenly snapped back to reality. Natasha and I were sitting across
+      from each other in the Washitsu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664643
+    m_Localized: Chiemi, you seemed to zone out just now. You must be really tired
+      today.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664644
+    m_Localized: 'Kiyooka Subaru lay less than two steps away from me, her broken
+      figure, once healthy and plump, now suddenly emaciated and restored to wholeness.
+      The thin white blanket clumsily outlined Subaru''s features, her pale mask
+      reflecting the flickering candlelight, as if trembling slightly in a light
+      sleep. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664645
+    m_Localized: Though I couldn't see her face beneath the blanket, it was undoubtedly
+      a peaceful and happy one. Without a question, Kiyooka Subaru had passed away
+      serenely in her sleep.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664646
+    m_Localized: 'Natasha sat across from me, on the other side of Subaru, half of
+      her face hidden in shadow. The sliding door to the yard was wide open, revealing
+      the deepening dusk that had almost marinated the world outside in a brown hue. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664647
+    m_Localized: A draft blew through, carrying with it an ominous chill.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664648
+    m_Localized: I gently touched my forehead, the thin layer of sweat on my fingers
+      glistening in the light.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664649
+    m_Localized: Chiemi, are you okay?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664650
+    m_Localized: "Why am I here\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664651
+    m_Localized: Chiemi, you must be still half-asleep. You rushed over as soon as
+      we got the news this morning, helped contact the temple in the afternoon, and
+      now you're staying up all night for the vigil. You've really worked hard.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664652
+    m_Localized: Natasha, was I just in front of the station?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664653
+    m_Localized: "What are you talking about? We've been sitting here chatting all
+      along. Grandma Subaru wanted you to collect her bones after tomorrow\u2019s
+      cremation. She said you were the only person left in this world who truly loved
+      her."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664654
+    m_Localized: Natasha redrew our memories with her calm smile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664655
+    m_Localized: She enveloped me with her omniscient premonition, as if the words
+      spoken from now on existed solely as offerings to the deceased, swirling around
+      us like incense smoke.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664656
+    m_Localized: The funeral is tomorrow. Will no one come to mourn Subaru?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664657
+    m_Localized: The obituary has been sent to the Kiyooka family and the Daimaru
+      Trading Company where Grandma Subaru used to serve for, but it's just been
+      the two of us all day, Chiemi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664658
+    m_Localized: That's terrible. The company is one thing, but has Subaru really
+      not reconciled with her relatives these past few years?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664659
+    m_Localized: Hmm. It seems Grandma Subaru had no intention of making amends with
+      them.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664660
+    m_Localized: Natasha. Has Subaru been to Osaka to watch any plays recently?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664661
+    m_Localized: She stopped going after you left, Chiemi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664662
+    m_Localized: Did she completely lose interest in theater?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664663
+    m_Localized: Grandma Subaru was never really interested in theater to begin with,
+      wasn't she? I thought you had already figured that out, Chiemi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664664
+    m_Localized: Is this some kind of bad joke?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664665
+    m_Localized: 'I''m just telling the truth. Though Grandma Subaru once joked with
+      me, saying, if you want to make a girl inseparable from you, it''s best to
+      first make her utterly infatuated, then leave her hanging, not even touching
+      her; '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664666
+    m_Localized: but in my opinion, she went too far anyway. Now Subaru can only
+      take these little schemes with her to the next life.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664667
+    m_Localized: ...But Subaru only loved you. Though, at this point, it doesn't
+      matter anymore.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664668
+    m_Localized: Hmph. It really doesn't matter now. Chiemi, what are you planning
+      to do next?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664669
+    m_Localized: I'm going to quit my job.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664670
+    m_Localized: And then?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664671
+    m_Localized: Marry some boring colleague, I suppose. Subaru would definitely
+      want me to walk the path she once stepped.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664672
+    m_Localized: Subaru lay on her back, with no comment on my words.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664673
+    m_Localized: Chiemi, you're still angry with Grandma Subaru, aren't you? But
+      since we're so close, I can tell you a secret even Grandma Subaru didn't know.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664674
+    m_Localized: "I'm not angry\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664675
+    m_Localized: Natasha suddenly crawled around Subaru on her knees, leaning close
+      to my ear. Her breath gently caressed my cheek.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664676
+    m_Localized: I don't need to collect Grandma Subaru's bones, because I can see
+      her anytime I want.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664677
+    m_Localized: ...What are you talking about?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664678
+    m_Localized: Ah, I don't mean I want to end my life, no?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664679
+    m_Localized: A chill ran down my neck, freezing me in place. I could only glance
+      sideways at the person beside me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664680
+    m_Localized: In those blue eyes was only a warning gaze.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664681
+    m_Localized: We didn't even blink, silently acknowledging each other's presence.
+      Natasha smiled.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664682
+    m_Localized: Who are you really, Natasha?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664683
+    m_Localized: ...Phenomenon here flows so lightly, to the extent that its surface
+      could be lifted with just a gentle glimpse. Though Kiyooka Chiemi has noticed,
+      our fate still has its course to run; so next time, you will come to see me
+      in another husk, will you?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664684
+    m_Localized: Chiemi, you've been staring at me so much, I'm getting shy. But
+      really, there's nothing else worth looking at here besides the two of us, is
+      there?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664685
+    m_Localized: 'I looked behind Natasha.
+
+      The neatly kept yard was gradually
+      sinking into shadow, and beyond the wooden wall stood the familiar ginkgo tree; '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664686
+    m_Localized: 'its untrimmed branches clung tightly to the nearby streetlamp,
+      devouring its light while greedily stretching upwards. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664687
+    m_Localized: The dim surroundings lent the solitary tree an aquatic quality,
+      as if it alone possessed some dreamlike privilege.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45798712560664688
+    m_Localized: I was so entranced that I didn't even notice Natasha holding my
+      hand.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

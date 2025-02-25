@@ -18,10 +18,11 @@ MonoBehaviour:
   m_GUID: 43acd3d71a1114eee8306e5bce5d1a92
   m_SerializeEntries:
   - m_GUID: 55f5e6900f4dc4e809e2a2949247ee7b
-    m_Address: String Table Collection Test_en
+    m_Address: LocalTable_en
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
+    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: a26ce3c6c6b8344beb2a97366b324bbe, type: 2}

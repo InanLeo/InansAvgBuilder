@@ -1907,7 +1907,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4704c4fb4f419914cb0fdf31e4b509a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isHighlightingEnabled: 1
+  isHighlightingEnabled: 0
 --- !u!1 &405772947
 GameObject:
   m_ObjectHideFlags: 0
@@ -7202,6 +7202,7 @@ GameObject:
   - component: {fileID: 1707561526}
   - component: {fileID: 1707561525}
   - component: {fileID: 1707561527}
+  - component: {fileID: 1707561528}
   m_Layer: 5
   m_Name: dialogue
   m_TagString: Untagged
@@ -7332,16 +7333,16 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1707561523}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:cba48d8a1325f4668921b05b44ce0e7c
+      m_TableCollectionName: 
     m_TableEntryReference:
-      m_KeyId: 1153738727424
+      m_KeyId: 0
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -7365,6 +7366,19 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!114 &1707561528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1707561523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc068c00a3d0a6d438bf47292513081d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tableName: LocalTable
 --- !u!1 &1721731338
 GameObject:
   m_ObjectHideFlags: 0
@@ -8548,7 +8562,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 222cf598f004748c3a7903890e3c9fa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fileRoad: {fileID: 4900000, guid: 6110c4b2759b25342a2840345ebaf00e, type: 3}
+  fileRoad: {fileID: 4900000, guid: 4bbd1ac74a8676f4b9cf22a751abc2c2, type: 3}
 --- !u!114 &2098155154
 MonoBehaviour:
   m_ObjectHideFlags: 0

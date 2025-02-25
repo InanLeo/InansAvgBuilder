@@ -107,11 +107,14 @@ narrator "父子二人随便聊了些本多在学校里的经历。"
 
 
 narrator "本多看到父亲的目光中有着探寻的意味，稍加犹豫之后，决心发问。"
+autohighlight()
 
 createcharacter("HondaS" false false )
 
 createcharacter("Honda Yuuichiro" false false )
 
+highlist(HondaS)
+highlist(Honda Yuuichiro)
 
 
 HondaS.setRight()
@@ -233,6 +236,7 @@ narrator "父子二人一时无言，本多突然意识到二楼不自然的静�
 narrator "本多的父亲吐露了这一番惊人的真相，却只是一副沉吟的样子，方才那副暴风骤雨的神态全然不见踪影。"
 narrator "本多觉得父亲在等待自己开口。"
 
+autohighlight()
 Honda "{s 0.7}父亲，您觉得这是我们家必须要走的路吗？"
 Honda Yuuichiro "{s 1}如果你不想像我现在这样面对你未来的子孙的话。"
 Honda "我一直以为从医是……{s 0.7}是像您的教导那样，是终身的伟大事业。"
@@ -257,7 +261,8 @@ narrator "本多终于明白自己该回答什么。"
 Honda "{s 0.5}感谢您的养育。我会向您学习，努力成为栋梁之材。"
 narrator "{s 1}他仿佛在祭祖时向神像敬献香火般，向父亲的方向深深鞠躬。"
 
-
+unhighlist(HondaS)
+unhighlist(Honda Yuuichiro)
 
 SetLayerMedia(Cinematic Shot18 -l 1 -s 0.3)
 

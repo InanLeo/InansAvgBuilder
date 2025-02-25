@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: 4681bcbd21b3544caa2937c35d2df4eb
   m_currentHash:
     serializedVersion: 2
-    Hash: 81de6f00d22eba64e1c8130be7e0e634
+    Hash: d72867de187f76d3b94d87d2499a9f83
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_BundleLocalCatalog: 0
@@ -96,6 +96,7 @@ MonoBehaviour:
     - Locale
     - Locale-en
     - Locale-zh-Hans
+    - Preload
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 053c4fa03ad754a018bb68cd47daaf22, type: 2}

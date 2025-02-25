@@ -30,6 +30,8 @@ namespace COMMANDS
             database.AddCommand("togglememory", new Action(ToggleMemory));
             database.AddCommand("showmemory", new Action(ShowMemory));
             database.AddCommand("hidememory", new Action(HideMemory));
+
+            database.AddCommand("autohighlight", new Action(AutoHighLight));
         }
 
         private static void NextLine()
@@ -63,6 +65,11 @@ namespace COMMANDS
         private static void HideMemory()
         {
             MemoryController.instance.CloseRoot();
+        }
+
+        private static void AutoHighLight()
+        {
+            CharacterHighlighter.Instance.ToggleHighlight();
         }
 
         private static void LoadNewDialogueFile(string[] data)
