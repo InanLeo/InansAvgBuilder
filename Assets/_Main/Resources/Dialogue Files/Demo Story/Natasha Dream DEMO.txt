@@ -1,4 +1,13 @@
 wait(0.1)
+createcharacter("Kiyooka Chiemi" false false )
+createcharacter("Kiyooka Subaru" false false )
+createcharacter("Kiyooka Natasha" false false )
+createcharacter("Natasha" false false )
+
+Kiyooka Chiemi.SetSprite(LChiemi_body -l 0),Kiyooka Chiemi.SetSprite(empty -l 1),Kiyooka Chiemi.SetSprite(LChiemi_face_07 -l 2),Kiyooka Chiemi.SetSprite(empty -l 3)
+Kiyooka Subaru.SetSprite(Subaru_body -l 0),Kiyooka Subaru.SetSprite(empty -l 1),Kiyooka Subaru.SetSprite(Subaru_face_01 -l 2),Kiyooka Subaru.SetSprite(empty -l 3)
+Natasha.SetSprite(xnts_Body -l 0),Natasha.SetSprite(empty -l 1),Natasha.SetSprite(xnts_face_01 -l 2),Natasha.SetSprite(empty -l 3)
+Kiyooka Natasha.SetSprite(ntsq_Body -l 0),Kiyooka Natasha.SetSprite(empty -l 1),Kiyooka Natasha.SetSprite(ntsq_face_01 -l 2),Kiyooka Natasha.SetSprite(empty -l 3)
 SetLayerMedia(Cinematic Shot48 -l 1 -i true)
 narrator "2月8日。 "
 narrator "乌云如冬季的海一样翻滚，遮掩了全部天空。"
@@ -114,23 +123,54 @@ narrator "男人的声音又用英语重复了一遍播报，方才那些外国�
 Passenger "不好意思。不好意思。"
 
 narrator "其中一个人用蹩脚的日语向车掌道歉。"
+
 SetLayerMedia(Cinematic Shot00 -l 25 -i false -spd 0.8)
 SetLayerMedia(Background Background13)
+
+Kiyooka Chiemi.setRight()
+Kiyooka Chiemi.setscale(1.2)
+Kiyooka Chiemi.setposition(-x 0.135 -y -0.9)
+
+Natasha.setscale(1.2)
+Natasha.setposition(-x 0.67 -y -0.8)
+
+Kiyooka Subaru.setscale(1.2)
+Kiyooka Subaru.setposition(-x 0.8 -y -0.64)
+
+Kiyooka Chiemi.Show();
+Natasha.Show();
+Kiyooka Subaru.Show();
+
+
+
+highlist(Kiyooka Subaru)
+
+
 Playsfx(Demo娜塔莎_Vib3t)
 narrator ".{wa 0.5} .{wa 0.5} .{wa 0.5}   .{wa 0.5} .{wa 0.5} ."
 
 togglememory()
 ClearLayerMedia(Cinematic -i false -spd 0.8)
+Kiyooka Chiemi.highlight()
 Kiyooka Chiemi "{s 0.7}请问这位小姐是？"
+Kiyooka Chiemi.unHighlight()
+Natasha.highlight()
 Kiyooka Subaru "{s 1}千惠美，别这么冷淡啊。{a} 这是拉斯金夫妇的养女，我丈夫还在外贸公司供职的时候就认识他们一家了。"
 Kiyooka Subaru "拉斯金夫妇两人半年前在旅游时因为意外去世了，我当时想着无论如何也要在自己力所能及的范围内为他们做点什么，所幸折腾了这么久，还是成功把娜塔莎从福利院接回来了。"
 Kiyooka Subaru "来，和娜塔莎打个招呼吧。别看这幅沉默的样子，她的日语还不错哦。"
+Natasha.unhighlight()
 
+highlist(Natasha)
+Kiyooka Chiemi.highlight()
 Kiyooka Chiemi "... {wa 0.8}..."
+Kiyooka Chiemi.unHighlight()
 Natasha Ruskin "千惠美姐姐，请多关照。"
 
 Kiyooka Subaru "千惠美，你今天有空的话带娜塔莎熟悉一下我们家吧？"
+
+Kiyooka Chiemi.highlight()
 Kiyooka Chiemi "好的。"
+Kiyooka Chiemi.unHighlight()
 
 SetLayerMedia(Cinematic Shot65 -l 1 -i false -spd 0.8)
 
@@ -168,8 +208,17 @@ SetLayerMedia(Cinematic Shot00 -l 9 -i true)
 SetLayerMedia(Background Background13)
 narrator "我心头一颤，猛地咬紧牙关，将话咽了回去。"
 
+Kiyooka Chiemi.setLeft()
+Kiyooka Chiemi.setposition(-x 0.73 -y -1.27)
+
+Natasha.setposition(-x 0.65 -y -1.4)
+
+Kiyooka Subaru.setscale(1.3)
+Kiyooka Subaru.setposition(-x 1.22 -y -0.8)
+
 ClearLayerMedia(Cinematic)
 narrator "昂很快回来了，她换上了一袭华丽的紫色长裙。"
+Kiyooka Subaru.setposition(-x 0.22 -y -0.8 -spd 1 -i false -sm true)
 Kiyooka Subaru "{s 1.3}我们今晚在哪家饭店定个位置吧，这间老房子实在不适合用来欢迎娜塔莉娅。"
 narrator "{s 1}我肯定没藏住惊讶的神情，昂从来没有如此为我大费周章过。{wa 0.3} 昂好像想起了什么，对我潇洒地笑了笑，这大概也是表演吧。"
 Kiyooka Subaru "下次等到千惠美毕业的时候，我们三个人一起去银座帮你挑一身新衣服吧。"
@@ -177,6 +226,9 @@ Kiyooka Subaru "下次等到千惠美毕业的时候，我们三个人一起去�
 SetLayerMedia(Cinematic Shot18 -l 1 -i false -spd 0.8)
 Playsfx(Demo娜塔莎_Vib3t)
 narrator ".{wa 0.5} .{wa 0.5} .{wa 0.5}   .{wa 0.5} .{wa 0.5} ."
+
+unhighlist(Natasha)
+unhighlist(Kiyooka Subaru)
 
 SetLayerMedia(Cinematic Shot71 -l 2 -i true)
 narrator "下了车，我跟随着人流，向市内电车的方向走去。从新干线的车站到电车中间需要穿过一条与铁轨并行的马路，我同刚才那些外国人一道，等待着红灯转绿。"
@@ -244,6 +296,18 @@ Kiyooka Chiemi "……什么？"
 narrator "我突然回过神来。我和娜塔莎正在和室中对坐。"
 
 SetLayerMedia(Cinematic Shot80 -l 14 -i true)
+Kiyooka Subaru.Hide()
+Natasha.Hide()
+Kiyooka Chiemi.Hide()
+
+Kiyooka Chiemi.setRight()
+Kiyooka Chiemi.setscale(2.11)
+Kiyooka Chiemi.SetSprite(Chiemi_body -l 0),Kiyooka Chiemi.SetSprite(Chiemi_face_00 -l 2)
+Kiyooka Chiemi.setposition(-x 0.12 -y -2.95)
+
+Kiyooka Natasha.setscale(1.86)
+Kiyooka Natasha.SetSprite(ntsq_Body -l 0),Kiyooka Natasha.SetSprite(ntsq_face_01 -l 2)
+Kiyooka Natasha.setposition(-x 0.85 -y -2.02)
 Kiyooka Natasha "千惠美姐姐刚才好像突然就走神了呢，今天肯定很累吧。"
 
 SetLayerMedia(Cinematic Shot81 -l 14 -i true)
@@ -257,6 +321,11 @@ narrator "穿堂风吹过，蕴含着某种不吉利的湿冷。"
 
 
 narrator "我轻轻地抚了抚额头，薄薄的汗水沾在手指上，被照得亮晶晶的。"
+
+Kiyooka Natasha.Show()
+Kiyooka Chiemi.Show()
+highlist(Kiyooka Chiemi)
+highlist(Kiyooka Natasha)
 
 Kiyooka Natasha "千惠美姐姐，你还好吗？"
 Kiyooka Chiemi "{s 0.3}我怎么会在这里……"
@@ -316,4 +385,6 @@ narrator "周遭黯淡的景象赋予了只此一棵大树水底生物般的特�
 
 narrator "我看得出了神，连娜塔莎握住了我的手都没注意到。"
 
+unhighlist(Kiyooka Chiemi)
+unhighlist(Kiyooka Natasha)
 Playsfx(Demo娜塔莎_Vib3t)

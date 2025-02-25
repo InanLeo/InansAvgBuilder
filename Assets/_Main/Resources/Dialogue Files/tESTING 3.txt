@@ -2,47 +2,57 @@
 narrator "asffffffffffffffffffffffffffffffff"
 
 
-createcharacter("Kiyooka Chiemi" false false )
+createcharacter("Kiyooka Chiemi" true false )
 
-createcharacter("Takano Tsumugi" false false )
+createcharacter("Kiyooka Subaru" true false )
 
-createcharacter("Kiyooka Natasha" false false )
+createcharacter("Kiyooka Natasha" true false )
 
-
-
-HondaS.setRight()
-HondaS.setscale(2.22)
-HondaS.setposition(-x 0.22 -y -3.4)
-
-Honda Yuuichiro.setscale(2.1)
-Honda Yuuichiro.setposition(-x 0.73 -y -1.15)
-
-HondaS.Show()
-Honda Yuuichiro.Show()
+createcharacter("Natasha" true false )
 
 
+Kiyooka Chiemi.SetSprite(LChiemi_body -l 0),Kiyooka Chiemi.SetSprite(empty -l 1),Kiyooka Chiemi.SetSprite(LChiemi_face_07 -l 2),Kiyooka Chiemi.SetSprite(empty -l 3)
+Kiyooka Subaru.SetSprite(Subaru_body -l 0),Kiyooka Subaru.SetSprite(empty -l 1),Kiyooka Subaru.SetSprite(Subaru_face_01 -l 2),Kiyooka Subaru.SetSprite(empty -l 3)
+Natasha.SetSprite(xnts_Body -l 0),Natasha.SetSprite(empty -l 1),Natasha.SetSprite(xnts_face_01 -l 2),Natasha.SetSprite(empty -l 3)
+Kiyooka Natasha.SetSprite(ntsq_Body -l 0),Kiyooka Natasha.SetSprite(empty -l 1),Kiyooka Natasha.SetSprite(ntsq_face_01 -l 2),Kiyooka Natasha.SetSprite(empty -l 3)
 
-narrator "asfffffffffffffffffffffffffffasffaafsfffff"
+Kiyooka Chiemi.setRight()
+Kiyooka Chiemi.setscale(1.2)
+Kiyooka Chiemi.setposition(-x 0.135 -y -0.9)
 
-HondaS.setscale(1.1)
-HondaS.setposition(-x -0.09  -y -0.6)
+Natasha.setscale(1.2)
+Natasha.setposition(-x 0.67 -y -0.8)
 
-Honda Yuuichiro.setscale(1)
-Honda Yuuichiro.setposition(-x 0.74 -y 1.7)
-
+Kiyooka Subaru.setscale(1.2)
+Kiyooka Subaru.setposition(-x 0.8 -y -0.64)
 
 narrator "asfffffffffffffffffffffffffffasffaafsfffff"
 
-HondaS.move(-x 0.22 -y -0.6 -spe 0.5 -sm true)
+Kiyooka Chiemi.setLeft()
+Kiyooka Chiemi.setposition(-x 0.73 -y -1.27)
+
+Natasha.setposition(-x 0.65 -y -1.4)
+
+Kiyooka Subaru.setscale(1.3)
+Kiyooka Subaru.setposition(-x 0.22 -y -0.8)
+
+narrator "asfffffffffffffffffffffffffffasffaafsfffff"
+Kiyooka Subaru.Hide()
+Natasha.Hide()
+
+Kiyooka Chiemi.setRight()
+Kiyooka Chiemi.setscale(2.11)
+Kiyooka Chiemi.SetSprite(Chiemi_body -l 0),Kiyooka Chiemi.SetSprite(Chiemi_face_00 -l 2)
+Kiyooka Chiemi.setposition(-x 0.12 -y -2.95)
+
+Kiyooka Natasha.setscale(1.86)
+Kiyooka Natasha.SetSprite(ntsq_Body -l 0),Kiyooka Natasha.SetSprite(ntsq_face_01 -l 2)
+Kiyooka Natasha.setposition(-x 0.85 -y -2.02)
 
 narrator "asfffffffffffffffffffffffffffasffaafsfffff"
 
-HondaS.setscale(1.8)
-HondaS.setposition(-x 0.23 -y -2.5)
-
-Honda Yuuichiro.setscale(1.8)
-Honda Yuuichiro.setposition(-x 0.67 -y -0.3)
-
+Kiyooka Natasha.setscale(3.6)
+Kiyooka Natasha.setposition(-x 0.55 -y -4.5)
 
 narrator "asfffffffffffffffffffffffffffasffaafsfffff"
 
