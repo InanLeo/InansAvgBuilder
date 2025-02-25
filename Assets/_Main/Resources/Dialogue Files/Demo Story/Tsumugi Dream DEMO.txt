@@ -8,7 +8,7 @@ narrator "那是正月初诣后的宴会上，本多跟随父亲参加，更多�
 SetLayerMedia(background banquet01 -i true)
 ClearLayerMedia(Cinematic Shot01 -s 0.3)
 Playsfx(Demo高野紬：男脚步)
-narrator "“DJK”"
+
 narrator "彼时高野仍是一副阴郁而威严的武道家模样；"
 
 
