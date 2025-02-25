@@ -163,14 +163,18 @@ Natasha.unhighlight()
 
 highlist(Natasha)
 Kiyooka Chiemi.highlight()
+Kiyooka Chiemi.SetSprite(LChiemi_face_05 -l 2)
 Kiyooka Chiemi "... {wa 0.8}..."
 Kiyooka Chiemi.unHighlight()
 Natasha Ruskin "千惠美姐姐，请多关照。"
 
+Kiyooka Subaru.SetSprite(Subaru_face_03 -l 2)
 Kiyooka Subaru "千惠美，你今天有空的话带娜塔莎熟悉一下我们家吧？"
 
+Kiyooka Chiemi.SetSprite(LChiemi_face_06 -l 2)
 Kiyooka Chiemi.highlight()
 Kiyooka Chiemi "好的。"
+Kiyooka Chiemi.SetSprite(LChiemi_face_05 -l 2)
 Kiyooka Chiemi.unHighlight()
 
 SetLayerMedia(Cinematic Shot65 -l 1 -i false -spd 0.8)
@@ -210,19 +214,30 @@ SetLayerMedia(Background Background13)
 narrator "我心头一颤，猛地咬紧牙关，将话咽了回去。"
 
 Kiyooka Chiemi.setLeft()
+Kiyooka Chiemi.SetSprite(LChiemi_face_07 -l 2)
 Kiyooka Chiemi.setposition(-x 0.73 -y -1.27)
 
 Natasha.setposition(-x 0.65 -y -1.4)
 
 Kiyooka Subaru.setscale(1.3)
 Kiyooka Subaru.setposition(-x 1.22 -y -0.8)
+Kiyooka Subaru.setposition(-x 0 -y -0.8 -spd 1 -i false -sm true)
+Kiyooka Subaru.hide()
 
 ClearLayerMedia(Cinematic)
 narrator "昂很快回来了，她换上了一袭华丽的紫色长裙。"
-Kiyooka Subaru.setposition(-x 0.22 -y -0.8 -spd 1 -i false -sm true)
+Kiyooka Subaru.show()
+Kiyooka Subaru.move(-x 0.22 -y -0.8 -spd 1 -i false -sm true)
 Kiyooka Subaru "{s 1.3}我们今晚在哪家饭店定个位置吧，这间老房子实在不适合用来欢迎娜塔莉娅。"
+
+Kiyooka Chiemi.SetSprite(LChiemi_face_06 -l 2)
 narrator "{s 1}我肯定没藏住惊讶的神情，昂从来没有如此为我大费周章过。{wa 0.3} 昂好像想起了什么，对我潇洒地笑了笑，这大概也是表演吧。"
+Kiyooka Subaru.SetSprite(Subaru_face_03 -l 2)
+Kiyooka Chiemi.SetSprite(LChiemi_face_05 -l 2)
+
+
 Kiyooka Subaru "下次等到千惠美毕业的时候，我们三个人一起去银座帮你挑一身新衣服吧。"
+Kiyooka Subaru.SetSprite(Subaru_face_03 -l 2)
 
 SetLayerMedia(Cinematic Shot18 -l 1 -i false -spd 0.8)
 Playsfx(Demo娜塔莎_Vib3t)
@@ -327,59 +342,109 @@ Kiyooka Natasha.Show()
 Kiyooka Chiemi.Show()
 highlist("Kiyooka Chiemi")
 highlist("Kiyooka Natasha")
+autohighlight()
 
 Kiyooka Natasha "千惠美姐姐，你还好吗？"
+
+Kiyooka Chiemi.SetSprite(Chiemi_face_01 -l 2)
 Kiyooka Chiemi "{s 0.3}我怎么会在这里……"
 
+Kiyooka Natasha.SetSprite(ntsq_face_08 -l 2)
 Kiyooka Natasha "{s 1}千惠美姐姐睡糊涂了吧。今天一早接到消息就赶过来，下午帮忙联系寺庙那边，等会晚上还要彻夜守灵。真是辛苦你了。"
+Kiyooka Natasha.SetSprite(ntsq_face_03 -l 2)
 
+Kiyooka Chiemi.SetSprite(Chiemi_face_05 -l 2)
 Kiyooka Chiemi "{s 0.6}娜塔莎，我刚才在车站前吗？"
 
-
+Kiyooka Natasha.SetSprite(ntsq_face_01 -l 2)
 Kiyooka Natasha "{s 1}你在说什么呀？我们不是一直在坐着闲聊吗？昂奶奶希望明天千惠美姐姐为她拾骨，她说你是这个世界所剩下的唯一爱着她的人了。"
+Kiyooka Natasha.SetSprite(ntsq_face_03 -l 2)
+
+autohighlight()
+
+unhighlight()
 narrator "娜塔莎用平静的笑容为我们绘制了新的记忆:"
 
+Kiyooka Chiemi.SetSprite(Chiemi_face_02 -l 2)
 narrator "娜塔莎用全知的预感笼罩了我，似乎从此开始的言语仅仅只是作为供奉给逝者的香火而存在，如缭绕的烟雾般环绕在我们身旁。"
+
+autohighlight()
+Kiyooka Chiemi.SetSprite(Chiemi_face_03 -l 2)
 Kiyooka Chiemi "明天就下葬，不会有人来追悼昂吗？"
+Kiyooka Natasha.SetSprite(ntsq_face_02 -l 2)
 Kiyooka Natasha "讣告已经发给了清岗家和昂奶奶以前供职的大丸商社了，可今天一整天都只有我们两人呢，千惠美姐姐。"
+Kiyooka Chiemi.SetSprite(Chiemi_face_05 -l 2)
 Kiyooka Chiemi "真是糟透了啊。公司那边也就罢了，昂她这几年仍然没有和那些亲戚来往吗？"
 Kiyooka Natasha "嗯。昂奶奶似乎已经不打算与他们和好了。"
 Kiyooka Chiemi "{s 0.6}娜塔莎。昂最近还有去大阪看戏吗？"
 Kiyooka Natasha "{s 1}自从千惠美姐姐离开以后就不再看了。"
 Kiyooka Chiemi "{s 1.3}她对戏剧完全失去兴趣了吗!？"
+
+Kiyooka Natasha.SetSprite(ntsq_face_03 -l 2)
 Kiyooka Natasha "{s 1}昂奶奶从一开始就对戏剧不怎么感兴趣吧，我还以为千惠美姐姐已经想明白了呢。"
+Kiyooka Chiemi.SetSprite(Chiemi_face_04 -l 2)
 Kiyooka Chiemi "{s 0.4}这话是什么恶作剧吗？"
 Kiyooka Natasha "{s 1}我只是实话实说而已。倒是昂奶奶曾经对我开玩笑地说，{s 0.6}若是要让一个姑娘离不开你的话，最好先让她对你迷得神魂颠倒，再把她晾在一旁，连碰都不碰一下；"
 Kiyooka Natasha "{s 1}不过在我看来，再怎么说也做得太过分了，如今昂只能把这些小心思带到下一世去了。"
+Kiyooka Natasha.SetSprite(ntsq_face_07 -l 2)
 
-
+Kiyooka Chiemi.SetSprite(Chiemi_face_04 -l 2)
 Kiyooka Chiemi "……{wa 0.3}可是昂只爱你。{s 1.3}不过，事到如今也无所谓了。"
+Kiyooka Chiemi.SetSprite(Chiemi_face_06 -l 2)
 
+Kiyooka Natasha.SetSprite(ntsq_face_02 -l 2)
 Kiyooka Natasha "哼哼。如今确实无所谓了，千惠美姐姐，你之后打算干什么？"
+
+Kiyooka Chiemi.SetSprite(Chiemi_face_07 -l 2)
 Kiyooka Chiemi "我打算辞职。"
+
+Kiyooka Natasha.SetSprite(ntsq_face_01 -l 2)
 Kiyooka Natasha "然后呢？"
-Kiyooka Chiemi "嫁给哪个无趣的同事吧，{wa 0.3}昂肯定希望像她曾经那样。"
+
+Kiyooka Chiemi.SetSprite(Chiemi_face_06 -l 2)
+Kiyooka Chiemi "嫁给哪个无趣的同事吧，{wa 0.3}昂肯定希望我像她曾经那样。"
+Kiyooka Chiemi.SetSprite(Chiemi_face_07 -l 2)
+
 narrator "昂仰面朝天，对我的话不置可否。"
 
 Kiyooka Natasha "千惠美姐姐还在生昂奶奶的气吧？不过我们这么关系这么好，我可以告诉你一个连昂奶奶都不知道的秘密。"
-Kiyooka Chiemi "{s 1.3}我没有生气……"
-narrator "{s 1}娜塔莎忽然膝行着绕过了昂，向我耳畔凑了过来。她的呼吸轻柔地抚慰着我的面颊。"
 
+Kiyooka Chiemi.SetSprite(Chiemi_face_01 -l 2)
+Kiyooka Chiemi "{s 1.3}我没有生气……"
+
+Kiyooka Chiemi.hide()
+Kiyooka Natasha.hide()
+Kiyooka Natasha.setscale(3.6)
+Kiyooka Natasha.setposition(-x 0.55 -y -4.5)
+narrator "{s 1}娜塔莎忽然膝行着绕过了昂，向我耳畔凑了过来。她的呼吸轻柔地抚慰着我的面颊。"
+Kiyooka Natasha.Show()
+
+Kiyooka Natasha.SetSprite(ntsq_face_01 -l 2)
 Kiyooka Natasha "我不需要为昂奶奶拾骨，因为我想的话随时能见到她。"
 
 Kiyooka Chiemi "……你在说什么？"
+
+Kiyooka Natasha.SetSprite(ntsq_face_08 -l 2)
 Kiyooka Natasha "啊，不是说我想要轻生的意思哦？"
+Kiyooka Natasha.SetSprite(ntsq_face_01 -l 2)
 narrator "脖颈被寒意刺得动弹不得，我只好用余光看向身旁的人。"
+unhighlight()
 
 narrator "蓝色的眼睛里存在的仅仅是某种警告的视线。"
 narrator "我们连眼皮都没眨一下，互相确认着对方的存在。娜塔莎笑了。"
+Kiyooka Natasha.SetSprite(ntsq_face_03 -l 2)
 
 Kiyooka Chiemi "{s 0.3}你到底是谁，娜塔莎？"
 
+highlight() 
+Kiyooka Natasha.SetSprite(ntsq_face_09 -l 2)
 Kiyooka Natasha "{s 1.8}事相在此处如此轻盈地流淌着，以至于轻轻一瞥便能揭开表面。尽管千惠美已经注意到了，但我们的缘分尚未穷尽，所以下次还会在别处见面的，{wc 0.1}你说对吗？"
 
+Kiyooka Natasha.SetSprite(ntsq_face_06 -l 2)
 Kiyooka Natasha "千惠美姐姐一直盯着我，我都要不好意思了。不过，这里除了我们二人也没什么值得看的了，不是吗？"
+Kiyooka Natasha.SetSprite(ntsq_face_02 -l 2)
 
+Kiyooka Natasha.Hide()
 narrator "我看向娜塔莎身后。{a} 打理得整整齐齐的院子渐渐沉浸在阴影中，一人高的院墙外是熟悉的银杏树；"
 narrator "缺少修剪的枝叶与旁边的路灯几乎是紧紧地依偎在一起，夺走光线的同时继续向上贪婪地延伸。"
 narrator "周遭黯淡的景象赋予了只此一棵大树水底生物般的特质，仿佛只有它拥有着梦幻的特权似的。"

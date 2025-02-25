@@ -565,6 +565,8 @@ MonoBehaviour:
       _serializedList:
       - Key: empty
         Value: {fileID: 21300000, guid: 68bbb7880fc534647a568daa8698664d, type: 3}
+      - Key: Subaru_M_00
+        Value: {fileID: 21300000, guid: c869f08b41e8f6046be46b8a29ee331a, type: 3}
       - Key: Subaru_face_01
         Value: {fileID: 21300000, guid: f987b1588ae52fb468f204d896467132, type: 3}
       - Key: Subaru_face_02
