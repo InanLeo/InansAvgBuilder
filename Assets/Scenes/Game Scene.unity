@@ -2483,7 +2483,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 61.20331, w: 0}
+  m_margin: {x: 0, y: 0, z: 28.372684, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -8523,7 +8523,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 222cf598f004748c3a7903890e3c9fa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fileRoad: {fileID: 4900000, guid: bc3b08ba5a6858b428d5c2253b193fe6, type: 3}
+  fileRoad: {fileID: 4900000, guid: 58dda37bdbcb58e47a869c9e05357db5, type: 3}
 --- !u!114 &2098155154
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -17,9 +17,9 @@ narrator "我在通勤路上抬头眺望，东京塔的方向只能看到明灭�
 SetLayerMedia(Cinematic Shot49 -l 2 -i true)
 narrator "邻座的同事山下是个饶舌的男人。他一看见我走进公司就高兴地大声说到："
 
-Yamashita san "今天的天气可太糟啦！清岗小姐带伞了吗？"
+Yamashita "今天的天气可太糟啦！清岗小姐带伞了吗？"
 Kiyooka "劳您关心，我出门前看过天气预报了。"
-Yamashita san "那太好了，我还担心您到时候要冒雨跑到车站去呢。"
+Yamashita "那太好了，我还担心您到时候要冒雨跑到车站去呢。"
 
 narrator "山下的迟钝有时候令人难以置信。"
 

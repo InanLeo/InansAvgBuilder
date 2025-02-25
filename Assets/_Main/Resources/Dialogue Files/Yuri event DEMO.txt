@@ -1,4 +1,4 @@
-
+wait(0.1)
 SetLayerMedia(Cinematic Shot19 -s 0.3),autohighlight()
 Yuri Dad "“侑里你这个小鬼，怎么现在才回来……”"
 wait(1)
