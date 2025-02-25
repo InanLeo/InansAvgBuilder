@@ -175,7 +175,7 @@ namespace COMMANDS
             string characterName = data[0];
             Character character = CharacterManager.instance.GetCharacter(characterName, createIfDoesNotExist: false);
 
-            bool faceleft = true;
+            //bool faceleft = true;
 
             character.FaceLeft(immediate:true);
 
@@ -188,7 +188,7 @@ namespace COMMANDS
             string characterName = data[0];
             Character character = CharacterManager.instance.GetCharacter(characterName, createIfDoesNotExist: false);
 
-            bool faceleft = false;
+            //bool faceleft = false;
             character.FaceRight(immediate: true);
 
         }

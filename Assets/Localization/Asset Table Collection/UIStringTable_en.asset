@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UIStringTable_en
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 0fc6e9bb9fbf040439becaa25f9ba582, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 22663479296
+    m_Localized: Start Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 171913592832
+    m_Localized: Load
+    m_Metadata:
+      m_Items: []
+  - m_Id: 174056882176
+    m_Localized: Gallery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 175931736064
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 281212960768
+    m_Localized: Setting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 284132196352
+    m_Localized: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 285373710336
+    m_Localized: General
+    m_Metadata:
+      m_Items: []
+  - m_Id: 286707499008
+    m_Localized: Audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1312562954240
+    m_Localized: Content
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1357924352000
+    m_Localized: Normal Setting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1446042484736
+    m_Localized: Text Setting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1531639840768
+    m_Localized: Skip Un Read
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

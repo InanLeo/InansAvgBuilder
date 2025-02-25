@@ -18,11 +18,17 @@ MonoBehaviour:
   m_GUID: 070b9774ba39c4d37a49b7735fd58804
   m_SerializeEntries:
   - m_GUID: 0549f6b78a7c64cdbb274ec14f2c949d
-    m_Address: LocalTable_zh-Hans
+    m_Address: DialogueLocalTable_zh-Hans
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-Hans
     - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a967dce6dc9e1ce42a817236648cfc1f
+    m_Address: UIStringTable_zh-Hans
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: a26ce3c6c6b8344beb2a97366b324bbe, type: 2}

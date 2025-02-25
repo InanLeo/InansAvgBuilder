@@ -18,7 +18,7 @@ namespace COMMANDS
         private static string[] PARAM_USEVIDEOAUDIO => new string[] { "-aud", "-audio" };
 
 
-        private static string HOMEDIRECTORY_SYMBOL = "~/";
+        // private static string HOMEDIRECTORY_SYMBOL = "~/";
         new public static void Extend(CommandDatabase database)
         {
             database.AddCommand("setlayermedia", new Func<string[], IEnumerator>(SetLayerMedia));

@@ -17,6 +17,11 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 2fb0f51378c9a4d6eb0f74e027a66637
   m_SerializeEntries:
+  - m_GUID: 0fc6e9bb9fbf040439becaa25f9ba582
+    m_Address: Assets/Localization/Asset Table Collection/UIStringTable Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7a828882572ef440faefb31206e29794
     m_Address: Assets/Localization/Asset Table Collection/My Assets Shared Data.asset
     m_ReadOnly: 1

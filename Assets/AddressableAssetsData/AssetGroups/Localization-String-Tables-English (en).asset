@@ -17,8 +17,14 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 43acd3d71a1114eee8306e5bce5d1a92
   m_SerializeEntries:
+  - m_GUID: 2daa8cef093f46c4cafdab33002b4638
+    m_Address: UIStringTable_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 55f5e6900f4dc4e809e2a2949247ee7b
-    m_Address: LocalTable_en
+    m_Address: DialogueLocalTable_en
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en

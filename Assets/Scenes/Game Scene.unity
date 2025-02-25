@@ -7339,7 +7339,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   textComponent: {fileID: 1707561525}
-  tableReference: LocalTable
+  tableReference: DialogueLocalTable
 --- !u!1 &1721731338
 GameObject:
   m_ObjectHideFlags: 0
