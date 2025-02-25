@@ -1,5 +1,5 @@
 wait(0.1)
-SetLayerMedia(Cinematic Shot43 -s 0.3)
+SetLayerMedia(Cinematic Shot923 -s 0.3)
 narrator "本多家的渊源可追溯至那位被誉为不败门神的伟大祖先；"
 
 narrator "然而到版籍奉还时，作为旁支家，当时的家主为了延续香火而主动将次子入赘到其他人家，将祖先留下的姓名也丢去了。"

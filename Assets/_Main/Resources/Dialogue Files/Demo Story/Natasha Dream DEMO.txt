@@ -1,7 +1,11 @@
+wait(0.1)
+SetLayerMedia(Cinematic Shot48 -l 1 -i true)
 narrator "2月8日。 "
 narrator "乌云如冬季的海一样翻滚，遮掩了全部天空。"
 
 narrator "我在通勤路上抬头眺望，东京塔的方向只能看到明灭的警戒灯。灰色的高楼此起彼伏，和阴郁的天空彼此嵌合。楼宇外壁上浅淡不匀的污渍画出淡淡的网格。"
+
+SetLayerMedia(Cinematic Shot49 -l 2 -i true)
 narrator "邻座的同事山下是个饶舌的男人。他一看见我走进公司就高兴地大声说到："
 
 Yamashita san "今天的天气可太糟啦！清岗小姐带伞了吗？"
@@ -10,47 +14,84 @@ Yamashita san "那太好了，我还担心您到时候要冒雨跑到车站去�
 
 narrator "山下的迟钝有时候令人难以置信。"
 
+SetLayerMedia(Cinematic Shot50 -l 3 -i true)
 narrator "上午的工作意外的顺利。 快到午餐时间，我一边收拾桌面一边用座机给客户打了电话。'是的。有关敝社前几日提供的演示资料……'"
 
 Playsfx(Demo娜塔莎_Vib2t)
+ClearLayerMedia(Cinematic Shot49 -l 2 -i true)
+ClearLayerMedia(Cinematic Shot48 -l 1 -i true)
 narrator "手机在口袋里短短地振动了两下，意味着有消息来了。我几乎不怎么社交，因此，会发到这部手机上的消息寥寥无几。"
 
 narrator "我唤醒手机，心不在焉地扫向屏幕。"
 
 narrator "千惠美：{a} 昂奶奶已死。{a} 娜塔莎。"
 
+SetLayerMedia(Cinematic Shot00 -l 4 -i true)
 narrator "消息简短得不近人情，好像电报一样。"
 
 Client "……清岗小姐？您还在吗？"
 
 Kiyooka Chiemi "{s 1.4}不好意思，之后的内容请您和我的同事山下交接。我有急事，先失礼了。"
+
+SetLayerMedia(Cinematic Shot51 -l 5 -i true)
 narrator "{s 1}我乘上前往京都的希望号新干线。离我的座位不远处坐了一伙外国游客，列车还未出发时他们就在七嘴八舌地用我听不懂的语言议论，搞得车厢里异常地吵闹。"
+
+SetLayerMedia(Cinematic Shot56 -l 6 -i true)
 narrator "我既无耐心也无余力，只是让自己的脊背尽可能贴着椅子，闭着眼睛思考。话虽如此，因为车内暖气而冒汗的额头薄薄地接触着空气，反而感到丝丝寒意，仿佛连想法都会随着汗水悄悄渗出般。"
+SetLayerMedia(Cinematic Shot52 -l 7 -i true)
+wait(0.3)
+SetLayerMedia(Cinematic Shot53 -l 8 -i true)
+wait(0.3)
+SetLayerMedia(Cinematic Shot54 -l 9 -i true)
+wait(0.3)
+SetLayerMedia(Cinematic Shot55 -l 10 -i true)
+wait(0.3)
+
+SetLayerMedia(Cinematic Shot55 -l 11)
 narrator "清岗昂是我母亲的姐姐，也是我的恩人。她在我的母亲失踪以后主动担起了抚养我的责任。"
 
 Playsfx(Demo娜塔莎_Vib3t)
 narrator ".{wa 0.8} .{wa 0.8} .{wa 0.8}   .{wa 0.8} .{wa 0.8} ."
 
+togglememory()
+SetLayerMedia(Cinematic Shot58 -l 12)
 Kiyooka Subaru "{s 1.3}你们都把真那的女儿当作灾星，唯恐避之不及，连表情都不多掩饰了。把这种冷漠的样子展现给孩子看，不觉得羞耻吗？"
+SetLayerMedia(Cinematic Shot57 -l 13 -i false -spd 0.8)
 narrator "{s 1}她就这样在带走我前训斥了同族们，直到我离开她开始工作时，他们都还没有冰释前嫌。"
 narrator "但被收养后的生活让我不能不怀疑这种义举只不过是她的一时兴起。"
 narrator "事实上，比起我来说，昂在舞台剧等兴趣中花费的时间出奇的多，甚至为了观看她热心的剧团的演出而缺席了我的高中毕业仪式。"
 narrator "我们大多数时间仅仅是在早饭或睡前打个照面。"
 
+SetLayerMedia(Cinematic Shot60 -l 14 -i false -spd 0.8)
 narrator "昂有时会故意用言语逗弄我。"
 Kiyooka Subaru "{s 0.8}千惠美害羞的时候总是捏自己的手指。这一点和真那一样，好可爱。"
+
+SetLayerMedia(Cinematic Shot59 -l 15 -i false -spd 0.8)
 narrator "{s 1}但更多的时候，她仅仅是不露声色地讽刺我。"
+
+SetLayerMedia(Cinematic Shot62 -l 16 -i false -spd 0.8)
 Kiyooka Subaru "{s 1.2}千惠美也找点自己的爱好嘛，每天都泡在家里不会觉得无聊吗？"
+
+SetLayerMedia(Cinematic Shot59 -l 17 -i false -spd 0.8)
+wait(0.5)
+SetLayerMedia(Cinematic Shot61 -l 18 -i false -spd 0.8)
+
 Kiyooka Chiemi "{s 0.8}我想和昂阿姨待在一起。"
+
+SetLayerMedia(Cinematic Shot59 -l 19 -i false -spd 0.8)
 narrator "即便我努力拼凑出一句回答，也只会招致更多的嘲笑。"
+
+SetLayerMedia(Cinematic Shot59 -l 20 -i false -spd 0.8)
 Kiyooka Subaru "{s 1.2}这样可不好啊。若是我学生时读的女校那样倒也罢了，千惠美这样的大美人如今该有不少追求者吧？"
 Kiyooka Subaru "{s 1.2}要是被同学们发现你这样恋家的话可是会被笑话的啊，毕竟这个年纪的孩子往往都跃跃欲试的想要伤害别人呢。"
 
+SetLayerMedia(Cinematic Shot59 -l 21 -i false -spd 0.8)
 narrator "{s 1}昂说这些话时脸上总是带着无可挑剔的笑容，只有我的腋下因为紧绷着脸而汗津津的。就这样，一切都成了我因为无趣而自食恶果。"
 
 
 narrator "如此种种，昂的冷漠和热烈之间缺少合乎人之常情的过渡，或者她只是把冷漠的应对当作是接触我时佩戴的手套，以免沾染上我的枯燥和条理。"
 
+SetLayerMedia(Cinematic Shot63 -l 22 -i true)
 narrator "直到从高中毕业前我都在忠实地履行着自己的职责，照顾昂的日常起居。"
 
 narrator "所以当娜塔莎的消息发来时，我毫无犹豫地放下手头的工作，向京都赶去。我等待这一天很久了，久到我已经习惯了在无望的新生活中顺流而下。"
@@ -63,17 +104,23 @@ narrator "我恨自己迟钝的感觉无法从错综复杂的现实的线缕中�
 Playsfx(Demo娜塔莎_Vib2t)
 narrator ".{wa 0.5} .{wa 0.5} .{wa 0.5}   .{wa 0.5} .{wa 0.5} ."
 
+togglememory()
+SetLayerMedia(Cinematic Shot00 -l 23 -i true)
 Train anouncement "{s 0.7}感谢您的乘坐，前方即将到达京都站。"
 
+SetLayerMedia(Cinematic Shot64 -l 24 -i true)
 narrator "{s 1}车内播报的声音将我的思考打断了。"
 narrator "男人的声音又用英语重复了一遍播报，方才那些外国游客们骚动了起来；有人站起身，差点和匆匆经过的车掌撞个满怀。"
 Passenger "不好意思。不好意思。"
 
 narrator "其中一个人用蹩脚的日语向车掌道歉。"
-
+SetLayerMedia(Cinematic Shot00 -l 25 -i false -spd 0.8)
+SetLayerMedia(Background Background13)
 Playsfx(Demo娜塔莎_Vib3t)
 narrator ".{wa 0.5} .{wa 0.5} .{wa 0.5}   .{wa 0.5} .{wa 0.5} ."
 
+togglememory()
+ClearLayerMedia(Cinematic -i false -spd 0.8)
 Kiyooka Chiemi "{s 0.7}请问这位小姐是？"
 Kiyooka Subaru "{s 1}千惠美，别这么冷淡啊。{a} 这是拉斯金夫妇的养女，我丈夫还在外贸公司供职的时候就认识他们一家了。"
 Kiyooka Subaru "拉斯金夫妇两人半年前在旅游时因为意外去世了，我当时想着无论如何也要在自己力所能及的范围内为他们做点什么，所幸折腾了这么久，还是成功把娜塔莎从福利院接回来了。"
@@ -85,52 +132,77 @@ Natasha Ruskin "千惠美姐姐，请多关照。"
 Kiyooka Subaru "千惠美，你今天有空的话带娜塔莎熟悉一下我们家吧？"
 Kiyooka Chiemi "好的。"
 
+SetLayerMedia(Cinematic Shot65 -l 1 -i false -spd 0.8)
+
 narrator "昂的宅子是清岗家的上上任家主在战后保存下来的。"
 narrator "当时这间宅子因为状况良好而被美军接管，因此幸运地躲过了高昂的征税，还顺便改装了电灯和暖气。"
 narrator "上任家主，也就是昂的叔父举家迁到如今的麻布永坂町，因此多次考虑出售这间难以维护的老宅，但拗不过心爱的侄女昂一再求情，也就作罢了。"
 narrator "等到这位开明的老人去世后，宅子不出所料的被留给了昂；然而昂并没有急着继承，而是等到与丈夫离婚后才从神奈川搬回了京都，从此定居下来"
 
+SetLayerMedia(Cinematic Shot67 -l 2 -i true)
 narrator "这些都是我刚搬到这里时昂一点点介绍给我的，我忠实地模仿她的方法带娜塔莎从客厅开始逐一参观了各个房间。"
 narrator "我那比解说更无趣的足音渗进了年久发黑的叠席和地板，但娜塔莎并不关心，只是注视着我。"
 narrator "我们走完一圈，回到茶室时却不见昂的踪影。我将坐垫递给娜塔莎，自己动手泡了昂爱喝的乌龙茶。娜塔莎将腿收在身侧，小口啜饮着滚烫的茶水。"
 
 narrator "在我一个人照料不过来的院子里，破碎的正午太阳从未经修剪的灌木漏下。"
-narrator "制服因为汗水黏在我的后背上，然而茶室里昏暗的光线仅仅是掠过娜塔莎的五官，让鼻梁投下的阴翳掩盖了她浅蓝色的瞳孔中流转的神情。"
+narrator "制服因为汗水黏在我的后背上;然而茶室里昏暗的光线仅仅是掠过娜塔莎的五官，让鼻梁投下的阴翳掩盖了她浅蓝色的瞳孔中流转的神情。"
+
+SetLayerMedia(Cinematic Shot70 -l 3 -i true)
+narrator "然而茶室里昏暗的光线仅仅是掠过娜塔莎的五官，让鼻梁投下的阴翳掩盖了她浅蓝色的瞳孔中流转的神情。"
 
 Kiyooka Chiemi "{s 0.7}昂她……{s 1.4}昂阿姨她对你还好吗？"
+SetLayerMedia(Cinematic Shot66 -l 4 -i true)
 narrator "{s 1}我凭着一时的激情问出了这句话，其中蕴含着何其明目张胆的嫉妒；然而娜塔莎仅仅是将同等的无耻欺骗荡漾在微笑中，优雅地抛回给我。"
 
+SetLayerMedia(Cinematic Shot68 -l 5 -i true)
 Natasha Ruskin "昂奶奶难道不是一个非常好的人吗？她时常向我提起你。"
+SetLayerMedia(Cinematic Shot66 -l 6 -i true)
+wait(0.5)
+SetLayerMedia(Cinematic Shot00 -l 7 -i true)
 Kiyooka Chiemi "{s 0.3}你在说谎吧？"
+
+SetLayerMedia(Cinematic Shot69 -l 8 -i true)
 narrator "{s 1}我本想这么说的，但娜塔莎此刻正为了吹凉茶水而轻轻呼气。她微微撅起丰润的嘴唇,动作中仿佛还残留着某种动物性的求欢的残渣。"
+
+SetLayerMedia(Cinematic Shot00 -l 9 -i true)
+SetLayerMedia(Background Background13)
 narrator "我心头一颤，猛地咬紧牙关，将话咽了回去。"
 
-
+ClearLayerMedia(Cinematic)
 narrator "昂很快回来了，她换上了一袭华丽的紫色长裙。"
 Kiyooka Subaru "{s 1.3}我们今晚在哪家饭店定个位置吧，这间老房子实在不适合用来欢迎娜塔莉娅。"
 narrator "{s 1}我肯定没藏住惊讶的神情，昂从来没有如此为我大费周章过。{wa 0.3} 昂好像想起了什么，对我潇洒地笑了笑，这大概也是表演吧。"
 Kiyooka Subaru "下次等到千惠美毕业的时候，我们三个人一起去银座帮你挑一身新衣服吧。"
 
+SetLayerMedia(Cinematic Shot18 -l 1 -i false -spd 0.8)
 Playsfx(Demo娜塔莎_Vib3t)
 narrator ".{wa 0.5} .{wa 0.5} .{wa 0.5}   .{wa 0.5} .{wa 0.5} ."
 
+SetLayerMedia(Cinematic Shot71 -l 2 -i true)
 narrator "下了车，我跟随着人流，向市内电车的方向走去。从新干线的车站到电车中间需要穿过一条与铁轨并行的马路，我同刚才那些外国人一道，等待着红灯转绿。"
 narrator "我后知后觉地发现京都的天气似乎非常好。天空放晴，悠闲而狭长的积云占据了天空的一角，一直蔓延到远处的群山后。"
 narrator "身旁的外国人们突然又骚动了起来。这次不同之前，其中一个女人情绪激动地说着什么，还指向不远处的马路上。"
 
+SetLayerMedia(Cinematic Shot72 -l 3 -i true)
 narrator "我随着那根臃肿而白皙的手指的方向望去，原来是一具被汽车碾碎的猫尸横躺在马路中间。"
 narrator "撕裂的毛皮和血肉之间有一坨果冻似的东西被车轮碾过而变成了两摊；我定睛望去，发现只剩一半的猫的头颅也直直地望向我。"
 narrator "我该如何辨认？{a} 腹部被碾碎，脂肪和内脏在柏油路上拖出两道放射性的印子，好似有人在白线之间 用脏污的油彩用力多加了一笔；"
 narrator "一条腿与残骸的其他部分混杂在一起，无法辨认，另一条腿微微向上翘起，伸直的样子既有可能暗示了生理性的痛苦，也可能是某种午后的慵懒。"
 narrator "残缺的猫尸安静地陈列在暗红色的底座上，只有脑浆似乎还在缓缓从半边脑壳中流出。一只圆圆的、蓝色的眼睛不甘于被看的境地，冷冷地注视着我。"
 
+SetLayerMedia(Cinematic Shot73 -l 4 -i false -spd 0.8)
 narrator "蓝色的眼睛……实际上，娜塔莎的眼睛也是漂亮的蓝色。"
+SetLayerMedia(Cinematic Shot74 -l 5 -i false -spd 0.8)
 narrator "死体、蓝色的眼睛还有我，面前似乎已是我应该到达的目的地"
 narrator "娜塔莎并没有说过昂是如何去世的，那么她也完全有可能就是在这里遭遇了车祸吧？在救护车将她接走后，也会有好事的人为了留下警示而在原地惟妙惟肖地用猫仿制了一具尸体吧？"
 narrator "既然如此，我到这里便也足够了吧？既然如此，为什么我仍然感到巨大的空虚？"
 
 narrator "理性已经到达自己的边界，从此往前便只能借助想象的飞跃。"
 narrator "倘若是娜塔莎的眼睛；必须借助娜塔莎的眼睛……生平第一次，我感到想象力的罪恶在体内滋长，眼泪因为澎湃的激情而不受控制地流了下来。"
+SetLayerMedia(Cinematic Shot74 -l 6 -i false -spd 0.8)
+wait(1)
+
+
 narrator "于是，我在模糊的视野中分明看到昂为了去大阪观看最新的舞台剧，沿着这条路向车站走去。"
 narrator "她一边在心中描绘着心仪的演员将要如何在舞台上用道具的短剑刺向自己的喉咙，一边几十年如一日地快速穿过马路。"
 
@@ -140,33 +212,49 @@ Kiyooka Subaru "果然如今越来越难找到值得为之而死的演技了…�
 narrator "昂她肯定会用这种点评似的冷静语调自言自语，盘算着今日打算在戏里戏外看到些什么样的对白。"
 narrator "她肯定会不理稍远处正在我脚边的斑马线，而是从离检票口最近的地方昂首阔步横穿过去。昂就是喜欢用这种方式证明她是不会错的女人。"
 
+SetLayerMedia(Cinematic Shot77 -l 8 -i true)
+narrator "于是一辆卡车以开玩笑般的高速驶向昂，两边仿佛都一时忘记了世间的法则"
+SetLayerMedia(Cinematic Shot78 -l 9 -i false -spd 0.8)
+narrator "昂被撞飞出去、倒下，卡车巨大的轮胎轧过，随后一溜烟地消失了……"
 
-narrator "于是一辆卡车以开玩笑般的高速驶向昂，两边仿佛都一时忘记了世间的法则；昂被撞飞出去、倒下，卡车巨大的轮胎轧过，随后一溜烟地消失了……"
-
+SetLayerMedia(Cinematic Shot71 -l 10 -i false -spd 0.8)
 narrator "没有惊叫的路人，没有懊悔的司机，清晨的空气徒劳地抚慰着飞溅的热气腾腾的血腥。"
+SetLayerMedia(Cinematic Shot72 -l 11 -i false -spd 0.8)
 narrator "从碾碎一半的老年女人的眼眶中投来的既不是俗套的懊悔或者不甘，也不是具有清岗昂风格的嘲笑和玩味。存在于此的只有警告的视线。"
 
 narrator "要将这样的尸体收敛成可以供人追思的模样，几乎是不可能的吧。只能勉强将破碎的肢体盛放在棺椁中，以有利于教育的方式不露痕迹地隐藏起来、尽快烧成灰烬。"
 narrator "直到那时，所有人都能够长舒一口气，用安心的语调互相确认："
 narrator "“清岗昂生前确实是个好人啊！”"
-narrator "我沉浸在狂热的注视中，不想理会外国人们目不转睛地盯着我，他们的眼睛是蓝色的。"
+
+SetLayerMedia(Cinematic Shot73 -l 12 -i false -spd 0.8)
+narrator "我沉浸在狂热的注视中，不想理会外国人们目不转睛地盯着我;"
+SetLayerMedia(Cinematic Shot74 -l 13 -i true)
+narrator "他们的眼睛是蓝色的。"
 
 Kiyooka Chiemi "{s 0.3}娜塔莎……"
-
+togglememory()
 
 Playsfx(Demo娜塔莎_Vib2t)
 narrator ".{wa 0.3} .{wa 0.3} .{wa 0.3}   .{wa 0.3} .{wa 0.3} ."
 
+SetLayerMedia(Cinematic Shot79 -l 14 -i true)
 narrator "娜塔莎微笑着看向我。"
 Kiyooka Natasha "原来如此，看来昂奶奶真的是个很偏心的人啊。"
 Kiyooka Chiemi "……什么？"
 narrator "我突然回过神来。我和娜塔莎正在和室中对坐。"
+
+SetLayerMedia(Cinematic Shot80 -l 14 -i true)
 Kiyooka Natasha "千惠美姐姐刚才好像突然就走神了呢，今天肯定很累吧。"
 
+SetLayerMedia(Cinematic Shot81 -l 14 -i true)
 narrator "清岗昂就躺在离我不到两步远，方才还健康而丰满的残破身形骤然瘦削下来、回归完整。洁白的薄被迟钝地描绘着昂的五官，那副惨白的面具映照在在摇晃的烛光下，好似正在浅眠中微微颤动一般。"
 narrator "尽管看不到被子下的遗容，但那肯定是一张平静而幸福的脸。无疑，清岗昂是在睡梦中安详去世的。"
+
+SetLayerMedia(Background Background15 -l 4 -i false -spd 0.6)
+ClearLayerMedia(Cinematic -i true)
 narrator "娜塔莎对着我，在昂的另一侧端坐，她的小半张脸藏在阴影中。通向院子里的拉门大开，能看见黄昏浓重，几乎把门外的世界腌渍成了棕色。"
 narrator "穿堂风吹过，蕴含着某种不吉利的湿冷。"
+
 
 narrator "我轻轻地抚了抚额头，薄薄的汗水沾在手指上，被照得亮晶晶的。"
 
