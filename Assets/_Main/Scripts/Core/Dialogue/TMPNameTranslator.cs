@@ -31,8 +31,9 @@ public class TMPNameTranslator : MonoBehaviour
         { "Client", "客户" },
         { "Train anouncement", "列车播报" },
         { "Passenger", "乘客" },
+        { "Unknown", "未知" },
 
-    
+
         { "Oda Takafumi", "尾田 孝文" }
 
     };

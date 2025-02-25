@@ -65,7 +65,7 @@ createcharacter("Honda Mom" false false )
 createcharacter("Takano Yoshiko" false false )
 createcharacter("Little Tsumugi" false false )
 
-highlist(HondaM)
+
 highlist("Takano Yoshiko")
 highlist("Little Tsumugi")
 
@@ -90,6 +90,12 @@ Takano Yoshiko "岳君不必那么严肃，刚才令堂还和我们提到你呢�
 
 
 Mom "让您见笑了。"
+
+HondaM.highlight()
+Little Tsumugi.highlight()
+Honda Mom.highlight()
+Takano Yoshiko.highlight()
+
 Takano Yoshiko "“哪里的事。要是能有岳君这样的儿子，就是拿世间一切金银财宝我也不换。紬，来跟本多哥哥打招呼。"
 
 
@@ -202,6 +208,7 @@ narrator "本多当时将要从高中毕业，业已决定赴德继续深造；"
 narrator "而紬只有八岁，正是孩童刚刚开始成长的年纪。"
 
 HondaM.highlight()
+Little Tsumugi.highlight()
 narrator "年龄相差小十岁的二人坐在供宾客取用点心的餐桌旁，本多虽说隐隐察觉到父亲的想法，但一时间不知道该怎样应对第一次见面的小女孩。"
 
 Little Tsumugi.SetSprite(xxc_face_00 -l 2), Little Tsumugi.SetSprite(xxc_body_hand -l 0)

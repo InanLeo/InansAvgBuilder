@@ -6,6 +6,7 @@ using DG.Tweening;
 
 public class FullNameTage : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
+
     [SerializeField] private TMP_Text tmpText; // 引用 TextMeshPro 组件
 
     private bool didChange = false;

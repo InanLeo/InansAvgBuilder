@@ -30,7 +30,7 @@ playsfx(Demo本多：汽车发动机的闷响和低沉的人语)
 narrator "本多想起同学之间传说专挑富人家下手的飞贼，虽然没有感到害怕，但还是蹑手蹑脚地从临街的窗户向外眺望，昏暗中只有几盏路灯隐约照亮了远处的路口。"
 
 SetLayerMedia(Cinematic Shot30 -l 7 -i true)
-narrator "当本多的视线投下时"
+
 
 narrator "本多的视线投下，看到门外停着一辆宽敞的商务SUV，几个看不清面孔的人正在将什么货物从车内搬出。"
 narrator "还有一个人站在一旁指挥。及至本多看见女人惨白如月光的脸时，他才意识到这些人搬运的是一副载着人的担架。"
@@ -125,7 +125,6 @@ Honda Yuuichiro.setscale(2.1)
 Honda Yuuichiro.setposition(-x 0.73 -y -1.15)
 
 HondaS.SetSprite(Honda16_body -l 0 ), HondaS.SetSprite(Honda16_face_00 -l 2 )
-Honda Yuuichiro.SetSprite(Yuuichiro_body_02 -l 2),Honda Yuuichiro.SetSprite(Yuuichiro_face_00 -l 2)
 
 HondaS.Show()
 Honda Yuuichiro.Show()
@@ -274,7 +273,7 @@ SetLayerMedia(Cinematic Shot47 -l 1 -s 0.3)
 Honda Yuuichiro "尽管他们二人只是顾左右而言他，迟迟不进入正题，{wa 0.3}但{s 0.7}我凭着多年锻炼出的眼力,立刻便知道对方为什么要屈尊来找我了。"
 Honda Yuuichiro "……{wa 0.3}不{s 1.2}消说，这种有损威严的丑闻绝对不可以被狗仔嗅探到，连怀疑都不被允许。"
 
-Honda Yuuichiro "{s 1}从那以后我便假借公务定时往返于东京和京都，偶尔带上科室里最得力的主治医师帮忙检查{s 1.3}不要觉得意外，科室里能留下的都是我信任的人；"
+Honda Yuuichiro "{s 1}从那以后我便假借公务定时往返于东京和京都，偶尔带上科室里最得力的主治医师帮忙检查{s 1.3}（不要觉得意外，科室里能留下的都是我信任的人）；"
 Honda Yuuichiro "{s 1}最后得出的结论是——因为女方事先隐瞒导致错过了时间窗口，此时已经不再适合堕胎。"
 
 togglememory()

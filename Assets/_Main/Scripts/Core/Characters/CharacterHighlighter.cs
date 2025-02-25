@@ -56,7 +56,7 @@
             {
                 yield return ContinueSpeakingAnimation(speaker);
             }
-            else
+            else if (speaker != null && isHighlightingEnabled)
             {
 
 

@@ -1,13 +1,13 @@
 wait(0.1)
 SetLayerMedia(Cinematic Shot19 -s 0.3),autohighlight()
-Yuri Dad "“侑里你这个小鬼，怎么现在才回来……”"
+Yuri Dad as Unknown "“侑里你这个小鬼，怎么现在才回来……”"
 wait(1)
 SetLayerMedia(Cinematic Shot20 -s 0.3)
 wait(1)
-Asako "“您好。”"
-Yuri Dad "“你{wa 0.5}是推销员吗？”"
+Asako as Unknown "“您好。”"
+Yuri Dad as Unknown  "“你{wa 0.5}是推销员吗？”"
 Asako "“我叫高仓浅子。”"
-Yuri Dad "“我家没有电视，也不需要任何东西，快走吧。”"
+Yuri Dad as Unknown "“我家没有电视，也不需要任何东西，快走吧。”"
 Asako "“我是为了您的女儿侑里来的。”"
 Yuri Dad "“话说在前头，那个小鬼要是闯了祸可不关我的事，别想让我掏钱。”"
 Asako "“稍等。请拿好，我希望您能在这张监护人同意书上盖章。”"
@@ -242,8 +242,9 @@ HondaL.SetSprite(Honda30_face_02 -l 2)
 Asako.SetSprite(asako_face_05 -l 2)
 Asako "“{s 0.7}呃，那个……”"
 
-SetLayerMedia(Cinematic Shot22 -s 0.3)
+
 HondaL as Honda "{s 1}“不过总之，在本所的医疗记录里有这么一桩案例：”"
+SetLayerMedia(Cinematic Shot22 -s 0.3)
 HondaL as Honda "“大约十八年前，XX地方医院接收了一个患有严重的新生儿戒断综合征（NAS）的婴儿。”"
 HondaL as Honda "“所谓的新生儿戒断综合征简单来说就是婴儿在子宫内就接触到了成瘾品，比如……LPD，{wa 0.3}进而在脱离母体环境后发生的戒断反应。”"
 HondaL as Honda "“这个婴儿在母亲的住处接生，等到医院接收时已经表现出了明显的戒断症状——持续的哭闹、神经性颤抖、吐出任何喂食的营养物……如此等等。”"
@@ -333,7 +334,7 @@ HondaL as Honda "“从那时起我就开始思考这其中的利害关系，而
 
 Asako.SetSprite(asako_face_02 -l 2)
 Asako "“……{wa 0.3}你真奇怪，医生都是这么热心的人吗？”"
-togglememory()
+
 HondaL.Hide()
 Asako.Hide()
 Asako.setRight()
@@ -349,6 +350,7 @@ Asako.SetSprite(asako_face_08 -l 2)
 
 Yuri.Show()
 Asako.Show()
+togglememory()
 Asako "“……{s 0.8}总之，我就擅自照着纸上的地址去找你父亲了。”"
 Yuri "{s 1}“本多医生老是做一些多余的事情。”"
 
@@ -389,7 +391,7 @@ Yuri.SetSprite(yuri_face_08 -l 2)
 Yuri "“{s 0.3}浅子姐。”"
 
 Asako.SetSprite(asako_face_08 -l 2)
-Asako "{s 1}“我苦恼了好几天。我感觉你肯定是因为什么而瞒着我，{s 0.7}但是一想起第一次见到侑里时你的样子，想到我要眼睁睁看着你一个人面对这些过分的事，{s 1.3}我还是决定，哪怕会被你讨厌也要帮你度过这一关。”"
+Asako "{s 1}“实际上，我苦恼了好几天。我感觉你肯定是因为什么而瞒着我，{s 0.7}但是一想起第一次见到侑里时你的样子，想到我要眼睁睁看着你一个人面对这些过分的事，{s 1.3}我还是决定，哪怕会被你讨厌也要帮你度过这一关。”"
 Asako.SetSprite(asako_face_05 -l 2)
 
 Yuri.SetSprite(yuri_face_04 -l 2)
