@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using DIALOGUE;
+using DG.Tweening;
 
 namespace COMMANDS
 {
@@ -32,6 +33,8 @@ namespace COMMANDS
             database.AddCommand("hidememory", new Action(HideMemory));
 
             database.AddCommand("autohighlight", new Action(AutoHighLight));
+
+            database.AddCommand("killdotween", new Action(Killdotween));
         }
 
         private static void NextLine()
@@ -48,6 +51,13 @@ namespace COMMANDS
             */
 
             DialogueSystem.instance.autoReader.Enable_QuickAutoRead();
+        }
+
+        private static void Killdotween()
+        {
+            DOTween.KillAll();
+
+
         }
 
         private static void ToggleMemory()

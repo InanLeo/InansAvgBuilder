@@ -29,7 +29,7 @@ public class VNMenuManager : MonoBehaviour
             DestroyImmediate(gameObject);
         }
 
-        DOTween.SetTweensCapacity(1000, 200);
+        DOTween.SetTweensCapacity(5000, 500);
     }
 
     void Start()

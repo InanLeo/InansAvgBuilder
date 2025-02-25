@@ -453,4 +453,5 @@ narrator "我看得出了神，连娜塔莎握住了我的手都没注意到。"
 
 unhighlist("Kiyooka Chiemi")
 unhighlist("Kiyooka Natasha")
+killdotween()
 Playsfx(Demo娜塔莎_Vib3t)

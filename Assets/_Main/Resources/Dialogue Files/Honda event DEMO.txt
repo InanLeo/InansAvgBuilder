@@ -212,22 +212,25 @@ Honda Yuuichiro.SetSprite(Yuuichiro_face_03 -l 2)
 Honda Yuuichiro "{s 1.8}不要随口糊弄我！"
 Honda Yuuichiro.SetSprite(Yuuichiro_face_05 -l 2)
 
-unhighlight()
+HondaS.unhighlight()
+Honda Yuuichiro.unhighlight()
 narrator "{s 1}本多从未见过父亲如此发飙，即便在爆发中，父亲的动作也保持着镇定，只有情绪如同深灰色的冬天的海，一浪复一浪，向本多汹涌地袭来。"
 narrator "本多本能地感到畏惧，然而心底明白这是父亲对于他的考验。本多努力地站稳脚跟，父子二人以目光默默地较量着。"
 narrator "整个二楼安静得令人不安，小学欢快的体操音乐方才还听得真切，此时只剩下了几个闷响的音符。"
 
-highlight()
+HondaS.highlight()
+Honda Yuuichiro.highlight()
 Honda Yuuichiro.SetSprite(Yuuichiro_face_00 -l 2)
 narrator "终于，父亲紧绷的嘴角放松了，最可怕的时候已经过去了。"
 HondaS.SetSprite(Honda16_face_02 -l 2 )
 Honda Yuuichiro "很好。"
 
-unhighlight()
+HondaS.unhighlight()
+Honda Yuuichiro.unhighlight()
 
 narrator "父亲的认同简洁得不近人情，但这便是本多从此有资格踏入成人世界的证明。"
 
-autohighlight();
+autohighlight()
 Honda Yuuichiro "今年四月份的时候，某位贵人通过中间人向我传达了需要协助的讯息。"
 Honda Yuuichiro "信中的话含混不清，仅说‘{s 1.4}适逢赏樱时节，邀请您赴别舍一叙’。"
 Honda Yuuichiro "{s 1}这话外人看不出破绽，但是在那个时点毫无预兆地发来，便意味着对方将有不情之请。"
@@ -262,7 +265,7 @@ ClearLayerMedia(Cinematic Shot47 -l 1 -s 0.3)
 HondaS.SetSprite(Honda16_face_08 -l 2 )
 narrator "本多不自觉地咽了口水，他几乎已经明白了，那张月光一般的面孔又一次浮现上来。"
 HondaS.SetSprite(Honda16_face_00 -l 2 )
-
+autohighlight
 Honda Yuuichiro.SetSprite(Yuuichiro_face_01 -l 2)
 narrator "本多父亲看着本多，思虑着什么，沉默一会才继续说下去。"
 
@@ -297,13 +300,18 @@ Honda Yuuichiro "其余的并没什么可说的，你已经知道了。"
 HondaS.SetSprite(Honda16_face_03 -l 2 )
 Honda "您没有说孩子去哪了。"
 Honda Yuuichiro "被他的母亲带回去了。"
+autohighlight()
+
+HondaS.unhighlight()
+Honda Yuuichiro.unhighlight()
 narrator "父子二人一时无言，本多突然意识到二楼不自然的静默是隔音措施的缘故。"
 
 narrator "本多的父亲吐露了这一番惊人的真相，却只是一副沉吟的样子，方才那副暴风骤雨的神态全然不见踪影。"
 narrator "本多觉得父亲在等待自己开口。"
 
-autohighlight()
-highlight()
+
+HondaS.highlight()
+Honda Yuuichiro.highlight()
 Honda "{s 0.7}父亲，您觉得这是我们家必须要走的路吗？"
 HondaS.SetSprite(Honda16_face_10 -l 2 )
 
@@ -340,8 +348,12 @@ narrator "{s 1}他仿佛在祭祖时向神像敬献香火般，向父亲的方�
 
 unhighlist(HondaS)
 unhighlist("Honda Yuuichiro")
+ClearLayerMedia(Background)
+ClearLayerMedia(Cinematic)
+SetLayerMedia(Cinematic Shot18 -i false spd 0.5)
 
-SetLayerMedia(Cinematic Shot18 -i false spd 1.5)
+HondaS.Hide()
+Honda Yuuichiro.Hide()
 
-
+killdotween()
 Load("Natasha Dream DEMO")
