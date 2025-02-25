@@ -91,7 +91,7 @@
                 List<string> expressions = new List<string>();
                 foreach (var key in configData.sprites.Keys)
                 {
-                    if (key.ToLower().Contains("_m_"))
+                    if (key.ToLower().Contains("_m_00"))
                     {
                         expressions.Add(key);
                     }

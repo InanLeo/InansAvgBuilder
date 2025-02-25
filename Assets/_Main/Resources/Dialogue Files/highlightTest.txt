@@ -2,7 +2,7 @@
 
 
 
-
+createcharacter("Takano Yoshiko" false false )
 createcharacter(HondaL true false )
 
 
@@ -17,6 +17,11 @@ narrator ".{wa 0.3} .{wa 0.3} .{wa 0.3}   .{wa 0.3} .{wa 0.3} ."
 createcharacter("Yuri" false false )
 
 createcharacter("Asako" false false )
+
+highlist(Takano Yoshiko)
+highlist(Asako)
+highlist(Yuri)
+highlist(HondaL)
 
 Asako.setRight()
 
@@ -41,13 +46,13 @@ Yuri.setscale(1.6)
 
 
 Yuri "“啊！浅子姐，欢迎回来！你怎么出了一身汗啊？是不是今天工作特别忙？”"
-
+Takano Yoshiko "“哪里的事。要是能有岳君这样的儿子，就是拿世间一切金银财宝我也不换。紬，来跟本多哥哥打招呼。"
 Asako "“欸，我出汗了吗？{wa 0.3}啊，怎么这么夸张。”"
-
+Takano Yoshiko "“哪里的事。要是能有岳君这样的儿子，就是拿世间一切金银财宝我也不换。紬，来跟本多哥哥打招呼。"
 highlist(Asako)
 highlist(Yuri)
 highlist(HondaL)
-
+Takano Yoshiko "“哪里的事。要是能有岳君这样的儿子，就是拿世间一切金银财宝我也不换。紬，来跟本多哥哥打招呼。"
 HondaL as Honda "{s 1}“不过总之，在本所的医疗记录里有这么一桩案例：”"
 HondaL as Honda "“大约十八年前，XX地方医院接收了一个患有严重的新生儿戒断综合征（NAS）的婴儿。”"
 HondaL as Honda "“所谓的新生儿戒断综合征简单来说就是婴儿在子宫内就接触到了成瘾品，比如……LPD，{wa 0.3}进而在脱离母体环境后发生的戒断反应。”"

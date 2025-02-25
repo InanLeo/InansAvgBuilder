@@ -65,6 +65,11 @@ createcharacter("Honda Mom" false false )
 createcharacter("Takano Yoshiko" false false )
 createcharacter("Little Tsumugi" false false )
 
+highlist(HondaM)
+highlist("Takano Yoshiko")
+highlist("Little Tsumugi")
+
+
 narrator "母亲招呼着把本多带到了喜子和紬面前，本多一板一眼地向喜子行了礼。"
 ClearLayerMedia(Cinematic Shot10 -s -i true)
 
@@ -306,6 +311,9 @@ narrator "本多提息屏气，可紬无意再向他透露更多。只有栗色�
 
 SetLayerMedia(Cinematic Shot18 -i false)
 
+unhighlist(HondaM)
+unhighlist("Takano Yoshiko")
+unhighlist("Little Tsumugi")
 Little Tsumugi.Hide()
 Honda Mon.Hide()
 HondaM.Hide()

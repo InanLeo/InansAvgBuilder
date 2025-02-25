@@ -114,7 +114,7 @@ createcharacter("HondaS" false false )
 createcharacter("Honda Yuuichiro" false false )
 
 highlist(HondaS)
-highlist(Honda Yuuichiro)
+highlist("Honda Yuuichiro")
 
 
 HondaS.setRight()
@@ -262,7 +262,7 @@ Honda "{s 0.5}感谢您的养育。我会向您学习，努力成为栋梁之材
 narrator "{s 1}他仿佛在祭祖时向神像敬献香火般，向父亲的方向深深鞠躬。"
 
 unhighlist(HondaS)
-unhighlist(Honda Yuuichiro)
+unhighlist("Honda Yuuichiro")
 
 SetLayerMedia(Cinematic Shot18 -l 1 -s 0.3)
 

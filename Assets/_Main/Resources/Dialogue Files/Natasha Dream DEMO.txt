@@ -143,7 +143,7 @@ Kiyooka Subaru.Show();
 
 
 
-highlist(Kiyooka Subaru)
+highlist("Kiyooka Subaru")
 
 
 Playsfx(Demo娜塔莎_Vib3t)
@@ -229,7 +229,7 @@ Playsfx(Demo娜塔莎_Vib3t)
 narrator ".{wa 0.5} .{wa 0.5} .{wa 0.5}   .{wa 0.5} .{wa 0.5} ."
 
 unhighlist(Natasha)
-unhighlist(Kiyooka Subaru)
+unhighlist("Kiyooka Subaru")
 
 SetLayerMedia(Cinematic Shot71 -l 2 -i true)
 narrator "下了车，我跟随着人流，向市内电车的方向走去。从新干线的车站到电车中间需要穿过一条与铁轨并行的马路，我同刚才那些外国人一道，等待着红灯转绿。"
@@ -325,8 +325,8 @@ narrator "我轻轻地抚了抚额头，薄薄的汗水沾在手指上，被照�
 
 Kiyooka Natasha.Show()
 Kiyooka Chiemi.Show()
-highlist(Kiyooka Chiemi)
-highlist(Kiyooka Natasha)
+highlist("Kiyooka Chiemi")
+highlist("Kiyooka Natasha")
 
 Kiyooka Natasha "千惠美姐姐，你还好吗？"
 Kiyooka Chiemi "{s 0.3}我怎么会在这里……"
@@ -386,6 +386,6 @@ narrator "周遭黯淡的景象赋予了只此一棵大树水底生物般的特�
 
 narrator "我看得出了神，连娜塔莎握住了我的手都没注意到。"
 
-unhighlist(Kiyooka Chiemi)
-unhighlist(Kiyooka Natasha)
+unhighlist("Kiyooka Chiemi")
+unhighlist("Kiyooka Natasha")
 Playsfx(Demo娜塔莎_Vib3t)

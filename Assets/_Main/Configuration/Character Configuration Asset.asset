@@ -407,7 +407,7 @@ MonoBehaviour:
         Value: {fileID: 21300000, guid: 565d959935e1bd245bbd90179c847ca7, type: 3}
       - Key: asako_addon_00
         Value: {fileID: 21300000, guid: 63497d32e43691a47a73ab287649f557, type: 3}
-      - Key: asako_M_01
+      - Key: asako_M_00
         Value: {fileID: 21300000, guid: c2c1246de3ebcc14ea8b1ca3f68cc110, type: 3}
       - Key: asako_M_02
         Value: {fileID: 21300000, guid: e06db609238a8a448a731c1da05a9244, type: 3}
