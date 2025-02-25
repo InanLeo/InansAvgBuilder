@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a83450eeba796a447bbe366c0d1081c5, type: 3}
   m_Name: Visual Novel Configuration
   m_EditorClassIdentifier: 
-  StartingFile: {fileID: 4900000, guid: 4bbd1ac74a8676f4b9cf22a751abc2c2, type: 3}
-  FlowChartChoice: {fileID: 4900000, guid: 4bbd1ac74a8676f4b9cf22a751abc2c2, type: 3}
+  StartingFile: {fileID: 4900000, guid: bc3b08ba5a6858b428d5c2253b193fe6, type: 3}
+  FlowChartChoice: {fileID: 4900000, guid: bc3b08ba5a6858b428d5c2253b193fe6, type: 3}

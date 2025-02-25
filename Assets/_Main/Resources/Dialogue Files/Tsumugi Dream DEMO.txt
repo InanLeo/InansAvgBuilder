@@ -260,3 +260,10 @@ Little Tsumugi "{s 0.5}本多哥……{s 1}"
 narrator "本多正想回答，但紬的双眼紧闭，看来是从睡梦中发出呼唤。"
 narrator "本多提息屏气，可紬无意再向他透露更多。只有栗色的秀发与布料间的摩擦声如海浪从远方传来般，同孩童那轻巧但实在的重量一道占据了本多的感觉。"
 
+Little Tsumugi.Hide()
+Honda Mon.Hide()
+HondaM.Hide()
+Honda Yuuichiro()
+Takano Yoshiko.Hide()
+Takano Shou.Hide()
+Load("Honda event DEMO")
