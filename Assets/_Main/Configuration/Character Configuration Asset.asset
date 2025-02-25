@@ -193,35 +193,35 @@ MonoBehaviour:
       - Key: empty
         Value: {fileID: 21300000, guid: 68bbb7880fc534647a568daa8698664d, type: 3}
       - Key: Honda16_face_00
-        Value: {fileID: 21300000, guid: 258338a9dbface1468003d8610ba5e65, type: 3}
+        Value: {fileID: 21300000, guid: 226f8fedf69710642953c534c6739119, type: 3}
       - Key: Honda16_face_01
-        Value: {fileID: 21300000, guid: dd179e4d4099dc74880a8f195e5a310a, type: 3}
+        Value: {fileID: 21300000, guid: 8835fe59a671a6a4a80e3e1d5a139bf5, type: 3}
       - Key: Honda16_face_02
-        Value: {fileID: 21300000, guid: 2741c1910b9faaf478844aa7694f8718, type: 3}
+        Value: {fileID: 21300000, guid: b5e510a00c31e2344bac6ba39c952ff7, type: 3}
       - Key: Honda16_face_03
-        Value: {fileID: 21300000, guid: 4fe5c40b301d23d499d5674363225dc8, type: 3}
+        Value: {fileID: 21300000, guid: 82840564f173eb9498fcbaf5fc58c995, type: 3}
       - Key: Honda16_face_04
-        Value: {fileID: 21300000, guid: 635d3b3ae31ac2e4897ffc433589d851, type: 3}
+        Value: {fileID: 21300000, guid: f454684e592049b44a7cd0bd558e2d93, type: 3}
       - Key: Honda16_face_05
-        Value: {fileID: 21300000, guid: 3f6a8f441f05b974894afcdb2c6679ca, type: 3}
+        Value: {fileID: 21300000, guid: 9c49413419989ac45b5f8b596b403fdb, type: 3}
       - Key: Honda16_face_06
-        Value: {fileID: 21300000, guid: 19bf4d6c50ee99046978e2c21efdecf5, type: 3}
+        Value: {fileID: 21300000, guid: 212a6261c7eb2454a81746c674e97dd4, type: 3}
       - Key: Honda16_face_07
-        Value: {fileID: 21300000, guid: 0126069baf8d52e4cae27c7f8985f950, type: 3}
+        Value: {fileID: 21300000, guid: 177e433423d77934c8b687aa83ca90b8, type: 3}
       - Key: Honda16_face_08
-        Value: {fileID: 21300000, guid: 34633249f9a0feb4f94509b70da673f1, type: 3}
+        Value: {fileID: 21300000, guid: 29d2a1cbd30a0bc4a93808cfa17c45db, type: 3}
       - Key: Honda16_face_09
-        Value: {fileID: 21300000, guid: cc8c6fd10cea2934ab68a1b381d6441c, type: 3}
+        Value: {fileID: 21300000, guid: 9626e52a18783df4cb0e2583313a63d2, type: 3}
       - Key: Honda16_face_10
-        Value: {fileID: 21300000, guid: 68d887c7ca4c31d4ba971f3398e6c254, type: 3}
+        Value: {fileID: 21300000, guid: f3ab269dd9249184b87fc5a063714648, type: 3}
       - Key: Honda16_face_11
-        Value: {fileID: 21300000, guid: 2ca34b6bb71a17f4893b954d3930cf88, type: 3}
+        Value: {fileID: 21300000, guid: 0f2abd17828636946a6544bfd30f0479, type: 3}
       - Key: Honda16_face_12
-        Value: {fileID: 21300000, guid: d0ade5e5e931c1a40a181e146e01e740, type: 3}
+        Value: {fileID: 21300000, guid: 6f9c6146c82345c42a410777c8d704a2, type: 3}
       - Key: Honda16_M_00
-        Value: {fileID: 21300000, guid: b8049beb7cc2dc84b916dc8b7099ca4c, type: 3}
+        Value: {fileID: 21300000, guid: af0a3f525a53b2847b3b3dd90324fb63, type: 3}
       - Key: Honda16_body
-        Value: {fileID: 21300000, guid: 08096a4dc84bb6c479f8a765cdbccdb1, type: 3}
+        Value: {fileID: 21300000, guid: dc040becaa81732408c38894a62e1d50, type: 3}
     material:
       _serializedList:
       - Key: FaceD
