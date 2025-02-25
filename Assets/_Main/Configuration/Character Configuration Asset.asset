@@ -295,7 +295,7 @@ MonoBehaviour:
         Value: {fileID: 21300000, guid: 68bbb7880fc534647a568daa8698664d, type: 3}
       - Key: Yuuichiro_M_00
         Value: {fileID: 21300000, guid: 87e127da6155ba54792b4149e044ad5b, type: 3}
-      - Key: YYuuichiro_face_00
+      - Key: Yuuichiro_face_00
         Value: {fileID: 21300000, guid: 026fbc8cdd89daa4bace120d9a72c89f, type: 3}
       - Key: Yuuichiro_face_01
         Value: {fileID: 21300000, guid: f7ae7a4d0bf710042b47a200b7c786cb, type: 3}
