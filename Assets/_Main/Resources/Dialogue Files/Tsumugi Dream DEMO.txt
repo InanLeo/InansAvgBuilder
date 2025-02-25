@@ -157,7 +157,7 @@ ClearLayerMedia(background banquet03 -i true)
 SetLayerMedia(background banquet01 -i true)
 
 Takano Yoshiko.SetSprite(Yoshiko_face_02 -l 2)
-Honda Yuuichiro.SetSprite(YYuuichiro_face_00 -l 2)
+Honda Yuuichiro.SetSprite(Yuuichiro_face_00 -l 2)
 Takano Shou "我们该去向殿下致意了。本多先生要一起来吗？"
 
 narrator "高野翔放下酒杯起身，他站直身子的样子在岳看来不怎么注重风度，倒像是要去道场练习一般。"
@@ -173,13 +173,13 @@ Takano Shou "{s 0.6}好了,听话。{s 1}"
 
 narrator "高野翔伸手招呼不远处的侍者，此时本多雄一郎借机插话了。"
 
-Honda Yuuichiro.SetSprite(YYuuichiro_face_00 -l 2)
+Honda Yuuichiro.SetSprite(Yuuichiro_face_00 -l 2)
 wait(0.2)
-Honda Yuuichiro.SetSprite(YYuuichiro_face_01 -l 2)
+Honda Yuuichiro.SetSprite(Yuuichiro_face_01 -l 2)
 wait(0.2)
-Honda Yuuichiro.SetSprite(YYuuichiro_face_02 -l 2)
+Honda Yuuichiro.SetSprite(Yuuichiro_face_02 -l 2)
 Honda Yuuichiro "不嫌弃的话便让犬子留下吧。他年岁尚浅，若是言语上冒犯了两位殿下可不好，留在此处姑且能给令嫒做个玩伴。"
-Honda Yuuichiro.SetSprite(YYuuichiro_face_00 -l 2)
+Honda Yuuichiro.SetSprite(Yuuichiro_face_00 -l 2)
 
 Takano Shou "我觉得令郎谦恭沉稳，不过悉听尊便。"
 Takano Yoshiko.SetSprite(Yoshiko_face_03 -l 2)

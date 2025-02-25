@@ -142,41 +142,6 @@ MonoBehaviour:
         Value: {fileID: 2100000, guid: ae89d9e26a278fa40be36d38a6fec1c8, type: 2}
       - Key: Master
         Value: {fileID: 2100000, guid: 8ffe21e18ede3c34e9611dfa5932cf26, type: 2}
-  - name: HondaL
-    alias: 
-    characterType: 1
-    C_baseSpeed: 1.1
-    nameColor: {r: 0.5846044, g: 0.8962264, b: 0.35933605, a: 1}
-    dialogueColor: {r: 0.0990566, g: 0.89478755, b: 1, a: 1}
-    nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
-    dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
-    nameFontSize: 30
-    dialogueFontSize: 34.39
-    spriteScale: 1
-    sprites:
-      _serializedList:
-      - Key: empty
-        Value: {fileID: 21300000, guid: 68bbb7880fc534647a568daa8698664d, type: 3}
-      - Key: Honda30_face_00
-        Value: {fileID: 21300000, guid: 77dfc9cd33944164ebd8bf47247e2c3c, type: 3}
-      - Key: Honda30_face_01
-        Value: {fileID: 21300000, guid: 3732be1c9185b994791d7ea35943b790, type: 3}
-      - Key: Honda30_face_02
-        Value: {fileID: 21300000, guid: 3b6f6908fcf215445833f9da04e30488, type: 3}
-      - Key: Honda30_face_03
-        Value: {fileID: 21300000, guid: 6d9171e51e00b71449915b99b6cc52b7, type: 3}
-      - Key: Honda30_head_00
-        Value: {fileID: 21300000, guid: 07e29ac3e7e3dde4b8bb071b285a1a42, type: 3}
-      - Key: Honda30_M_00
-        Value: {fileID: 21300000, guid: d708105dd76068c41a3b296b14473ffd, type: 3}
-      - Key: Honda30_body
-        Value: {fileID: 21300000, guid: fe0cd94c71d59ad438b9b9273705271d, type: 3}
-    material:
-      _serializedList:
-      - Key: FaceD
-        Value: {fileID: 2100000, guid: ae89d9e26a278fa40be36d38a6fec1c8, type: 2}
-      - Key: Master
-        Value: {fileID: 2100000, guid: 8ffe21e18ede3c34e9611dfa5932cf26, type: 2}
   - name: HondaM
     alias: 123
     characterType: 1
@@ -263,6 +228,41 @@ MonoBehaviour:
         Value: {fileID: 2100000, guid: ae89d9e26a278fa40be36d38a6fec1c8, type: 2}
       - Key: Master
         Value: {fileID: 2100000, guid: 8ffe21e18ede3c34e9611dfa5932cf26, type: 2}
+  - name: HondaL
+    alias: 
+    characterType: 1
+    C_baseSpeed: 1.1
+    nameColor: {r: 0.5846044, g: 0.8962264, b: 0.35933605, a: 1}
+    dialogueColor: {r: 0.0990566, g: 0.89478755, b: 1, a: 1}
+    nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
+    dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
+    nameFontSize: 30
+    dialogueFontSize: 34.39
+    spriteScale: 1
+    sprites:
+      _serializedList:
+      - Key: empty
+        Value: {fileID: 21300000, guid: 68bbb7880fc534647a568daa8698664d, type: 3}
+      - Key: Honda30_face_00
+        Value: {fileID: 21300000, guid: 77dfc9cd33944164ebd8bf47247e2c3c, type: 3}
+      - Key: Honda30_face_01
+        Value: {fileID: 21300000, guid: 3732be1c9185b994791d7ea35943b790, type: 3}
+      - Key: Honda30_face_02
+        Value: {fileID: 21300000, guid: 3b6f6908fcf215445833f9da04e30488, type: 3}
+      - Key: Honda30_face_03
+        Value: {fileID: 21300000, guid: 6d9171e51e00b71449915b99b6cc52b7, type: 3}
+      - Key: Honda30_head_00
+        Value: {fileID: 21300000, guid: 07e29ac3e7e3dde4b8bb071b285a1a42, type: 3}
+      - Key: Honda30_M_00
+        Value: {fileID: 21300000, guid: d708105dd76068c41a3b296b14473ffd, type: 3}
+      - Key: Honda30_body
+        Value: {fileID: 21300000, guid: fe0cd94c71d59ad438b9b9273705271d, type: 3}
+    material:
+      _serializedList:
+      - Key: FaceD
+        Value: {fileID: 2100000, guid: ae89d9e26a278fa40be36d38a6fec1c8, type: 2}
+      - Key: Master
+        Value: {fileID: 2100000, guid: 8ffe21e18ede3c34e9611dfa5932cf26, type: 2}
   - name: Honda Mom
     alias: HY
     characterType: 2
@@ -291,34 +291,26 @@ MonoBehaviour:
     spriteScale: 1
     sprites:
       _serializedList:
-      - Key: OYuuichiro_empty
+      - Key: empty
         Value: {fileID: 21300000, guid: 68bbb7880fc534647a568daa8698664d, type: 3}
-      - Key: OYuuichiro_face_00
-        Value: {fileID: 21300000, guid: 656e9c9d0601d56409bce4df6d671996, type: 3}
-      - Key: OYuuichiro_face_01
-        Value: {fileID: 21300000, guid: e9776616dd65d224c89a0a5f507bf481, type: 3}
-      - Key: OYuuichiro_face_02
-        Value: {fileID: 21300000, guid: 19a21d3b180f0064b8cd6728fcc7338b, type: 3}
-      - Key: OYuuichiro_face_03
-        Value: {fileID: 21300000, guid: 2df6d20d36fae91498151a351fbc8d2b, type: 3}
-      - Key: OYuuichiro_face_04
-        Value: {fileID: 21300000, guid: 458a1c1cbd6f0ca42b9130bd51cf65c7, type: 3}
-      - Key: OYuuichiro_face_05
-        Value: {fileID: 21300000, guid: 4e3c4be74a66a9346919e431bf84cc84, type: 3}
-      - Key: OYuuichiro_M_00
-        Value: {fileID: 21300000, guid: aef1c154a9ac0664ebdffd728aa0954e, type: 3}
-      - Key: OYuuichiro_body
-        Value: {fileID: 21300000, guid: 204cc4da962b0d9418cd334b3544d76c, type: 3}
+      - Key: Yuuichiro_M_00
+        Value: {fileID: 21300000, guid: 87e127da6155ba54792b4149e044ad5b, type: 3}
       - Key: YYuuichiro_face_00
-        Value: {fileID: 21300000, guid: 7906b494b3925394bb8d1f86136a447d, type: 3}
-      - Key: YYuuichiro_face_01
-        Value: {fileID: 21300000, guid: e1a36efb9a9c7ed429abca341161315e, type: 3}
-      - Key: YYuuichiro_face_02
-        Value: {fileID: 21300000, guid: baca79824a8acc74c9572d3bca451866, type: 3}
-      - Key: YYuuichiro_123_00
-        Value: {fileID: 21300000, guid: e62c3da1a3adb984abde8883bf17342d, type: 3}
-      - Key: YYuuichiro_body
-        Value: {fileID: 21300000, guid: 95439d7ed72806d41901ff31bf6f0a87, type: 3}
+        Value: {fileID: 21300000, guid: 026fbc8cdd89daa4bace120d9a72c89f, type: 3}
+      - Key: Yuuichiro_face_01
+        Value: {fileID: 21300000, guid: f7ae7a4d0bf710042b47a200b7c786cb, type: 3}
+      - Key: Yuuichiro_face_02
+        Value: {fileID: 21300000, guid: 72782754191741d46bde14d9d08160eb, type: 3}
+      - Key: Yuuichiro_face_03
+        Value: {fileID: 21300000, guid: 0b2ac6ed72a1f394fa27084c7b352de6, type: 3}
+      - Key: Yuuichiro_face_04
+        Value: {fileID: 21300000, guid: bb0439f9f41cdfa488257e6a8f874004, type: 3}
+      - Key: Yuuichiro_face_05
+        Value: {fileID: 21300000, guid: a79a7327df554ea4dbacf694efa66b66, type: 3}
+      - Key: Yuuichiro_body
+        Value: {fileID: 21300000, guid: 8fd268df46c36ff4387a1ccaf3cbc95f, type: 3}
+      - Key: Yuuichiro_body_02
+        Value: {fileID: 21300000, guid: 959124c473f07344e91cdc04437ec0fa, type: 3}
     material:
       _serializedList: []
   - name: Yuri

@@ -124,13 +124,32 @@ HondaS.setposition(-x 0.22 -y -3.4)
 Honda Yuuichiro.setscale(2.1)
 Honda Yuuichiro.setposition(-x 0.73 -y -1.15)
 
+HondaS.SetSprite(Honda16_body -l 0 ), HondaS.SetSprite(Honda16_face_00 -l 2 )
+Honda Yuuichiro.SetSprite(Yuuichiro_body_02 -l 2),Honda Yuuichiro.SetSprite(Yuuichiro_face_00 -l 2)
+
 HondaS.Show()
 Honda Yuuichiro.Show()
+wait(0.5)
 
+HondaS.SetSprite(Honda16_face_02 -l 2 )
 Honda "父亲，前些日子的晚上我被惊醒，{wa 0.5}看{s 0.7}到很多人把一个女人抬进了我们家。"
+HondaS.SetSprite(Honda16_face_03 -l 2 )
+
+Honda Yuuichiro.unhighlight()
 narrator "{s 1}本多父亲听了，仍是一副不苟言笑的样子。"
+HondaS.SetSprite(Honda16_face_04 -l 2 )
+
+Honda Yuuichiro.highlight()
+Honda Yuuichiro.SetSprite(Yuuichiro_face_01 -l 2)
+wait(0.3)
+Honda Yuuichiro.SetSprite(Yuuichiro_face_02 -l 2)
 Honda Yuuichiro "岳，随我来。"
 
+Honda Yuuichiro.move(-x 1.73 -y -1.15)
+Honda Yuuichiro.Hide()
+wait(1)
+HondaS.move(-x 1.22 -y -3.4)
+HondaS.Hide()
 narrator "父子二人无言地从书房离开，穿过一楼的会客厅，向后院走去。"
 narrator "本多想到那天晚上的人们或许也是从这里穿过的，稍稍紧张了起来。"
 
@@ -158,6 +177,8 @@ HondaS.setposition(-x -0.09  -y -0.6)
 Honda Yuuichiro.setscale(1)
 Honda Yuuichiro.setposition(-x 0.74 -y 1.7)
 
+HondaS.show()
+Honda Yuuichiro.show()
 playsfx(Demo本多：switch声)
 narrator "父亲打开照明，示意本多进来。"
 HondaS.move(-x 0.22 -y -0.6 -spe 0.5 -sm true)

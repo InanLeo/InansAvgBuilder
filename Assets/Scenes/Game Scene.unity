@@ -26263,6 +26263,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Character - [Honda Yuuichiro]
       objectReference: {fileID: 0}
+    - target: {fileID: 8202121641471667772, guid: db2f5b7f2925d394b998d46bcc4041ed, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
