@@ -199,6 +199,7 @@ Honda Yuuichiro.setposition(-x 0.67 -y -0.3)
 narrator "本多的父亲随手将一张椅子推向本多。"
 narrator "本多没有坐下。"
 
+togglememory()
 SetLayerMedia(Cinematic Shot47 -l 1 -s 0.3)
 Honda Yuuichiro "我跟着那个白发苍苍的阴沉男人穿过了好几个房间，一直到了最靠里的内室。"
 Honda Yuuichiro "我进了房间，看到意料之外的那位贵人便站在窗边，他身旁坐着一位优雅而快活的年轻女士；"
@@ -211,6 +212,8 @@ Honda Yuuichiro "……{wa 0.3}不{s 1.2}消说，这种有损威严的丑闻绝
 
 Honda Yuuichiro "{s 1}从那以后我便假借公务定时往返于东京和京都，偶尔带上科室里最得力的主治医师帮忙检查{s 1.3}不要觉得意外，科室里能留下的都是我信任的人；"
 Honda Yuuichiro "{s 1}最后得出的结论是——因为女方事先隐瞒导致错过了时间窗口，此时已经不再适合堕胎。"
+
+togglememory()
 
 ClearLayerMedia(Cinematic Shot47 -l 1 -s 0.3)
 Honda Yuuichiro "从那时候起，对方就将整个事情交由我处理。{wa 0.5}本多，你记得这间诊所是何时开业的吗？"

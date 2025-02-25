@@ -26,7 +26,10 @@ namespace COMMANDS
 
             database.AddCommand("load", new Action<string[]>(LoadNewDialogueFile));
             database.AddCommand("next", new Action(NextLine));
-            
+
+            database.AddCommand("togglememory", new Action(ToggleMemory));
+            database.AddCommand("showmemory", new Action(ShowMemory));
+            database.AddCommand("hidememory", new Action(HideMemory));
         }
 
         private static void NextLine()
@@ -43,6 +46,23 @@ namespace COMMANDS
             */
 
             DialogueSystem.instance.autoReader.Enable_QuickAutoRead();
+        }
+
+        private static void ToggleMemory()
+        {
+            MemoryController.instance.toggleMemory();
+
+
+        }
+
+        private static void ShowMemory()
+        {
+            MemoryController.instance.OpenRoot();
+        }
+
+        private static void HideMemory()
+        {
+            MemoryController.instance.CloseRoot();
         }
 
         private static void LoadNewDialogueFile(string[] data)

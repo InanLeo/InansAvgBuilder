@@ -141,7 +141,7 @@ Yuri "“……”"
 Asako "“……{s 1}我之前无意中看到你随身带着的那些检查报告，以为你被诈骗了，所以就去了一趟那个研究所。{s 0.8}我觉得研究所确实是没问题的，但是那个戴眼镜的医生告诉我了一些关于侑里的事……”"
 
 narrator ".{wa 0.3} .{wa 0.3} .{wa 0.3}   .{wa 0.3} .{wa 0.3} ."
-
+togglememory()
 Yuri.Hide()
 Asako.setLeft()
 Asako.setposition(-x 0.78 -y -1.36)
@@ -153,6 +153,7 @@ HondaL.setposition(-x -0.05 -y -0.6)
 highlist(HondaL)
 
 SetLayerMedia(Background Background09 -i -s 0.3)
+
 HondaL as Honda "“高仓小姐，您现在应该能够理解本所的‘漩涡’项目完全是合法合规、出于科学研究和人道主义的精神开展的医疗科研项目吧？”"
 Asako "“{wa 0.3}是的，本多医生。很抱歉刚才出言不逊。”"
 HondaL as Honda "“不必道歉。不如说事实上，我非常理解您的心情。”"
@@ -227,6 +228,7 @@ HondaL as Honda "“在这种情况下出现的您……{wa 0.3}或许您不知�
 HondaL as Honda "“从那时起我就开始思考这其中的利害关系，而现在见过您之后我终于确信，您或许就是能帮助侑里的人。”"
 
 Asako "“……{wa 0.3}你真奇怪，医生都是这么热心的人吗？”"
+togglememory()
 HondaL.Hide()
 
 Asako.setRight()
