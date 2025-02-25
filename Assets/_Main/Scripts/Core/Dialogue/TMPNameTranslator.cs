@@ -19,14 +19,22 @@ public class TMPNameTranslator : MonoBehaviour
         { "Takano Shou", "高野 翔" },
         { "Takano Yoshiko", "高野 喜子" },
         { "Little Tsumugi", "高野 紬" },
-        { "Kiyooka Natasha", "清岡 娜塔莎" },
-        { "Kiyooka Subaru", "清岡 昴" },
-        { "Kiyooka Chiemi", "清岡 千恵美" },
+        { "Kiyooka Natasha", "清岗 娜塔莎" },
+        { "Kiyooka Subaru", "清岗 昴" },
+        { "Kiyooka Chiemi", "清岗 千惠美" },
         { "Honda Gaku", "本多 岳" },
-        { "Honda Yuuichiro", "本多 岳" },
+        { "Honda", "本多" },
+        { "Honda Yuuichiro", "本多 雄一郎" },
         { "Sugawa Touko", "栖川 透子" },
-        { "Yuri Dad", "侑里 爹" },
+        { "Yamashita", "山下" },
+        { "Kiyooka", "千惠美" },
+        { "Client", "客户" },
+        { "Train anouncement", "列车播报" },
+        { "Passenger", "乘客" },
+
+    
         { "Oda Takafumi", "尾田 孝文" }
+
     };
 
     private string lastCheckedName = "";

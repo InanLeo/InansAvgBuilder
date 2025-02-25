@@ -90,7 +90,7 @@ Kiyooka Chiemi "{s 0.8}我想和昂阿姨待在一起。"
 SetLayerMedia(Cinematic Shot59 -l 19 -i false -spd 0.8)
 narrator "即便我努力拼凑出一句回答，也只会招致更多的嘲笑。"
 
-SetLayerMedia(Cinematic Shot59 -l 20 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot60 -l 20 -i false -spd 0.8)
 Kiyooka Subaru "{s 1.2}这样可不好啊。若是我学生时读的女校那样倒也罢了，千惠美这样的大美人如今该有不少追求者吧？"
 Kiyooka Subaru "{s 1.2}要是被同学们发现你这样恋家的话可是会被笑话的啊，毕竟这个年纪的孩子往往都跃跃欲试的想要伤害别人呢。"
 
@@ -151,6 +151,7 @@ narrator ".{wa 0.5} .{wa 0.5} .{wa 0.5}   .{wa 0.5} .{wa 0.5} ."
 
 togglememory()
 ClearLayerMedia(Cinematic -i false -spd 0.8)
+
 Kiyooka Chiemi.highlight()
 Kiyooka Chiemi "{s 0.7}请问这位小姐是？"
 Kiyooka Chiemi.unHighlight()

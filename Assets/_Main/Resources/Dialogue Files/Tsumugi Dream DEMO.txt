@@ -60,48 +60,75 @@ narrator "两位女士带着孩子从宴会厅的另一头穿过人群，不时�
 SetLayerMedia(Cinematic Shot10 -i true)
 Mom "{s 1.2}岳，快来问好。{s 1}"
 
-
+createcharacter(HondaM false false )
+createcharacter("Honda Mom" false false )
+createcharacter("Takano Yoshiko" false false )
+createcharacter("Little Tsumugi" false false )
 
 narrator "母亲招呼着把本多带到了喜子和紬面前，本多一板一眼地向喜子行了礼。"
 ClearLayerMedia(Cinematic Shot10 -s -i true)
 
 
 SetLayerMedia(background banquet03 -i true)
+
+HondaM.Show()
+Honda Mom.Show()
+Takano Yoshiko.Show()
+Little Tsumugi.Show()
+
+HondaM.SetSprite(Honda20_body -l 0 ), HondaM.SetSprite(Honda20_face_00 -l 2 )
+Takano Yoshiko.SetSprite(Yoshiko_body -l 0 ), Takano Yoshiko.SetSprite(Yoshiko_face_02 -l 2 )
+Little Tsumugi.SetSprite(xxc_body_hand -l 0 ), Little Tsumugi.SetSprite(xxc_face_06 -l 2 )
+
 Takano Yoshiko "岳君不必那么严肃，刚才令堂还和我们提到你呢。"
 
-createcharacter(HondaM true false )
-createcharacter("Honda Mom" true false )
-createcharacter("Takano Yoshiko" true false )
-createcharacter("Little Tsumugi" true false )
+
 
 Mom "让您见笑了。"
 Takano Yoshiko "“哪里的事。要是能有岳君这样的儿子，就是拿世间一切金银财宝我也不换。紬，来跟本多哥哥打招呼。"
 
-Little Tsumugi.SetSprite(xxc_body_shy -l 0 ), Little Tsumugi.SetSprite(xxc_face_06 -l 1 )
+
 narrator "紬微微低着头，有些羞涩。"
 
-
+Little Tsumugi.SetSprite(xxc_body_shy -l 0 ), Little Tsumugi.SetSprite(xxc_face_06 -l 2 )
 wait(0.5)
-Little Tsumugi.SetSprite(xxc_face_05 -l 1 )
+
+Little Tsumugi.SetSprite(xxc_body_hand -l 0 ), Little Tsumugi.SetSprite(xxc_face_01 -l 2 )
 Little Tsumugi "本多哥。{s 1.25}"
 
-Little Tsumugi.SetSprite(xxc_face_00 -l 1 )
+
+Takano Yoshiko.SetSprite(Yoshiko_face_05 -l 2 )
 Takano Yoshiko "{s 0.3}<b>太失礼了<b>，{s 1}不要用那种轻浮的方式称呼别人。"
 
 
-
+HondaM.SetSprite(Honda20_face_01 -l 2 )
 HondaM as Honda "{s 1.25}没事的，伯母。只要高野小姐喜欢就好。"
-Takano Yoshiko "岳君太贴心了，但是这样宠溺孩子可不好哦。紬，我们去跟本多先生打招呼。"
 
-Little Tsumugi.SetSprite(xxc_face_07 -l 1), Little Tsumugi.SetSprite(xxc_body_sleep -l 0)
+Takano Yoshiko.SetSprite(Yoshiko_face_03 -l 2)
+Takano Yoshiko "岳君太贴心了，但是这样宠溺孩子可不好哦。紬，我们去跟本多先生打招呼。"
+Takano Yoshiko.SetSprite(Yoshiko_face_02 -l 2)
+
+HondaM.SetSprite(Honda20_face_00 -l 2)
+HondaM.unhighlight()
 narrator "喜子的问候巧妙又不失礼节，好像经过精心安排一般。本多在心里揣摩着，这时轮到喜子身旁的紬行礼了，她却对着本多雄一郎打了个呵欠。"
 Playsfx(Demo高野紬：哈欠声)
 
-Takano Yoshiko "{s 1.25}紬，注意仪态。{s 1}本多先生您多见谅，小女今天一直跟着我四处走动，此刻该是有些累了。"
-Stopsfx(Demo高野紬：哈欠声)
+Takano Yoshiko.SetSprite(Yoshiko_face_05 -l 2)
+Takano Yoshiko "{s 1.25}紬，注意仪态。"
 
-Little Tsumugi.SetSprite(xxc_face_00 -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
-narrator "喜子轻轻地抚了抚紬的肩膀，示意她挺直腰背；紬顺从地抬起脸，眨巴着眼睛望向本多。在本多看来紬似乎不怎么倦怠。"
+Little Tsumugi.SetSprite(xxc_body_shy -l 0 ), Little Tsumugi.SetSprite(xxc_face_06 -l 2 )
+Takano Yoshiko.SetSprite(Yoshiko_face_02 -l 2)
+Takano Yoshiko "{s 1}本多先生您多见谅，小女今天一直跟着我四处走动，此刻该是有些累了。"
+
+
+
+narrator "喜子轻轻地抚了抚紬的肩膀，示意她挺直腰背；紬顺从地抬起脸，眨巴着眼睛望向本多。"
+Little Tsumugi.SetSprite(xxc_face_11 -l 2), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
+
+Little Tsumugi.SetSprite(xxc_face_blink -l 3)
+Little Tsumugi.SetSprite(empty -l 3)
+Little Tsumugi.SetSprite(xxc_face_blink -l 3)
+narrator "在本多看来紬似乎不怎么倦怠。"
 
 Takano Shou.Show()
 Honda Yuuichiro.Show()
@@ -110,67 +137,83 @@ Takano Shou.setscale(-sc 1.32)
 Honda Yuuichiro.setscale(-sc 1.32)
 Takano Shou.setpriority(3)
 
-Takano Shou.Move(0.67 1)
-Honda Yuuichiro.Move(0.86 1)
+Takano Shou.Setposition(0.67 1 -i true)
+Honda Yuuichiro.Setposition(0.86 1 -i true)
 
 HondaM.setscale(-sc 1.1)
-HondaM.move(-0.22 0.33)
+HondaM.Setposition(-0.22 0.33 -i true)
 
 Honda Mom.setscale(-sc 1)
-Honda Mom.move(0.54 0.33)
-Takano Yoshiko.move(0.58 -0.2)
-Little Tsumugi.move(0.33 -0.2)
+Honda Mom.Setposition(0.54 0.33 -i true)
+Takano Yoshiko.Setposition(0.58 -0.2 -i true)
+Little Tsumugi.Setposition(0.33 -0.2 -i true)
 
 ClearLayerMedia(background banquet03 -i true)
 SetLayerMedia(background banquet01 -i true)
+
+Takano Yoshiko.SetSprite(Yoshiko_face_02 -l 2)
+Honda Yuuichiro.SetSprite(YYuuichiro_face_00 -l 2)
 Takano Shou "我们该去向殿下致意了。本多先生要一起来吗？"
 
 narrator "高野翔放下酒杯起身，他站直身子的样子在岳看来不怎么注重风度，倒像是要去道场练习一般。"
 
 Takano Yoshiko "方才荻原家的夫人领着我去向两位殿下打过招呼了，妃殿下还亲切地摸了摸紬的脸蛋呢。"
+
+Takano Yoshiko.SetSprite(Yoshiko_face_06 -l 2)
 Takano Shou "那便再陪我去一趟吧。不过紬看起来有些疲乏了，与其让她在殿下面前失礼，还是找个地方休息下比较好。这本来也不是儿童该来的场合。"
+Takano Yoshiko.SetSprite(Yoshiko_face_02 -l 2)
 
 Little Tsumugi "{s 1.2}爸爸{s 1}"
 Takano Shou "{s 0.6}好了,听话。{s 1}"
 
 narrator "高野翔伸手招呼不远处的侍者，此时本多雄一郎借机插话了。"
 
+Honda Yuuichiro.SetSprite(YYuuichiro_face_00 -l 2)
+wait(0.2)
+Honda Yuuichiro.SetSprite(YYuuichiro_face_01 -l 2)
+wait(0.2)
+Honda Yuuichiro.SetSprite(YYuuichiro_face_02 -l 2)
 Honda Yuuichiro "不嫌弃的话便让犬子留下吧。他年岁尚浅，若是言语上冒犯了两位殿下可不好，留在此处姑且能给令嫒做个玩伴。"
+Honda Yuuichiro.SetSprite(YYuuichiro_face_00 -l 2)
+
 Takano Shou "我觉得令郎谦恭沉稳，不过悉听尊便。"
+Takano Yoshiko.SetSprite(Yoshiko_face_03 -l 2)
 Takano Yoshiko "我也觉得，殿下肯定会欣赏这般青年才俊。{wa 0.4}不过既然本多先生愿意便有劳岳君了。"
 
 Honda Yuuichiro.Hide(-spd 0.5)
 Takano Shou.Hide(-spd 0.5)
 Takano Yoshiko.Hide(-spd 0.5)
 Honda Mom.Hide(-spd 0.5)
-wait(5);
 
 ClearLayerMedia(background -i true)
 SetLayerMedia(background banquet04 -i true)
 Little Tsumugi.setscale(-sc 1.3)
-Little Tsumugi.move(-x 0.54 -y -0.1)
+Little Tsumugi.setposition(-x 0.54 -y -0.1)
 HondaM.setscale(-sc 1.66)
-HondaM.move(0.53 -0.46)
+HondaM.setposition(0.53 -0.46)
+
 narrator "高野夫妇和本多夫妇结伴离开了，留下本多岳和高野紬作伴。"
 narrator "本多当时将要从高中毕业，业已决定赴德继续深造；"
 narrator "而紬只有八岁，正是孩童刚刚开始成长的年纪。"
+
+HondaM.highlight()
 narrator "年龄相差小十岁的二人坐在供宾客取用点心的餐桌旁，本多虽说隐隐察觉到父亲的想法，但一时间不知道该怎样应对第一次见面的小女孩。"
 
-Little Tsumugi.SetSprite(xxc_face_00 -l 1), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
+Little Tsumugi.SetSprite(xxc_face_00 -l 2), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
 narrator "紬却没有那么多顾虑，方才在母亲身旁时她文静得不像个孩子，此时却活泼了起来。"
-Little Tsumugi.SetSprite(xxc_face_09 -l 1), Little Tsumugi.SetSprite(xxc_body_happy -l 0)
+Little Tsumugi.SetSprite(xxc_face_09 -l 2), Little Tsumugi.SetSprite(xxc_body_happy -l 0)
 narrator "紬从略高的椅子上跳下，轻轻地抓住了本多的衣袖。"
 
-Little Tsumugi.SetSprite(xxc_face_08 -l 1)
+Little Tsumugi.SetSprite(xxc_face_08 -l 2)
 Little Tsumugi "本多哥，我想出去玩。"
 HondaM as Honda "{s 0.6}这会外面很冷吧，而且高野小姐刚才不是还有点犯困吗？先坐着休息一会好了。{s 1}"
-Little Tsumugi.SetSprite(xxc_face_12 -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
+Little Tsumugi.SetSprite(xxc_face_12 -l 2), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
 Little Tsumugi "本多哥也把我当成小孩吗？"
 HondaM as Honda "怎么会。但是今天跟着妈妈走了不少路，还和很多叔叔阿姨打招呼了吧？"
-Little Tsumugi.SetSprite(xxc_face_11 -l 1), Little Tsumugi.SetSprite(xxc_body_sleep -l 0)
+Little Tsumugi.SetSprite(xxc_face_11 -l 2), Little Tsumugi.SetSprite(xxc_body_sleep -l 0)
 Little Tsumugi "本多哥果然也好无聊！"
 
-Little Tsumugi.SetSprite(xxc_face_06 -l 1), Little Tsumugi.SetSprite(xxc_body_sleep -l 0)
+Little Tsumugi.SetSprite(xxc_face_06 -l 2), Little Tsumugi.SetSprite(xxc_body_sleep -l 0)
 narrator "紬说罢，竟然撒腿跑了。"
 Playsfx(Demo高野紬：儿童跑声)
 
@@ -218,7 +261,7 @@ narrator "本多看到厅内人头攒动，停下了脚步。"
 SetLayerMedia(Cinematic Shot01 -i true)
 narrator "羽衣间的天顶上悬吊数盏豪华吊灯照明，灯光摇曳间照亮了根据谣曲《羽衣》而创作的巨幅天顶壁画。"
 
-SetLayerMedia(Cinematic Shot17 -i true)
+
 narrator "正面最深处则是供交响乐团演出用的包厢，此刻乐手们不知所踪，只有白色的三角钢琴反射出昏黄的光。"
 
 SetLayerMedia(Cinematic Shot15 -i true)
@@ -228,8 +271,9 @@ SetLayerMedia(Cinematic Shot16 -i true)
 narrator "于是二人又回到了走廊上,走廊里到处以法国帝政风格的华丽立柱作为装饰，墙壁效仿凡尔赛宫用红色的大理石铺设。"
 narrator "二人闲逛了十多分钟，紬终于看够了馆内令人目眩的豪华装饰，稍稍沉静了下来。"
 
-SetLayerMedia(Cinematic Shot00 -i true)
-
+SetLayerMedia(Cinematic Shot00 -i false)
+wait(0.5)
+SetLayerMedia(Cinematic Shot17 -i false)
 narrator "本多意识到紬默默牵住了自己的袖子，不禁低头看了看她的侧脸。"
 
 narrator "紬似乎走累了，刚才一对大眼睛还滴溜溜地四处探视，此刻显得有些倦怠；"
@@ -245,7 +289,7 @@ narrator "他拦住了过路的侍者，请对方去宴会厅中告知喜子。"
 narrator "待本多打点妥当，紬已在沙发上因困意而不住地点头，他轻手轻脚地靠着犯困的紬坐下。"
 
 
-
+SetLayerMedia(Cinematic Shot82 -i true)
 narrator "馆内暖气设施年数已久，害怕紬着凉，本多脱下了羽织，披在紬身上。"
 
 narrator "紬感受到外套的重量，轻轻地摇晃了一下，顺势枕着本多的胳膊，睡着了。本多抱着兄长似的怜爱心情，一动不动，任由紬向他撒娇。"
@@ -259,6 +303,8 @@ Little Tsumugi "{s 0.5}本多哥……{s 1}"
 
 narrator "本多正想回答，但紬的双眼紧闭，看来是从睡梦中发出呼唤。"
 narrator "本多提息屏气，可紬无意再向他透露更多。只有栗色的秀发与布料间的摩擦声如海浪从远方传来般，同孩童那轻巧但实在的重量一道占据了本多的感觉。"
+
+SetLayerMedia(Cinematic Shot18 -i false)
 
 Little Tsumugi.Hide()
 Honda Mon.Hide()

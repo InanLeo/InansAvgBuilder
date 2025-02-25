@@ -1493,7 +1493,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -124.66231, w: 0}
+  m_margin: {x: 0, y: 0, z: -5.881218, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -2483,7 +2483,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 28.372684, w: 0}
+  m_margin: {x: 0, y: 0, z: -0.7590371, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -8523,7 +8523,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 222cf598f004748c3a7903890e3c9fa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fileRoad: {fileID: 4900000, guid: 58dda37bdbcb58e47a869c9e05357db5, type: 3}
+  fileRoad: {fileID: 4900000, guid: c450ed9a67f3ecc469c9daaa540a3871, type: 3}
 --- !u!114 &2098155154
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10172,10 +10172,6 @@ PrefabInstance:
     - target: {fileID: 2910316117151739421, guid: e178150f27c79014fae52a26df3d5ec3, type: 3}
       propertyPath: m_Name
       value: Character - [Takano Yoshiko]
-      objectReference: {fileID: 0}
-    - target: {fileID: 2910316117151739421, guid: e178150f27c79014fae52a26df3d5ec3, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4917784799444335208, guid: e178150f27c79014fae52a26df3d5ec3, type: 3}
       propertyPath: m_Pivot.x
@@ -17305,10 +17301,6 @@ PrefabInstance:
     - target: {fileID: 4372232855530293539, guid: 759385369cc7ef74c8ed605f49d4cebf, type: 3}
       propertyPath: m_Name
       value: Character - [Takano Shou]
-      objectReference: {fileID: 0}
-    - target: {fileID: 4372232855530293539, guid: 759385369cc7ef74c8ed605f49d4cebf, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -26271,10 +26263,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Character - [Honda Yuuichiro]
       objectReference: {fileID: 0}
-    - target: {fileID: 8202121641471667772, guid: db2f5b7f2925d394b998d46bcc4041ed, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -29955,10 +29943,6 @@ PrefabInstance:
     - target: {fileID: 3575614181369278736, guid: 6e039675c8d7eb148a849d8f0549a70c, type: 3}
       propertyPath: m_Name
       value: Character - [Little Tsumugi]
-      objectReference: {fileID: 0}
-    - target: {fileID: 3575614181369278736, guid: 6e039675c8d7eb148a849d8f0549a70c, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

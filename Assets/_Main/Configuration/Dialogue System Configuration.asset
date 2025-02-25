@@ -16,4 +16,4 @@ MonoBehaviour:
   defaultTextColor: {r: 1, g: 1, b: 1, a: 1}
   defaultFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
   defualtDialogueFontSize: 34.39
-  defualtNameFontSize: 30
+  defualtNameFontSize: 29

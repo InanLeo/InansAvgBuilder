@@ -193,19 +193,19 @@ MonoBehaviour:
       - Key: empty
         Value: {fileID: 21300000, guid: 68bbb7880fc534647a568daa8698664d, type: 3}
       - Key: Honda20_face_00
-        Value: {fileID: 21300000, guid: 2c55162b36beec946a269a13d35d8ee4, type: 3}
+        Value: {fileID: 21300000, guid: 0bbcd73eaf151874c835e4ee31475835, type: 3}
       - Key: Honda20_face_01
-        Value: {fileID: 21300000, guid: 0b8f871436d15814094860ede5e488ab, type: 3}
+        Value: {fileID: 21300000, guid: c673306dd3594554daaaf51f8463fe9d, type: 3}
       - Key: Honda20_face_02
-        Value: {fileID: 21300000, guid: b84efd8725c833c468a523d8891c709c, type: 3}
+        Value: {fileID: 21300000, guid: b6a2bd83fafd944489dfe8a46f169447, type: 3}
       - Key: Honda20_face_03
-        Value: {fileID: 21300000, guid: 73e0f938b4518e54fb8772701a116da6, type: 3}
+        Value: {fileID: 21300000, guid: a0a9fc721cfab9c40bba0bbfe3ab07c9, type: 3}
       - Key: Honda20_face_04
-        Value: {fileID: 21300000, guid: 64e8e3b4885fbfb4cb9d048dbf993cfd, type: 3}
+        Value: {fileID: 21300000, guid: 54ded671899c8024d98d43c77355fd96, type: 3}
       - Key: Honda20_M_00
-        Value: {fileID: 21300000, guid: e30634701293e2745a4520a15248ec84, type: 3}
+        Value: {fileID: 21300000, guid: 5f1b70ea8eeafba48a51cdc80b23f284, type: 3}
       - Key: Honda20_body
-        Value: {fileID: 21300000, guid: ff29f6764468dc64f85ca04ed19462f0, type: 3}
+        Value: {fileID: 21300000, guid: 5cbb0afb68638d8458e425e06ebc92d2, type: 3}
     material:
       _serializedList:
       - Key: FaceD
@@ -315,7 +315,7 @@ MonoBehaviour:
         Value: {fileID: 21300000, guid: e1a36efb9a9c7ed429abca341161315e, type: 3}
       - Key: YYuuichiro_face_02
         Value: {fileID: 21300000, guid: baca79824a8acc74c9572d3bca451866, type: 3}
-      - Key: YYuuichiro_M_00
+      - Key: YYuuichiro_123_00
         Value: {fileID: 21300000, guid: e62c3da1a3adb984abde8883bf17342d, type: 3}
       - Key: YYuuichiro_body
         Value: {fileID: 21300000, guid: 95439d7ed72806d41901ff31bf6f0a87, type: 3}
@@ -501,7 +501,7 @@ MonoBehaviour:
     dialogueColor: {r: 0.09487361, g: 0.49056602, b: 0.4750824, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
-    nameFontSize: 30
+    nameFontSize: 24.2
     dialogueFontSize: 34.39
     spriteScale: 1
     sprites:
