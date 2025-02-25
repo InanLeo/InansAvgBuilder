@@ -78,7 +78,7 @@ Yuri.setscale(1.6)
 Asako.move(-x 0.22 -y 0.1)
 Asako.setscale(1.1)
 Asako.Show()
-
+wait(0.5)
 
 highlist(Asako)
 highlist(Yuri)
@@ -88,14 +88,20 @@ highlist(Yuri)
 
 
 Yuri "“啊！浅子姐，欢迎回来！你怎么出了一身汗啊？是不是今天工作特别忙？”"
-
+Yuri.SetSprite(yuri_face_04 -l 2)
+Asako.SetSprite(asako_face_05 -l 2)
 Asako "“欸，我出汗了吗？{wa 0.3}啊，怎么这么夸张。”"
+
+Yuri.SetSprite(yuri_face_04 -l 2)
 Yuri "“给你纸巾，赶紧擦一下。”"
 Asako "“谢谢，侑里。”"
+
+Yuri.SetSprite(yuri_face_02 -l 2)
 Yuri "“好了好了，别像初中男生一样在门口擦脖子了。快进来吧。”"
 
 Asako.setscale(1.45 -i false)
 Asako.move(0.35  -0.2 -i false)
+Asako.SetSprite(asako_face_02 -l 2)
 Asako "“好。{wa 0.3}哦对了，这是今天园里卖剩下的便当。我有员工折扣，用很便宜的价钱买了两盒。”"
 
 SetLayerMedia(Cinematic Shot21 -i -s 0.3)
@@ -110,12 +116,37 @@ Yuri.setscale(1.28)
 
 SetLayerMedia(Background Background06 -i -s 0.3)
 
+
+Asako.SetSprite(asako_face_02 -l 2)
+Yuri.SetSprite(yuri_face_02 -l 2)
+wait(0.3)
+Yuri.SetSprite(yuri_face_01 -l 2)
+wait(0.6)
+Yuri.SetSprite(yuri_face_06 -l 2)
 Yuri "“{s 0.8}欸——。{s 1.2}说是有折扣，但光是这照片里的几样东西看起来就不可能便宜啊。浅子姐你是不是又乱花钱了……”"
-Asako "“什么叫乱花钱，今天明明是侑里搬来满一个月好吗？这可是值得庆祝的好日子。侑里你别抱怨了，赶紧挑一盒吧。”"
+
+Asako.SetSprite(asako_face_02 -l 2)
+Asako "“什么叫乱花钱，今天明明是侑里搬来满一个月好吗？”"
+
+Asako.SetSprite(asako_face_04 -l 2)
+Asako "“这可是值得庆祝的好日子。侑里你别抱怨了，赶紧挑一盒吧。”"
+Asako.SetSprite(asako_face_02 -l 2)
+
+Yuri.SetSprite(yuri_face_04 -l 2)
 Yuri "“好啦好啦，也不是那么值得庆祝的日子就是了……不过既然都买来了，那我就心怀感激地享用好了。”"
+Yuri.SetSprite(yuri_face_01 -l 2)
+
+Asako.SetSprite(asako_face_05 -l 2)
 Asako "“侑里你等等，我去擦一下脸就来。我还买了饮料，你可以先尝尝味道。”"
+
+Yuri.SetSprite(yuri_face_03 -l 2)
 Yuri "“快点来哦？要是等太久的话我可能会忍不住吃掉<b>黑色的鱼子</b>噢。”"
+Yuri.SetSprite(yuri_face_02 -l 2)
+
+Asako.SetSprite(asako_face_06 -l 2)
 Asako "“那个花了好多钱，给我留一点啊！”"
+
+Yuri.SetSprite(yuri_face_05 -l 2)
 Yuri "“果然还是很贵啊，下个月不许浅子姐管钱了！”"
 narrator "{s 0.7}…………"
 
@@ -124,29 +155,50 @@ Asako.setscale(1.82)
 Yuri.setposition(-x 0.75 -y -1)
 Yuri.setscale(1.66)
 SetLayerMedia(Background Background07 -i -s 0.3)
+
+Yuri.SetSprite(yuri_face_02 -l 2)
 Yuri "{s 1}“我吃饱了。”"
+Asako.SetSprite(asako_face_02 -l 2)
 Asako "“我吃饱了。{wa 0.3}侑里，先不要急着收拾。我有件事要和你说。”"
+Asako.SetSprite(asako_face_05 -l 2)
+
+Yuri.SetSprite(yuri_face_00 -l 2)
 Yuri "“……{wa 0.3}浅子姐？你的表情好严肃。钱的事情只是开玩笑啦。”"
 Asako "“不是钱的问题，不对，确实是钱的问题。你之前是不是说想要尽快自立，靠打工来存钱？”"
+
+Yuri.SetSprite(yuri_face_07 -l 2)
 Yuri "“是的。不过现在{s 0.3}可能稍微，稍微有点困难……{wa 0.1}但{s 1.2}我之后一定会努力挣钱把欠浅子姐的都还上的！”"
+Yuri.SetSprite(yuri_face_02 -l 2)
+
 Asako "“{s 1.5}我的意思是，我们趁着下次休息日去区役所帮你补办一张社保卡吧？以后打工的时候可以用社保卡当作身份证明。”"
 Yuri "“欸？{wa 0.3}可是补办不是本来就要身份证明吗？”"
+
+Asako.SetSprite(asako_face_06 -l 2)
 Asako "“我拿到了，呃……{wa 0.3}总之应该够用了。监护人同意书我也拿到了，只要你有了收入，直到你成年之前的这一年多里还可以和我住一起，应该不会有其它麻烦了。”"
+Yuri.SetSprite(yuri_body_01 -l 0),Yuri.SetSprite(yuri_face_08 -l 2)
+
 Yuri "“{s 0.2}同意书？”"
+Asako.SetSprite(asako_face_02 -l 2)
 Asako "{s 0.8}“哦对了，我可以帮忙把你推荐给动物园，我们说不定可以一起工作呢？”"
+Asako.SetSprite(asako_face_05 -l 2)
+
 Yuri "“欸，不是……{wa 0.3}浅子姐你去见、见过我爸了？”"
 Asako "{s 0.4}“是的。”"
 Yuri "“你为什么会知道他的地址？”"
 Asako "“侑里你的脸色好吓人……”"
 Yuri "“……”"
+
+Asako.SetSprite(asako_face_06 -l 2)
 Asako "“……{s 1}我之前无意中看到你随身带着的那些检查报告，以为你被诈骗了，所以就去了一趟那个研究所。{s 0.8}我觉得研究所确实是没问题的，但是那个戴眼镜的医生告诉我了一些关于侑里的事……”"
+Asako.SetSprite(asako_face_05 -l 2)
 
 narrator ".{wa 0.3} .{wa 0.3} .{wa 0.3}   .{wa 0.3} .{wa 0.3} ."
 togglememory()
 Yuri.Hide()
 Asako.setLeft()
+Asako.SetSprite(asako_face_05 -l 2)
 Asako.setposition(-x 0.78 -y -1.36)
-createcharacter(HondaL true false )
+createcharacter(HondaL false false )
 HondaL.setRight()
 HondaL.setscale(1.68)
 HondaL.setposition(-x -0.05 -y -0.6)
@@ -155,18 +207,38 @@ highlist(HondaL)
 
 SetLayerMedia(Background Background09 -i -s 0.3)
 
+HondaL.SetSprite(Honda30_body -l 0),HondaL.SetSprite(Honda30_head_00 -l 1),HondaL.SetSprite(Honda30_face_03 -l 2),HondaL.SetSprite(empty -l 3)
+HondaL.Show()
 HondaL as Honda "“高仓小姐，您现在应该能够理解本所的‘漩涡’项目完全是合法合规、出于科学研究和人道主义的精神开展的医疗科研项目吧？”"
+HondaL.SetSprite(Honda30_face_02 -l 2)
 Asako "“{wa 0.3}是的，本多医生。很抱歉刚才出言不逊。”"
+
+HondaL.SetSprite(empty -l 1)
 HondaL as Honda "“不必道歉。不如说事实上，我非常理解您的心情。”"
+
 Asako "“你的意思是？”"
 HondaL as Honda "“请您理解，我作为医疗工作者必须遵守为患者保守秘密的义务；任何由侑里小姐本人提供的个人信息都仅限于咨询和治疗用途。不过，侑里小姐所生活的环境确实是一目了然的恶劣，她本人在成长的过程中也承受了许多不该承受的考验。”"
 HondaL as Honda "“从一个社会人的角度，我非常希望能有一个人向她施以援手，至少也该让她有机会融入社会。”"
 Asako "“你是想说我可以帮到她吗？”"
 HondaL as Honda "“您确实很聪明，帮大忙了。简单来说，我不能向您透露任何患者的情况，但是我可以给您分享一些我的见闻。”"
+
+Asako.SetSprite(asako_face_06 -l 2)
 Asako "“我可以记录下来吗？”"
+Asako.SetSprite(asako_face_01 -l 2)
+
+HondaL.SetSprite(Honda30_face_00 -l 2)
 HondaL as Honda "“还是请您牢记于心吧。毕竟侑里小姐心思缜密，她恐怕不喜欢您可能会做的事情。”"
+HondaL.SetSprite(Honda30_face_02 -l 2)
+
+Asako.SetSprite(asako_face_06 -l 2)
 Asako "“请你放心，我不会说的。”"
+Asako.SetSprite(asako_face_01 -l 2)
+
+HondaL.SetSprite(Honda30_face_00 -l 2)
 HondaL as Honda "“这恐怕是侑里小姐说了算吧。”"
+HondaL.SetSprite(Honda30_face_02 -l 2)
+
+Asako.SetSprite(asako_face_05 -l 2)
 Asako "“{s 0.7}呃，那个……”"
 
 SetLayerMedia(Cinematic Shot22 -s 0.3)
@@ -181,9 +253,13 @@ HondaL as Honda "“五天后，医院给出了脱离危险的诊断。婴儿的
 
 SetLayerMedia(Cinematic Shot24 -s 0.3)
 Asako "“{s 0.7}警察就这么放过她了？”"
+Asako.SetSprite(asako_face_09 -l 2)
 ClearLayerMedia(Cinematic Shot23-i -s 0.3)
 
 HondaL as Honda "“只要做母亲的哭着喊出 ‘{s 1.2}<b>你要夺走我的孩子吗？</b>{s 1}’ 之类的话，任谁来都很难逮捕她啊。{s 0.6}毕竟这是一个温柔的社会，也确实需要她来履行抚养的义务。”"
+HondaL.SetSprite(Honda30_face_02 -l 2)
+
+Asako.SetSprite(asako_face_08 -l 2)
 Asako "“……”"
 HondaL as Honda "“……{wa 0.3}为了您的精神健康，之后的部分我就简单说明吧。”"
 
@@ -193,13 +269,19 @@ HondaL as Honda "“尽管对象这段时间的医疗记录几乎是一片空白
 Asako "“你是说侑里从那时就开始流浪了吗……”"
 HondaL as Honda "“<b>对象</b>的流浪经历和感官失调、解离症等症状发作高度重合，{s 0.8}导致本所至今无法判明其中的因果关系，甚至连对象开始流浪的时间点都无法完全确认。”"
 
+Asako.SetSprite(asako_face_09 -l 2)
 ClearLayerMedia(Cinematic Shot23 -s 0.3)
 
 Asako "{s 1}“所以侑里那些奇怪的行为都是因为那两个混账……”"
+Asako.SetSprite(asako_face_08 -l 2)
+
 HondaL as Honda "“案例分享就到此为止吧。在遇到您之前，侑里小姐的状况要糟糕不少。我觉得流浪生活和疫情对她产生了非常恶劣的影响。”"
+
+Asako.SetSprite(asako_face_07 -l 2)
 Asako "“{s 1.3}这难道不是家庭内虐待行为吗？”"
 HondaL as Honda "“据我所知，侑里小姐的离家出走被当作是幻觉导致的行为，{s 0.8}而对于这方面的界定一直很微妙。”"
 
+Asako.SetSprite(asako_face_08 -l 2)
 Asako "“……”"
 
 SetLayerMedia(Cinematic Shot23 -s 0.3)
@@ -207,31 +289,52 @@ HondaL as Honda "“{s 1}总之，高中辍学、尚未成年的侑里倘若想�
 HondaL as Honda "“倘若同意书存在造假，监护人方面有权利随时使劳动合同作废，侑里自然也就失去了经济来源。所以为了未来的生活不被监护人左右，侑里需要保证这份同意书是真实有效的。”"
 
 ClearLayerMedia(Cinematic Shot23 -s 0.3)
+
+Asako.SetSprite(asako_face_06 -l 2)
 Asako "“哼，聪明的医生们为什么不直接让政府来解决这个问题呢？”"
 HondaL as Honda "“{s 1.2}本来这个案例应该由社会各方共同协力解决的；可惜的是，仅仅凭借这些事实并不足以让相关的政府部门进行有效的介入。”"
 HondaL as Honda "“无视也好、将家长送进管教所也好、让孩子去福利机构也好，只要家长不同意，无论如何也没法让孩子在成年前摆脱他们，靠打工自力更生。”"
+
+Asako.SetSprite(asako_face_08 -l 2)
 Asako "“{s 1}那我应该怎么做？”"
 HondaL as Honda "“我觉得诉诸亲情和道德的感化多半会是无用功；但您不妨适当地暗示一下让警察查抄取缔或是送他们去管教所，这应该足够让胆怯的瘾君子向您让步了。”"
+
+Asako.SetSprite(asako_face_05 -l 2)
 Asako "“所以，你是说我应该利用这些和他们交涉吗？但如果他们的脑子已经烂到不能好好说话了呢？”"
+
+HondaL.SetSprite(Honda30_face_01 -l 2)
 HondaL as Honda "“事在人为。那个小姑娘不就是从这种父母的影响中生存下来的吗？”"
 
+Asako.SetSprite(asako_face_08 -l 2)
 Asako "“不需要你激将，我怎么样都会去的。”"
+
+HondaL.SetSprite(Honda30_face_00 -l 2)
 HondaL as Honda "“那么，请切记优先保证自身的安全。”"
+
+Asako.SetSprite(asako_face_06 -l 2)
 Asako "“感谢提醒，我能再问一个问题吗？”"
+
+HondaL.SetSprite(Honda30_face_02 -l 2)
 HondaL as Honda "“请讲。”"
 
 Asako "“你是个心理咨询师吧？为什么不让侑里去有资质的社会福利机构，反而在这里拐弯抹角地帮我这个的陌生人呢？”"
+
+
 HondaL as Honda "“{wa 0.3}因为我研究过相当多的青少年案例。有些人在家人的默许下辍学，有些人离家出走，有些人则一直生活在福利院之类的机构中。”"
 HondaL as Honda "“尽管可能有些滑稽，但实际上这些被救助的青少年内部反而很容易催生出排他性的团体，失去了家庭背景的他们非常在乎‘出身’和‘能力’。”"
 HondaL as Honda "“甚至会根据自己受到的伤害来有样学样地建立等级和歧视的制度。”"
 HondaL as Honda "“{wa 0.3}在我看来，让侑里从过往的生活直接转移到另一个等级森严的环境中将会是不得已的无奈之举。”"
 HondaL as Honda "“在这种情况下出现的您……{wa 0.3}或许您不知道，但侑里非常喜欢聊起您的话题，聊到她对您的依赖和从中获取的力量。”"
+Asako.SetSprite(asako_face_02 -l 2)
+
+HondaL.SetSprite(Honda30_face_00 -l 2)
 HondaL as Honda "“从那时起我就开始思考这其中的利害关系，而现在见过您之后我终于确信，您或许就是能帮助侑里的人。”"
 
+Asako.SetSprite(asako_face_02 -l 2)
 Asako "“……{wa 0.3}你真奇怪，医生都是这么热心的人吗？”"
 togglememory()
 HondaL.Hide()
-
+Asako.Hide()
 Asako.setRight()
 
 Asako.setposition(-x 0.32 -y -1.2)
@@ -240,40 +343,83 @@ Yuri.setposition(-x 0.75 -y -1)
 Yuri.setscale(1.66)
 SetLayerMedia(Background Background07 -i -s 0.3)
 
+Yuri.SetSprite(yuri_body_01 -l 0),Yuri.SetSprite(yuri_face_08 -l 2)
+Asako.SetSprite(asako_face_08 -l 2)
+
+Yuri.Show()
+Asako.Show()
 Asako "“……{s 0.8}总之，我就擅自照着纸上的地址去找你父亲了。”"
 Yuri "{s 1}“本多医生老是做一些多余的事情。”"
+
+Asako.SetSprite(asako_face_06 -l 2)
 Asako "“不，是我请求他告诉我的。”"
+
+Yuri.SetSprite(yuri_face_07 -l 2)
 Yuri "“浅子姐其实是被医生的花言巧语说动了吧。虽然我应该感谢他，{s 0.8}但让浅子姐干脏活这一点实在是难以原谅……”"
+
+Asako.SetSprite(asako_face_01 -l 2)
 Asako "{s 1}“他人不坏，不过我希望他能更坦诚一点……”"
+Yuri.SetSprite(yuri_face_04 -l 2)
 Yuri "“浅子姐也配这么说别人吗？”"
+Asako.SetSprite(asako_face_05 -l 2)
 Asako "“……对不起。”"
+
 Yuri "“我爸他……{wa 0.3}有没有难为你？”"
+Asako.SetSprite(asako_face_06 -l 2)
 Asako "“没有。”"
+Yuri.SetSprite(yuri_face_06 -l 2)
 Yuri "“真的？”"
+Asako.SetSprite(asako_face_08 -l 2)
 Asako "“呃{wa 0.3}，他其实说了一堆很难听的话，不过我呛回去了，同时事情也没有真的变得很糟糕，所以还好吧。”"
+Yuri.SetSprite(yuri_face_08 -l 2)
 Yuri "“……”"
+Asako.SetSprite(asako_face_05 -l 2)
 Asako "“……”"
 Yuri "“{s 0.5}浅子姐，谢谢你。”"
 Asako "{s 1}“我还是感觉应该向你道歉。”"
 Yuri "“我知道浅子姐做这些都是为了我好。但是，你也知道我费尽心思想要把这些事隐藏起来吧？”"
 Asako "“是的……”"
+
+Yuri.SetSprite(yuri_face_09 -l 2)
 Yuri "“如果知道的话，为什么还要揭穿它们呢？”"
 Asako "“因为我觉得这样能帮到你。”"
+
+Yuri.SetSprite(yuri_face_08 -l 2)
 Yuri "“{s 0.3}浅子姐。”"
+
+Asako.SetSprite(asako_face_08 -l 2)
 Asako "{s 1}“我苦恼了好几天。我感觉你肯定是因为什么而瞒着我，{s 0.7}但是一想起第一次见到侑里时你的样子，想到我要眼睁睁看着你一个人面对这些过分的事，{s 1.3}我还是决定，哪怕会被你讨厌也要帮你度过这一关。”"
+Asako.SetSprite(asako_face_05 -l 2)
+
+Yuri.SetSprite(yuri_face_04 -l 2)
 Yuri "“你好笨，明明放着我不管也行的。但我不会讨厌浅子姐的。”"
+Asako.SetSprite(asako_face_05 -l 2)
 Asako "“侑里，谢谢你……”"
 Yuri "“我才要谢谢浅子姐。但是你果然还是不理解我为什么要这么做吧？”"
 Asako "“欸。{wa 0.3}可能是吧。”"
+
+Yuri.SetSprite(yuri_body_00 -l 0),Yuri.SetSprite(yuri_face_05 -l 2)
 Yuri "“别这么简单承认啊，我的心可是伤透了。”"
 Asako "“那下次还是出去吃吧，感觉侑里需要美食的治愈……”"
+
+Yuri.SetSprite(yuri_face_04 -l 2)
 Yuri "“{s 0.6}唉。浅子姐知道了我拼命掩饰的秘密之后，竟然还在关心吃的……”"
+Asako.SetSprite(asako_face_06 -l 2)
 Asako "“{s 1}这样说显得我好像一个冷酷无情的人啊。”"
+Yuri.SetSprite(yuri_face_06 -l 2)
 Yuri "“难道不是吗？”"
 Asako "“对不起……”"
+
+Yuri.SetSprite(yuri_face_00 -l 2)
 Yuri "“所以浅子姐之前说的，能一起工作是真的吗？”"
+
+Asako.SetSprite(asako_face_02 -l 2)
 Asako "“是真的哦。动物园的纪念品商店里每天都有很多带着小朋友的家庭光顾，侑里这样可爱的女生肯定很受欢迎，而且我一直都不太擅长哄小孩……”"
+Asako.SetSprite(asako_face_08 -l 2)
+
+Yuri.SetSprite(yuri_face_02 -l 2)
 Yuri "“哈哈。”"
+Asako.SetSprite(asako_face_06 -l 2)
 Asako "“我可没在恭维你，侑里下次去试试看就知道了。”"
 
 SetLayerMedia(Cinematic Shot25 -s 0.3)
@@ -283,6 +429,8 @@ Yuri "“浅子姐。”"
 Asako "“嗯？为什么要按我的头。{wa 0.3}噢、{wa 0.3}喔。{wa 0.3}侑里的大腿好软……”"
 Yuri "“{s 0.6}好了，不许说怪话，头不要乱动，我会觉得痒的。浅子姐今天辛苦了，就这样枕着休息一会吧。”"
 Asako "“{s 0.2}嗯……” {s 1}"
+
+SetLayerMedia(Cinematic Shot18 -i false spd 1.5)
 Yuri.Hide()
 Asako.Hide()
 unhighlist(Asako)

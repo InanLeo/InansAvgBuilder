@@ -264,7 +264,7 @@ narrator "{s 1}他仿佛在祭祖时向神像敬献香火般，向父亲的方�
 unhighlist(HondaS)
 unhighlist("Honda Yuuichiro")
 
-SetLayerMedia(Cinematic Shot18 -l 1 -s 0.3)
+SetLayerMedia(Cinematic Shot18 -i false spd 1.5)
 
 
 Load("Natasha Dream DEMO")
