@@ -2,46 +2,46 @@
 narrator "asffffffffffffffffffffffffffffffff"
 
 
-createcharacter("HondaS" true false )
+createcharacter("HondaS" false false )
 
-createcharacter("Honda Yuuichiro" true false )
+createcharacter("Honda Yuuichiro" false false )
 
-narrator "asffffffffffffffffffffffffffffffff"
-ClearLayerMedia(Cinematic)
+
+
 HondaS.setRight()
 HondaS.setscale(2.22)
-Honda Yuuichiro.setposition(-x 0.3 -y -4)
+HondaS.setposition(-x 0.22 -y -3.4)
 
 Honda Yuuichiro.setscale(2.1)
-Honda Yuuichiro.setposition(-x 0.6 -y 0.1)
+Honda Yuuichiro.setposition(-x 0.73 -y -1.15)
+
+HondaS.Show()
+Honda Yuuichiro.Show()
 
 
 
 narrator "asfffffffffffffffffffffffffffasffaafsfffff"
 
-Asako.setscale(1.45 -i false)
-Asako.move(0.35  -0.2 -i false)
+HondaS.setscale(1.1)
+HondaS.setposition(-x -0.09  -y -0.6)
+
+Honda Yuuichiro.setscale(1)
+Honda Yuuichiro.setposition(-x 0.74 -y 1.7)
+
 
 narrator "asfffffffffffffffffffffffffffasffaafsfffff"
 
-Asako.setposition(-x 0.22 -y -0.4)
-Asako.setscale(1.37)
-Yuri.setposition(-x 0.88 -y -0.4)
-Yuri.setscale(1.28)
+HondaS.move(-x 0.22 -y -0.6 -spe 0.5 -sm true)
 
 narrator "asfffffffffffffffffffffffffffasffaafsfffff"
 
-Asako.setposition(-x 0.32 -y -1.2)
-Asako.setscale(1.82)
-Yuri.setposition(-x 0.75 -y -1)
-Yuri.setscale(1.66)
+HondaS.setscale(1.8)
+HondaS.setposition(-x 0.23 -y -2.5)
+
+Honda Yuuichiro.setscale(1.8)
+Honda Yuuichiro.setposition(-x 0.67 -y -0.3)
+
 
 narrator "asfffffffffffffffffffffffffffasffaafsfffff"
 
-Asako.setLeft()
-Asako.setposition(-x 0.78 -y -1.36)
-createcharacter(Honda true false )
-Honda.setRight()
-Honda.setscale(1.68)
-Honda.setposition(-x -0.05 -y -0.6)
 

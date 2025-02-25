@@ -104,7 +104,25 @@ ClearLayerMedia(Cinematic -i true)
 narrator "那天是父亲的休息日，他将本多叫到自己的书房。"
 narrator "父子二人随便聊了些本多在学校里的经历。"
 
+
+
 narrator "本多看到父亲的目光中有着探寻的意味，稍加犹豫之后，决心发问。"
+
+createcharacter("HondaS" false false )
+
+createcharacter("Honda Yuuichiro" false false )
+
+
+
+HondaS.setRight()
+HondaS.setscale(2.22)
+HondaS.setposition(-x 0.22 -y -3.4)
+
+Honda Yuuichiro.setscale(2.1)
+Honda Yuuichiro.setposition(-x 0.73 -y -1.15)
+
+HondaS.Show()
+Honda Yuuichiro.Show()
 
 Honda "父亲，前些日子的晚上我被惊醒，{wa 0.5}看{s 0.7}到很多人把一个女人抬进了我们家。"
 narrator "{s 1}本多父亲听了，仍是一副不苟言笑的样子。"
@@ -130,8 +148,16 @@ SetLayerMedia(Background Background12 -l 1)
 narrator "本多从未来过这里，但他老早嗅到刺鼻的消毒水气味从这里传来。"
 
 ClearLayerMedia(Cinematic -i true)
+
+HondaS.setscale(1.1)
+HondaS.setposition(-x -0.09  -y -0.6)
+
+Honda Yuuichiro.setscale(1)
+Honda Yuuichiro.setposition(-x 0.74 -y 1.7)
+
 playsfx(Demo本多：switch声)
 narrator "父亲打开照明，示意本多进来。"
+HondaS.move(-x 0.22 -y -0.6 -spe 0.5 -sm true)
 narrator "本多踏进房间，看见房间一角的机器，立刻意识到自己到了麻醉室，他看向父亲，对方点头回应。"
 
 Honda "手术……"
@@ -163,6 +189,13 @@ Honda Yuuichiro "{s 1.2}本多，我将这些明白地讲给你听，你知道�
 
 Honda "{s 1}父亲是想要领我入门吗？"
 Honda Yuuichiro "是叫你明白，做任何事都有门窍。"
+
+HondaS.setscale(1.8)
+HondaS.setposition(-x 0.23 -y -2.5)
+
+Honda Yuuichiro.setscale(1.8)
+Honda Yuuichiro.setposition(-x 0.67 -y -0.3)
+
 narrator "本多的父亲随手将一张椅子推向本多。"
 narrator "本多没有坐下。"
 

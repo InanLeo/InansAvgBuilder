@@ -3135,7 +3135,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &678780855
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3183,7 +3183,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 82c8460314bd0c1448a7cf47fb0b930d, type: 3}
+  m_Texture: {fileID: 2800000, guid: 5edcf78c798336b48bafabb363848efe, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -8520,7 +8520,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 222cf598f004748c3a7903890e3c9fa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fileRoad: {fileID: 4900000, guid: 2aec884fffe7b2545a1ee15503c6cca5, type: 3}
+  fileRoad: {fileID: 4900000, guid: 6110c4b2759b25342a2840345ebaf00e, type: 3}
 --- !u!114 &2098155154
 MonoBehaviour:
   m_ObjectHideFlags: 0
