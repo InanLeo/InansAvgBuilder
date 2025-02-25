@@ -155,11 +155,7 @@ namespace COMMANDS
             // get the layer to apply the media to
             GraphicLayer graphicLayer = panel.GetLayer(layer, createIfDoesNotExist:true);
 
-            if (graphicLayer == null || graphicLayer.panel.gameObject == null)
-            {
-                Debug.LogWarning("Graphic layer has been destroyed or is null.");
-                yield break;
-            }
+       
 
             if (graphic is Texture)
             {
