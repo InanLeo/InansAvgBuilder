@@ -58,10 +58,11 @@ namespace VISUALNOVEL
 
             timestamp = DateTime.Now.ToString("yy-MM-dd HH:mm:ss");
 
-            ScreenShotMaster.CaptureScreenshot(VNManager.instance.mainCamera, Screen.width, Screen.height, SCREENSHOT_DOWNSCALE , screenshotPath);
+           
 
             string SaveJSON = JsonUtility.ToJson(this);
             FileManager.Save(filePath, SaveJSON, ENCRYPT);
+            ScreenShotMaster.CaptureScreenshot(VNManager.instance.mainCamera, Screen.width, Screen.height, SCREENSHOT_DOWNSCALE, screenshotPath);
         }
 
         public void Activate()
