@@ -89,7 +89,7 @@ Takano Yoshiko "岳君不必那么严肃，刚才令堂还和我们提到你呢�
 
 
 
-Mom "让您见笑了。"
+Honda Mom "让您见笑了。"
 
 HondaM.highlight()
 Little Tsumugi.highlight()
@@ -277,7 +277,7 @@ narrator "羽衣间的天顶上悬吊数盏豪华吊灯照明，灯光摇曳间�
 narrator "正面最深处则是供交响乐团演出用的包厢，此刻乐手们不知所踪，只有白色的三角钢琴反射出昏黄的光。"
 
 SetLayerMedia(Cinematic Shot15 -i true)
-narrator "紬踮起脚，但怎么也看不清天女在空中舞蹈的身姿，有些气恼地撅起嘴拉着本多离开;。"
+narrator "紬踮起脚，但怎么也看不清天女在空中舞蹈的身姿，有些气恼地撅起嘴拉着本多离开。"
 
 SetLayerMedia(Cinematic Shot16 -i true)
 narrator "于是二人又回到了走廊上,走廊里到处以法国帝政风格的华丽立柱作为装饰，墙壁效仿凡尔赛宫用红色的大理石铺设。"

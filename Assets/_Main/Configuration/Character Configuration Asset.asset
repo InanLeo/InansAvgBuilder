@@ -82,8 +82,8 @@ MonoBehaviour:
     alias: TS
     characterType: 2
     C_baseSpeed: 1.1
-    nameColor: {r: 1, g: 1, b: 1, a: 1}
-    dialogueColor: {r: 0.22352941, g: 0.22352941, b: 0.22352941, a: 1}
+    nameColor: {r: 0.22352941, g: 0.22352941, b: 0.22352941, a: 1}
+    dialogueColor: {r: 1, g: 1, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     nameFontSize: 30

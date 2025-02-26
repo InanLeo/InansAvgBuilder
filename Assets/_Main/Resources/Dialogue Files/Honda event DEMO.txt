@@ -265,7 +265,7 @@ ClearLayerMedia(Cinematic Shot47 -l 1 -s 0.3)
 HondaS.SetSprite(Honda16_face_08 -l 2 )
 narrator "本多不自觉地咽了口水，他几乎已经明白了，那张月光一般的面孔又一次浮现上来。"
 HondaS.SetSprite(Honda16_face_00 -l 2 )
-autohighlight
+
 Honda Yuuichiro.SetSprite(Yuuichiro_face_01 -l 2)
 narrator "本多父亲看着本多，思虑着什么，沉默一会才继续说下去。"
 
