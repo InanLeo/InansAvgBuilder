@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using CHARACTERS;
-using OpenCover.Framework.Model;
+
 using static History.CharacterData.AnimationData;
 
 namespace History
