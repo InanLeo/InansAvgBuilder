@@ -200,7 +200,7 @@ Honda Yuuichiro "眼下这是闲置的手术区域。但再过几天就只是一
 narrator "父亲的语气依旧严肃，但稍稍认可了本多。"
 narrator "见本多不再言语，父亲又主动开口。"
 
-Honda Yuuichiro "{s 1.5}本多，告诉我，你有没有决心继承家业。"
+Honda Yuuichiro "{s 1.5}岳，告诉我，你有没有决心继承家业。"
 
 HondaS.SetSprite(Honda16_face_08 -l 2 )
 Honda "{s 1}我有决心，父亲。"
@@ -240,7 +240,7 @@ Honda Yuuichiro "我到了中间人的别墅，在会客室等待好久，管事
 Honda Yuuichiro "直到我知道自己将要干什么之前，一切都办得神不知鬼不觉。"
 
 Honda Yuuichiro.SetSprite(Yuuichiro_face_05 -l 2)
-Honda Yuuichiro "{s 1.2}本多，我将这些明白地讲给你听，你知道为什么吗？"
+Honda Yuuichiro "{s 1.2}岳，我将这些明白地讲给你听，你知道为什么吗？"
 Honda Yuuichiro.SetSprite(Yuuichiro_face_00 -l 2)
 Honda "{s 1}父亲是想要领我入门吗？"
 Honda Yuuichiro "是叫你明白，做任何事都有门窍。"
