@@ -18,10 +18,11 @@ MonoBehaviour:
   m_GUID: e0f4b20e9e100496893cf78274bcb117
   m_SerializeEntries:
   - m_GUID: a601de030b2f34d1d87a5e2f05ed426a
-    m_Address: My Assets_zh-Hans
+    m_Address: RawImage_zh-Hans
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-zh-Hans
+    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: a26ce3c6c6b8344beb2a97366b324bbe, type: 2}

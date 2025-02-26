@@ -66,6 +66,74 @@ MonoBehaviour:
     m_Localized: Skip Un Read
     m_Metadata:
       m_Items: []
+  - m_Id: 1646337277952
+    m_Localized: Stop Skip/Auto Before Option
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1710770176000
+    m_Localized: Click cancer Auto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1762594996224
+    m_Localized: Text Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1794387820544
+    m_Localized: Skip Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1845235367936
+    m_Localized: Auto Read Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1877472788480
+    m_Localized: Main Volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1955939827712
+    m_Localized: Music Volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2026433495040
+    m_Localized: SFX Volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2073179013120
+    m_Localized: Voice Volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2161951457280
+    m_Localized: Screen Mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2212819976192
+    m_Localized: Full Screen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2244243701760
+    m_Localized: Window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2281547841536
+    m_Localized: Reselution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2316595445760
+    m_Localized: Post Processing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2388649394176
+    m_Localized: Low
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2418600919040
+    m_Localized: Normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9475181854720
+    m_Localized: Auto Saving before options
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

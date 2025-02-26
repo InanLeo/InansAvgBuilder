@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_StringTable:
     m_TableReference:
-      m_TableCollectionName: GUID:cba48d8a1325f4668921b05b44ce0e7c
+      m_TableCollectionName: GUID:0fc6e9bb9fbf040439becaa25f9ba582
   m_AssetTable:
     m_TableReference:
       m_TableCollectionName: GUID:7a828882572ef440faefb31206e29794

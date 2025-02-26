@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-Assets-English (en)
+  m_EditorClassIdentifier: 
+  m_GroupName: Localization-Assets-English (en)
+  m_Data:
+    m_SerializedData: []
+  m_GUID: f52ff6d46c2b2d946b74955f42887542
+  m_SerializeEntries:
+  - m_GUID: 03a054c6c67a2304eba53b165c6a804f
+    m_Address: "story_0002s_0000s_0004_\u4FDD\u5B58_eng"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3c44e14fdee48af44bce9c73df879fc1
+    m_Address: "story_0002s_0000s_0005_\u8BFB\u53D6_eng"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9c53906bc27cad54485b9a8fb16118af
+    m_Address: "story_0002s_0000s_0006_\u8BBE\u7F6E_eng"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d7c119ae92026a949a90389f5d40a645
+    m_Address: "story_0002s_0000s_0002_\u81EA\u52A8_eng"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f5493bc2095b1464197dd26e52b1e2a0
+    m_Address: "story_0002s_0000s_0003_\u5FEB\u8FDB_eng"
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: a26ce3c6c6b8344beb2a97366b324bbe, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 6efe27aae55da9a4dbc15c86559526a7, type: 2}
+    - {fileID: 11400000, guid: 5c6e4990dadb6694aba463279cbda6ac, type: 2}
