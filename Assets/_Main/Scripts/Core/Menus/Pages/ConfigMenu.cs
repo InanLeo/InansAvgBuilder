@@ -56,7 +56,7 @@ public class ConfigMenu : MenuPage
     private void OnApplicationQuit()
     {
         VN_Configuration.activeConfig.Save(); // questionable 
-        VN_Configuration.activeConfig = null;
+        
     }
 
     public void OpenPanel(string panelName)
