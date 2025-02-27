@@ -16,8 +16,8 @@ public class VN_Configuration
     public string display_resolution = "1920x1080";
     public bool continueSkippingAfterChoice = false;
     public bool skipUnreadText = false;
-    public float dialogueTextSpeed = 1f;
-    public float dialogueAutoReadSpeed = 1f;
+    public float dialogueTextSpeed = 0.5f;
+    public float dialogueAutoReadSpeed = 0.5f;
 
     //Audio settings
     public float musicVolume = 1f;

@@ -92,7 +92,7 @@ public class MainMenu : MonoBehaviour
 
         
         
-        
+        VN_Configuration.activeConfig.Save();
         UnityEngine.SceneManagement.SceneManager.LoadScene("Game Scene");
     }
 
