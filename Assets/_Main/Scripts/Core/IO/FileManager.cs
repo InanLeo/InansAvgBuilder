@@ -9,7 +9,7 @@ public class FileManager
 {
     private const string KEY = "DJKINANMIMU";
 
-    private static string AdjustFileNameForLocale(string filePath)
+    public static string AdjustFileNameForLocale(string filePath)
     {
         string localeCode = LocalizationSettings.SelectedLocale.Identifier.Code;
 
@@ -68,19 +68,42 @@ public class FileManager
 
     public static List<string> ReadTextAsset(TextAsset asset, bool includeBlankLines = true)
     {
+        string localeCode = LocalizationSettings.SelectedLocale.Identifier.Code;
         List<string> lines = new List<string>();
-        using (StringReader sr = new StringReader(asset.text))
+        string fileName = asset.name;
+        if (localeCode == "en")
         {
-            while(sr.Peek() > -1)
+            fileName += "_eng";
+
+            string filePath = FilePaths.GetPathToResources(FilePaths.resources_dialogueFiles, fileName);
+            TextAsset file = Resources.Load<TextAsset>(filePath);
+            Debug.Log(fileName);
+            using (StringReader sr = new StringReader(file.text))
             {
-                string line = sr.ReadLine();
-                if (includeBlankLines || !string.IsNullOrWhiteSpace(line))
-                    lines.Add(line);
+                while (sr.Peek() > -1)
+                {
+                    string line = sr.ReadLine();
+                    if (includeBlankLines || !string.IsNullOrWhiteSpace(line))
+                        lines.Add(line);
+                }
             }
         }
+        else
+        {
+            using (StringReader sr = new StringReader(asset.text))
+            {
+                while (sr.Peek() > -1)
+                {
+                    string line = sr.ReadLine();
+                    if (includeBlankLines || !string.IsNullOrWhiteSpace(line))
+                        lines.Add(line);
+                }
+            }
 
+           
+        }
+        Debug.Log(asset.name);
         return lines;
-
     }
 
     public static bool TryCreateDirectoryFromPath(string path)

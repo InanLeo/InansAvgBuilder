@@ -4,6 +4,7 @@ using UnityEngine;
 using System;
 using DIALOGUE;
 using DG.Tweening;
+using UnityEngine.Localization.Settings;
 
 namespace COMMANDS
 {
@@ -85,6 +86,7 @@ namespace COMMANDS
         private static void LoadNewDialogueFile(string[] data)
         {
             string fileName = String.Empty;
+            string filePath = String.Empty;
 
             bool enqueue = false;
 
@@ -93,7 +95,10 @@ namespace COMMANDS
             parameters.TryGetValue(PARAM_FILEPATH, out fileName);
             parameters.TryGetValue(PARAM_ENQUEUE, out enqueue, defaultValue: false);
 
-            string filePath = FilePaths.GetPathToResources(FilePaths.resources_dialogueFiles, fileName);
+            filePath = FilePaths.GetPathToResources(FilePaths.resources_dialogueFiles, fileName);
+
+
+            
             TextAsset file = Resources.Load<TextAsset>(filePath);
 
             if (file == null)

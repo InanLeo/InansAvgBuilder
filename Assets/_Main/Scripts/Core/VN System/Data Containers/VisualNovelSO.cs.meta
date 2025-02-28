@@ -3,7 +3,9 @@ guid: a83450eeba796a447bbe366c0d1081c5
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - StartingFile: {fileID: 4900000, guid: bc3b08ba5a6858b428d5c2253b193fe6, type: 3}
+  - FlowChartChoice: {fileID: 4900000, guid: bc3b08ba5a6858b428d5c2253b193fe6, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

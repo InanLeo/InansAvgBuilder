@@ -4,6 +4,7 @@ using UnityEngine;
 using VISUALNOVEL;
 using DG.Tweening;
 using UnityEngine.UI;
+using UnityEngine.Localization.Settings; // 引入 Unity Localization 组件
 
 public class MainMenu : MonoBehaviour
 {
@@ -26,7 +27,6 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private CanvasGroup bubbles;
 
     [SerializeField] private Image Sun;
-
     private void Awake()
     {
         instance = this;
@@ -47,6 +47,10 @@ public class MainMenu : MonoBehaviour
     public void StartNewGame()
     {
         pureNewGame = true;
+
+       
+            VNGameSave.activeFile = new VNGameSave();
+        
         VNGameSave.activeFile = new VNGameSave();
         StartCoroutine(StartingGame());
 
