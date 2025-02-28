@@ -148,7 +148,7 @@ Asako "“那个花了好多钱，给我留一点啊！”"
 
 Yuri.SetSprite(yuri_face_05 -l 2)
 Yuri "“果然还是很贵啊，下个月不许浅子姐管钱了！”"
-narrator "{s 0.7}…………"
+narrator ".{wa 0.3} .{wa 0.3} .{wa 0.3}   .{wa 0.3} .{wa 0.3} ."
 
 Asako.setposition(-x 0.32 -y -1.2)
 Asako.setscale(1.82)

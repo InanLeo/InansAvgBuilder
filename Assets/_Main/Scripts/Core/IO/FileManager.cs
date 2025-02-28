@@ -3,13 +3,29 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using UnityEngine;
+using UnityEngine.Localization.Settings; // 引入 Unity Localization 组件
 
 public class FileManager
 {
     private const string KEY = "DJKINANMIMU";
 
+    private static string AdjustFileNameForLocale(string filePath)
+    {
+        string localeCode = LocalizationSettings.SelectedLocale.Identifier.Code;
+
+        if (localeCode == "en")
+        {
+            string directory = Path.GetDirectoryName(filePath);
+            string filename = Path.GetFileNameWithoutExtension(filePath);
+            string extension = Path.GetExtension(filePath);
+            return Path.Combine(directory, filename + "_eng" + extension);
+        }
+        return filePath; // zh-Hans 语言保持不变
+    }
+
     public static List<string> ReadTextFile(string filePath, bool includeBlankLines = true)
     {
+        filePath = AdjustFileNameForLocale(filePath);
         if (!filePath.StartsWith("/") || !filePath.StartsWith(@"\")) 
             filePath = FilePaths.root + filePath;
 
@@ -36,6 +52,7 @@ public class FileManager
 
     public static List<string> ReadTextAsset(string filePath, bool includeBlankLines = true)
     {
+        filePath = AdjustFileNameForLocale(filePath);
         TextAsset asset = Resources.Load<TextAsset>(filePath);
 
         if (asset == null)

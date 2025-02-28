@@ -174,7 +174,7 @@ Takano Yoshiko.SetSprite(Yoshiko_face_06 -l 2)
 Takano Shou "那便再陪我去一趟吧。不过紬看起来有些疲乏了，与其让她在殿下面前失礼，还是找个地方休息下比较好。这本来也不是儿童该来的场合。"
 Takano Yoshiko.SetSprite(Yoshiko_face_02 -l 2)
 
-Little Tsumugi "{s 1.2}爸爸{s 1}"
+Little Tsumugi "{s 1.2}爸爸。{s 1}"
 Takano Shou "{s 0.6}好了,听话。{s 1}"
 
 narrator "高野翔伸手招呼不远处的侍者，此时本多雄一郎借机插话了。"

@@ -1,0 +1,359 @@
+wait(0.1)
+SetLayerMedia(Cinematic Shot923 -s 0.3)
+narrator "The origins of the Honda family trace back to that great ancestor who was renowned as the undefeated gatekeeper."
+
+narrator "However, when it came to Meiji Restoration, the head of this branch family, desperate to continue the family line, had his second son adopted into another family, losing the family name that had been passed down from their ancestors."
+narrator "It wasn't until Honda Gaku's great-grandfather (who at the time had taken the surname Kuwahara upon adoption) that the family began to regain prominence. Through his courage and intelligence, he earned a government scholarship to study advanced Western medicine in Germany."
+narrator "After returning to Japan, he worked at the University of Tokyo's Medical School Hospital, and was soon appointed as a professor, gradually accumulating both connections and wealth."
+narrator "It is said that this respected great-grandfather only left behind one final word: "Revive the Honda family," then passed away shortly after, without saying anything further."
+narrator "After the war, Honda Gaku's grandfather devoted himself to the restoration of the family tree and the revival of ancestral rites, which had been interrupted for nearly a century, thus taking it as an opportunity to restore the Honda surname. His offerings to Gaku's great-grandfather were made in the family hall, hoping that the great ancestor would bless the descendants from now on."
+
+SetLayerMedia(Cinematic Shot925 -l 2 -s 0.3)
+narrator "Honda's father, Yuichiro, further expanded the family wealth and reputation during his over twenty years working at the University of Tokyo Medical School Hospital."
+narrator "With the family's revival, distant relatives and sycophants began to return in flocks. However, due to various factors such as war and the unpredictable fate, each generation only had one son to inherit the family legacy."
+narrator "Yet, these family records were not passed on during the solemn ancestral rites, amidst the incense smoke and the chants of offerings. "
+narrator "Rather, they were conveyed in a scene that was in stark contrast to solemnity and reflection—"
+
+SetLayerMedia(Cinematic Shot27 -l 3 -i true)
+narrator "The Honda residence was located between Meguro and Shinagawa, with Yuichiro's personal clinic set back-to-back with a door leading to the house yard. "
+narrator "Since Honda's father was constantly busy traveling between the school and the hospital, the clinic's front door was often shut, leaving it quiet and desolate."
+ClearLayerMedia(Cinematic Shot27 -l 3 -s 0.3)
+SetLayerMedia(Cinematic Shot31 -l 4 -s 0.3)
+
+narrator "On an autumn night, "
+SetLayerMedia(Cinematic Shot28 -l 5 -i true)
+narrator "when Honda was sixteen, he woke up in the middle of the night due to the urge to urinate."
+
+SetLayerMedia(Cinematic Shot29 -l 6 -i true)
+narrator "As he left his second-floor bedroom, making his way in the dark toward the northern bathroom, his sharp senses detected the muffled sound of an engine and low voices coming from downstairs."
+playsfx(Demo本多：汽车发动机的闷响和低沉的人语)
+narrator "Honda remembered rumors among his classmates about thieves who targeted wealthy homes. Though he wasn't frightened, he moved quietly and peered outside through the window facing the street. In the dim light, only a few streetlights faintly illuminated a distant intersection."
+
+SetLayerMedia(Cinematic Shot30 -l 7 -i true)
+
+
+narrator "Looking out, Honda saw a spacious business SUV parked outside, with several indistinct figures unloading something from the car. "
+narrator "One person was standing by, directing the others. Honda saw a female face, pale like the moonlight. He realized that the men were moving a stretcher with a woman on it."
+narrator "Surrounded by dark trench coats, the men's figure formed a barrier around the stretcher. The woman's face, contorted with pain, was captured in fleeting side profiles. The vehicle drove away silently like a ghost. Images that would have appeared absurd and lonely became eerily harmonious through Honda's secret glance."
+stopsfx(Demo本多：汽车发动机的闷响和低沉的人语)
+narrator "Honda even thought he heard a low, agonized groan, "
+narrator "though from the second floor, such a faint sound would have been inaudible."
+
+narrator "The men worked in synchrony and quickly carried the stretcher into the Honda residence. "
+narrator "It was only then that Honda realized the person who had been directing and opening the door was wearing the double-breasted coat his father had worn that morning."
+
+SetLayerMedia(Cinematic Shot32 -l 8 -i true)
+narrator "Honda anxiously pressed his ear against the door leading inside, but there was no sound from downstairs."
+
+narrator "He remembered that about a month prior, his father had suddenly laid thick wool carpets throughout the first floor, from the entrance to the reception room."
+narrator "For a long while, there was no sound."
+
+SetLayerMedia(Cinematic Shot28 -l 9 -i true)
+narrator "Honda quietly returned to his bed,"
+
+SetLayerMedia(Cinematic Shot34 -l 10 -i true)
+narrator "dozed off in a hazy sleep just before dawn."
+SetLayerMedia(Cinematic Shot00 -l 11 -s 0.3)
+
+SetLayerMedia(Cinematic CGplaceHolderHondaDream -l 12 -i -s 0.3)
+
+narrator "In his shallow sleep, Honda dreamed. "
+narrator "He dreamed of men in black setting up equipment, hurriedly moving the woman onto an operating table that had been set up in the dining room. "
+narrator "Honda stood nervously in the shadow outside the room, peering through the half-open door. One of the men passed so close to him that Honda instinctively held his breath."
+
+narrator "At his father's silent gesture, everyone gathered around, their restless eyes focused on the gleaming scalpel in his father's hand. The operation began with his father's silent motions."
+narrator "Honda tried to get a clearer look but his body froze in place. Surrounded by people at the operating table, he could only see the occasional movement of the woman's hand, posting a gesture of pain. "
+narrator "These brief, blurry impressions, along with the flashing lights from the tools being passed, the spurting fluids, and the muddled groans and low conversations, heightened Honda's imagination. In his fear, he imagined the woman's face, cold and distorted."
+narrator "The rest of the dream became more and more blurred, blending with the sound of an alarm clock and his mother's calls from outside the door."
+
+SetLayerMedia(Cinematic Shot36 -l 13 -i true)
+narrator "Honda suddenly woke up, the light from the gap in the curtains shining brightly on his pillow. He still tasted a rust-like aftertaste on his tongue, and his pulse raced in his ears."
+narrator "…"
+
+SetLayerMedia(Cinematic Shot33 -l 14 -i true)
+narrator "The Honda family had strict rules. At seven o'clock every morning, the family gathered in the dining room on the first floor for breakfast. "
+narrator "As Honda descended the stairs, he briefly glanced at the dark wool carpet, trying to notice the disarray of footprints in the waves of wool."
+
+SetLayerMedia(Cinematic Shot37 -l 15 -i true)
+narrator "His father, as always, sat at the head of the table, his hair neatly styled. "
+narrator "Honda feared his father might notice his lack of sleep, so he didn't dare to look up closely. He only saw his father holding a newspaper with one hand and a cup of coffee with the other, bringing it to his lips."
+
+SetLayerMedia(Cinematic Shot38 -l 16 -i true)
+narrator "Just as his father's right hand lifted the mug,"
+narrator "Honda noticed a bruise on the edge of his father's palm."
+
+SetLayerMedia(Cinematic Shot37 -l 17 -i true)
+narrator "Secrets and bruises—his father didn't seem to fear these. But what had happened last night? Who was that woman?"
+
+SetLayerMedia(Cinematic Shot39 -l 18 -i true)
+narrator "At that time, Honda was busy preparing for exams in the new semester,"
+
+SetLayerMedia(Cinematic Shot27 -l 18 -s 0.3)
+narrator "yet every day, when he returned from extracurricular courses, his father was nowhere to be seen."
+narrator "Honda attempted but only to fail in imagining the weighty secret to be unfolded, neither by recreating the scene of the car's parking position nor imagining the ghost-like figures of the men as they walked from the front door to the living room; "
+
+SetLayerMedia(Cinematic Shot27 -l 19 -s 0.3)
+narrator "Honda grew desperate in feeling the answer vanished under his very nose."
+
+SetLayerMedia(Cinematic Shot43 -l 20 -s 0.3)
+narrator "It wasn't until the leaves began to fall that Honda's father reappeared at the dinner table."
+SetLayerMedia(Background Background11 -l 1)
+narrator "Another week later, Honda's father took the initiative to reveal everything."
+
+ClearLayerMedia(Cinematic -i true)
+narrator "On that day, the two Hondas both had a day off, and the father called his son into the study. "
+narrator "They casually talked about Honda's recent experiences at school."
+
+
+
+narrator "When Honda noticed the inquisitive look in his father's eyes, he hesitated briefly before deciding to ask."
+
+
+createcharacter("HondaS" false false )
+
+createcharacter("Honda Yuuichiro" false false )
+
+highlist(HondaS)
+highlist("Honda Yuuichiro")
+
+
+HondaS.setRight()
+HondaS.setscale(2.22)
+HondaS.setposition(-x 0.22 -y -3.4)
+
+Honda Yuuichiro.setscale(2.1)
+Honda Yuuichiro.setposition(-x 0.73 -y -1.15)
+
+HondaS.SetSprite(Honda16_body -l 0 ), HondaS.SetSprite(Honda16_face_00 -l 2 )
+
+HondaS.Show()
+Honda Yuuichiro.Show()
+wait(0.5)
+
+HondaS.SetSprite(Honda16_face_02 -l 2 )
+Honda "Father, the other night I woke up and {wa 0.5}saw {s 0.7}multiple people carrying a woman into our house."
+HondaS.SetSprite(Honda16_face_03 -l 2 )
+
+Honda Yuuichiro.unhighlight()
+narrator "{s 1}Honda's father remained serious, as usual."
+HondaS.SetSprite(Honda16_face_04 -l 2 )
+
+Honda Yuuichiro.highlight()
+Honda Yuuichiro.SetSprite(Yuuichiro_face_01 -l 2)
+wait(0.3)
+Honda Yuuichiro.SetSprite(Yuuichiro_face_02 -l 2)
+Honda Yuuichiro "Honda, come with me."
+
+Honda Yuuichiro.move(-x 1.73 -y -1.15)
+Honda Yuuichiro.Hide()
+wait(1)
+HondaS.move(-x 1.22 -y -3.4)
+HondaS.Hide()
+narrator "Without a word, they left the study and crossed the first-floor reception room, heading towards the backyard. "
+narrator "Honda's nerves tightened as he thought about the people from that night possibly having passed through the same course."
+
+SetLayerMedia(Cinematic Shot43 -l 1 -i true)
+narrator "Once in the backyard, "
+playsfx(Demo本多：锁声)
+
+narrator "his father unlocked a gate separating the house from the clinic's back door, silently waiting for Honda to pass through before locking the gate back to its norm."
+narrator "The steel lock glinted sharply under the pale sunlight, stinging Honda's eyes."
+
+stopsfx(Demo本多：锁声)
+SetLayerMedia(Cinematic Shot46 -l 1 -i true)
+narrator "Inside the clinic, there was no light, but he faintly heard the sound of music from a nearby elementary school."
+narrator "His father didn't stop, continuing to walk in the dark towards the second floor."
+
+narrator "They stopped in front of a room on the second floor of the clinic. "
+SetLayerMedia(Background Background12 -l 1)
+narrator "Honda had never been here before, but he could already smell the strong scent of disinfectant coming from the room."
+
+ClearLayerMedia(Cinematic -i true)
+Honda Yuuichiro.setRight()
+
+HondaS.setscale(1.1)
+HondaS.setposition(-x -0.09  -y -0.6)
+
+Honda Yuuichiro.setscale(1)
+Honda Yuuichiro.setposition(-x 0.74 -y 1.7)
+
+HondaS.show()
+Honda Yuuichiro.show()
+playsfx(Demo本多：switch声)
+narrator "His father turned on the light and gestured for Honda to enter."
+Honda Yuuichiro.setLeft()
+HondaS.move(-x 0.22 -y -0.6 -spe 0.5 -sm true)
+
+HondaS.SetSprite(Honda16_face_00 -l 2 )
+narrator "Honda stepped inside and saw the equipment in one corner of the room, immediately realizing that he had entered an anesthesia room. He looked at his father, who nodded in acknowledgment."
+HondaS.SetSprite(Honda16_face_02 -l 2 )
+
+HondaS.SetSprite(Honda16_face_08 -l 2 )
+Honda "It was an operation…"
+
+HondaS.SetSprite(Honda16_face_04 -l 2 )
+narrator "Honda muttered. The greasily gray sensation left over from his nightmare weeks ago passed through his heart."
+HondaS.SetSprite(Honda16_face_02 -l 2 )
+
+Honda Yuuichiro.SetSprite(Yuuichiro_face_00 -l 2)
+Honda Yuuichiro "This is currently an unused operating area. But in a few days, it will just be a storage room."
+narrator "His father said with a serious tone, though his gaze softened slightly towards Honda."
+narrator "Seeing Honda remain silent, his father spoke again."
+
+Honda Yuuichiro "{s 1.5}Gaku, tell me, do you have the resolve to be my inheritor?"
+
+HondaS.SetSprite(Honda16_face_08 -l 2 )
+Honda "{s 1}I do, Father."
+Honda Yuuichiro "Once you say that, there will be no turning back."
+
+HondaS.SetSprite(Honda16_face_03 -l 2 )
+Honda "Yes."
+Honda Yuuichiro.SetSprite(Yuuichiro_face_03 -l 2)
+Honda Yuuichiro "{s 1.8}Don't just say whatever comes to mind!"
+Honda Yuuichiro.SetSprite(Yuuichiro_face_05 -l 2)
+
+HondaS.unhighlight()
+Honda Yuuichiro.unhighlight()
+narrator "{s 1}Honda had never seen his father lose his temper like this before. Even in the outburst, his father's actions remained calm, while his emotions surged like deep gray waves crashing over Honda."
+narrator "Honda instinctively felt fear, but deep down he understood that this was his father's test. He stood firm, and the two of them locked eyes in silent battle. "
+narrator "The entire second floor was unsettlingly quiet, with the once-lively school music now reduced to a few dull notes."
+
+HondaS.highlight()
+Honda Yuuichiro.highlight()
+Honda Yuuichiro.SetSprite(Yuuichiro_face_00 -l 2)
+narrator "Finally, his father's taut lips relaxed. The worst of it had passed."
+HondaS.SetSprite(Honda16_face_02 -l 2 )
+Honda Yuuichiro "Good."
+
+HondaS.unhighlight()
+Honda Yuuichiro.unhighlight()
+
+narrator "His father's approval was brief and impersonal, but it was a sign that Honda was now qualified to enter the adult world."
+
+autohighlight()
+Honda Yuuichiro "In April this year, a certain nobleman sent a message through an intermediary requesting my service. "
+Honda Yuuichiro "The message was vague, simply saying, '{s 1.4}It's the season for cherry blossoms, shall we cherish the beautiful scene at my residence.'"
+Honda Yuuichiro "{s 1}At first glance, it seemed harmless, but the timing of the message was suspicious, suggesting the person had an unwelcome request. "
+Honda Yuuichiro "I immediately set out alone to the designated location."
+Honda Yuuichiro "When I arrived, the cherry blossoms in Karuizawa hadn't fully bloomed yet, and there were few tourists. "
+Honda Yuuichiro "I entered the intermediary's villa and waited a long time in the reception room until the house steward finally led me in. "
+Honda Yuuichiro "It was only after I arrived that I understood what needed to be done."
+
+Honda Yuuichiro.SetSprite(Yuuichiro_face_05 -l 2)
+Honda Yuuichiro "{s 1.2}Gaku, I'm telling you all of this clearly. Do you know why?"
+Honda Yuuichiro.SetSprite(Yuuichiro_face_00 -l 2)
+Honda "{s 1}Father, are you trying to introduce me to the family business?"
+Honda Yuuichiro "No, I want you to understand that every business has its own approach."
+
+HondaS.setscale(1.8)
+HondaS.setposition(-x 0.23 -y -2.5)
+
+Honda Yuuichiro.setscale(1.8)
+Honda Yuuichiro.setposition(-x 0.67 -y -0.3)
+
+narrator "Honda's father casually pushed a chair towards him. "
+narrator "Honda didn't sit down."
+
+togglememory()
+SetLayerMedia(Cinematic Shot47 -l 1 -s 0.3)
+Honda Yuuichiro "I followed that gray-haired, gloomy man through several places, eventually reaching the innermost room. "
+Honda Yuuichiro "There, the nobleman stood by the window, with an elegant and cheerful young lady sitting beside him. "
+Honda Yuuichiro "The nobleman greeted me warmly and introduced his daughter, the young lady, to me."
+togglememory()
+ClearLayerMedia(Cinematic Shot47 -l 1 -s 0.3)
+
+HondaS.SetSprite(Honda16_face_08 -l 2 )
+narrator "Honda unconsciously swallowed, already understanding. That face of moonlight emerged once more in his mind."
+HondaS.SetSprite(Honda16_face_00 -l 2 )
+
+Honda Yuuichiro.SetSprite(Yuuichiro_face_01 -l 2)
+narrator "His father looked at him, as if deep in thought, and after a brief silence, continued."
+
+
+
+togglememory()
+SetLayerMedia(Cinematic Shot47 -l 1 -s 0.3)
+Honda Yuuichiro "{wa 0.3}{s 0.7}Although they both made small talk and avoided the main issue, I immediately knew why they had summoned me in such a way. "
+Honda Yuuichiro "...{wa 0.3}{s 1.2}Needless to say, such a scandal would not be tolerated by the media. Even the slightest suspicion couldn't be allowed."
+
+Honda Yuuichiro "{s 1}From then on, I regularly traveled between Tokyo and Kyoto, occasionally bringing along the most trusted attending physician from my department {s 1.3}(don't be surprised, everyone left in my department worthy of my trust). "
+Honda Yuuichiro "{s 1}In the end, the conclusion was this—because the woman had concealed the truth, she missed the optimal window for the procedure, and it was now too late for an abortion."
+
+togglememory()
+
+ClearLayerMedia(Cinematic Shot47 -l 1 -s 0.3)
+Honda Yuuichiro "From that moment on, I was in charge of handling the situation. {wa 0.5}Honda, do you remember when this clinic was established?"
+
+HondaS.SetSprite(Honda16_face_00 -l 2 )
+Honda "I don't remember, but it seems like you've never treated anyone here."
+
+
+Honda Yuuichiro "Twelve years ago. I had left this clinic idle because of the busy hospital and university work, and that was the official reason. In reality, over the past twelve years, this clinic has served fourteen other clients, most of whom had similar needs."
+
+HondaS.SetSprite(Honda16_face_03 -l 2 )
+Honda "Is that lady still here?"
+HondaS.SetSprite(Honda16_face_00 -l 2 )
+
+Honda Yuuichiro "She stayed here for six days, cared for by one of her personal maids and your mother. It was publicly stated that she was recovering from a seasonal flu, and she has since returned to where she belongs."
+Honda Yuuichiro "There's nothing else to say. You already know everything."
+
+HondaS.SetSprite(Honda16_face_03 -l 2 )
+Honda "You didn't say where the child went."
+Honda Yuuichiro "The mother took the child with her."
+autohighlight()
+
+HondaS.unhighlight()
+Honda Yuuichiro.unhighlight()
+narrator "Father and son fell into silence for a moment. Honda suddenly realized that the unnatural silence on the second floor was due to soundproofing measures."
+
+narrator "Honda's father had revealed an astonishing truth, yet he remained calm, the storm-like emotions from earlier completely gone."
+narrator "Honda felt his father was waiting for him to speak."
+
+
+HondaS.highlight()
+Honda Yuuichiro.highlight()
+Honda "{s 0.7}Father, do you think this is the path our family must take?"
+HondaS.SetSprite(Honda16_face_10 -l 2 )
+
+Honda Yuuichiro "{s 1}If you don't want to face your future descendants like I do now."
+Honda "I always thought medicine was... {s 0.7}was a great lifelong career, just like you taught me."
+narrator "{s 1}Honda's father scoffed."
+Honda Yuuichiro.SetSprite(Yuuichiro_face_05 -l 2)
+
+Honda Yuuichiro "{s 1.2}Do you think some people are born more noble than others? {s 0.7}Or do you want to start a revolution here?"
+
+HondaS.SetSprite(Honda16_face_11 -l 2 )
+Honda "{s 1}No…"
+
+Honda Yuuichiro.SetSprite(Yuuichiro_face_05 -l 2)
+Honda Yuuichiro "{s 1.5}Then if a criminal comes for treatment, would you instead judge them? If curing the king made you a prime minister, would you allow your descendants to pursue another opportunistic careers?"
+Honda "{s 1}…"
+
+Honda Yuuichiro.SetSprite(Yuuichiro_face_00 -l 2)
+Honda Yuuichiro "Forget about right and wrong, Honda. If you can't accept it, try walking your own path, like your great-grandfather did."
+
+Honda Yuuichiro.SetSprite(Yuuichiro_face_01 -l 2)
+narrator "Now it was Honda's turn to fall silent. His father gazed at him, the bright light of the lamp casting harsh shadows on his swollen face, which seemed almost filled with a kind of fatherly compassion."
+
+unhighlight()
+narrator "Honda reflected on his father's past. The once formidable, godlike image that struck fear and awe into those desperate and yearning now faded, "
+narrator "like witnessing an august statue  started crumbling into corrupted wood pieces from its base."
+narrator "The illusion faded, leaving only Honda Yuichiro: a weary, middle-aged man who had not slept in weeks, standing in the suffocating operating room, pleading for his son's understanding."
+
+narrator "Honda finally understood what he needed to say."
+
+HondaS.SetSprite(Honda16_face_12 -l 2 )
+Honda "{s 0.5}Your grace of raising is carved into my mind. From now on I will learn and strive to become a pillar of strength."
+narrator "{s 1}With that, Honda bowed deeply towards his father, as if offering incense to a deity during an ancestral ceremony."
+
+unhighlist(HondaS)
+unhighlist("Honda Yuuichiro")
+ClearLayerMedia(Background)
+ClearLayerMedia(Cinematic)
+SetLayerMedia(Cinematic Shot18 -i false spd 0.5)
+
+HondaS.Hide()
+Honda Yuuichiro.Hide()
+
+killdotween()
+Load("Natasha Dream DEMO")

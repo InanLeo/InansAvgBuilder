@@ -1,0 +1,331 @@
+wait(0.1)
+SetLayerMedia(Cinematic Shot00 -s 0.3)
+narrator "Before Honda Gaku went abroad, he had a brief encounter with Takano Sho."
+SetLayerMedia(Cinematic Shot01 -s 0.3)
+narrator "It was about ten years ago, at a New Year's banquet after the first shrine visit. Honda attended with his parents, primarily to learn from his father the art of socializing with the powerful."
+
+
+SetLayerMedia(background banquet01 -i true)
+ClearLayerMedia(Cinematic Shot01 -s 0.3)
+Playsfx(Demo¸ßÒ°¼—£ºÄÐ½Å²½)
+
+narrator "At that time, Takano still had the somber and imposing demeanor of a martial artist."
+
+
+narrator "He and Honda's father, Honda Yuichiro, engaged in light conversation, mocking the idle and incompetent people at the party."
+createcharacter("Takano Shou" true false )
+Stopsfx(Demo¸ßÒ°¼—£ºÄÐ½Å²½)
+
+Takano Shou "Who is the person currently fawning over His Highness?"
+
+Honda Yuuichiro "I heard he is a newly popular artist, who made a name for himself through collaborations with the famous singer Tamazaki Mayumi."
+Takano Shou "It's truly a pitiful sight to see His Highness smiling and allowing such a person to babble."
+Honda Yuuichiro "His Highness probably has a reason; I've heard the young princess, who's obsessed with pop culture, has been quite a headache for him."
+Takano Shou "{s 1.2}So-called contemporary artists are just a group of lazy and arrogant people. They greedily feast upon the happiness guarded by power, even stand out among the parasites.{s 1}"
+Honda Yuuichiro "From your perspective, that may be true, but I actually think they're like children, used to fawning over power, immersed in a sweet and cozy atmosphere of laziness."
+Honda Yuuichiro "But, {wa 0.8}speaking of current trends, my colleagues in the department recently published a paper arguing the necessity of pop music for modern health."
+Takano Shou "{s 0.5}What do you think of that?{s 1}"
+Takano Shou.Hide()
+
+SetLayerMedia(Cinematic Shot03 -s -i true)
+
+narrator "Honda Yuichiro merely pinched his tulip-shaped wine glass with three fingers, neither drinking nor setting it down. He stared at the stubborn bubbles clinging to the glass, speaking with an imperceptible tone of disdain:"
+ClearLayerMedia(Cinematic Shot03 -s -i true)
+
+createcharacter("Honda Yuuichiro" true false )
+Honda Yuuichiro "Yeah, {wa 0.5}if everyone lived like that, it would definitely improve the overall health of society."
+
+Honda Yuuichiro.Hide(-i true)
+SetLayerMedia(Cinematic Shot06 -s -i true)
+narrator "Honda Gaku silently stood by the side. The conversation between the two middle-aged men, which lacked any real substance, was as uninteresting as the cold appetizers on the table."
+narrator "According to his father, Takano would soon retire from the Kyudo Association and inherit his family's political legacy."
+narrator "This strict and sarcastic man was going to enter politics? Honda frowned, briefly imagining Takano giving speeches on the street and doubting his success as a politician."
+Honda Yuuichiro.Hide()
+SetLayerMedia(Cinematic Shot07 -s -i true)
+narrator "Honda shook off his distaste and glanced around."
+
+
+Playsfx(Demo¸ßÒ°¼—£ºÅ®½Å²½)
+narrator "His wandering gaze landed on his mother and Takano Sho's wife, Yoshiko, approaching. "
+
+SetLayerMedia(Cinematic Shot09 -s -i true)
+narrator "Yoshiko was wearing a kimono of houmongi with an indigo and peony pattern, holding a girl just at waist height. The little girl, Tsumugi as Yuichiro mentioned to be Takano's daughter, seemed to be about eight years old."
+
+narrator "It's said that Takano had once hoped for a son to be his inheritor, but after his daughter was born, he never spoke of children again."
+narrator "Instead, his wife Yoshiko had been quietly reaching for medical helps in hopes of having a son. It was from these circumstances that Takano Sho and Honda Yuichiro became acquainted."
+
+Stopsfx(Demo¸ßÒ°¼—£ºÅ®½Å²½)
+SetLayerMedia(Cinematic Shot08 -s 0.3)
+narrator "The two women walked through the crowd across the hall, pausing occasionally to exchange pleasantries before finally reaching Honda."
+SetLayerMedia(Cinematic Shot10 -i true)
+Mom "{s 1.2}Gaku, come and greet the ladies{s 1}"
+
+createcharacter(HondaM false false )
+createcharacter("Honda Mom" false false )
+createcharacter("Takano Yoshiko" false false )
+createcharacter("Little Tsumugi" false false )
+
+
+highlist("Takano Yoshiko")
+highlist("Little Tsumugi")
+
+
+narrator "His mother waved him over to Yoshiko and Tsumugi. Honda gave a formal bow to Yoshiko."
+ClearLayerMedia(Cinematic Shot10 -s -i true)
+
+
+SetLayerMedia(background banquet03 -i true)
+
+HondaM.Show()
+Honda Mom.Show()
+Takano Yoshiko.Show()
+Little Tsumugi.Show()
+
+HondaM.SetSprite(Honda20_body -l 0 ), HondaM.SetSprite(Honda20_face_00 -l 2 )
+Takano Yoshiko.SetSprite(Yoshiko_body -l 0 ), Takano Yoshiko.SetSprite(Yoshiko_face_02 -l 2 )
+Little Tsumugi.SetSprite(xxc_body_hand -l 0 ), Little Tsumugi.SetSprite(xxc_face_06 -l 2 )
+
+Takano Yoshiko "You don't have to be so formal, Gaku-kun. Your mother just mentioned you to us."
+
+
+
+Honda Mom "My apologies for that."
+
+HondaM.highlight()
+Little Tsumugi.highlight()
+Honda Mom.highlight()
+Takano Yoshiko.highlight()
+
+Takano Yoshiko "Not at all. If I had a son like you, I wouldn't trade him for all the gold and treasures in the world. Tsumugi, come greet Honda."
+
+
+narrator "Tsumugi slightly lowered her head, shyly."
+
+Little Tsumugi.SetSprite(xxc_body_shy -l 0 ), Little Tsumugi.SetSprite(xxc_face_06 -l 2 )
+wait(0.5)
+
+Little Tsumugi.SetSprite(xxc_body_hand -l 0 ), Little Tsumugi.SetSprite(xxc_face_01 -l 2 )
+Little Tsumugi "{s 1.25}Gaku-nii."
+
+
+Takano Yoshiko.SetSprite(Yoshiko_face_05 -l 2 )
+Takano Yoshiko "{s 0.3}How impolite! {s 1}Don't call someone like that."
+
+
+HondaM.SetSprite(Honda20_face_01 -l 2 )
+HondaM as Honda "{s 1.25}Ma'am, it's fine as long as Ojou-sama likes it."
+
+Takano Yoshiko.SetSprite(Yoshiko_face_03 -l 2)
+Takano Yoshiko "Gaku-kun, you're too kind, but spoiling children like this isn't good. Tsumugi, let's go greet Honda-sama."
+Takano Yoshiko.SetSprite(Yoshiko_face_02 -l 2)
+
+HondaM.SetSprite(Honda20_face_00 -l 2)
+HondaM.unhighlight()
+narrator "Yoshiko's greeting exhibited her respect with well-prepared graceful movements. Honda wondered to himself if it was now Tsumugi's turn to bow, but instead, she yawned in front of his father."
+Playsfx(Demo¸ßÒ°¼—£º¹þÇ·Éù)
+
+Takano Yoshiko.SetSprite(Yoshiko_face_05 -l 2)
+Takano Yoshiko "{s 1.25}Tsumugi, watch your manners."
+
+Little Tsumugi.SetSprite(xxc_body_shy -l 0 ), Little Tsumugi.SetSprite(xxc_face_06 -l 2 )
+Takano Yoshiko.SetSprite(Yoshiko_face_02 -l 2)
+Takano Yoshiko "{s 1}Honda-sama, please forgive my daughter's rudeness. She has been following me around all day and must be tired now."
+
+
+
+narrator "Yoshiko gently patted Tsumugi on the shoulder, signaling her to straighten up. Tsumugi obediently raised her face, blinking up at Honda."
+Little Tsumugi.SetSprite(xxc_face_11 -l 2), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
+
+Little Tsumugi.SetSprite(xxc_face_blink -l 3)
+Little Tsumugi.SetSprite(empty -l 3)
+Little Tsumugi.SetSprite(xxc_face_blink -l 3)
+narrator "To him, she didn't seem particularly tired."
+
+Takano Shou.Show()
+Honda Yuuichiro.Show()
+
+Takano Shou.setscale(-sc 1.32)
+Honda Yuuichiro.setscale(-sc 1.32)
+Takano Shou.setpriority(3)
+
+Takano Shou.Setposition(0.67 1 -i true)
+Honda Yuuichiro.Setposition(0.86 1 -i true)
+
+HondaM.setscale(-sc 1.1)
+HondaM.Setposition(-0.22 0.33 -i true)
+
+Honda Mom.setscale(-sc 1)
+Honda Mom.Setposition(0.54 0.33 -i true)
+Takano Yoshiko.Setposition(0.58 -0.2 -i true)
+Little Tsumugi.Setposition(0.33 -0.2 -i true)
+
+ClearLayerMedia(background banquet03 -i true)
+SetLayerMedia(background banquet01 -i true)
+
+Takano Yoshiko.SetSprite(Yoshiko_face_02 -l 2)
+Honda Yuuichiro.SetSprite(Yuuichiro_face_00 -l 2)
+Takano Shou "We should go greet Their Highness now. Would you like to join us, Mr. Honda?"
+
+narrator "Takano Sho stood up, setting down his glass. His posture seemed more like going to a dojo for practice rather than attending a banquet in Honda's eyes."
+
+Takano Yoshiko "Lady Ogiwara led me to greet Their Highness earlier. Her Highness even patted Tsumugi's cheek with her grace."
+
+Takano Yoshiko.SetSprite(Yoshiko_face_06 -l 2)
+Takano Shou "We still need to pay respect on our family's behalf. But Tsumugi seems a little tired. Rather than letting her be rude in front of the princes, it would be better to find a place for her to rest. This isn't really a place for children."
+Takano Yoshiko.SetSprite(Yoshiko_face_02 -l 2)
+
+Little Tsumugi "{s 1.2}Father.{s 1}"
+Takano Shou "{s 0.6}Alright, behave yourself.{s 1}"
+
+narrator "Takano Sho waved to a nearby servant, at which point Honda Yuichiro took the opportunity to speak up."
+
+Honda Yuuichiro.SetSprite(Yuuichiro_face_00 -l 2)
+wait(0.2)
+Honda Yuuichiro.SetSprite(Yuuichiro_face_01 -l 2)
+wait(0.2)
+Honda Yuuichiro.SetSprite(Yuuichiro_face_02 -l 2)
+Honda Yuuichiro "If you don't mind, perhaps you can let my son stay with her. He's still young, and most inappropriate if he says something rude to Their Highness, it could cause a scene. At least here, he could keep Tsumugi company."
+Honda Yuuichiro.SetSprite(Yuuichiro_face_00 -l 2)
+
+Takano Shou "I believe your son is polite and composed, but I'll defer to you."
+Takano Yoshiko.SetSprite(Yoshiko_face_03 -l 2)
+Takano Yoshiko "I agree. The prince will surely appreciate such a promising young man. {wa 0.4}Since Mr. Honda insists, then I'll leave it to Gaku-kun."
+
+Honda Yuuichiro.Hide(-spd 0.5)
+Takano Shou.Hide(-spd 0.5)
+Takano Yoshiko.Hide(-spd 0.5)
+Honda Mom.Hide(-spd 0.5)
+
+ClearLayerMedia(background -i true)
+SetLayerMedia(background banquet04 -i true)
+Little Tsumugi.setscale(-sc 1.3)
+Little Tsumugi.setposition(-x 0.54 -y -0.1)
+HondaM.setscale(-sc 1.66)
+HondaM.setposition(0.53 -0.46)
+
+narrator "With that, Takano Sho and his wife left with Honda Yuichiro, leaving Honda and Tsumugi behind."
+narrator "At the time, Honda was about to graduate from high school and had already decided to continue his studies in Germany. "
+narrator "Tsumugi, on the other hand, was only eight, just beginning to grow. "
+
+HondaM.highlight()
+Little Tsumugi.highlight()
+narrator "The ten-year age gap between them made Honda unsure how to engage with this young girl he had just met, though he vaguely sensed his father's intentions."
+
+Little Tsumugi.SetSprite(xxc_face_00 -l 2), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
+narrator "Tsumugi, however, had no such hesitations. She had been quiet by her mother's side but now seemed more vivid. "
+Little Tsumugi.SetSprite(xxc_face_09 -l 2), Little Tsumugi.SetSprite(xxc_body_happy -l 0)
+narrator "She jumped off her chair with a little leap and lightly grabbed Honda's sleeve."
+
+Little Tsumugi.SetSprite(xxc_face_08 -l 2)
+Little Tsumugi "Gaku-nii, I want to go play. "
+HondaM as Honda "{s 0.6}{s 1}It's cold outside, and didn't you feel a bit worn out earlier? Let's rest here for a while. "
+Little Tsumugi.SetSprite(xxc_face_12 -l 2), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
+Little Tsumugi "Does Gaku-nii also think I'm just a kid?"
+HondaM as Honda "Of course not. But Ojou-sama, you've been walking with your mother and greeting all those uncles and aunts, haven't you?"
+Little Tsumugi.SetSprite(xxc_face_11 -l 2), Little Tsumugi.SetSprite(xxc_body_sleep -l 0)
+Little Tsumugi "Gaku-nii is so boring!"
+
+Little Tsumugi.SetSprite(xxc_face_06 -l 2), Little Tsumugi.SetSprite(xxc_body_sleep -l 0)
+narrator "Tsumugi said this in a pouting face and suddenly ran off."
+Playsfx(Demo¸ßÒ°¼—£º¶ùÍ¯ÅÜÉù)
+
+Little Tsumugi.SetSprite(xxc_face_fade -l 1), Little Tsumugi.SetSprite(xxc_body_happy -l 0)
+Little Tsumugi.Hide();
+narrator "If she hurt herself while running, it would be a huge mistake on Honda's part. "
+narrator "He quickly followed her."
+Stopsfx(Demo¸ßÒ°¼—£º¶ùÍ¯ÅÜÉù)
+Little Tsumugi.SetSprite(xxc_face_08 -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
+
+narrator "The young girl's steps weren't particularly fast, so Honda kept his pace slow, carefully following her. "
+Little Tsumugi.Show();
+narrator "They made their way from the side door of the banquet hall into a quiet corridor."
+
+SetLayerMedia(Cinematic Shot13 -i true)
+HondaM as Honda "Ojou-sama."
+
+SetLayerMedia(Cinematic Shot14 -i true)
+Little Tsumugi "Why do you keep calling me that?"
+HondaM as Honda "Well¡­"
+
+SetLayerMedia(Cinematic Shot11 -i true)
+Little Tsumugi "You can just call me Tsumugi."
+
+
+
+HondaM as Honda "Then where would Tsumugi like to go?"
+
+SetLayerMedia(Cinematic Shot14 -i true)
+Little Tsumugi "I wanted to be with my father."
+
+
+HondaM as Honda "It seems like Takano-san won't be back for a while. Would you like to walk around here with me? I can show you around and help pass the time until our parents return."
+
+
+narrator "Fortunately, Tsumugi wasn't tired of Honda's company, and the two wandered through the venue."
+
+SetLayerMedia(Cinematic banquetWhole -i true)
+narrator "As one of the many European-style buildings constructed at the beginning of the last century, Hinomaru Hotel used a Baroque style blended with many local traditional elements, making it a perfect example of Western and Japanese fusion architecture."
+narrator "The main building had five major rooms, and the Kachou hall was where Honda and Tsumugi had been earlier."
+
+narrator "They got a bit lost in the maze-like corridors and unexpectedly entered the Hagoromo Room, once used as a ballroom. "
+narrator "Honda stopped when he saw the crowd inside."
+
+SetLayerMedia(Cinematic Shot01 -i true)
+narrator "Several luxurious chandeliers hung from the ceiling, casting light on the giant mural depicting the celestial dancers from the Noh play "Hagoromo"."
+
+
+narrator "In the deepest part of the room was a box for the symphony orchestra, but the musicians were nowhere to be seen, and only the white grand piano reflected the dim light."
+
+SetLayerMedia(Cinematic Shot15 -i true)
+narrator "Tsumugi stood on tiptoe but couldn't quite see the Tenyo in the painting, pouting in frustration as she pulled Honda away."
+
+SetLayerMedia(Cinematic Shot16 -i true)
+narrator "They returned to the hallway, where the walls were adorned with ornate French Empire-style columns and red marble imitating the Palace of Versailles."
+narrator "After more than ten minutes of wandering, Tsumugi finally seemed to have had enough of the dazzling luxury and calmed down."
+
+SetLayerMedia(Cinematic Shot00 -i false)
+wait(0.5)
+SetLayerMedia(Cinematic Shot17 -i false)
+narrator "Honda realized that Tsumugi had quietly grabbed his sleeve, and he looked down at her profile."
+
+narrator "She seemed a bit tired now, her big eyes no longer darting around but looking weary. "
+narrator "Long lashes fluttered like a little bird about to take flight"
+
+narrator "as her childly innocent cheeks flushing with rose color that extended to the tips of her ears, hidden under her shoulder-length hair."
+narrator "Could someone has joked around and given the child alcohol?"
+
+narrator "Seeing that Tsumugi was growing drowsy, Honda gathered it was better not to carry her back to the banquet hall by himself. He decided to rest with her on a nearby sofa. "
+
+narrator "Honda stopped a passing servant and asked them to inform Yoshiko."
+
+narrator "By the time he had it arranged, Tsumugi was already nodding off on the sofa. Honda sat beside her, being careful not to disturb. "
+
+
+SetLayerMedia(Cinematic Shot82 -i true)
+narrator "The hotel's heating was old, and Honda worried that Tsumugi might catch a chill, so he took off his haori and draped it over her."
+
+narrator "Feeling the weight of the coat, Tsumugi gently shook it off, then snuggled against Honda's arm and fell deeper into sleep. Honda, with a brotherly affection, sat motionless, indulging her to rest on him."
+
+
+narrator "Tsumugi's hair was cut to shoulder length, the common ¡®Amasogi' style for children."
+narrator "Tsumugi's hair was cut to shoulder length, the common ¡®Amasogi' style for children. But Honda could see her face gradually relaxing, and in a few more years, she would turn into a graceful young lady with her chestnut hair like a waterfall¡­"
+
+
+Little Tsumugi "{s 0.5}Gaku-nii¡­{s 1}"
+
+narrator "Honda's reply was on tip of his tongue, but he saw that Tsumugi's eyes were shut, as though the call came from her dreams."
+narrator "Honda held his breath, only to realize that Tsumugi had no intention for another word. Only the sound of her brown hair brushing against the fabric, like the distant waves of the sea, filled Honda's senses. Along with the slight but real weight of the child, it all became his world."
+
+SetLayerMedia(Cinematic Shot18 -i false spd 0.5
+
+unhighlist(HondaM)
+unhighlist("Takano Yoshiko")
+unhighlist("Little Tsumugi")
+Little Tsumugi.Hide()
+Honda Mon.Hide()
+HondaM.Hide()
+Honda Yuuichiro()
+Takano Yoshiko.Hide()
+Takano Shou.Hide()
+killdotween()
+Load("Honda event DEMO")
