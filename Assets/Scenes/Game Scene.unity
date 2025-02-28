@@ -7637,7 +7637,6 @@ MonoBehaviour:
   pages:
   - {fileID: 6932497672338500566}
   - {fileID: 3647303366177553014}
-  - {fileID: 0}
 --- !u!1 &1707561523
 GameObject:
   m_ObjectHideFlags: 0
