@@ -380,7 +380,7 @@ Kiyooka Chiemi "真是糟透了啊。公司那边也就罢了，昴她这几年�
 Kiyooka Natasha "嗯。昴奶奶似乎已经不打算与他们和好了。"
 Kiyooka Chiemi "{s 0.6}娜塔莎。昴最近还有去大阪看戏吗？"
 Kiyooka Natasha "{s 1}自从千惠美姐姐离开以后就不再看了。"
-Kiyooka Chiemi "{s 1.3}她对戏剧完全失去兴趣了吗!？"
+Kiyooka Chiemi "{s 1.3}她对戏剧完全失去兴趣了吗？"
 
 Kiyooka Natasha.SetSprite(ntsq_face_03 -l 2)
 Kiyooka Natasha "{s 1}昴奶奶从一开始就对戏剧不怎么感兴趣吧，我还以为千惠美姐姐已经想明白了呢。"
