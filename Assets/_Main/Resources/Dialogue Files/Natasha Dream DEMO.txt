@@ -166,12 +166,19 @@ Natasha.unhighlight()
 highlist(Natasha)
 Kiyooka Chiemi.highlight()
 Kiyooka Chiemi.SetSprite(LChiemi_face_05 -l 2)
+
+Kiyooka Subaru.unHighlight()
 Kiyooka Chiemi "... {wa 0.8}..."
 Kiyooka Chiemi.unHighlight()
+
+Natasha.highlight()
 Natasha Ruskin "千惠美姐姐，请多关照。"
+Natasha.unhighlight()
 
 Kiyooka Subaru.SetSprite(Subaru_face_03 -l 2)
+Kiyooka Subaru.Highlight()
 Kiyooka Subaru "千惠美，你今天有空的话带娜塔莎熟悉一下我们家吧？"
+Kiyooka Subaru.unHighlight()
 
 Kiyooka Chiemi.SetSprite(LChiemi_face_06 -l 2)
 Kiyooka Chiemi.highlight()
@@ -230,15 +237,19 @@ ClearLayerMedia(Cinematic)
 narrator "昴很快回来了，她换上了一袭华丽的紫色长裙。"
 Kiyooka Subaru.show()
 Kiyooka Subaru.move(-x 0.22 -y -0.8 -spd 1 -i false -sm true)
+
+Kiyooka Subaru.highlight()
 Kiyooka Subaru "{s 1.3}我们今晚在哪家饭店定个位置吧，这间老房子实在不适合用来欢迎娜塔莉娅。"
+Kiyooka Subaru.highlight()
 
 Kiyooka Chiemi.SetSprite(LChiemi_face_06 -l 2)
 narrator "{s 1}我肯定没藏住惊讶的神情，昴从来没有如此为我大费周章过。{wa 0.3} 昴好像想起了什么，对我潇洒地笑了笑，这大概也是表演吧。"
 Kiyooka Subaru.SetSprite(Subaru_face_03 -l 2)
 Kiyooka Chiemi.SetSprite(LChiemi_face_05 -l 2)
 
-
+Kiyooka Subaru.highlight()
 Kiyooka Subaru "下次等到千惠美毕业的时候，我们三个人一起去银座帮你挑一身新衣服吧。"
+Kiyooka Subaru.unhighlight()
 Kiyooka Subaru.SetSprite(Subaru_face_03 -l 2)
 
 SetLayerMedia(Cinematic Shot18 -l 0 -i false -spd 0.8)

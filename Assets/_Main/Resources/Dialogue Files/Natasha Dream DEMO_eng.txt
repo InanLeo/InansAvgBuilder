@@ -167,12 +167,18 @@ Natasha.unhighlight()
 highlist(Natasha)
 Kiyooka Chiemi.highlight()
 Kiyooka Chiemi.SetSprite(LChiemi_face_05 -l 2)
+
+Kiyooka Subaru.unHighlight()
 Kiyooka Chiemi "...{wa 0.8}..."
 Kiyooka Chiemi.unHighlight()
+Natasha.highlight()
 Natasha Ruskin "Chiemi, nice to meet you."
+Natasha.unhighlight()
 
 Kiyooka Subaru.SetSprite(Subaru_face_03 -l 2)
+Kiyooka Subaru.Highlight()
 Kiyooka Subaru "Chiemi, if you have time today, could you show Natasha around the house?"
+Kiyooka Subaru.unHighlight()
 
 Kiyooka Chiemi.SetSprite(LChiemi_face_06 -l 2)
 Kiyooka Chiemi.highlight()
@@ -231,15 +237,18 @@ ClearLayerMedia(Cinematic)
 narrator "Subaru returned soon after, now dressed in a glamorous mauve gown."
 Kiyooka Subaru.show()
 Kiyooka Subaru.move(-x 0.22 -y -0.8 -spd 1 -i false -sm true)
+Kiyooka Subaru.highlight()
 Kiyooka Subaru "{s 1.3}Let's book a table at a restaurant tonight. This old house isn't suitable for welcoming Natasha."
+Kiyooka Subaru.unhighlight()
 
 Kiyooka Chiemi.SetSprite(LChiemi_face_06 -l 2)
 narrator "{s 1}I must have failed to hide my surprise. {wa 0.3}Subaru had never gone to such lengths for me. She seemed to figure out something and gave me a carefree smile¡ªprobably another performance."
 Kiyooka Subaru.SetSprite(Subaru_face_03 -l 2)
 Kiyooka Chiemi.SetSprite(LChiemi_face_05 -l 2)
 
-
+Kiyooka Subaru.highlight()
 Kiyooka Subaru "Next time, when Chiemi graduates, the three of us will go to Ginza to pick out a new outfit for you."
+Kiyooka Subaru.unhighlight()
 Kiyooka Subaru.SetSprite(Subaru_face_03 -l 2)
 
 SetLayerMedia(Cinematic Shot18 -l 0 -i false -spd 0.8)
