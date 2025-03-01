@@ -343,8 +343,8 @@ SetLayerMedia(Cinematic Shot81 -l 0 -i true)
 narrator "清岗昴就躺在离我不到两步远，方才还健康而丰满的残破身形骤然瘦削下来、回归完整。洁白的薄被迟钝地描绘着昴的五官，那副惨白的面具映照在在摇晃的烛光下，好似正在浅眠中微微颤动一般。"
 narrator "尽管看不到被子下的遗容，但那肯定是一张平静而幸福的脸。无疑，清岗昴是在睡梦中安详去世的。"
 
-SetLayerMedia(Background Background15 -l 0 -i false -spd 0.6)
-ClearLayerMedia(Cinematic -i true)
+SetLayerMedia(Background Background15 -l 0 -i true
+ClearLayerMedia(Cinematic -l 0 -i false -spd 0.6)
 narrator "娜塔莎对着我，在昴的另一侧端坐，她的小半张脸藏在阴影中。通向院子里的拉门大开，能看见黄昏浓重，几乎把门外的世界腌渍成了棕色。"
 narrator "穿堂风吹过，蕴含着某种不吉利的湿冷。"
 
@@ -424,12 +424,15 @@ Kiyooka Natasha "千惠美姐姐还在生昴奶奶的气吧？不过我们这么
 
 Kiyooka Chiemi.SetSprite(Chiemi_face_01 -l 2)
 Kiyooka Chiemi "{s 1.3}我没有生气……"
+SetLayerMedia(Cinematic shot00 -l 0 -i false -spd 1.2)
+wait(0.3)
 
 Kiyooka Chiemi.hide()
 Kiyooka Natasha.hide()
 Kiyooka Natasha.setscale(3.6)
 Kiyooka Natasha.setposition(-x 0.55 -y -4.5)
 narrator "{s 1}娜塔莎忽然膝行着绕过了昴，向我耳畔凑了过来。她的呼吸轻柔地抚慰着我的面颊。"
+ClearLayerMedia(Cinematic -l 0 -i false -spd 1)
 Kiyooka Natasha.Show()
 
 Kiyooka Natasha.SetSprite(ntsq_face_01 -l 2)
@@ -457,7 +460,10 @@ Kiyooka Natasha.SetSprite(ntsq_face_06 -l 2)
 Kiyooka Natasha "千惠美姐姐一直盯着我，我都要不好意思了。不过，这里除了我们二人也没什么值得看的了，不是吗？"
 Kiyooka Natasha.SetSprite(ntsq_face_02 -l 2)
 
-Kiyooka Natasha.Hide()
+SetLayerMedia(Cinematic shot00 -l 0 -i false -spd 1.2)
+wait(0.3)
+Kiyooka Natasha.move(3 3 -i true)
+ClearLayerMedia(Cinematic -l 0 -i false -spd 1)
 narrator "我看向娜塔莎身后。{a} 打理得整整齐齐的院子渐渐沉浸在阴影中，一人高的院墙外是熟悉的银杏树；"
 narrator "缺少修剪的枝叶与旁边的路灯几乎是紧紧地依偎在一起，夺走光线的同时继续向上贪婪地延伸。"
 narrator "周遭黯淡的景象赋予了只此一棵大树水底生物般的特质，仿佛只有它拥有着梦幻的特权似的。"

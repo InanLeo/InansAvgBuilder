@@ -343,8 +343,8 @@ SetLayerMedia(Cinematic Shot81 -l 0 -i true)
 narrator "Kiyooka Subaru lay less than two steps away from me, her broken figure, once healthy and plump, now suddenly emaciated and restored to wholeness. The thin white blanket clumsily outlined Subaru's features, her pale mask reflecting the flickering candlelight, as if trembling slightly in a light sleep. "
 narrator "Though I couldn't see her face beneath the blanket, it was undoubtedly a peaceful and happy one. Without a question, Kiyooka Subaru had passed away serenely in her sleep."
 
-SetLayerMedia(Background Background15 -l 0 -i false -spd 0.6)
-ClearLayerMedia(Cinematic -i true)
+SetLayerMedia(Background Background15 -l 0 -i true
+ClearLayerMedia(Cinematic -l 0 -i false -spd 0.6)
 narrator "Natasha sat across from me, on the other side of Subaru, half of her face hidden in shadow. The sliding door to the yard was wide open, revealing the deepening dusk that had almost marinated the world outside in a brown hue. "
 narrator "A draft blew through, carrying with it an ominous chill."
 
@@ -424,12 +424,15 @@ Kiyooka Natasha "Chiemi, you're still angry with Grandma Subaru, aren't you? But
 
 Kiyooka Chiemi.SetSprite(Chiemi_face_01 -l 2)
 Kiyooka Chiemi "{s 1.3}I'm not angry¡­"
+SetLayerMedia(Cinematic shot00 -l 0 -i false -spd 1.2)
+wait(0.3)
 
 Kiyooka Chiemi.hide()
 Kiyooka Natasha.hide()
 Kiyooka Natasha.setscale(3.6)
 Kiyooka Natasha.setposition(-x 0.55 -y -4.5)
 narrator "{s 1}Natasha suddenly crawled around Subaru on her knees, leaning close to my ear. Her breath gently caressed my cheek."
+ClearLayerMedia(Cinematic -l 0 -i false -spd 1)
 Kiyooka Natasha.Show()
 
 Kiyooka Natasha.SetSprite(ntsq_face_01 -l 2)
@@ -457,7 +460,10 @@ Kiyooka Natasha.SetSprite(ntsq_face_06 -l 2)
 Kiyooka Natasha "Chiemi, you've been staring at me so much, I'm getting shy. But really, there's nothing else worth looking at here besides the two of us, is there?"
 Kiyooka Natasha.SetSprite(ntsq_face_02 -l 2)
 
-Kiyooka Natasha.Hide()
+SetLayerMedia(Cinematic shot00 -l 0 -i false -spd 1.2)
+wait(0.3)
+Kiyooka Natasha.move(3 3 -i true)
+ClearLayerMedia(Cinematic -l 0 -i false -spd 1)
 narrator "I looked behind Natasha. {a}The neatly kept yard was gradually sinking into shadow, and beyond the wooden wall stood the familiar ginkgo tree; "
 narrator "its untrimmed branches clung tightly to the nearby streetlamp, devouring its light while greedily stretching upwards. "
 narrator "The dim surroundings lent the solitary tree an aquatic quality, as if it alone possessed some dreamlike privilege."

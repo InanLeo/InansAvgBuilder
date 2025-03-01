@@ -475,7 +475,7 @@ MonoBehaviour:
         Value: {fileID: 21300000, guid: 6dda5319ec227454f867e27e766d52bb, type: 3}
       - Key: ntsq_face_09
         Value: {fileID: 21300000, guid: aec446d4142cd0a4daa87527b80f1adc, type: 3}
-      - Key: ntsq_M_01
+      - Key: ntsq_M_00
         Value: {fileID: 21300000, guid: c35782e57a407c8469f6f8cb32806f04, type: 3}
       - Key: ntsq_Body
         Value: {fileID: 21300000, guid: 1c97975535b36514cbe0764c15319fea, type: 3}
