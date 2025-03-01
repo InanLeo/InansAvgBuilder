@@ -272,7 +272,7 @@ narrator "倘若是娜塔莎的眼睛；必须借助娜塔莎的眼睛……生�
 SetLayerMedia(Cinematic Shot74 -l 6 -i false -spd 0.8)
 wait(1)
 
-
+SetLayerMedia(Cinematic ShotVedio01 -l 8 -i true -l)
 narrator "于是，我在模糊的视野中分明看到昴为了去大阪观看最新的舞台剧，沿着这条路向车站走去。"
 narrator "她一边在心中描绘着心仪的演员将要如何在舞台上用道具的短剑刺向自己的喉咙，一边几十年如一日地快速穿过马路。"
 
