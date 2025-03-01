@@ -335,15 +335,19 @@ HondaL as Honda "“从那时起我就开始思考这其中的利害关系，而
 Asako.SetSprite(asako_face_02 -l 2)
 Asako "“……{wa 0.3}你真奇怪，医生都是这么热心的人吗？”"
 
+SetLayerMedia(Cinematic Shot18 -i false spd 0.5)
+wait(1)
 HondaL.Hide()
 Asako.Hide()
 Asako.setRight()
+
 
 Asako.setposition(-x 0.32 -y -1.2)
 Asako.setscale(1.82)
 Yuri.setposition(-x 0.75 -y -1)
 Yuri.setscale(1.66)
 SetLayerMedia(Background Background07 -i -s 0.3)
+ClearLayerMedia(Cinematic Shot18 -i false spd 0.5)
 
 Yuri.SetSprite(yuri_body_01 -l 0),Yuri.SetSprite(yuri_face_08 -l 2)
 Asako.SetSprite(asako_face_08 -l 2)

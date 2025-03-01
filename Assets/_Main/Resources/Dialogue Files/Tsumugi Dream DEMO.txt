@@ -1,12 +1,12 @@
 wait(0.1)
-SetLayerMedia(Cinematic Shot00 -s 0.3)
+SetLayerMedia(Cinematic Shot00 -i false -s 0.3)
 narrator "本多在留洋前曾与高野翔有过一面之缘。"
-SetLayerMedia(Cinematic Shot01 -s 0.3)
+SetLayerMedia(Cinematic Shot01 -i false -s 0.3)
 narrator "那是正月初诣后的宴会上，本多跟随父亲参加，更多地是从父亲那里学习如何与权贵们周旋的技巧。"
 
 
 SetLayerMedia(background banquet01 -i true)
-ClearLayerMedia(Cinematic Shot01 -s 0.3)
+ClearLayerMedia(Cinematic Shot01 -i false -s 0.3)
 Playsfx(Demo高野紬：男脚步)
 
 narrator "彼时高野仍是一副阴郁而威严的武道家模样；"
@@ -55,7 +55,7 @@ narrator "据说原本满心期望拥有一个继承人的高野在女儿出世�
 narrator "反倒是夫人喜子近年来私下里求医问药，希望能再诞下一个儿子，高野翔与本多雄一郎的结识也正是源于此中种种。"
 
 Stopsfx(Demo高野紬：女脚步)
-SetLayerMedia(Cinematic Shot08 -s 0.3)
+SetLayerMedia(Cinematic Shot08 -i false -s 0.3)
 narrator "两位女士带着孩子从宴会厅的另一头穿过人群，不时停下同其他人寒暄，良久才到面前。"
 SetLayerMedia(Cinematic Shot10 -i true)
 Mom "{s 1.2}岳，快来问好。{s 1}"
@@ -243,7 +243,7 @@ narrator "二人不紧不慢地从宴会厅的侧门离开，眼看着到了冷�
 SetLayerMedia(Cinematic Shot13 -i true)
 HondaM as Honda "高野小姐。"
 
-SetLayerMedia(Cinematic Shot14 -i true)
+SetLayerMedia(Cinematic Shot12 -i true)
 Little Tsumugi "本多哥干嘛要一直这样叫我。"
 HondaM as Honda "那么……"
 

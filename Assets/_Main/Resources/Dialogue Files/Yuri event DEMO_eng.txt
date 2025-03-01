@@ -322,6 +322,7 @@ HondaL as Honda "Go ahead."
 Asako "You're a psychologist, right? Rather than beating around the bush, it would be more beneficial to arrange for Yuri to attend a suitable social welfare institution, right?"
 
 
+
 HondaL as Honda "{wa 0.3}Because I've studied many adolescent cases. Some drop out with their families' consent, some run away, and some live in social welfare institutions."
 HondaL as Honda "Though it may sound ridiculous, these rescued youths actually have a higher tendency to form exclusive groups by 'background' and 'ability,'"
 HondaL as Honda "even establishing hierarchies and discriminatory systems based on their traumas."
@@ -335,6 +336,9 @@ HondaL as Honda "That's when I started considering the pros and cons. And after 
 Asako.SetSprite(asako_face_02 -l 2)
 Asako "...{wa 0.3}You are strange, are doctors all like you?"
 
+SetLayerMedia(Cinematic Shot18 -i false spd 0.5)
+wait(1)
+
 HondaL.Hide()
 Asako.Hide()
 Asako.setRight()
@@ -343,7 +347,9 @@ Asako.setposition(-x 0.32 -y -1.2)
 Asako.setscale(1.82)
 Yuri.setposition(-x 0.75 -y -1)
 Yuri.setscale(1.66)
+
 SetLayerMedia(Background Background07 -i -s 0.3)
+ClearLayerMedia(Cinematic Shot18 -i false spd 0.5)
 
 Yuri.SetSprite(yuri_body_01 -l 0),Yuri.SetSprite(yuri_face_08 -l 2)
 Asako.SetSprite(asako_face_08 -l 2)

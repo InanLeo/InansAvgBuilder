@@ -18,7 +18,7 @@ SetLayerMedia(Cinematic Shot27 -l 3 -i true)
 narrator "本多家的宅邸位于目黑与品川之间，父亲开办的私人诊所后门便与自家后院相连。"
 narrator "因父亲终日奔波于学校与医院之间，诊所前门常闭，门可罗雀。"
 ClearLayerMedia(Cinematic Shot27 -l 3 -s 0.3)
-SetLayerMedia(Cinematic Shot31 -l 4 -s 0.3)
+SetLayerMedia(Cinematic Shot31 -l 4 -s 0.3 -i false)
 
 narrator "暮秋的夜晚。"
 SetLayerMedia(Cinematic Shot28 -l 5 -i true)

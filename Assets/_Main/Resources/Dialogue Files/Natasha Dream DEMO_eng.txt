@@ -8,13 +8,13 @@ Kiyooka Chiemi.SetSprite(LChiemi_body -l 0),Kiyooka Chiemi.SetSprite(empty -l 1)
 Kiyooka Subaru.SetSprite(Subaru_body -l 0),Kiyooka Subaru.SetSprite(empty -l 1),Kiyooka Subaru.SetSprite(Subaru_face_01 -l 2),Kiyooka Subaru.SetSprite(empty -l 3)
 Natasha.SetSprite(xnts_Body -l 0),Natasha.SetSprite(empty -l 1),Natasha.SetSprite(xnts_face_01 -l 2),Natasha.SetSprite(empty -l 3)
 Kiyooka Natasha.SetSprite(ntsq_Body -l 0),Kiyooka Natasha.SetSprite(empty -l 1),Kiyooka Natasha.SetSprite(ntsq_face_01 -l 2),Kiyooka Natasha.SetSprite(empty -l 3)
-SetLayerMedia(Cinematic Shot48 -l 1 -i true)
+SetLayerMedia(Cinematic Shot48 -l 0 -i true)
 narrator "February 8th. "
 narrator "The weather was dreadful. Dark clouds churning like a winter sea, blanketing the entire sky."
 
 narrator "On my commute, I looked up towards the direction of Tokyo Tower, but all I could see were the flickering warning lights. Gray skyscrapers stretched, blending seamlessly with the gloomy sky. The faint, uneven stains on the building exteriors formed a subtle grid-like pattern."
 
-SetLayerMedia(Cinematic Shot49 -l 2 -i true)
+SetLayerMedia(Cinematic Shot49 -l 0 -i true)
 narrator "My colleague Yamashita, who sat next to me, was a talkative man. As soon as he saw me enter the office, he cheerfully exclaimed:"
 
 Yamashita "The weather's terrible today! Did you bring an umbrella, Ms. Kiyooka?"
@@ -23,50 +23,50 @@ Yamashita "That's good to hear. I was worried you'd have to get wet to reach the
 
 narrator "Yamashita's obliviousness was sometimes astonishing."
 
-SetLayerMedia(Cinematic Shot50 -l 3 -i true)
+SetLayerMedia(Cinematic Shot50 -l 0 -i true)
 narrator "The morning work went surprisingly well. As lunchtime approached, I tidied my table and called a client using the office phone.
 ¡°Yes. Regarding the demo materials our company provided the other day¡­¡±"
 
 Playsfx(DemoÄÈËþÉ¯_Vib2t)
-ClearLayerMedia(Cinematic Shot49 -l 2 -i true)
-ClearLayerMedia(Cinematic Shot48 -l 1 -i true)
+
 narrator "My phone vibrated briefly in my pocket, signaling a new message. I hardly socialized, so messages on this phone were rare."
 
 narrator "I woke the phone and glanced at the screen absentmindedly."
 
 narrator "Chiemi: {a}Grandma Subaru has passed away. {a}Natasha."
 
-SetLayerMedia(Cinematic Shot00 -l 4 -i true)
+SetLayerMedia(Cinematic Shot00 -l 0 -i false -spd 0.5)
 narrator "The message was brutally brief, almost like a code."
 
 Client "¡­Ms. Kiyooka? Are you still there?"
 
 Kiyooka Chiemi "{s 1.4}I'm sorry, but please discuss the rest with my colleague Yamashita. I have an urgent matter to attend to. My apologies."
 
-SetLayerMedia(Cinematic Shot51 -l 5 -i true)
+SetLayerMedia(Cinematic Shot51 -l 0 -i true)
 narrator "{s 1}I boarded the Nozomi Shinkansen bound for Kyoto. Not far from my seat was a group of foreign tourists. They chattered in a strange tongue, making unusual noise in the carriage before we departed."
 
-SetLayerMedia(Cinematic Shot56 -l 6 -i true)
+SetLayerMedia(Cinematic Shot56 -l 0 -i true)
 narrator "I had neither the patience nor the energy to care. I leaned back in my seat, closed my eyes, and tried to recall. The train's heating caused a thin layer of sweat to form on my forehead, making me feel a slight chill, as if my thoughts were seeping out with the sweat."
-SetLayerMedia(Cinematic Shot52 -l 7 -i true)
+SetLayerMedia(Cinematic Shot52 -l 0 -i true)
 wait(0.3)
-SetLayerMedia(Cinematic Shot53 -l 8 -i true)
+SetLayerMedia(Cinematic Shot53 -l 0 -i true)
 wait(0.3)
-SetLayerMedia(Cinematic Shot54 -l 9 -i true)
+SetLayerMedia(Cinematic Shot54 -l 0 -i true)
 wait(0.3)
-SetLayerMedia(Cinematic Shot55 -l 10 -i true)
+SetLayerMedia(Cinematic Shot55 -l 0 -i true)
 wait(0.3)
+SetLayerMedia(Cinematic Shot18 -l 0 -i false -spd 0.5)
 
 Playsfx(DemoÄÈËþÉ¯_Vib3t)
 narrator ".{wa 0.8}.{wa 0.8}.{wa 0.8} .{wa 0.8}.{wa 0.8}.{wa 0.8}."
 
 
-SetLayerMedia(Cinematic Shot55 -l 11)
+SetLayerMedia(Cinematic Shot55 -l 0)
 narrator "Kiyooka Subaru was my mother's elder sister and my benefactor. After my mother disappeared, she took it upon herself to raise me."
 
 
 togglememory()
-SetLayerMedia(Cinematic Shot58 -l 12)
+SetLayerMedia(Cinematic Shot58 -l 0)
 Kiyooka Subaru "{s 1.3}You all treat Mana's daughter like a curse, avoiding her without even bothering to hide your disdain. Aren't you ashamed to show such coldness to a child?"
 SetLayerMedia(Cinematic Shot57 -l 13 -i false -spd 0.8)
 narrator "{s 1}She scolded our relatives like this before taking me away. Even by the time I left her to start working, they hadn't reconciled."
@@ -74,36 +74,36 @@ narrator "But life after being adopted made me doubt whether her act of kindness
 narrator "In fact, Subaru spent an unusual amount of time on her hobbies, like stage plays, over me, even skipping my high school graduation to watch her favorite troupe perform. "
 narrator "Most of the time, we only exchanged limited words at breakfast or before bed."
 
-SetLayerMedia(Cinematic Shot60 -l 14 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot60 -l 0 -i false -spd 0.8)
 narrator "Subaru would sometimes tease me on purpose."
 Kiyooka Subaru "{s 0.8}Chiemi, you always pinch your fingers when you're shy. Just like Mana. So adorable."
 
-SetLayerMedia(Cinematic Shot59 -l 15 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot59 -l 0 -i false -spd 0.8)
 narrator "{s 1}But more often, she would just subtly mock me."
 
-SetLayerMedia(Cinematic Shot62 -l 16 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot62 -l 0 -i false -spd 0.8)
 Kiyooka Subaru "{s 1.2}Chiemi, you should find a hobby. Don't you get bored staying home every day?"
 
-SetLayerMedia(Cinematic Shot59 -l 17 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot59 -l 0 -i false -spd 0.8)
 wait(0.5)
-SetLayerMedia(Cinematic Shot61 -l 18 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot61 -l 0 -i false -spd 0.8)
 
 Kiyooka Chiemi "{s 0.8}I just want to be with Aunt Subaru."
 
-SetLayerMedia(Cinematic Shot59 -l 19 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot59 -l 0 -i false -spd 0.8)
 narrator "Even when I managed to cobble together a response, it only resulted in more ridicule."
 
-SetLayerMedia(Cinematic Shot60 -l 20 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot60 -l 0 -i false -spd 0.8)
 Kiyooka Subaru "{s 1.2}That's no good. If you were at a girls' school like I was, it might be a different topic, but beauty like you must have plenty of suitors, no? "
 Kiyooka Subaru "{s 1.2}If your classmates found out you're such a homebody, they'd laugh at you. Kids at this age are always more than ready to hurt others."
 
-SetLayerMedia(Cinematic Shot59 -l 21 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot59 -l 0 -i false -spd 0.8)
 narrator "{s 1}Subaru always wore a flawless smile when she said these things, while I could only clench my jaw with sweat under my arms. Thus, everything became my fault for being dull."
 
 
 narrator "In all these ways, Subaru's coldness and passion lacked any natural transition. Or perhaps she wore her coldness like a pair of gloves, in order not to be tainted by my monotony and orderliness while dealing with."
 
-SetLayerMedia(Cinematic Shot63 -l 22 -i true)
+SetLayerMedia(Cinematic Shot63 -l 0 -i true)
 narrator "I faithfully fulfilled my duties, taking care of Subaru's daily life until I graduated from high school."
 
 narrator "So when Natasha's message arrived, I didn't hesitate to drop everything and rush to Kyoto. I had been waiting for this day for a long time, so long that I had grown accustomed to drifting aimlessly in my hopeless new life. "
@@ -117,17 +117,17 @@ Playsfx(DemoÄÈËþÉ¯_Vib2t)
 narrator ".{wa 0.5}.{wa 0.5}.{wa 0.5} .{wa 0.5}.{wa 0.5}."
 
 togglememory()
-SetLayerMedia(Cinematic Shot00 -l 23 -i true)
+SetLayerMedia(Cinematic Shot00 -l 0 -i true)
 Train anouncement "{s 0.7}Thank you for riding with us. We will soon arrive at Kyoto Station."
 
-SetLayerMedia(Cinematic Shot64 -l 24 -i true)
+SetLayerMedia(Cinematic Shot64 -l 0 -i true)
 narrator "{s 1}The announcement interrupted my thoughts."
 narrator "The man's voice repeated the message in English, and the foreign tourists began to stir. Someone stood up, nearly colliding with the conductor who was passing by in a hurry."
 Passenger "Sumi-masen. Sumi-masen."
 
 narrator "One of the tourists apologized to the conductor in broken Japanese."
 
-SetLayerMedia(Cinematic Shot00 -l 25 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot00 -l 0 -i false -spd 0.8)
 SetLayerMedia(Background Background13)
 
 Kiyooka Chiemi.setRight()
@@ -180,14 +180,14 @@ Kiyooka Chiemi "Sure."
 Kiyooka Chiemi.SetSprite(LChiemi_face_05 -l 2)
 Kiyooka Chiemi.unHighlight()
 
-SetLayerMedia(Cinematic Shot65 -l 1 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot65 -l 0 -i false -spd 0.8)
 
 narrator "Subaru's house was preserved by the second-to-last head of the Kiyooka family after the war. "
 narrator "At the time, the house was in good condition and therefore taken over by the U.S. military, which spared it from the impossible taxation and even upgraded the electrical lights and heating. "
 narrator "The last head of the family, Subaru's uncle, moved to the property which is currently located in Nagasaka, Azabu, and considered selling the hard-to-maintain old house multiple times, but he couldn't resist Subaru's repeated pleas to keep it. "
 narrator "But the property was not inherited until Subaru divorced her husband, which ended up with her moving back to Kyoto and settling in this house thereafter."
 
-SetLayerMedia(Cinematic Shot67 -l 2 -i true)
+SetLayerMedia(Cinematic Shot67 -l 0 -i true)
 narrator "Subaru explained all this to me bit by bit when I first moved in. I faithfully mimicked her pace, showing Natasha around the house room by room, starting with the living room. "
 narrator "My footsteps, even more monotonous than my narration, seeped into the aged, darkened tatami and walkway, but Natasha didn't seem to care. She just watched me."
 narrator "We finished the tour and returned to the tea room, but Subaru was nowhere to be seen. I handed Natasha a cushion and brewed some oolong tea, it was Subaru's favorite. Natasha tucked her legs to the side and sipped the hot tea in small gulps."
@@ -195,24 +195,24 @@ narrator "We finished the tour and returned to the tea room, but Subaru was nowh
 narrator "The broken midday sun funneled down through the untrimmed shrubs in the yard that I failed to tend alone. "
 narrator "My uniform was stuck on my back from sweat,"
 
-SetLayerMedia(Cinematic Shot70 -l 3 -i true)
+SetLayerMedia(Cinematic Shot70 -l 0 -i true)
 narrator "but the dim light in the tea room barely grazed Natasha's features, casting a shadow from her nose that obscured the shifting emotions in her light blue eyes."
 
 Kiyooka Chiemi "{s 0.7}Subaru¡­ {s 1.4}Aunt Subaru, was she good to you?"
-SetLayerMedia(Cinematic Shot66 -l 4 -i true)
+SetLayerMedia(Cinematic Shot66 -l 0 -i true)
 narrator "{s 1}I blurted out the question, fueled by a sudden surge of emotion, laced with blatant jealousy. But Natasha simply mirrored my shamelessness in her smile, elegantly tossing it back at me."
 
-SetLayerMedia(Cinematic Shot68 -l 5 -i true)
+SetLayerMedia(Cinematic Shot68 -l 0 -i true)
 Natasha Ruskin "Wasn't Grandma Subaru a wonderful person? She often spoke of you."
-SetLayerMedia(Cinematic Shot66 -l 6 -i true)
+SetLayerMedia(Cinematic Shot66 -l 0 -i true)
 wait(0.5)
-SetLayerMedia(Cinematic Shot00 -l 7 -i true)
+SetLayerMedia(Cinematic Shot00 -l 0 -i true)
 Kiyooka Chiemi "{s 0.3}You're lying, aren't you?"
 
-SetLayerMedia(Cinematic Shot69 -l 8 -i true)
+SetLayerMedia(Cinematic Shot69 -l 0 -i true)
 narrator "{s 1}I wanted to say that, but that moment, Natasha was gently blowing on her tea to cool it. Her full lips puckered slightly, as if some animalistic residue of flirtation lingered in the motion."
 
-SetLayerMedia(Cinematic Shot00 -l 9 -i true)
+SetLayerMedia(Cinematic Shot00 -l 0 -i true)
 SetLayerMedia(Background Background13)
 narrator "My heart trembled, and I clenched my teeth, swallowing my words down."
 
@@ -242,37 +242,37 @@ Kiyooka Chiemi.SetSprite(LChiemi_face_05 -l 2)
 Kiyooka Subaru "Next time, when Chiemi graduates, the three of us will go to Ginza to pick out a new outfit for you."
 Kiyooka Subaru.SetSprite(Subaru_face_03 -l 2)
 
-SetLayerMedia(Cinematic Shot18 -l 1 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot18 -l 0 -i false -spd 0.8)
 Playsfx(DemoÄÈËþÉ¯_Vib3t)
 narrator ".{wa 0.5} .{wa 0.5} .{wa 0.5}   .{wa 0.5} .{wa 0.5} ."
 
 unhighlist(Natasha)
 unhighlist("Kiyooka Subaru")
 
-SetLayerMedia(Cinematic Shot71 -l 2 -i true)
+SetLayerMedia(Cinematic Shot71 -l 0 -i true)
 narrator "After getting off the train, I followed the crowd toward the city tram. To get from the Shinkansen station to the tram, I had to cross a road running parallel to the tracks. Along with the foreigners from earlier, I waited for the traffic light to turn green."
 narrator "I belatedly realized that the weather in Kyoto was beautiful. The sky had cleared, and leisurely, elongated cumulus clouds occupied a corner of the sky, stretching all the way to the distant mountains."
 narrator "The foreigners beside me suddenly grew restless again. This time, one of the women was speaking excitedly, pointing at something on the road not far away. The men in the group laughed and comforted her."
 
-SetLayerMedia(Cinematic Shot72 -l 3 -i true)
+SetLayerMedia(Cinematic Shot72 -l 0 -i true)
 narrator "I followed the direction of her plump, pale finger and saw the crushed corpse of a cat lying in the middle of the road."
 narrator "Torn fur and flesh surrounded a jelly-like substance that had been split in two by the wheels. Upon closer inspection, I saw that half of the cat's head was also staring straight at me."
 narrator "How could I identify it? {a}Its abdomen was crushed, with fat and organs smeared across the asphalt in two radiating lines, as if someone had added a bold stroke of dirty paint between the white lines. "
 narrator "One leg was tangled with the rest of the remains, unrecognizable, while the other leg was slightly raised, its straightened posture hinting at either physiological pain or the languor of an afternoon nap."
 narrator "The mangled corpse of a cat lay quietly on a dark red pedestal, with only what seemed to be brain matter slowly oozing from its half-shattered skull. A round, blue eye, unwilling to be merely observed, coldly returned my stare."
 
-SetLayerMedia(Cinematic Shot73 -l 4 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot73 -l 0 -i false -spd 0.8)
 narrator "Blue eyes... In fact, Natasha's eyes were also a beautiful blue."
-SetLayerMedia(Cinematic Shot74 -l 5 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot74 -l 0 -i false -spd 0.8)
 narrator "The corpse, the blue eyes, and I¡ªit seemed as though I had reached my intended destination. "
 narrator "Natasha had never mentioned how Subaru had died, so it was entirely possible that she had been involved in a car accident here. After the ambulance took her away, perhaps some well-meaning person had meticulously placed a cat's corpse here as a warning, right?"
 narrator "If that was the case, then my journey should end here, right? If this was the case, then why did I still feel an overwhelming emptiness?"
 
 narrator "Reason had reached its limit; from here on, only the leap of imagination could carry me forward."
 narrator "If only I could see through Natasha's eyes... For the first time in my life, I felt the sin of imagination growing within me, and tears streamed down uncontrollably, driven by surging emotions."
-SetLayerMedia(Cinematic Shot74 -l 6 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot74 -l 0 -i false -spd 0.8)
 wait(1)
-SetLayerMedia(Cinematic ShotVedio01 -l 8 -i true -l)
+SetLayerMedia(Cinematic ShotVedio01 -l 0 -i true -l)
 
 
 narrator "Thus, through my blurred vision, I clearly saw Subaru walking along this road towards the station, heading to Osaka to watch the latest stage play. "
@@ -284,23 +284,23 @@ Kiyooka Subaru "It's getting harder and harder to find acting worth dying for no
 narrator "Subaru would surely mutter such commentary-like words to herself, pondering what dialogues she would witness both on and off the stage today. "
 narrator "She would undoubtedly ignore the zebra crossing near my feet and instead stride boldly across from the spot closest to the ticket gate. Subaru always liked to prove she was never wrong in this way."
 
-SetLayerMedia(Cinematic Shot77 -l 8 -i true)
+SetLayerMedia(Cinematic Shot77 -l 0 -i true)
 narrator "And so, a truck, as if in jest, sped towards Subaru, both sides momentarily forgetting the laws of the world."
-SetLayerMedia(Cinematic Shot78 -l 9 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot78 -l 0 -i false -spd 0.8)
 narrator "Subaru was sent flying, fell, and was crushed under the truck's massive tires before it vanished in a dusty cloud¡­"
 
-SetLayerMedia(Cinematic Shot71 -l 10 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot71 -l 0 -i false -spd 0.8)
 narrator "There were no screams from bystanders, no remorse from the driver. The morning air vainly tried to soothe the splattered, steaming blood. "
-SetLayerMedia(Cinematic Shot72 -l 11 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot72 -l 0 -i false -spd 0.8)
 narrator "From the crushed eye socket of the elderly woman came neither clich¨¦d regret nor resentment, nor the mocking, playful gaze characteristic of Kiyooka Subaru. What existed here was only a warning gaze."
 
 narrator "To prepare such a corpse for a memorial service would be nearly impossible. The shattered limbs could only be barely placed in a coffin, discreetly hidden in a manner conducive to education, and quickly cremated."
 narrator "Only then could everyone breathe a sigh of relief, reassuring each other in comforting tones:"
 narrator "Kiyooka Subaru was truly a good person in life!"
 
-SetLayerMedia(Cinematic Shot73 -l 12 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot73 -l 0 -i false -spd 0.8)
 narrator "Lost in my fervent gaze, I ignored the foreigners staring intently at me,"
-SetLayerMedia(Cinematic Shot74 -l 13 -i true)
+SetLayerMedia(Cinematic Shot74 -l 0 -i true)
 narrator "their eyes blue."
 
 Kiyooka Chiemi "{s 0.3}Natasha¡­"
@@ -309,13 +309,13 @@ togglememory()
 Playsfx(DemoÄÈËþÉ¯_Vib2t)
 narrator ".{wa 0.3} .{wa 0.3} .{wa 0.3}   .{wa 0.3} .{wa 0.3} ."
 
-SetLayerMedia(Cinematic Shot79 -l 14 -i true)
+SetLayerMedia(Cinematic Shot79 -l 0 -i true)
 narrator "Natasha smiled at me."
 Kiyooka Natasha "So it seems Grandma Subaru was quite a biased person, wasn't she?"
 Kiyooka Chiemi "...What?"
 narrator "I suddenly snapped back to reality. Natasha and I were sitting across from each other in the Washitsu."
 
-SetLayerMedia(Cinematic Shot80 -l 14 -i true)
+SetLayerMedia(Cinematic Shot80 -l 0 -i true)
 Kiyooka Subaru.Hide()
 Natasha.Hide()
 Kiyooka Chiemi.Hide()
@@ -330,11 +330,11 @@ Kiyooka Natasha.SetSprite(ntsq_Body -l 0),Kiyooka Natasha.SetSprite(ntsq_face_01
 Kiyooka Natasha.setposition(-x 0.85 -y -2.02)
 Kiyooka Natasha "Chiemi, you seemed to zone out just now. You must be really tired today."
 
-SetLayerMedia(Cinematic Shot81 -l 14 -i true)
+SetLayerMedia(Cinematic Shot81 -l 0 -i true)
 narrator "Kiyooka Subaru lay less than two steps away from me, her broken figure, once healthy and plump, now suddenly emaciated and restored to wholeness. The thin white blanket clumsily outlined Subaru's features, her pale mask reflecting the flickering candlelight, as if trembling slightly in a light sleep. "
 narrator "Though I couldn't see her face beneath the blanket, it was undoubtedly a peaceful and happy one. Without a question, Kiyooka Subaru had passed away serenely in her sleep."
 
-SetLayerMedia(Background Background15 -l 4 -i false -spd 0.6)
+SetLayerMedia(Background Background15 -l 0 -i false -spd 0.6)
 ClearLayerMedia(Cinematic -i true)
 narrator "Natasha sat across from me, on the other side of Subaru, half of her face hidden in shadow. The sliding door to the yard was wide open, revealing the deepening dusk that had almost marinated the world outside in a brown hue. "
 narrator "A draft blew through, carrying with it an ominous chill."
