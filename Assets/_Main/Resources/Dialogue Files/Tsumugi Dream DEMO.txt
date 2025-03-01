@@ -69,7 +69,7 @@ createcharacter("Little Tsumugi" false false )
 highlist("Takano Yoshiko")
 highlist("Little Tsumugi")
 
-
+HondaM.SetScale(1.45)
 narrator "母亲招呼着把本多带到了喜子和紬面前，本多一板一眼地向喜子行了礼。"
 ClearLayerMedia(Cinematic Shot10 -s -i true)
 

@@ -124,6 +124,7 @@ HondaS.setposition(-x 0.22 -y -3.4)
 Honda Yuuichiro.setscale(2.1)
 Honda Yuuichiro.setposition(-x 0.73 -y -1.15)
 
+Honda Yuuichiro.SetSprite(Yuuichiro_body_02 -l 0 ), Honda Yuuichiro.SetSprite(Yuuichiro_face_00 -l 2 )
 HondaS.SetSprite(Honda16_body -l 0 ), HondaS.SetSprite(Honda16_face_00 -l 2 )
 
 HondaS.Show()

@@ -368,7 +368,7 @@ unhighlight()
 narrator "娜塔莎用平静的笑容为我们绘制了新的记忆:"
 
 Kiyooka Chiemi.SetSprite(Chiemi_face_02 -l 2)
-narrator "娜塔莎用全知的预感笼罩了我，似乎从此开始的言语仅仅只是作为供奉给逝者的香火而存在，如缭绕的烟雾般环绕在我们身旁。"
+narrator "她用全知的预感笼罩了我，似乎从此开始的言语仅仅只是作为供奉给逝者的香火而存在，如缭绕的烟雾般环绕在我们身旁。"
 
 autohighlight()
 Kiyooka Chiemi.SetSprite(Chiemi_face_03 -l 2)
