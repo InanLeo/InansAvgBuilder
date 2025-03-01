@@ -33,7 +33,7 @@ narrator "手机在口袋里短短地振动了两下，意味着有消息来了�
 
 narrator "我唤醒手机，心不在焉地扫向屏幕。"
 
-narrator "千惠美：{a} 昂奶奶已死。{a} 娜塔莎。"
+narrator "千惠美：{a} 昴奶奶已死。{a} 娜塔莎。"
 
 SetLayerMedia(Cinematic Shot00 -l 4 -i true)
 narrator "消息简短得不近人情，好像电报一样。"
@@ -56,23 +56,25 @@ wait(0.3)
 SetLayerMedia(Cinematic Shot55 -l 10 -i true)
 wait(0.3)
 
-SetLayerMedia(Cinematic Shot55 -l 11)
-narrator "清岗昂是我母亲的姐姐，也是我的恩人。她在我的母亲失踪以后主动担起了抚养我的责任。"
-
 Playsfx(Demo娜塔莎_Vib3t)
 narrator ".{wa 0.8} .{wa 0.8} .{wa 0.8}   .{wa 0.8} .{wa 0.8} ."
 
 togglememory()
+
+SetLayerMedia(Cinematic Shot55 -l 11)
+narrator "清岗昴是我母亲的姐姐，也是我的恩人。她在我的母亲失踪以后主动担起了抚养我的责任。"
+
+
 SetLayerMedia(Cinematic Shot58 -l 12)
 Kiyooka Subaru "{s 1.3}你们都把真那的女儿当作灾星，唯恐避之不及，连表情都不多掩饰了。把这种冷漠的样子展现给孩子看，不觉得羞耻吗？"
 SetLayerMedia(Cinematic Shot57 -l 13 -i false -spd 0.8)
 narrator "{s 1}她就这样在带走我前训斥了同族们，直到我离开她开始工作时，他们都还没有冰释前嫌。"
 narrator "但被收养后的生活让我不能不怀疑这种义举只不过是她的一时兴起。"
-narrator "事实上，比起我来说，昂在舞台剧等兴趣中花费的时间出奇的多，甚至为了观看她热心的剧团的演出而缺席了我的高中毕业仪式。"
+narrator "事实上，比起我来说，昴在舞台剧等兴趣中花费的时间出奇的多，甚至为了观看她热心的剧团的演出而缺席了我的高中毕业仪式。"
 narrator "我们大多数时间仅仅是在早饭或睡前打个照面。"
 
 SetLayerMedia(Cinematic Shot60 -l 14 -i false -spd 0.8)
-narrator "昂有时会故意用言语逗弄我。"
+narrator "昴有时会故意用言语逗弄我。"
 Kiyooka Subaru "{s 0.8}千惠美害羞的时候总是捏自己的手指。这一点和真那一样，好可爱。"
 
 SetLayerMedia(Cinematic Shot59 -l 15 -i false -spd 0.8)
@@ -85,7 +87,7 @@ SetLayerMedia(Cinematic Shot59 -l 17 -i false -spd 0.8)
 wait(0.5)
 SetLayerMedia(Cinematic Shot61 -l 18 -i false -spd 0.8)
 
-Kiyooka Chiemi "{s 0.8}我想和昂阿姨待在一起。"
+Kiyooka Chiemi "{s 0.8}我想和昴阿姨待在一起。"
 
 SetLayerMedia(Cinematic Shot59 -l 19 -i false -spd 0.8)
 narrator "即便我努力拼凑出一句回答，也只会招致更多的嘲笑。"
@@ -95,18 +97,18 @@ Kiyooka Subaru "{s 1.2}这样可不好啊。若是我学生时读的女校那样
 Kiyooka Subaru "{s 1.2}要是被同学们发现你这样恋家的话可是会被笑话的啊，毕竟这个年纪的孩子往往都跃跃欲试的想要伤害别人呢。"
 
 SetLayerMedia(Cinematic Shot59 -l 21 -i false -spd 0.8)
-narrator "{s 1}昂说这些话时脸上总是带着无可挑剔的笑容，只有我的腋下因为紧绷着脸而汗津津的。就这样，一切都成了我因为无趣而自食恶果。"
+narrator "{s 1}昴说这些话时脸上总是带着无可挑剔的笑容，只有我的腋下因为紧绷着脸而汗津津的。就这样，一切都成了我因为无趣而自食恶果。"
 
 
-narrator "如此种种，昂的冷漠和热烈之间缺少合乎人之常情的过渡，或者她只是把冷漠的应对当作是接触我时佩戴的手套，以免沾染上我的枯燥和条理。"
+narrator "如此种种，昴的冷漠和热烈之间缺少合乎人之常情的过渡，或者她只是把冷漠的应对当作是接触我时佩戴的手套，以免沾染上我的枯燥和条理。"
 
 SetLayerMedia(Cinematic Shot63 -l 22 -i true)
-narrator "直到从高中毕业前我都在忠实地履行着自己的职责，照顾昂的日常起居。"
+narrator "直到从高中毕业前我都在忠实地履行着自己的职责，照顾昴的日常起居。"
 
 narrator "所以当娜塔莎的消息发来时，我毫无犹豫地放下手头的工作，向京都赶去。我等待这一天很久了，久到我已经习惯了在无望的新生活中顺流而下。"
 
 narrator "我隐约感觉到自己似乎正处于某个重大的时刻，但在隐痛的胃与带着水汽的冬日空气之间，某种痛切的可能性正在悄悄溜走……"
-narrator "我恨自己迟钝的感觉无法从错综复杂的现实的线缕中挖掘出属于昂的那一条。我对于死亡太过无知了，所以只能期望从逝者的面容中得到直接的领悟。"
+narrator "我恨自己迟钝的感觉无法从错综复杂的现实的线缕中挖掘出属于昴的那一条。我对于死亡太过无知了，所以只能期望从逝者的面容中得到直接的领悟。"
 
 
 
@@ -179,15 +181,15 @@ Kiyooka Chiemi.unHighlight()
 
 SetLayerMedia(Cinematic Shot65 -l 1 -i false -spd 0.8)
 
-narrator "昂的宅子是清岗家的上上任家主在战后保存下来的。"
-narrator "当时这间宅子因为状况良好而被美军接管，因此幸运地躲过了高昂的征税，还顺便改装了电灯和暖气。"
-narrator "上任家主，也就是昂的叔父举家迁到如今的麻布永坂町，因此多次考虑出售这间难以维护的老宅，但拗不过心爱的侄女昂一再求情，也就作罢了。"
-narrator "等到这位开明的老人去世后，宅子不出所料的被留给了昂；然而昂并没有急着继承，而是等到与丈夫离婚后才从神奈川搬回了京都，从此定居下来"
+narrator "昴的宅子是清岗家的上上任家主在战后保存下来的。"
+narrator "当时这间宅子因为状况良好而被美军接管，因此幸运地躲过了高昴的征税，还顺便改装了电灯和暖气。"
+narrator "上任家主，也就是昴的叔父举家迁到如今的麻布永坂町，因此多次考虑出售这间难以维护的老宅，但拗不过心爱的侄女昴一再求情，也就作罢了。"
+narrator "等到这位开明的老人去世后，宅子不出所料的被留给了昴；然而昴并没有急着继承，而是等到与丈夫离婚后才从神奈川搬回了京都，从此定居下来"
 
 SetLayerMedia(Cinematic Shot67 -l 2 -i true)
-narrator "这些都是我刚搬到这里时昂一点点介绍给我的，我忠实地模仿她的方法带娜塔莎从客厅开始逐一参观了各个房间。"
+narrator "这些都是我刚搬到这里时昴一点点介绍给我的，我忠实地模仿她的方法带娜塔莎从客厅开始逐一参观了各个房间。"
 narrator "我那比解说更无趣的足音渗进了年久发黑的叠席和地板，但娜塔莎并不关心，只是注视着我。"
-narrator "我们走完一圈，回到茶室时却不见昂的踪影。我将坐垫递给娜塔莎，自己动手泡了昂爱喝的乌龙茶。娜塔莎将腿收在身侧，小口啜饮着滚烫的茶水。"
+narrator "我们走完一圈，回到茶室时却不见昴的踪影。我将坐垫递给娜塔莎，自己动手泡了昴爱喝的乌龙茶。娜塔莎将腿收在身侧，小口啜饮着滚烫的茶水。"
 
 narrator "在我一个人照料不过来的院子里，破碎的正午太阳从未经修剪的灌木漏下。"
 narrator "制服因为汗水黏在我的后背上;"
@@ -195,12 +197,12 @@ narrator "制服因为汗水黏在我的后背上;"
 SetLayerMedia(Cinematic Shot70 -l 3 -i true)
 narrator "然而茶室里昏暗的光线仅仅是掠过娜塔莎的五官，让鼻梁投下的阴翳掩盖了她浅蓝色的瞳孔中流转的神情。"
 
-Kiyooka Chiemi "{s 0.7}昂她……{s 1.4}昂阿姨她对你还好吗？"
+Kiyooka Chiemi "{s 0.7}昴她……{s 1.4}昴阿姨她对你还好吗？"
 SetLayerMedia(Cinematic Shot66 -l 4 -i true)
 narrator "{s 1}我凭着一时的激情问出了这句话，其中蕴含着何其明目张胆的嫉妒；然而娜塔莎仅仅是将同等的无耻欺骗荡漾在微笑中，优雅地抛回给我。"
 
 SetLayerMedia(Cinematic Shot68 -l 5 -i true)
-Natasha Ruskin "昂奶奶难道不是一个非常好的人吗？她时常向我提起你。"
+Natasha Ruskin "昴奶奶难道不是一个非常好的人吗？她时常向我提起你。"
 SetLayerMedia(Cinematic Shot66 -l 6 -i true)
 wait(0.5)
 SetLayerMedia(Cinematic Shot00 -l 7 -i true)
@@ -225,13 +227,13 @@ Kiyooka Subaru.setposition(-x 0 -y -0.8 -spd 1 -i false -sm true)
 Kiyooka Subaru.hide()
 
 ClearLayerMedia(Cinematic)
-narrator "昂很快回来了，她换上了一袭华丽的紫色长裙。"
+narrator "昴很快回来了，她换上了一袭华丽的紫色长裙。"
 Kiyooka Subaru.show()
 Kiyooka Subaru.move(-x 0.22 -y -0.8 -spd 1 -i false -sm true)
 Kiyooka Subaru "{s 1.3}我们今晚在哪家饭店定个位置吧，这间老房子实在不适合用来欢迎娜塔莉娅。"
 
 Kiyooka Chiemi.SetSprite(LChiemi_face_06 -l 2)
-narrator "{s 1}我肯定没藏住惊讶的神情，昂从来没有如此为我大费周章过。{wa 0.3} 昂好像想起了什么，对我潇洒地笑了笑，这大概也是表演吧。"
+narrator "{s 1}我肯定没藏住惊讶的神情，昴从来没有如此为我大费周章过。{wa 0.3} 昴好像想起了什么，对我潇洒地笑了笑，这大概也是表演吧。"
 Kiyooka Subaru.SetSprite(Subaru_face_03 -l 2)
 Kiyooka Chiemi.SetSprite(LChiemi_face_05 -l 2)
 
@@ -262,7 +264,7 @@ SetLayerMedia(Cinematic Shot73 -l 4 -i false -spd 0.8)
 narrator "蓝色的眼睛……实际上，娜塔莎的眼睛也是漂亮的蓝色。"
 SetLayerMedia(Cinematic Shot74 -l 5 -i false -spd 0.8)
 narrator "死体、蓝色的眼睛还有我，面前似乎已是我应该到达的目的地"
-narrator "娜塔莎并没有说过昂是如何去世的，那么她也完全有可能就是在这里遭遇了车祸吧？在救护车将她接走后，也会有好事的人为了留下警示而在原地惟妙惟肖地用猫仿制了一具尸体吧？"
+narrator "娜塔莎并没有说过昴是如何去世的，那么她也完全有可能就是在这里遭遇了车祸吧？在救护车将她接走后，也会有好事的人为了留下警示而在原地惟妙惟肖地用猫仿制了一具尸体吧？"
 narrator "既然如此，我到这里便也足够了吧？既然如此，为什么我仍然感到巨大的空虚？"
 
 narrator "理性已经到达自己的边界，从此往前便只能借助想象的飞跃。"
@@ -271,28 +273,28 @@ SetLayerMedia(Cinematic Shot74 -l 6 -i false -spd 0.8)
 wait(1)
 
 
-narrator "于是，我在模糊的视野中分明看到昂为了去大阪观看最新的舞台剧，沿着这条路向车站走去。"
+narrator "于是，我在模糊的视野中分明看到昴为了去大阪观看最新的舞台剧，沿着这条路向车站走去。"
 narrator "她一边在心中描绘着心仪的演员将要如何在舞台上用道具的短剑刺向自己的喉咙，一边几十年如一日地快速穿过马路。"
 
 Kiyooka Subaru "清水葵不愧是这两年成长最快的新人。"
 Kiyooka Subaru "她私下里对待自己的粉丝过分冷漠，反而收获了更加疯狂的狂热者。这样的关系恐怕早晚要演变成一出闹剧，不过或许她已经找好退路了。"
 Kiyooka Subaru "果然如今越来越难找到值得为之而死的演技了……"
-narrator "昂她肯定会用这种点评似的冷静语调自言自语，盘算着今日打算在戏里戏外看到些什么样的对白。"
-narrator "她肯定会不理稍远处正在我脚边的斑马线，而是从离检票口最近的地方昂首阔步横穿过去。昂就是喜欢用这种方式证明她是不会错的女人。"
+narrator "昴她肯定会用这种点评似的冷静语调自言自语，盘算着今日打算在戏里戏外看到些什么样的对白。"
+narrator "她肯定会不理稍远处正在我脚边的斑马线，而是从离检票口最近的地方，昴首阔步横穿过去。昴就是喜欢用这种方式证明她是不会错的女人。"
 
 SetLayerMedia(Cinematic Shot77 -l 8 -i true)
-narrator "于是一辆卡车以开玩笑般的高速驶向昂，两边仿佛都一时忘记了世间的法则"
+narrator "于是一辆卡车以开玩笑般的高速驶向昴，两边仿佛都一时忘记了世间的法则"
 SetLayerMedia(Cinematic Shot78 -l 9 -i false -spd 0.8)
-narrator "昂被撞飞出去、倒下，卡车巨大的轮胎轧过，随后一溜烟地消失了……"
+narrator "昴被撞飞出去、倒下，卡车巨大的轮胎轧过，随后一溜烟地消失了……"
 
 SetLayerMedia(Cinematic Shot71 -l 10 -i false -spd 0.8)
 narrator "没有惊叫的路人，没有懊悔的司机，清晨的空气徒劳地抚慰着飞溅的热气腾腾的血腥。"
 SetLayerMedia(Cinematic Shot72 -l 11 -i false -spd 0.8)
-narrator "从碾碎一半的老年女人的眼眶中投来的既不是俗套的懊悔或者不甘，也不是具有清岗昂风格的嘲笑和玩味。存在于此的只有警告的视线。"
+narrator "从碾碎一半的老年女人的眼眶中投来的既不是俗套的懊悔或者不甘，也不是具有清岗昴风格的嘲笑和玩味。存在于此的只有警告的视线。"
 
 narrator "要将这样的尸体收敛成可以供人追思的模样，几乎是不可能的吧。只能勉强将破碎的肢体盛放在棺椁中，以有利于教育的方式不露痕迹地隐藏起来、尽快烧成灰烬。"
 narrator "直到那时，所有人都能够长舒一口气，用安心的语调互相确认："
-narrator "“清岗昂生前确实是个好人啊！”"
+narrator "“清岗昴生前确实是个好人啊！”"
 
 SetLayerMedia(Cinematic Shot73 -l 12 -i false -spd 0.8)
 narrator "我沉浸在狂热的注视中，不想理会外国人们目不转睛地盯着我;"
@@ -307,7 +309,7 @@ narrator ".{wa 0.3} .{wa 0.3} .{wa 0.3}   .{wa 0.3} .{wa 0.3} ."
 
 SetLayerMedia(Cinematic Shot79 -l 14 -i true)
 narrator "娜塔莎微笑着看向我。"
-Kiyooka Natasha "原来如此，看来昂奶奶真的是个很偏心的人啊。"
+Kiyooka Natasha "原来如此，看来昴奶奶真的是个很偏心的人啊。"
 Kiyooka Chiemi "……什么？"
 narrator "我突然回过神来。我和娜塔莎正在和室中对坐。"
 
@@ -327,12 +329,12 @@ Kiyooka Natasha.setposition(-x 0.85 -y -2.02)
 Kiyooka Natasha "千惠美姐姐刚才好像突然就走神了呢，今天肯定很累吧。"
 
 SetLayerMedia(Cinematic Shot81 -l 14 -i true)
-narrator "清岗昂就躺在离我不到两步远，方才还健康而丰满的残破身形骤然瘦削下来、回归完整。洁白的薄被迟钝地描绘着昂的五官，那副惨白的面具映照在在摇晃的烛光下，好似正在浅眠中微微颤动一般。"
-narrator "尽管看不到被子下的遗容，但那肯定是一张平静而幸福的脸。无疑，清岗昂是在睡梦中安详去世的。"
+narrator "清岗昴就躺在离我不到两步远，方才还健康而丰满的残破身形骤然瘦削下来、回归完整。洁白的薄被迟钝地描绘着昴的五官，那副惨白的面具映照在在摇晃的烛光下，好似正在浅眠中微微颤动一般。"
+narrator "尽管看不到被子下的遗容，但那肯定是一张平静而幸福的脸。无疑，清岗昴是在睡梦中安详去世的。"
 
 SetLayerMedia(Background Background15 -l 4 -i false -spd 0.6)
 ClearLayerMedia(Cinematic -i true)
-narrator "娜塔莎对着我，在昂的另一侧端坐，她的小半张脸藏在阴影中。通向院子里的拉门大开，能看见黄昏浓重，几乎把门外的世界腌渍成了棕色。"
+narrator "娜塔莎对着我，在昴的另一侧端坐，她的小半张脸藏在阴影中。通向院子里的拉门大开，能看见黄昏浓重，几乎把门外的世界腌渍成了棕色。"
 narrator "穿堂风吹过，蕴含着某种不吉利的湿冷。"
 
 
@@ -357,7 +359,7 @@ Kiyooka Chiemi.SetSprite(Chiemi_face_05 -l 2)
 Kiyooka Chiemi "{s 0.6}娜塔莎，我刚才在车站前吗？"
 
 Kiyooka Natasha.SetSprite(ntsq_face_01 -l 2)
-Kiyooka Natasha "{s 1}你在说什么呀？我们不是一直在坐着闲聊吗？昂奶奶希望明天千惠美姐姐为她拾骨，她说你是这个世界所剩下的唯一爱着她的人了。"
+Kiyooka Natasha "{s 1}你在说什么呀？我们不是一直在坐着闲聊吗？昴奶奶希望明天千惠美姐姐为她拾骨，她说你是这个世界所剩下的唯一爱着她的人了。"
 Kiyooka Natasha.SetSprite(ntsq_face_03 -l 2)
 
 autohighlight()
@@ -370,26 +372,26 @@ narrator "娜塔莎用全知的预感笼罩了我，似乎从此开始的言语�
 
 autohighlight()
 Kiyooka Chiemi.SetSprite(Chiemi_face_03 -l 2)
-Kiyooka Chiemi "明天就下葬，不会有人来追悼昂吗？"
+Kiyooka Chiemi "明天就下葬，不会有人来追悼昴吗？"
 Kiyooka Natasha.SetSprite(ntsq_face_02 -l 2)
-Kiyooka Natasha "讣告已经发给了清岗家和昂奶奶以前供职的大丸商社了，可今天一整天都只有我们两人呢，千惠美姐姐。"
+Kiyooka Natasha "讣告已经发给了清岗家和昴奶奶以前供职的大丸商社了，可今天一整天都只有我们两人呢，千惠美姐姐。"
 Kiyooka Chiemi.SetSprite(Chiemi_face_05 -l 2)
-Kiyooka Chiemi "真是糟透了啊。公司那边也就罢了，昂她这几年仍然没有和那些亲戚来往吗？"
-Kiyooka Natasha "嗯。昂奶奶似乎已经不打算与他们和好了。"
-Kiyooka Chiemi "{s 0.6}娜塔莎。昂最近还有去大阪看戏吗？"
+Kiyooka Chiemi "真是糟透了啊。公司那边也就罢了，昴她这几年仍然没有和那些亲戚来往吗？"
+Kiyooka Natasha "嗯。昴奶奶似乎已经不打算与他们和好了。"
+Kiyooka Chiemi "{s 0.6}娜塔莎。昴最近还有去大阪看戏吗？"
 Kiyooka Natasha "{s 1}自从千惠美姐姐离开以后就不再看了。"
 Kiyooka Chiemi "{s 1.3}她对戏剧完全失去兴趣了吗!？"
 
 Kiyooka Natasha.SetSprite(ntsq_face_03 -l 2)
-Kiyooka Natasha "{s 1}昂奶奶从一开始就对戏剧不怎么感兴趣吧，我还以为千惠美姐姐已经想明白了呢。"
+Kiyooka Natasha "{s 1}昴奶奶从一开始就对戏剧不怎么感兴趣吧，我还以为千惠美姐姐已经想明白了呢。"
 Kiyooka Chiemi.SetSprite(Chiemi_face_04 -l 2)
 Kiyooka Chiemi "{s 0.4}这话是什么恶作剧吗？"
-Kiyooka Natasha "{s 1}我只是实话实说而已。倒是昂奶奶曾经对我开玩笑地说，{s 0.6}若是要让一个姑娘离不开你的话，最好先让她对你迷得神魂颠倒，再把她晾在一旁，连碰都不碰一下；"
-Kiyooka Natasha "{s 1}不过在我看来，再怎么说也做得太过分了，如今昂只能把这些小心思带到下一世去了。"
+Kiyooka Natasha "{s 1}我只是实话实说而已。倒是昴奶奶曾经对我开玩笑地说，{s 0.6}若是要让一个姑娘离不开你的话，最好先让她对你迷得神魂颠倒，再把她晾在一旁，连碰都不碰一下；"
+Kiyooka Natasha "{s 1}不过在我看来，再怎么说也做得太过分了，如今昴只能把这些小心思带到下一世去了。"
 Kiyooka Natasha.SetSprite(ntsq_face_07 -l 2)
 
 Kiyooka Chiemi.SetSprite(Chiemi_face_04 -l 2)
-Kiyooka Chiemi "……{wa 0.3}可是昂只爱你。{s 1.3}不过，事到如今也无所谓了。"
+Kiyooka Chiemi "……{wa 0.3}可是昴只爱你。{s 1.3}不过，事到如今也无所谓了。"
 Kiyooka Chiemi.SetSprite(Chiemi_face_06 -l 2)
 
 Kiyooka Natasha.SetSprite(ntsq_face_02 -l 2)
@@ -402,12 +404,12 @@ Kiyooka Natasha.SetSprite(ntsq_face_01 -l 2)
 Kiyooka Natasha "然后呢？"
 
 Kiyooka Chiemi.SetSprite(Chiemi_face_06 -l 2)
-Kiyooka Chiemi "嫁给哪个无趣的同事吧，{wa 0.3}昂肯定希望我像她曾经那样。"
+Kiyooka Chiemi "嫁给哪个无趣的同事吧，{wa 0.3}昴肯定希望我像她曾经那样。"
 Kiyooka Chiemi.SetSprite(Chiemi_face_07 -l 2)
 
-narrator "昂仰面朝天，对我的话不置可否。"
+narrator "昴仰面朝天，对我的话不置可否。"
 
-Kiyooka Natasha "千惠美姐姐还在生昂奶奶的气吧？不过我们这么关系这么好，我可以告诉你一个连昂奶奶都不知道的秘密。"
+Kiyooka Natasha "千惠美姐姐还在生昴奶奶的气吧？不过我们这么关系这么好，我可以告诉你一个连昴奶奶都不知道的秘密。"
 
 Kiyooka Chiemi.SetSprite(Chiemi_face_01 -l 2)
 Kiyooka Chiemi "{s 1.3}我没有生气……"
@@ -416,11 +418,11 @@ Kiyooka Chiemi.hide()
 Kiyooka Natasha.hide()
 Kiyooka Natasha.setscale(3.6)
 Kiyooka Natasha.setposition(-x 0.55 -y -4.5)
-narrator "{s 1}娜塔莎忽然膝行着绕过了昂，向我耳畔凑了过来。她的呼吸轻柔地抚慰着我的面颊。"
+narrator "{s 1}娜塔莎忽然膝行着绕过了昴，向我耳畔凑了过来。她的呼吸轻柔地抚慰着我的面颊。"
 Kiyooka Natasha.Show()
 
 Kiyooka Natasha.SetSprite(ntsq_face_01 -l 2)
-Kiyooka Natasha "我不需要为昂奶奶拾骨，因为我想的话随时能见到她。"
+Kiyooka Natasha "我不需要为昴奶奶拾骨，因为我想的话随时能见到她。"
 
 Kiyooka Chiemi "……你在说什么？"
 

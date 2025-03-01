@@ -57,11 +57,13 @@ wait(0.3)
 SetLayerMedia(Cinematic Shot55 -l 10 -i true)
 wait(0.3)
 
+Playsfx(DemoÄÈËşÉ¯_Vib3t)
+narrator ".{wa 0.8}.{wa 0.8}.{wa 0.8} .{wa 0.8}.{wa 0.8}.{wa 0.8}."
+
+
 SetLayerMedia(Cinematic Shot55 -l 11)
 narrator "Kiyooka Subaru was my mother's elder sister and my benefactor. After my mother disappeared, she took it upon herself to raise me."
 
-Playsfx(DemoÄÈËşÉ¯_Vib3t)
-narrator ".{wa 0.8}.{wa 0.8}.{wa 0.8} .{wa 0.8}.{wa 0.8}.{wa 0.8}."
 
 togglememory()
 SetLayerMedia(Cinematic Shot58 -l 12)
