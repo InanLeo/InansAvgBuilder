@@ -134,6 +134,10 @@ MonoBehaviour:
     m_Localized: Auto Saving before options
     m_Metadata:
       m_Items: []
+  - m_Id: 16109782253568
+    m_Localized: Are you sure you want to QUIT?
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
