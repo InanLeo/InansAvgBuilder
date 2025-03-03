@@ -229,12 +229,12 @@ Little Tsumugi.SetSprite(xxc_face_06 -l 2), Little Tsumugi.SetSprite(xxc_body_sl
 narrator "紬说罢，竟然撒腿跑了。"
 Playsfx(Demo高野紬：儿童跑声)
 
-Little Tsumugi.SetSprite(xxc_face_fade -l 1), Little Tsumugi.SetSprite(xxc_body_happy -l 0)
+Little Tsumugi.SetSprite(xxc_face_fade -l 2), Little Tsumugi.SetSprite(xxc_body_happy -l 0)
 Little Tsumugi.Hide();
 narrator "若是让孩子跑出去弄伤自己，这将会是本多天大的失职。"
 narrator "回过神来，本多也赶紧跟上紬的脚步。"
 Stopsfx(Demo高野紬：儿童跑声)
-Little Tsumugi.SetSprite(xxc_face_08 -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
+Little Tsumugi.SetSprite(xxc_face_08 -l 2), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
 
 narrator "年幼的女孩脚步并不算快，但是本多顾忌周围，只是慢慢地跟在紬身后。"
 Little Tsumugi.Show();
