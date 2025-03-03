@@ -73,7 +73,7 @@ public class FileManager
         string fileName = asset.name;
         if (localeCode == "en")
         {
-            // fileName += "_eng";
+            fileName += "_eng";
 
             string filePath = FilePaths.GetPathToResources(FilePaths.resources_dialogueFiles, fileName);
             TextAsset file = Resources.Load<TextAsset>(filePath);
