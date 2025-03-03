@@ -17,7 +17,7 @@ MonoBehaviour:
     alias: LT
     characterType: 1
     C_baseSpeed: 1.15
-    nameColor: {r: 0.22352941, g: 0.22352941, b: 0.22352941, a: 1}
+    nameColor: {r: 1, g: 1, b: 1, a: 1}
     dialogueColor: {r: 1, g: 1, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -82,7 +82,7 @@ MonoBehaviour:
     alias: TS
     characterType: 2
     C_baseSpeed: 1.1
-    nameColor: {r: 0.22352941, g: 0.22352941, b: 0.22352941, a: 1}
+    nameColor: {r: 1, g: 1, b: 1, a: 1}
     dialogueColor: {r: 1, g: 1, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -109,7 +109,7 @@ MonoBehaviour:
     alias: TY
     characterType: 2
     C_baseSpeed: 1
-    nameColor: {r: 0.22352941, g: 0.22352941, b: 0.22352941, a: 1}
+    nameColor: {r: 1, g: 1, b: 1, a: 1}
     dialogueColor: {r: 1, g: 1, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -146,7 +146,7 @@ MonoBehaviour:
     alias: 123
     characterType: 1
     C_baseSpeed: 1.1
-    nameColor: {r: 0.22352941, g: 0.22352941, b: 0.22352941, a: 1}
+    nameColor: {r: 1, g: 1, b: 1, a: 1}
     dialogueColor: {r: 1, g: 1, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -181,7 +181,7 @@ MonoBehaviour:
     alias: 
     characterType: 1
     C_baseSpeed: 1.1
-    nameColor: {r: 0.22352941, g: 0.22352941, b: 0.22352941, a: 1}
+    nameColor: {r: 1, g: 1, b: 1, a: 1}
     dialogueColor: {r: 1, g: 1, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -232,7 +232,7 @@ MonoBehaviour:
     alias: 
     characterType: 1
     C_baseSpeed: 1.1
-    nameColor: {r: 0.22352941, g: 0.22352941, b: 0.22352941, a: 1}
+    nameColor: {r: 1, g: 1, b: 1, a: 1}
     dialogueColor: {r: 1, g: 1, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -267,7 +267,7 @@ MonoBehaviour:
     alias: HY
     characterType: 2
     C_baseSpeed: 1
-    nameColor: {r: 0.22352941, g: 0.22352941, b: 0.22352941, a: 1}
+    nameColor: {r: 1, g: 1, b: 1, a: 1}
     dialogueColor: {r: 1, g: 1, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -282,7 +282,7 @@ MonoBehaviour:
     alias: HY
     characterType: 2
     C_baseSpeed: 0.9
-    nameColor: {r: 0.22352941, g: 0.22352941, b: 0.22352941, a: 1}
+    nameColor: {r: 1, g: 1, b: 1, a: 1}
     dialogueColor: {r: 1, g: 1, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -317,7 +317,7 @@ MonoBehaviour:
     alias: Yuri
     characterType: 2
     C_baseSpeed: 1.5
-    nameColor: {r: 0.22352941, g: 0.22352941, b: 0.22352941, a: 1}
+    nameColor: {r: 1, g: 1, b: 1, a: 1}
     dialogueColor: {r: 1, g: 1, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -368,7 +368,7 @@ MonoBehaviour:
     alias: Asako
     characterType: 1
     C_baseSpeed: 0.9
-    nameColor: {r: 0.22352941, g: 0.22352941, b: 0.22352941, a: 1}
+    nameColor: {r: 1, g: 1, b: 1, a: 1}
     dialogueColor: {r: 1, g: 1, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -415,7 +415,7 @@ MonoBehaviour:
     alias: NAT
     characterType: 2
     C_baseSpeed: 1
-    nameColor: {r: 0.22352941, g: 0.22352941, b: 0.22352941, a: 1}
+    nameColor: {r: 1, g: 1, b: 1, a: 1}
     dialogueColor: {r: 1, g: 1, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
     dialogueFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
@@ -446,7 +446,7 @@ MonoBehaviour:
     alias: HY
     characterType: 2
     C_baseSpeed: 1
-    nameColor: {r: 0.22352941, g: 0.22352941, b: 0.22352941, a: 1}
+    nameColor: {r: 1, g: 1, b: 1, a: 1}
     dialogueColor: {r: 1, g: 1, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -489,7 +489,7 @@ MonoBehaviour:
     alias: HY
     characterType: 2
     C_baseSpeed: 0.9
-    nameColor: {r: 0.22352941, g: 0.22352941, b: 0.22352941, a: 1}
+    nameColor: {r: 1, g: 1, b: 1, a: 1}
     dialogueColor: {r: 1, g: 1, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -554,7 +554,7 @@ MonoBehaviour:
     alias: HY
     characterType: 2
     C_baseSpeed: 0.9
-    nameColor: {r: 0.22352941, g: 0.22352941, b: 0.22352941, a: 1}
+    nameColor: {r: 1, g: 1, b: 1, a: 1}
     dialogueColor: {r: 1, g: 1, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
@@ -591,7 +591,7 @@ MonoBehaviour:
     alias: HY
     characterType: 2
     C_baseSpeed: 1.15
-    nameColor: {r: 0.22352941, g: 0.22352941, b: 0.22352941, a: 1}
+    nameColor: {r: 1, g: 1, b: 1, a: 1}
     dialogueColor: {r: 1, g: 1, b: 1, a: 1}
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
