@@ -138,6 +138,14 @@ MonoBehaviour:
     m_Localized: Are you sure you want to QUIT?
     m_Metadata:
       m_Items: []
+  - m_Id: 1859882963255296
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1859885786021888
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
