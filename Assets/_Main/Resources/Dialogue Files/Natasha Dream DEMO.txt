@@ -189,7 +189,7 @@ Kiyooka Chiemi.unHighlight()
 SetLayerMedia(Cinematic Shot65 -l 0 -i false -spd 0.8)
 
 narrator "昴的宅子是清岗家的上上任家主在战后保存下来的。"
-narrator "当时这间宅子因为状况良好而被美军接管，因此幸运地躲过了高昴的征税，还顺便改装了电灯和暖气。"
+narrator "当时这间宅子因为状况良好而被美军接管，因此幸运地躲过了高昂的征税，还顺便改装了电灯和暖气。"
 narrator "上任家主，也就是昴的叔父举家迁到如今的麻布永坂町，因此多次考虑出售这间难以维护的老宅，但拗不过心爱的侄女昴一再求情，也就作罢了。"
 narrator "等到这位开明的老人去世后，宅子不出所料的被留给了昴；然而昴并没有急着继承，而是等到与丈夫离婚后才从神奈川搬回了京都，从此定居下来"
 
@@ -283,7 +283,7 @@ narrator "倘若是娜塔莎的眼睛；必须借助娜塔莎的眼睛……生�
 SetLayerMedia(Cinematic Shot74 -l 0 -i false -spd 0.8)
 wait(1)
 
-SetLayerMedia(Cinematic ShotVedio01 -l 8 -i true -l)
+SetLayerMedia(Cinematic ShotVedio01 -l 1 -i true -l)
 narrator "于是，我在模糊的视野中分明看到昴为了去大阪观看最新的舞台剧，沿着这条路向车站走去。"
 narrator "她一边在心中描绘着心仪的演员将要如何在舞台上用道具的短剑刺向自己的喉咙，一边几十年如一日地快速穿过马路。"
 
@@ -291,7 +291,7 @@ Kiyooka Subaru "清水葵不愧是这两年成长最快的新人。"
 Kiyooka Subaru "她私下里对待自己的粉丝过分冷漠，反而收获了更加疯狂的狂热者。这样的关系恐怕早晚要演变成一出闹剧，不过或许她已经找好退路了。"
 Kiyooka Subaru "果然如今越来越难找到值得为之而死的演技了……"
 narrator "昴她肯定会用这种点评似的冷静语调自言自语，盘算着今日打算在戏里戏外看到些什么样的对白。"
-narrator "她肯定会不理稍远处正在我脚边的斑马线，而是从离检票口最近的地方，昴首阔步横穿过去。昴就是喜欢用这种方式证明她是不会错的女人。"
+narrator "她肯定会不理稍远处正在我脚边的斑马线，而是从离检票口最近的地方，昂首阔步横穿过去。昴就是喜欢用这种方式证明她是不会错的女人。"
 
 SetLayerMedia(Cinematic Shot77 -l 0 -i true)
 narrator "于是一辆卡车以开玩笑般的高速驶向昴，两边仿佛都一时忘记了世间的法则"
