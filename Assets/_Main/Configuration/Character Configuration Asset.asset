@@ -70,8 +70,6 @@ MonoBehaviour:
         Value: {fileID: 21300000, guid: c499ce105be82f14b8796cb48ecdf2b2, type: 3}
       - Key: xxc_face_fade
         Value: {fileID: 21300000, guid: 7b2dfc3bcc5212d4d961ddbc3b71ef78, type: 3}
-      - Key: xxc_empty
-        Value: {fileID: 21300000, guid: 68bbb7880fc534647a568daa8698664d, type: 3}
     material:
       _serializedList:
       - Key: FaceD

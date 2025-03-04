@@ -49,13 +49,7 @@ namespace VISUALNOVEL
                 DialogueSystem.instance.Say(start);
                // MainMenu.instance.pureNewGame = false;
             }
-            else if (VNGameSave.activeFile.newGame && MainMenu.instance.FlowChartNewgame)
-            {
-                List<string> lines = FileManager.ReadTextAsset(config.FlowChartChoice);
-                Conversation start = new Conversation(lines);
-                DialogueSystem.instance.Say(start);
-                MainMenu.instance.pureNewGame = false;
-            }
+      
             else
             {
                 VNGameSave.activeFile.Activate();

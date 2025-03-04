@@ -18,6 +18,7 @@ namespace History
         public int priority;
         public bool isHighlighted;
         public bool isFaceingLeft;
+        public Vector3 scale;
         public Vector2 position;
         public CharacterConfigCache characterConfig;
 
@@ -77,6 +78,7 @@ namespace History
 
                 entry.enabled = character.isVisable;
                 entry.color = character.color;
+                entry.scale = character.Scale;
                 entry.priority = character.priority;
                 entry.isFaceingLeft = character.isFacingLeft;
                 entry.isHighlighted = character.highlighted;
@@ -134,6 +136,8 @@ namespace History
                 {
                     character.UnHighlight(immediate: true);
                 }
+
+                character.SetScale(characterData.scale);
 
                 character.SetPriority(characterData.priority);
 

@@ -29,7 +29,7 @@ namespace CHARACTERS
         public bool highlighted { get; protected set; } = true;
         private bool facingLeft = DEFAULT_ORIENTION_IS_FACEING_LEFT;
 
-        
+        public Vector3 Scale;
         //layer related
         public int priority { get; protected set; }
 
@@ -166,7 +166,7 @@ namespace CHARACTERS
             }
 
             root.localScale = size;
-
+            Scale = size;
 
         }
 
