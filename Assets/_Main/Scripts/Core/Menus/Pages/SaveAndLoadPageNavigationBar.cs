@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems; // 需要引入EventSystem
 
 public class SaveAndLoadPageNavigationBar : MonoBehaviour
 {
@@ -10,75 +11,120 @@ public class SaveAndLoadPageNavigationBar : MonoBehaviour
 
     private bool initialized = false;
 
-    [SerializeField] private GameObject buttonPrefab;
-    [SerializeField] private GameObject previousButton;
-    [SerializeField] private GameObject nextButton;
+    [SerializeField] private Button[] pageButtons = new Button[5]; // 直接挂载5个UI按钮
+    [SerializeField] private Button previousButton;
+    [SerializeField] private Button nextButton;
 
     private const int MAX_BUTTONS = 5;
 
-    public int SelectedPage { get; private set; } = 1;
+    public int SelectedPage = 1;
+    private int maxPages = 5;
+    public int pNumber;
+    private GameObject lastSelectedObject; // 记录上次选中的按钮
 
-    private int maxPages = 0;
-
-    // Start is called before the first frame update
     void Start()
     {
         InitializeMenu();
     }
 
-    // Update is called once per frame
     private void InitializeMenu()
     {
-        if (initialized)
-        {
-            return;
-        }
+        if (initialized) return;
 
         initialized = true;
+        maxPages = Mathf.CeilToInt((float)SaveAndLoadMenu.MAX_FILES / menu.slotsPerPage);
+        int pageButtonLimit = Mathf.Min(MAX_BUTTONS, maxPages);
 
-        maxPages = Mathf.CeilToInt((float)SaveAndLoadMenu.MAX_FILES/ menu.slotsPerPage);
-        int pageButtonLimit = MAX_BUTTONS < maxPages? MAX_BUTTONS : maxPages;
-
-        for (int i = 0; i <= pageButtonLimit; i++)
+        for (int i = 0; i < MAX_BUTTONS; i++)
         {
-            GameObject ob = Instantiate(buttonPrefab.gameObject, buttonPrefab.transform.parent);
-            ob.SetActive(true);
+            if (i < pageButtonLimit)
+            {
+                int pageNumber = i + 1;
+                pageButtons[i].gameObject.SetActive(true);
 
-            Button button = ob.GetComponent<Button>();
-
-            ob.name = i.ToString();
-            TextMeshProUGUI tet = button.GetComponentInChildren<TextMeshProUGUI>();
-            tet.text = i.ToString();
-            int closureIndex = i;
-            button.onClick.AddListener(()=>SelectSaveFilePage(closureIndex));
-            ob.transform.SetSiblingIndex(i+1);
+                pageButtons[i].onClick.RemoveAllListeners();
+                pageButtons[i].onClick.AddListener(() => SelectSaveFilePage(pageNumber));
+            }
+            else
+            {
+                pageButtons[i].gameObject.SetActive(false);
+            }
         }
 
-        previousButton.SetActive(pageButtonLimit < maxPages);
-        nextButton.SetActive(pageButtonLimit < maxPages);
-
-        nextButton.transform.SetAsLastSibling();
+        UpdateButtonSelection(); // 确保初始化时正确选中当前页按钮
     }
 
     private void SelectSaveFilePage(int pageNumber)
     {
+        if (pageNumber < 1 || pageNumber > maxPages) return;
+
         SelectedPage = pageNumber;
+        
         menu.PopulateSaveSlotForPage(pageNumber);
+
+        UpdateButtonSelection(); // 选中当前页面按钮
     }
 
     public void ToNextPage()
     {
         if (SelectedPage < maxPages)
         {
-            SelectSaveFilePage(SelectedPage + 1);
+            SelectedPage++; // 先更新页码
+            SelectSaveFilePage(SelectedPage);
+            
         }
     }
+
 
     public void ToPreviousPage()
     {
         if (SelectedPage > 1)
         {
-            SelectSaveFilePage(SelectedPage - 1);
+            SelectedPage--; // 先更新页码
+            SelectSaveFilePage(SelectedPage);
+            
         }
+    }
+
+
+    private void UpdateButtonSelection()
+    {
+        // 确保当前选中的 UI 按钮高亮
+        if (SelectedPage >= 1 && SelectedPage <= pageButtons.Length)
+        {
+            Button currentButton = pageButtons[SelectedPage - 1];
+            currentButton.Select();
+            lastSelectedObject = currentButton.gameObject;
+        }
+    }
+
+    private void Update()
+    {
+        // 获取当前选中的 UI 元素
+        GameObject selectedObject = EventSystem.current.currentSelectedGameObject;
+
+        // 如果当前没有选中任何 UI 元素，或者选中的不是分页按钮，则重新选中当前页码按钮
+        if (selectedObject == null || !IsPageButton(selectedObject))
+        {
+            if (lastSelectedObject == null || lastSelectedObject != selectedObject)
+            {
+                UpdateButtonSelection();
+            }
+        }
+        else
+        {
+            lastSelectedObject = selectedObject;
+        }
+        
+    }
+
+    private bool IsPageButton(GameObject obj)
+    {
+        foreach (Button btn in pageButtons)
+        {
+            if (btn.gameObject == obj)
+                return true;
+        }
+        return false;
     }
 }
