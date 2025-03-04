@@ -196,5 +196,29 @@ namespace CHARACTERS
 
             public GameObject prefab = null;
         }
+
+        public void DestroyAllCharacters()
+        {
+            foreach (var character in characters.Values)
+            {
+                if (character != null)
+                {
+                    Destroy(character.root.gameObject);
+                }
+            }
+
+            characters.Clear();
+        }
+
+        public void HideAllCharacters()
+        {
+            foreach (var character in characters.Values)
+            {
+                if (character != null && character.isVisable) // Check if character is visible
+                {
+                    character.Hide(); // Assuming Character has a Hide() method
+                }
+            }
+        }
     }
 }

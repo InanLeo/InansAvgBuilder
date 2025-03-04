@@ -5,7 +5,7 @@ using System.Linq;
 using History;
 using UnityEngine;
 using DIALOGUE;
-using Unity.Collections;
+using CHARACTERS;
 
 namespace VISUALNOVEL
 {
@@ -34,12 +34,14 @@ namespace VISUALNOVEL
         public HistoryState[] historyLogs;
         public VN_VariableData[] variables;
 
+        public Character character;
+
         public string timestamp;
 
         public static VNGameSave Load(string filePath, bool activateOnLoad = false)
         {
             VNGameSave save = FileManager.Load<VNGameSave>(filePath, ENCRYPT);
-
+            
             activeFile = save;
 
             if(activateOnLoad)

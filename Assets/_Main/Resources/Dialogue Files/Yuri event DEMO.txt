@@ -194,7 +194,7 @@ Asako.SetSprite(asako_face_05 -l 2)
 
 narrator ".{wa 0.3} .{wa 0.3} .{wa 0.3}   .{wa 0.3} .{wa 0.3} ."
 togglememory()
-Yuri.Hide()
+Yuri.Hide(-i true)
 Asako.setLeft()
 Asako.SetSprite(asako_face_05 -l 2)
 Asako.setposition(-x 0.78 -y -1.36)

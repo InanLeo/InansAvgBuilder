@@ -531,7 +531,7 @@ namespace COMMANDS
 
             var parameters = ConvertDataToParameters(data);
 
-            parameters.TryGetValue(PARAM_IMMEDIATE, out immediate, defaultValue: false);
+            parameters.TryGetValue(PARAM_IMMEDIATE, out immediate, defaultValue: true);
 
             if (immediate)
             {

@@ -101,6 +101,7 @@ namespace CHARACTERS
         public void UpdateTextCustomizationOnScreen() => dialogueSystem.ApplySpeakerDataToDialogueContainer(config);
 
 
+        
 
         public virtual Coroutine Show()
         {
@@ -157,7 +158,10 @@ namespace CHARACTERS
             targetPosition = position;
         }
 
-        
+        public virtual void Destory()
+        {
+            Destory();
+        }
         public virtual void SetScale(Vector3 size)
         {
             if (root == null)
@@ -370,5 +374,7 @@ namespace CHARACTERS
             Live2D,
             Model3D,
         }
+
+
     }
 }
