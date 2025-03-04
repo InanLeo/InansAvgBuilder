@@ -11,6 +11,7 @@ public class SaveAndLoadPageNavigationBar : MonoBehaviour
 
     private bool initialized = false;
 
+    [SerializeField] private CanvasGroup root;
     [SerializeField] private Button[] pageButtons = new Button[5]; // 直接挂载5个UI按钮
     [SerializeField] private Button previousButton;
     [SerializeField] private Button nextButton;
@@ -40,6 +41,11 @@ public class SaveAndLoadPageNavigationBar : MonoBehaviour
             if (i < pageButtonLimit)
             {
                 int pageNumber = i + 1;
+                if (pageButtons[i] == null) // 检查 pageButtons 是否为空
+                {
+                    Debug.LogError($"InitializeMenu: pageButtons[{i}] 为空，检查 UI 挂载是否正确");
+                    continue;
+                }
                 pageButtons[i].gameObject.SetActive(true);
 
                 pageButtons[i].onClick.RemoveAllListeners();
@@ -52,7 +58,7 @@ public class SaveAndLoadPageNavigationBar : MonoBehaviour
         }
 
         SelectedPage = menu.currentPage;
-        UpdateButtonSelection(1); // 确保初始化时正确选中当前页按钮
+        UpdateButtonSelection(); // 确保初始化时正确选中当前页按钮
     }
 
     private void SelectSaveFilePage(int pageNumber)
@@ -72,13 +78,11 @@ public class SaveAndLoadPageNavigationBar : MonoBehaviour
         if (SelectedPage < maxPages)
         {
             SelectedPage++; // 先更新页码
+            
             SelectSaveFilePage(SelectedPage);
-            UpdateButtonSelection(SelectedPage);
-
-
+            
         }
     }
-
 
     public void ToPreviousPage()
     {
@@ -86,21 +90,25 @@ public class SaveAndLoadPageNavigationBar : MonoBehaviour
         if (SelectedPage > 1)
         {
             SelectedPage--; // 先更新页码
+            
             SelectSaveFilePage(SelectedPage);
-            UpdateButtonSelection(SelectedPage);
-
-
+            ;
         }
     }
 
 
-    private void UpdateButtonSelection(int number)
+
+    private void UpdateButtonSelection()
     {
-        // 确保当前选中的 UI 按钮高亮
         if (SelectedPage >= 1 && SelectedPage <= pageButtons.Length)
         {
-            int buttonIndex = number - 1; // 修正索引
+            int Npage = Mathf.Clamp(menu.currentPage, 1, 5);
+            
+            int buttonIndex = Npage - 1; // 修正索引
+          
             Button currentButton = pageButtons[buttonIndex];
+
+           
             currentButton.Select();
             lastSelectedObject = currentButton.gameObject;
         }
@@ -108,23 +116,12 @@ public class SaveAndLoadPageNavigationBar : MonoBehaviour
 
     private void Update()
     {
-        // 获取当前选中的 UI 元素
-        GameObject selectedObject = EventSystem.current.currentSelectedGameObject;
-
-        // 如果当前没有选中任何 UI 元素，或者选中的不是分页按钮，则重新选中当前页码按钮
-        if (selectedObject == null || !IsPageButton(selectedObject) )
+        if (root.alpha >= 0.98)
         {
-            if (lastSelectedObject == null || lastSelectedObject != selectedObject)
-            {
-                int Page = Mathf.Clamp(menu.currentPage, 1, 5);
-                UpdateButtonSelection(Page);
-            }
-        }
-        else
-        {
-            lastSelectedObject = selectedObject;
+            UpdateButtonSelection();
         }
         
+
     }
 
     private bool IsPageButton(GameObject obj)
