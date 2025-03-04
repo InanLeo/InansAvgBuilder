@@ -15,7 +15,7 @@ public class SO_Manager : MonoBehaviour
     void Start()
     {
         // Îª°´Å¥Ìí¼Ó¼àÌýÆ÷
-        changeButtonHonda.onClick.AddListener(OnButtonClick);
+       // changeButtonHonda.onClick.AddListener(OnButtonClick);
     }
 
     void OnButtonClick()

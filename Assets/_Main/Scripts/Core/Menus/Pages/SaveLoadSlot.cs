@@ -10,7 +10,8 @@ public class SaveLoadSlot : MonoBehaviour
 {
     public GameObject root;
     public RawImage PreviewImage;
-    public TextMeshProUGUI titleText;
+    public TextMeshProUGUI number;
+    public TextMeshProUGUI date;
     public Button deleteButton;
     public Button saveButton;
     public Button loadButton;
@@ -35,7 +36,8 @@ public class SaveLoadSlot : MonoBehaviour
     {
         if (file == null)
         {
-            titleText.text = $"{fileNumber}. EMPTY FILE";
+            date.text = $"EMPTY FILE";
+            number.text = $"{fileNumber}";
             deleteButton.gameObject.SetActive(false);
             loadButton.gameObject.SetActive(false);
 
@@ -44,7 +46,8 @@ public class SaveLoadSlot : MonoBehaviour
         }
         else
         {
-            titleText.text = $"{fileNumber}.{file.timestamp}";
+            number.text = $"{fileNumber}";
+            date.text = $"{file.timestamp}";
             deleteButton.gameObject.SetActive(true);
             loadButton.gameObject.SetActive(function == SaveAndLoadMenu.MenuFunction.load);
             saveButton.gameObject.SetActive(function == SaveAndLoadMenu.MenuFunction.save);
