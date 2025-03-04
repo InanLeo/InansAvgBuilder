@@ -350,6 +350,7 @@ Yuri.setscale(1.66)
 
 SetLayerMedia(Background Background07 -i -s 0.3)
 ClearLayerMedia(Cinematic Shot18 -i false spd 0.5)
+wait(0.5)
 
 Yuri.SetSprite(yuri_body_01 -l 0),Yuri.SetSprite(yuri_face_08 -l 2)
 Asako.SetSprite(asako_face_08 -l 2)
@@ -358,6 +359,7 @@ Yuri.Show()
 Asako.Show()
 togglememory()
 Asako "...{s 0.8}Anyway, I went to your dad's address on my own."
+ClearLayerMedia(Cinematic)
 Yuri "{s 1}Dr. Honda told you, didn't he? He always does unnecessary things."
 
 Asako.SetSprite(asako_face_06 -l 2)

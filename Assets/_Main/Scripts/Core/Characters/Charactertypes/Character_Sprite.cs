@@ -118,13 +118,10 @@ namespace CHARACTERS
 
             CanvasGroup self = rootCG;
 
-            while(self.alpha != targetAlpha)
-            {
-               
-                self.DOFade(targetAlpha, 0.5f).SetAutoKill(true);
-                yield return null;
-            }
-            
+            self.DOFade(targetAlpha, 0.3f).SetAutoKill(true);
+            yield return null;
+
+
             co_revealing = null;
             co_hiding = null;
         }
