@@ -61,7 +61,7 @@ narrator ".{wa 0.8} .{wa 0.8} .{wa 0.8}   .{wa 0.8} .{wa 0.8} ."
 
 togglememory()
 
-SetLayerMedia(Cinematic Shot55 -l 0)
+
 narrator "清岗昴是我母亲的姐姐，也是我的恩人。她在我的母亲失踪以后主动担起了抚养我的责任。"
 
 
@@ -271,19 +271,21 @@ narrator "我该如何辨认？{a} 腹部被碾碎，脂肪和内脏在柏油路
 narrator "一条腿与残骸的其他部分混杂在一起，无法辨认，另一条腿微微向上翘起，伸直的样子既有可能暗示了生理性的痛苦，也可能是某种午后的慵懒。"
 narrator "残缺的猫尸安静地陈列在暗红色的底座上，只有脑浆似乎还在缓缓从半边脑壳中流出。一只圆圆的、蓝色的眼睛不甘于被看的境地，冷冷地注视着我。"
 
-SetLayerMedia(Cinematic Shot73 -l 0 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot73 -l 1 -i false -spd 0.8)
 narrator "蓝色的眼睛……实际上，娜塔莎的眼睛也是漂亮的蓝色。"
-SetLayerMedia(Cinematic Shot74 -l 0 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot74 -l 1 -i false -spd 0.8)
 narrator "死体、蓝色的眼睛还有我，面前似乎已是我应该到达的目的地"
 narrator "娜塔莎并没有说过昴是如何去世的，那么她也完全有可能就是在这里遭遇了车祸吧？在救护车将她接走后，也会有好事的人为了留下警示而在原地惟妙惟肖地用猫仿制了一具尸体吧？"
 narrator "既然如此，我到这里便也足够了吧？既然如此，为什么我仍然感到巨大的空虚？"
 
 narrator "理性已经到达自己的边界，从此往前便只能借助想象的飞跃。"
+SetLayerMedia(Cinematic ShotVedio01 -l 0 -i true)
 narrator "倘若是娜塔莎的眼睛；必须借助娜塔莎的眼睛……生平第一次，我感到想象力的罪恶在体内滋长，眼泪因为澎湃的激情而不受控制地流了下来。"
-SetLayerMedia(Cinematic Shot74 -l 0 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot74 -l 1 -i false -spd 0.8 -l true)
 wait(1)
 
-SetLayerMedia(Cinematic ShotVedio01 -l 1 -i true -l)
+
+ClearLayerMedia(Cinematic -l 1 -i true)
 narrator "于是，我在模糊的视野中分明看到昴为了去大阪观看最新的舞台剧，沿着这条路向车站走去。"
 narrator "她一边在心中描绘着心仪的演员将要如何在舞台上用道具的短剑刺向自己的喉咙，一边几十年如一日地快速穿过马路。"
 

@@ -66,7 +66,7 @@ narrator "Kiyooka Subaru was my mother's elder sister and my benefactor. After m
 
 
 togglememory()
-SetLayerMedia(Cinematic Shot58 -l 0)
+
 Kiyooka Subaru "{s 1.3}You all treat Mana's daughter like a curse, avoiding her without even bothering to hide your disdain. Aren't you ashamed to show such coldness to a child?"
 SetLayerMedia(Cinematic Shot57 -l 13 -i false -spd 0.8)
 narrator "{s 1}She scolded our relatives like this before taking me away. Even by the time I left her to start working, they hadn't reconciled."
@@ -270,20 +270,21 @@ narrator "How could I identify it? {a}Its abdomen was crushed, with fat and orga
 narrator "One leg was tangled with the rest of the remains, unrecognizable, while the other leg was slightly raised, its straightened posture hinting at either physiological pain or the languor of an afternoon nap."
 narrator "The mangled corpse of a cat lay quietly on a dark red pedestal, with only what seemed to be brain matter slowly oozing from its half-shattered skull. A round, blue eye, unwilling to be merely observed, coldly returned my stare."
 
-SetLayerMedia(Cinematic Shot73 -l 0 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot73 -l 1 -i false -spd 0.8)
 narrator "Blue eyes... In fact, Natasha's eyes were also a beautiful blue."
-SetLayerMedia(Cinematic Shot74 -l 0 -i false -spd 0.8)
+SetLayerMedia(Cinematic Shot74 -l 1 -i false -spd 0.8)
 narrator "The corpse, the blue eyes, and I¡ªit seemed as though I had reached my intended destination. "
 narrator "Natasha had never mentioned how Subaru had died, so it was entirely possible that she had been involved in a car accident here. After the ambulance took her away, perhaps some well-meaning person had meticulously placed a cat's corpse here as a warning, right?"
 narrator "If that was the case, then my journey should end here, right? If this was the case, then why did I still feel an overwhelming emptiness?"
 
 narrator "Reason had reached its limit; from here on, only the leap of imagination could carry me forward."
+SetLayerMedia(Cinematic ShotVedio01 -l 0 -i true)
 narrator "If only I could see through Natasha's eyes... For the first time in my life, I felt the sin of imagination growing within me, and tears streamed down uncontrollably, driven by surging emotions."
 SetLayerMedia(Cinematic Shot74 -l 0 -i false -spd 0.8)
 wait(1)
-SetLayerMedia(Cinematic ShotVedio01 -l 0 -i true -l)
 
 
+ClearLayerMedia(Cinematic -l 1 -i true)
 narrator "Thus, through my blurred vision, I clearly saw Subaru walking along this road towards the station, heading to Osaka to watch the latest stage play. "
 narrator "As she walked, she envisioned in her mind how her favorite actor would use a prop dagger to stab her own throat on stage as well as crossing the street quickly just as she had done for decades."
 
