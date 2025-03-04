@@ -7110,7 +7110,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1649145396}
-  - component: {fileID: 1649145397}
   m_Layer: 0
   m_Name: //Testing
   m_TagString: Untagged
@@ -7134,19 +7133,6 @@ Transform:
   - {fileID: 2098155152}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1649145397
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1649145395}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0aea959294e74e444b7d5b2b8c7e1c16, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fileRoad: {fileID: 4900000, guid: bc3b08ba5a6858b428d5c2253b193fe6, type: 3}
 --- !u!1 &1655038728
 GameObject:
   m_ObjectHideFlags: 0
