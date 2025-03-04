@@ -9,7 +9,7 @@ public class SaveAndLoadMenu : MenuPage
     public const int MAX_FILES = 99;
     //private string savePath = FilePaths.gameSaves;
 
-    private int currentPage = 1;
+    public int currentPage = 1;
     private bool loadedFilesForFirsttime = false;
 
     public enum MenuFunction {save,load}

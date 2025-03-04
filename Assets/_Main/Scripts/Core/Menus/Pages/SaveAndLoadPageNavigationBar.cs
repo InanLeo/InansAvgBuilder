@@ -51,7 +51,8 @@ public class SaveAndLoadPageNavigationBar : MonoBehaviour
             }
         }
 
-        UpdateButtonSelection(); // 确保初始化时正确选中当前页按钮
+        SelectedPage = menu.currentPage;
+        UpdateButtonSelection(1); // 确保初始化时正确选中当前页按钮
     }
 
     private void SelectSaveFilePage(int pageNumber)
@@ -62,37 +63,44 @@ public class SaveAndLoadPageNavigationBar : MonoBehaviour
         
         menu.PopulateSaveSlotForPage(pageNumber);
 
-        UpdateButtonSelection(); // 选中当前页面按钮
+        
     }
 
     public void ToNextPage()
     {
+        SelectedPage = menu.currentPage;
         if (SelectedPage < maxPages)
         {
             SelectedPage++; // 先更新页码
             SelectSaveFilePage(SelectedPage);
-            
+            UpdateButtonSelection(SelectedPage);
+
+
         }
     }
 
 
     public void ToPreviousPage()
     {
+        SelectedPage = menu.currentPage;
         if (SelectedPage > 1)
         {
             SelectedPage--; // 先更新页码
             SelectSaveFilePage(SelectedPage);
-            
+            UpdateButtonSelection(SelectedPage);
+
+
         }
     }
 
 
-    private void UpdateButtonSelection()
+    private void UpdateButtonSelection(int number)
     {
         // 确保当前选中的 UI 按钮高亮
         if (SelectedPage >= 1 && SelectedPage <= pageButtons.Length)
         {
-            Button currentButton = pageButtons[SelectedPage - 1];
+            int buttonIndex = number - 1; // 修正索引
+            Button currentButton = pageButtons[buttonIndex];
             currentButton.Select();
             lastSelectedObject = currentButton.gameObject;
         }
@@ -104,11 +112,12 @@ public class SaveAndLoadPageNavigationBar : MonoBehaviour
         GameObject selectedObject = EventSystem.current.currentSelectedGameObject;
 
         // 如果当前没有选中任何 UI 元素，或者选中的不是分页按钮，则重新选中当前页码按钮
-        if (selectedObject == null || !IsPageButton(selectedObject))
+        if (selectedObject == null || !IsPageButton(selectedObject) )
         {
             if (lastSelectedObject == null || lastSelectedObject != selectedObject)
             {
-                UpdateButtonSelection();
+                int Page = Mathf.Clamp(menu.currentPage, 1, 5);
+                UpdateButtonSelection(Page);
             }
         }
         else
@@ -122,7 +131,7 @@ public class SaveAndLoadPageNavigationBar : MonoBehaviour
     {
         foreach (Button btn in pageButtons)
         {
-            if (btn.gameObject == obj)
+            if (btn.gameObject == obj || nextButton.gameObject ==obj || previousButton.gameObject == obj)
                 return true;
         }
         return false;
