@@ -28,6 +28,7 @@ namespace COMMANDS
 
             database.AddCommand("load", new Action<string[]>(LoadNewDialogueFile));
             database.AddCommand("next", new Action(NextLine));
+            database.AddCommand("Mainsecene", new Action(ToMainScene)); 
 
             database.AddCommand("togglememory", new Action(ToggleMemory));
             database.AddCommand("showmemory", new Action(ShowMemory));
@@ -64,6 +65,13 @@ namespace COMMANDS
         private static void ToggleMemory()
         {
             MemoryController.instance.toggleMemory();
+
+
+        }
+
+        private static void ToMainScene()
+        {
+            VNMenuManager.instance.Click_Home();
 
 
         }
