@@ -67,6 +67,7 @@ Yuri.Show()
 
 ClearLayerMedia(Cinematic Shot00 -i -s 0.3)
 SetLayerMedia(Background Background05 -i -s 0.3)
+playsong(-s Asako_and_Yuri_maou_bgm_healing15 -c 1)
 Yuri "“来了！”"
 
 Yuri.SetSprite(yuri_body_00 -l 0),Yuri.SetSprite(empty -l 1),Yuri.SetSprite(yuri_face_02 -l 2)
@@ -91,6 +92,7 @@ Yuri "“啊！浅子姐，欢迎回来！你怎么出了一身汗啊？是不�
 Yuri.SetSprite(yuri_face_04 -l 2)
 Asako.SetSprite(asako_face_05 -l 2)
 Asako "“欸，我出汗了吗？{wa 0.3}啊，怎么这么夸张。”"
+
 
 Yuri.SetSprite(yuri_face_04 -l 2)
 Yuri "“给你纸巾，赶紧擦一下。”"
@@ -192,6 +194,8 @@ Asako.SetSprite(asako_face_06 -l 2)
 Asako "“……{s 1}我之前无意中看到你随身带着的那些检查报告，以为你被诈骗了，所以就去了一趟那个研究所。{s 0.8}我觉得研究所确实是没问题的，但是那个戴眼镜的医生告诉我了一些关于侑里的事……”"
 Asako.SetSprite(asako_face_05 -l 2)
 
+stopsong()
+
 narrator ".{wa 0.3} .{wa 0.3} .{wa 0.3}   .{wa 0.3} .{wa 0.3} ."
 togglememory()
 Yuri.Hide(-i true)
@@ -209,6 +213,7 @@ SetLayerMedia(Background Background09 -i -s 0.3)
 
 HondaL.SetSprite(Honda30_body -l 0),HondaL.SetSprite(Honda30_head_00 -l 1),HondaL.SetSprite(Honda30_face_03 -l 2),HondaL.SetSprite(empty -l 3)
 HondaL.Show()
+playsong(-s Honda_and_Asako_maou_bgm_healing12b)
 HondaL as Honda "“高仓小姐，您现在应该能够理解本所的‘漩涡’项目完全是合法合规、出于科学研究和人道主义的精神开展的医疗科研项目吧？”"
 HondaL.SetSprite(Honda30_face_02 -l 2)
 Asako "“{wa 0.3}是的，本多医生。很抱歉刚才出言不逊。”"
@@ -356,6 +361,7 @@ Asako.SetSprite(asako_face_08 -l 2)
 Yuri.Show()
 Asako.Show()
 togglememory()
+playsong(-s Asako_and_Yuri_maou_bgm_healing15 -c 1)
 Asako "“……{s 0.8}总之，我就擅自照着纸上的地址去找你父亲了。”"
 ClearLayerMedia(Cinematic)
 Yuri "{s 1}“本多医生老是做一些多余的事情。”"
@@ -438,6 +444,7 @@ Yuri "“浅子姐。”"
 Asako "“嗯？为什么要按我的头。{wa 0.3}噢、{wa 0.3}喔。{wa 0.3}侑里的大腿好软……”"
 Yuri "“{s 0.6}好了，不许说怪话，头不要乱动，我会觉得痒的。浅子姐今天辛苦了，就这样枕着休息一会吧。”"
 Asako "“{s 0.2}嗯……” {s 1}"
+stopsong()
 
 SetLayerMedia(Cinematic Shot18 -i false spd 0.5)
 Yuri.Hide()

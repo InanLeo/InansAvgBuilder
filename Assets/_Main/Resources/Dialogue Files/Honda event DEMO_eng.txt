@@ -68,7 +68,7 @@ narrator "The rest of the dream became more and more blurred, blending with the 
 
 SetLayerMedia(Cinematic Shot36 -l 13 -i true)
 narrator "Honda suddenly woke up, the light from the gap in the curtains shining brightly on his pillow. He still tasted a rust-like aftertaste on his tongue, and his pulse raced in his ears."
-narrator "¡­"
+narrator "..."
 
 SetLayerMedia(Cinematic Shot33 -l 14 -i true)
 narrator "The Honda family had strict rules. At seven o'clock every morning, the family gathered in the dining room on the first floor for breakfast. "
@@ -131,6 +131,7 @@ HondaS.Show()
 Honda Yuuichiro.Show()
 wait(0.5)
 
+playsong(-s Clinic_Conversation_maou_bgm_piano23)
 HondaS.SetSprite(Honda16_face_02 -l 2 )
 Honda "Father, the other night I woke up and {wa 0.5}saw {s 0.7}multiple people carrying a woman into our house."
 HondaS.SetSprite(Honda16_face_03 -l 2 )
@@ -190,7 +191,7 @@ narrator "Honda stepped inside and saw the equipment in one corner of the room, 
 HondaS.SetSprite(Honda16_face_02 -l 2 )
 
 HondaS.SetSprite(Honda16_face_08 -l 2 )
-Honda "It was an operation¡­"
+Honda "It was an operation..."
 
 HondaS.SetSprite(Honda16_face_04 -l 2 )
 narrator "Honda muttered. The greasily gray sensation left over from his nightmare weeks ago passed through his heart."
@@ -324,11 +325,11 @@ Honda Yuuichiro.SetSprite(Yuuichiro_face_05 -l 2)
 Honda Yuuichiro "{s 1.2}Do you think some people are born more noble than others? {s 0.7}Or do you want to start a revolution here?"
 
 HondaS.SetSprite(Honda16_face_11 -l 2 )
-Honda "{s 1}No¡­"
+Honda "{s 1}No..."
 
 Honda Yuuichiro.SetSprite(Yuuichiro_face_05 -l 2)
 Honda Yuuichiro "{s 1.5}Then if a criminal comes for treatment, would you instead judge them? If curing the king made you a prime minister, would you allow your descendants to pursue another opportunistic careers?"
-Honda "{s 1}¡­"
+Honda "{s 1}..."
 
 Honda Yuuichiro.SetSprite(Yuuichiro_face_00 -l 2)
 Honda Yuuichiro "Forget about right and wrong, Honda. If you can't accept it, try walking your own path, like your great-grandfather did."
@@ -347,6 +348,7 @@ HondaS.SetSprite(Honda16_face_12 -l 2 )
 Honda "{s 0.5}Your grace of raising is carved into my mind. From now on I will learn and strive to become a pillar of strength."
 narrator "{s 1}With that, Honda bowed deeply towards his father, as if offering incense to a deity during an ancestral ceremony."
 
+stopsong()
 unhighlist(HondaS)
 unhighlist("Honda Yuuichiro")
 ClearLayerMedia(Background)

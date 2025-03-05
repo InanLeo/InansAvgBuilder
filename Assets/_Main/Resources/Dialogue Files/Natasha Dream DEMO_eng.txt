@@ -25,7 +25,7 @@ narrator "Yamashita's obliviousness was sometimes astonishing."
 
 SetLayerMedia(Cinematic Shot50 -l 0 -i true)
 narrator "The morning work went surprisingly well. As lunchtime approached, I tidied my table and called a client using the office phone.
-¡°Yes. Regarding the demo materials our company provided the other day¡­¡±"
+¡°Yes. Regarding the demo materials our company provided the other day...¡±"
 
 Playsfx(DemoÄÈËþÉ¯_Vib2t)
 
@@ -38,12 +38,14 @@ narrator "Chiemi: {a}Grandma Subaru has passed away. {a}Natasha."
 SetLayerMedia(Cinematic Shot00 -l 0 -i false -spd 0.5)
 narrator "The message was brutally brief, almost like a code."
 
-Client "¡­Ms. Kiyooka? Are you still there?"
+Client "...Ms. Kiyooka? Are you still there?"
 
 Kiyooka Chiemi "{s 1.4}I'm sorry, but please discuss the rest with my colleague Yamashita. I have an urgent matter to attend to. My apologies."
 
+playsong(-s Pale_Woman_maou_bgm_piano17)
 SetLayerMedia(Cinematic Shot51 -l 0 -i true)
 narrator "{s 1}I boarded the Nozomi Shinkansen bound for Kyoto. Not far from my seat was a group of foreign tourists. They chattered in a strange tongue, making unusual noise in the carriage before we departed."
+
 
 SetLayerMedia(Cinematic Shot56 -l 0 -i true)
 narrator "I had neither the patience nor the energy to care. I leaned back in my seat, closed my eyes, and tried to recall. The train's heating caused a thin layer of sweat to form on my forehead, making me feel a slight chill, as if my thoughts were seeping out with the sweat."
@@ -108,7 +110,7 @@ narrator "I faithfully fulfilled my duties, taking care of Subaru's daily life u
 
 narrator "So when Natasha's message arrived, I didn't hesitate to drop everything and rush to Kyoto. I had been waiting for this day for a long time, so long that I had grown accustomed to drifting aimlessly in my hopeless new life. "
 
-narrator "I vaguely felt that I was on the brink of a significant moment, but between the ghostly pain in my stomach and the damp winter air, some poignant possibility was slipping away¡­ "
+narrator "I vaguely felt that I was on the brink of a significant moment, but between the ghostly pain in my stomach and the damp winter air, some poignant possibility was slipping away... "
 narrator "I hated how my dull senses couldn't untangle the thread that belonged to Subaru from the complex web of reality. I knew too little about death, so that I could only hope to gain some direct revelation from the face of the deceased."
 
 
@@ -204,7 +206,7 @@ narrator "My uniform was stuck on my back from sweat,"
 SetLayerMedia(Cinematic Shot70 -l 0 -i true)
 narrator "but the dim light in the tea room barely grazed Natasha's features, casting a shadow from her nose that obscured the shifting emotions in her light blue eyes."
 
-Kiyooka Chiemi "{s 0.7}Subaru¡­ {s 1.4}Aunt Subaru, was she good to you?"
+Kiyooka Chiemi "{s 0.7}Subaru... {s 1.4}Aunt Subaru, was she good to you?"
 SetLayerMedia(Cinematic Shot66 -l 0 -i true)
 narrator "{s 1}I blurted out the question, fueled by a sudden surge of emotion, laced with blatant jealousy. But Natasha simply mirrored my shamelessness in her smile, elegantly tossing it back at me."
 
@@ -290,14 +292,14 @@ narrator "As she walked, she envisioned in her mind how her favorite actor would
 
 Kiyooka Subaru "Shimizu Aoi is truly the fastest-rising star of the past two years. "
 Kiyooka Subaru "Her aloofness towards her fans in private has only fueled their fanaticism. Such a relationship is bound to turn into a farce sooner or later, but perhaps she's already planned her exit. "
-Kiyooka Subaru "It's getting harder and harder to find acting worth dying for nowadays¡­"
+Kiyooka Subaru "It's getting harder and harder to find acting worth dying for nowadays..."
 narrator "Subaru would surely mutter such commentary-like words to herself, pondering what dialogues she would witness both on and off the stage today. "
 narrator "She would undoubtedly ignore the zebra crossing near my feet and instead stride boldly across from the spot closest to the ticket gate. Subaru always liked to prove she was never wrong in this way."
 
 SetLayerMedia(Cinematic Shot77 -l 0 -i true)
 narrator "And so, a truck, as if in jest, sped towards Subaru, both sides momentarily forgetting the laws of the world."
 SetLayerMedia(Cinematic Shot78 -l 0 -i false -spd 0.8)
-narrator "Subaru was sent flying, fell, and was crushed under the truck's massive tires before it vanished in a dusty cloud¡­"
+narrator "Subaru was sent flying, fell, and was crushed under the truck's massive tires before it vanished in a dusty cloud..."
 
 SetLayerMedia(Cinematic Shot71 -l 0 -i false -spd 0.8)
 narrator "There were no screams from bystanders, no remorse from the driver. The morning air vainly tried to soothe the splattered, steaming blood. "
@@ -313,12 +315,13 @@ narrator "Lost in my fervent gaze, I ignored the foreigners staring intently at 
 SetLayerMedia(Cinematic Shot74 -l 0 -i true)
 narrator "their eyes blue."
 
-Kiyooka Chiemi "{s 0.3}Natasha¡­"
+stopsong()
+Kiyooka Chiemi "{s 0.3}Natasha..."
 togglememory()
 
 Playsfx(DemoÄÈËþÉ¯_Vib2t)
 narrator ".{wa 0.3} .{wa 0.3} .{wa 0.3}   .{wa 0.3} .{wa 0.3} ."
-
+playsong(-s The_Wake_maou_bgm_piano41)
 SetLayerMedia(Cinematic Shot79 -l 0 -i true)
 narrator "Natasha smiled at me."
 Kiyooka Natasha "So it seems Grandma Subaru was quite a biased person, wasn't she?"
@@ -361,7 +364,7 @@ autohighlight()
 Kiyooka Natasha "Chiemi, are you okay?"
 
 Kiyooka Chiemi.SetSprite(Chiemi_face_01 -l 2)
-Kiyooka Chiemi "{s 0.3}Why am I here¡­"
+Kiyooka Chiemi "{s 0.3}Why am I here..."
 
 Kiyooka Natasha.SetSprite(ntsq_face_08 -l 2)
 Kiyooka Natasha "{s 1}Chiemi, you must be still half-asleep. You rushed over as soon as we got the news this morning, helped contact the temple in the afternoon, and now you're staying up all night for the vigil. You've really worked hard."
@@ -424,7 +427,7 @@ narrator "Subaru lay on her back, with no comment on my words."
 Kiyooka Natasha "Chiemi, you're still angry with Grandma Subaru, aren't you? But since we're so close, I can tell you a secret even Grandma Subaru didn't know."
 
 Kiyooka Chiemi.SetSprite(Chiemi_face_01 -l 2)
-Kiyooka Chiemi "{s 1.3}I'm not angry¡­"
+Kiyooka Chiemi "{s 1.3}I'm not angry..."
 SetLayerMedia(Cinematic shot00 -l 0 -i false -spd 1.2)
 wait(0.3)
 
@@ -471,6 +474,7 @@ narrator "The dim surroundings lent the solitary tree an aquatic quality, as if 
 
 narrator "I was so entranced that I didn't even notice Natasha holding my hand."
 
+stopsong()
 unhighlist("Kiyooka Chiemi")
 unhighlist("Kiyooka Natasha")
 killdotween()

@@ -42,6 +42,8 @@ Client "……清岗小姐？您还在吗？"
 Kiyooka Chiemi "{s 1.4}不好意思，之后的内容请您和我的同事山下交接。我有急事，先失礼了。"
 
 SetLayerMedia(Cinematic Shot51 -l 0 -i true)
+
+playsong(-s Pale_Woman_maou_bgm_piano17)
 narrator "{s 1}我乘上前往京都的希望号新干线。离我的座位不远处坐了一伙外国游客，列车还未出发时他们就在七嘴八舌地用我听不懂的语言议论，搞得车厢里异常地吵闹。"
 
 SetLayerMedia(Cinematic Shot56 -l 0 -i true)
@@ -314,12 +316,14 @@ narrator "我沉浸在狂热的注视中，不想理会外国人们目不转睛�
 SetLayerMedia(Cinematic Shot74 -l 0 -i true)
 narrator "他们的眼睛是蓝色的。"
 
+stopsong()
 Kiyooka Chiemi "{s 0.3}娜塔莎……"
 togglememory()
 
 Playsfx(Demo娜塔莎_Vib2t)
 narrator ".{wa 0.3} .{wa 0.3} .{wa 0.3}   .{wa 0.3} .{wa 0.3} ."
 
+playsong(-s The_Wake_maou_bgm_piano41)
 SetLayerMedia(Cinematic Shot79 -l 0 -i true)
 narrator "娜塔莎微笑着看向我。"
 Kiyooka Natasha "原来如此，看来昴奶奶真的是个很偏心的人啊。"
@@ -472,6 +476,7 @@ narrator "周遭黯淡的景象赋予了只此一棵大树水底生物般的特�
 
 narrator "我看得出了神，连娜塔莎握住了我的手都没注意到。"
 
+stopsong()
 unhighlist("Kiyooka Chiemi")
 unhighlist("Kiyooka Natasha")
 killdotween()

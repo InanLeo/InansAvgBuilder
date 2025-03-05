@@ -8,7 +8,7 @@ narrator "It was about ten years ago, at a New Year's banquet after the first sh
 SetLayerMedia(background banquet01 -i true)
 ClearLayerMedia(Cinematic Shot01 -s 0.3)
 Playsfx(Demo¸ßÒ°¼—£ºÄÐ½Å²½)
-
+Playsong(-s New_Year_Bonquet_maou_bgm_piano30)
 narrator "At that time, Takano still had the somber and imposing demeanor of a martial artist."
 
 
@@ -210,6 +210,7 @@ narrator "Tsumugi, on the other hand, was only eight, just beginning to grow. "
 HondaM.highlight()
 Little Tsumugi.highlight()
 narrator "The ten-year age gap between them made Honda unsure how to engage with this young girl he had just met, though he vaguely sensed his father's intentions."
+stopsong()
 
 Little Tsumugi.SetSprite(xxc_face_00 -l 2), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
 narrator "Tsumugi, however, had no such hesitations. She had been quiet by her mother's side but now seemed more vivid. "
@@ -217,6 +218,8 @@ Little Tsumugi.SetSprite(xxc_face_09 -l 2), Little Tsumugi.SetSprite(xxc_body_ha
 narrator "She jumped off her chair with a little leap and lightly grabbed Honda's sleeve."
 
 Little Tsumugi.SetSprite(xxc_face_08 -l 2)
+
+Playsong(-s Tour_in_the_Palace_maou_bgm_piano06)
 Little Tsumugi "Gaku-nii, I want to go play. "
 HondaM as Honda "{s 0.6}{s 1}It's cold outside, and didn't you feel a bit worn out earlier? Let's rest here for a while. "
 Little Tsumugi.SetSprite(xxc_face_12 -l 2), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
@@ -245,7 +248,7 @@ HondaM as Honda "Ojou-sama."
 
 SetLayerMedia(Cinematic Shot14 -i true)
 Little Tsumugi "Why do you keep calling me that?"
-HondaM as Honda "Well¡­"
+HondaM as Honda "Well..."
 
 SetLayerMedia(Cinematic Shot11 -i true)
 Little Tsumugi "You can just call me Tsumugi."
@@ -308,15 +311,16 @@ narrator "Feeling the weight of the coat, Tsumugi gently shook it off, then snug
 
 
 narrator "Tsumugi's hair was cut to shoulder length, the common ¡®Amasogi' style for children."
-narrator "Tsumugi's hair was cut to shoulder length, the common ¡®Amasogi' style for children. But Honda could see her face gradually relaxing, and in a few more years, she would turn into a graceful young lady with her chestnut hair like a waterfall¡­"
+narrator "Tsumugi's hair was cut to shoulder length, the common ¡®Amasogi' style for children. But Honda could see her face gradually relaxing, and in a few more years, she would turn into a graceful young lady with her chestnut hair like a waterfall..."
 
 
-Little Tsumugi "{s 0.5}Gaku-nii¡­{s 1}"
+Little Tsumugi "{s 0.5}Gaku-nii...{s 1}"
 
 narrator "Honda's reply was on tip of his tongue, but he saw that Tsumugi's eyes were shut, as though the call came from her dreams."
 narrator "Honda held his breath, only to realize that Tsumugi had no intention for another word. Only the sound of her brown hair brushing against the fabric, like the distant waves of the sea, filled Honda's senses. Along with the slight but real weight of the child, it all became his world."
 
 SetLayerMedia(Cinematic Shot18 -i false spd 0.5
+stopsong()
 
 unhighlist(HondaM)
 unhighlist("Takano Yoshiko")

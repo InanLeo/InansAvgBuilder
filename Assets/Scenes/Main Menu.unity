@@ -5832,8 +5832,8 @@ MonoBehaviour:
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 21300000, guid: 8af5b587f40b895498f2bed890686ac0, type: 3}
-    m_DisabledSprite: {fileID: 21300000, guid: 67ba1dd1a5616ae44a35070d20e3ce1d, type: 3}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -7408,6 +7408,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   englishButton: {fileID: 664695734}
   chineseButton: {fileID: 1503559144}
+  englishSelectedSprite: {fileID: 21300000, guid: 8af5b587f40b895498f2bed890686ac0, type: 3}
+  englishDefaultSprite: {fileID: 21300000, guid: 67ba1dd1a5616ae44a35070d20e3ce1d, type: 3}
+  chineseSelectedSprite: {fileID: 21300000, guid: 63132113093d42240bf0fae83762815b, type: 3}
+  chineseDefaultSprite: {fileID: 21300000, guid: 4d84db2c6e52ad247927d755dad6148c, type: 3}
   defaultLocale: {fileID: 11400000, guid: 9ac79ca077b2b4c08aeb91648d219d13, type: 2}
 --- !u!1 &871310368
 GameObject:
@@ -13681,8 +13685,8 @@ MonoBehaviour:
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 21300000, guid: 63132113093d42240bf0fae83762815b, type: 3}
-    m_DisabledSprite: {fileID: 21300000, guid: 4d84db2c6e52ad247927d755dad6148c, type: 3}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -29093,7 +29097,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pureNewGame: 0
   FlowChartNewgame: 0
-  menuMusic: {fileID: 8300000, guid: c30d4386afca86649b8fb0af316baf60, type: 3}
+  menuMusic: {fileID: 8300000, guid: e4c41410dc256c348bbae50f8d92bb55, type: 3}
   mainPanel: {fileID: 970148061}
   startImage: {fileID: 0}
   bubbles: {fileID: 1322513027}

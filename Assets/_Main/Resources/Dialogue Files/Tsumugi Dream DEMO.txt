@@ -8,7 +8,7 @@ narrator "那是正月初诣后的宴会上，本多跟随父亲参加，更多�
 SetLayerMedia(background banquet01 -i true)
 ClearLayerMedia(Cinematic Shot01 -i false -s 0.3)
 Playsfx(Demo高野紬：男脚步)
-
+Playsong(-s New_Year_Bonquet_maou_bgm_piano30)
 narrator "彼时高野仍是一副阴郁而威严的武道家模样；"
 
 
@@ -211,11 +211,14 @@ HondaM.highlight()
 Little Tsumugi.highlight()
 narrator "年龄相差小十岁的二人坐在供宾客取用点心的餐桌旁，本多虽说隐隐察觉到父亲的想法，但一时间不知道该怎样应对第一次见面的小女孩。"
 
+stopsong()
+
 Little Tsumugi.SetSprite(xxc_face_00 -l 2), Little Tsumugi.SetSprite(xxc_body_hand -l 0)
 narrator "紬却没有那么多顾虑，方才在母亲身旁时她文静得不像个孩子，此时却活泼了起来。"
 Little Tsumugi.SetSprite(xxc_face_09 -l 2), Little Tsumugi.SetSprite(xxc_body_happy -l 0)
 narrator "紬从略高的椅子上跳下，轻轻地抓住了本多的衣袖。"
 
+Playsong(-s Tour_in_the_Palace_maou_bgm_piano06)
 Little Tsumugi.SetSprite(xxc_face_08 -l 2)
 Little Tsumugi "本多哥，我想出去玩。"
 HondaM as Honda "{s 0.6}这会外面很冷吧，而且高野小姐刚才不是还有点犯困吗？先坐着休息一会好了。{s 1}"
@@ -318,6 +321,7 @@ narrator "本多提息屏气，可紬无意再向他透露更多。只有栗色�
 
 SetLayerMedia(Cinematic Shot18 -i false spd 0.5
 
+stopsong()
 unhighlist(HondaM)
 unhighlist("Takano Yoshiko")
 unhighlist("Little Tsumugi")

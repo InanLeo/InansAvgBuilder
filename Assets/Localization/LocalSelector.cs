@@ -9,6 +9,11 @@ public class LocalSelector : MonoBehaviour
     public Button englishButton;
     public Button chineseButton;
 
+    public Sprite englishSelectedSprite;
+    public Sprite englishDefaultSprite;
+    public Sprite chineseSelectedSprite;
+    public Sprite chineseDefaultSprite;
+
     private string currentLanguage;
     private GameObject lastSelectedObject;
 
@@ -16,23 +21,23 @@ public class LocalSelector : MonoBehaviour
 
     private void Start()
     {
-        // 先设置默认语言
+        // Set the default language
         if (LocalizationSettings.SelectedLocale == null || LocalizationSettings.SelectedLocale.Identifier.Code != defaultLocale.Identifier.Code)
         {
             LocalizationSettings.SelectedLocale = defaultLocale;
         }
 
-        // 获取当前语言
+        // Get the current language
         currentLanguage = LocalizationSettings.SelectedLocale.Identifier.Code;
 
-        // 绑定按钮点击事件
+        // Bind button click events
         englishButton.onClick.AddListener(() => ChangeLanguage("en"));
         chineseButton.onClick.AddListener(() => ChangeLanguage("zh-Hans"));
 
-        // 监听语言变更事件，确保 UI 也能跟着变化
+        // Listen to language change events, ensuring UI also updates accordingly
         LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
 
-        // 更新按钮状态
+        // Update button states
         UpdateButtonSelection();
     }
 
@@ -47,41 +52,33 @@ public class LocalSelector : MonoBehaviour
 
     private void OnLocaleChanged(Locale newLocale)
     {
-        // 更新当前语言
+        // Update current language
         currentLanguage = newLocale.Identifier.Code;
 
-        // 更新 UI 选择状态
+        // Update UI selection state
         UpdateButtonSelection();
     }
 
     private void Update()
     {
-        // 获取当前选中的 UI 元素
-        GameObject selectedObject = EventSystem.current.currentSelectedGameObject;
-
-        // 如果当前没有选中任何 UI 元素，或者选中的不是语言按钮，则重新选中当前语言对应的按钮
-        if (selectedObject == null || (selectedObject != englishButton.gameObject && selectedObject != chineseButton.gameObject))
-        {
-            if (lastSelectedObject == null || lastSelectedObject != selectedObject)
-            {
-                UpdateButtonSelection();
-            }
-        }
-        else
-        {
-            lastSelectedObject = selectedObject;
-        }
+        // Ensure button sprite changes are applied
+        UpdateButtonSelection();
     }
 
     private void UpdateButtonSelection()
     {
+        // Update the sprite for the selected language
         if (currentLanguage == "zh-Hans")
         {
+            chineseButton.GetComponent<Image>().sprite = chineseSelectedSprite;
+            englishButton.GetComponent<Image>().sprite = englishDefaultSprite;
             chineseButton.Select();
             lastSelectedObject = chineseButton.gameObject;
         }
         else
         {
+            englishButton.GetComponent<Image>().sprite = englishSelectedSprite;
+            chineseButton.GetComponent<Image>().sprite = chineseDefaultSprite;
             englishButton.Select();
             lastSelectedObject = englishButton.gameObject;
         }
@@ -89,7 +86,7 @@ public class LocalSelector : MonoBehaviour
 
     private void OnDestroy()
     {
-        // 解绑事件，防止内存泄漏
+        // Unsubscribe from events to prevent memory leaks
         LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
     }
 }

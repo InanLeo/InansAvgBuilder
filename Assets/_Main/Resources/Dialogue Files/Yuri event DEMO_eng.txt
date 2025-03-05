@@ -13,7 +13,7 @@ Yuri Dad "No. Let me make this clear, if that brat caused any trouble, it's not 
 Asako "Wait. Please take this. I hope you can sign this guardian consent form."
 Yuri Dad "Huh? Are you fooling me?"
 Asako "I am here to help Yuri find a part-time job before she comes of age. You previously refused to provide guardian consent, so I wanted to convey this to you in person."
-Yuri Dad "{s 0.2}¡­{s 1}"
+Yuri Dad "{s 0.2}...{s 1}"
 Asako "Will you sign it?"
 Yuri Dad "...{wa 0.5}Are you from {s 0.8}some government agency?{s 1}"
 Asako "No."
@@ -27,7 +27,7 @@ Yuri Dad "{s 0.4}Friend?{s 1}"
 Asako "Yes."
 Yuri Dad "{s 1.4}Get lost. If I see your face again, I'll call the police.{s 1}"
 next()
-Asako "Of course, but also let the police search for LPD in your house¡­"
+Asako "Of course, but also let the police search for LPD in your house..."
 Yuri Dad "Shut up.{s 1}"
 Asako "What are you doing? If you dare lay a finger on me, I'll call the police right away."
 Yuri Dad "I said shut up. You and Yuri are just brats. Shitting on you only makes me look like some kind of monster."
@@ -50,7 +50,7 @@ wait(1)
 SetLayerMedia(Cinematic Shot19 -i -s 0.3)
 wait(1)
 SetLayerMedia(Cinematic Shot00 -i -s 0.3)
-narrator "{wa 0.3}{wa 0.3}{wa 0.3}{wa 0.3}{wa 0.3}¡­"
+narrator "{wa 0.3}{wa 0.3}{wa 0.3}{wa 0.3}{wa 0.3}..."
 
 createcharacter("Yuri" false false )
 
@@ -67,6 +67,7 @@ Yuri.Show()
 
 ClearLayerMedia(Cinematic Shot00 -i -s 0.3)
 SetLayerMedia(Background Background05 -i -s 0.3)
+playsong(-s Asako_and_Yuri_maou_bgm_healing15)
 Yuri "Coming!"
 
 Yuri.SetSprite(yuri_body_00 -l 0),Yuri.SetSprite(empty -l 1),Yuri.SetSprite(yuri_face_02 -l 2)
@@ -106,7 +107,7 @@ Asako "Okay. {wa 0.3}Oh, by the way, I bought some leftover bento from work toda
 
 SetLayerMedia(Cinematic Shot21 -i -s 0.3)
 Yuri "Let me see... {wa 0.3}Wow, they look so fancy! Does the zoo really sell such pretty food?"
-Asako "Hehe, this is from the 'Osakana Tengoku' restaurant in the zoo. Look at the photo I took earlier, this is what it looks like inside. See the black fish roe? I heard it's super expensive! And also¡­"
+Asako "Hehe, this is from the 'Osakana Tengoku' restaurant in the zoo. Look at the photo I took earlier, this is what it looks like inside. See the black fish roe? I heard it's super expensive! And also..."
 ClearLayerMedia(Cinematic Shot20 -i -s 0.3)
 
 Asako.setposition(-x 0.22 -y -0.4)
@@ -185,13 +186,14 @@ Asako.SetSprite(asako_face_05 -l 2)
 Yuri "Eh, wait... {wa 0.3}Asa-nee, did you meet... my dad?"
 Asako "{s 0.4}Yes."
 Yuri "How did you know his address?"
-Asako "Yuri, you look really pale¡­"
-Yuri "¡­"
+Asako "Yuri, you look really pale..."
+Yuri "..."
 
 Asako.SetSprite(asako_face_06 -l 2)
-Asako "{s 1}{s 0.8}Well...I accidentally saw those medical reports you carry around and thought you were being scammed, so I went to that research institute. It turned out that the institute was fine, but the doctor with glasses told me some things about Yuri¡­"
+Asako "{s 1}{s 0.8}Well...I accidentally saw those medical reports you carry around and thought you were being scammed, so I went to that research institute. It turned out that the institute was fine, but the doctor with glasses told me some things about Yuri..."
 Asako.SetSprite(asako_face_05 -l 2)
 
+stopsong()
 narrator ".{wa 0.3} .{wa 0.3} .{wa 0.3}   .{wa 0.3} .{wa 0.3} ."
 togglememory()
 Yuri.Hide()
@@ -209,6 +211,7 @@ SetLayerMedia(Background Background09 -i -s 0.3)
 
 HondaL.SetSprite(Honda30_body -l 0),HondaL.SetSprite(Honda30_head_00 -l 1),HondaL.SetSprite(Honda30_face_03 -l 2),HondaL.SetSprite(empty -l 3)
 HondaL.Show()
+playsong(-s Honda_and_Asako_maou_bgm_healing12b)
 HondaL as Honda "Ms. Takakura, you should now acknowledge that the U.Z.U. project of our institute is completely legal and conducted with the spirit of scientific research and humanitarianism, right?"
 HondaL.SetSprite(Honda30_face_02 -l 2)
 Asako "{wa 0.3}Yes, Dr. Honda. I apologize for my earlier rudeness."
@@ -240,7 +243,7 @@ HondaL as Honda "I gather that whether you tell Yuri or not is up to her."
 HondaL.SetSprite(Honda30_face_02 -l 2)
 
 Asako.SetSprite(asako_face_05 -l 2)
-Asako "{s 0.7}Uh, well¡­"
+Asako "{s 0.7}Uh, well..."
 
 
 HondaL as Honda "{s 1}Anyway, in our medical records, there's this case:"
@@ -262,19 +265,19 @@ HondaL as Honda "When a mother cries out, {s 1.2}'Are you going to take my child
 HondaL.SetSprite(Honda30_face_02 -l 2)
 
 Asako.SetSprite(asako_face_08 -l 2)
-Asako "¡­"
+Asako "..."
 HondaL as Honda "...{wa 0.3}For your mental health, I'll summarize the rest."
 
 SetLayerMedia(Cinematic Shot23 -s 0.3)
 HondaL as Honda "Yu... the subject grew up to be 17 years old. Limited research suggests that most NAS patients' sensory issues improve around adolescence."
 HondaL as Honda "{wa 0.3}Although the subject's medical records are nearly blank during this period, based on her accounts at our institute, things seemed to be improving¡ªuntil the pandemic hit."
-Asako "Are you saying Yuri started wandering from that time¡­?"
+Asako "Are you saying Yuri started wandering from that time...?"
 HondaL as Honda "The subject's experiences of homelessness coincide highly with episodes of sensory dysfunction and dissociative symptoms, {s 0.8}making it difficult for our institute to determine the causal relationship, or even pinpoint the exact time when the subject began wandering."
 
 Asako.SetSprite(asako_face_09 -l 2)
 ClearLayerMedia(Cinematic Shot23 -s 0.3)
 
-Asako "{s 1}So Yuri's strange behaviors are all because of those two animals¡­"
+Asako "{s 1}So Yuri's strange behaviors are all because of those two animals..."
 Asako.SetSprite(asako_face_08 -l 2)
 
 HondaL as Honda "So much for case sharing here. Before meeting you, Miss Yuri's situation was much worse. I believe her life of homelessness and the pandemic had a very negative impact on her."
@@ -284,7 +287,7 @@ Asako "{s 1.3}Isn't this domestic abuse?"
 HondaL as Honda "{s 0.8}To my knowledge, Yuri's running away was attributed to hallucinations, and identifying abuse in such cases is always subtle."
 
 Asako.SetSprite(asako_face_08 -l 2)
-Asako "¡­"
+Asako "..."
 
 SetLayerMedia(Cinematic Shot23 -s 0.3)
 HondaL as Honda "{s 1}In any case, if Yuri, a high school dropout who is still a minor, wants to take on part-time work, she would at least need to provide identification, a guardian's consent form, a bank account in her own name, and so on. The most crucial of these is the guardian's consent. "
@@ -336,6 +339,8 @@ HondaL as Honda "That's when I started considering the pros and cons. And after 
 Asako.SetSprite(asako_face_02 -l 2)
 Asako "...{wa 0.3}You are strange, are doctors all like you?"
 
+stopsong()
+
 SetLayerMedia(Cinematic Shot18 -i false spd 0.5)
 wait(1)
 
@@ -358,6 +363,7 @@ Asako.SetSprite(asako_face_08 -l 2)
 Yuri.Show()
 Asako.Show()
 togglememory()
+playsong(-s Asako_and_Yuri_maou_bgm_healing15)
 Asako "...{s 0.8}Anyway, I went to your dad's address on my own."
 ClearLayerMedia(Cinematic)
 Yuri "{s 1}Dr. Honda told you, didn't he? He always does unnecessary things."
@@ -366,10 +372,10 @@ Asako.SetSprite(asako_face_06 -l 2)
 Asako "No, I asked him to tell me."
 
 Yuri.SetSprite(yuri_face_07 -l 2)
-Yuri "I guess Asa-nee was probably swayed by the doctor's sweet talk. Though I should thank him, {s 0.8}making Asa-nee do the dirty work is hard to forgive¡­"
+Yuri "I guess Asa-nee was probably swayed by the doctor's sweet talk. Though I should thank him, {s 0.8}making Asa-nee do the dirty work is hard to forgive..."
 
 Asako.SetSprite(asako_face_01 -l 2)
-Asako "{s 1}He's not a bad person, but I wish he were more straightforward¡­"
+Asako "{s 1}He's not a bad person, but I wish he were more straightforward..."
 Yuri.SetSprite(yuri_face_04 -l 2)
 Yuri "Asa-nee, you're one to say that."
 Asako.SetSprite(asako_face_05 -l 2)
@@ -383,13 +389,13 @@ Yuri "Really?"
 Asako.SetSprite(asako_face_08 -l 2)
 Asako "Well, {wa 0.3}he did say a lot of nasty things, but I talked back, and things didn't escalate, so it's fine."
 Yuri.SetSprite(yuri_face_08 -l 2)
-Yuri "¡­"
+Yuri "..."
 Asako.SetSprite(asako_face_05 -l 2)
-Asako "¡­"
+Asako "..."
 Yuri "{s 0.5}Asa-nee, thank you."
 Asako "{s 1}I still feel like I should apologize."
 Yuri "I know everything Asa-nee did was for my sake. But you also know I tried so hard to hide these things, right?"
-Asako "Yes¡­"
+Asako "Yes..."
 
 Yuri.SetSprite(yuri_face_09 -l 2)
 Yuri "If you knew, why did you still expose them?"
@@ -405,7 +411,7 @@ Asako.SetSprite(asako_face_05 -l 2)
 Yuri.SetSprite(yuri_face_04 -l 2)
 Yuri "You're so silly, it would be much easier for everyone to just leave me alone...But I won't hate Asa-nee for anything."
 Asako.SetSprite(asako_face_05 -l 2)
-Asako "Yuri, you are so kind¡­"
+Asako "Yuri, you are so kind..."
 Yuri "It's me who should be thankful. But you still don't get why I hid all this, do you?"
 Asako "Eh. {wa 0.3}Maybe not."
 
@@ -414,18 +420,18 @@ Yuri "Please don't admit it so easily, I'm still sad right now."
 Asako "Then let's eat out next time. You could use the nourishment of some good food."
 
 Yuri.SetSprite(yuri_face_04 -l 2)
-Yuri "{s 0.6}Sigh. Asa-nee found out my secret and is still obsessed with food¡­"
+Yuri "{s 0.6}Sigh. Asa-nee found out my secret and is still obsessed with food..."
 Asako.SetSprite(asako_face_06 -l 2)
 Asako "{s 1}That makes me sound so cold-hearted."
 Yuri.SetSprite(yuri_face_06 -l 2)
 Yuri "Is that not?"
-Asako "Sorry¡­"
+Asako "Sorry..."
 
 Yuri.SetSprite(yuri_face_00 -l 2)
 Yuri "So what Asa-nee said earlier about working together, it's true?"
 
 Asako.SetSprite(asako_face_02 -l 2)
-Asako "100% true. The zoo's souvenir shop gets a lot of families with kids every day. A cute girl like Yuri would be very popular, and I'm not great with kids¡­"
+Asako "100% true. The zoo's souvenir shop gets a lot of families with kids every day. A cute girl like Yuri would be very popular, and I'm not great with kids..."
 Asako.SetSprite(asako_face_08 -l 2)
 
 Yuri.SetSprite(yuri_face_02 -l 2)
@@ -435,12 +441,13 @@ Asako "I'm not just flattering. You can see for yourself next time."
 
 SetLayerMedia(Cinematic Shot25 -s 0.3)
 Yuri "Asa-nee is so funny. If you're not good at zoo work, why not just quit and focus on music? I think Asa-nee could make a living solely from those live performances and support band gigs."
-Asako "{s 1.2}Nah, it's not that simple. Maybe it requires practicing an instrument to resonate with, so I will save those big talks. {s 0.7}But anyway, it's not just about money¡­"
+Asako "{s 1.2}Nah, it's not that simple. Maybe it requires practicing an instrument to resonate with, so I will save those big talks. {s 0.7}But anyway, it's not just about money..."
 Yuri "Asa-nee."
-Asako "Yes? Why are you patting my head? {wa 0.3}Oh, {wa 0.3}wow. {wa 0.3}Your lap is soft¡­"
+Asako "Yes? Why are you patting my head? {wa 0.3}Oh, {wa 0.3}wow. {wa 0.3}Your lap is soft..."
 Yuri "{s 0.6}Alright, no strange comment, no sudden movement of your head, it tickles. Asa-nee worked hard today, just rested like this for a while."
-Asako "{s 0.2}Hmmm¡­{s 1}"
+Asako "{s 0.2}Hmmm...{s 1}"
 
+stopsong()
 SetLayerMedia(Cinematic Shot18 -i false spd 0.5)
 Yuri.Hide()
 Asako.Hide()

@@ -131,6 +131,7 @@ HondaS.Show()
 Honda Yuuichiro.Show()
 wait(0.5)
 
+playsong(-s Clinic_Conversation_maou_bgm_piano23)
 HondaS.SetSprite(Honda16_face_02 -l 2 )
 Honda "父亲，前些日子的晚上我被惊醒，{wa 0.5}看{s 0.7}到很多人把一个女人抬进了我们家。"
 HondaS.SetSprite(Honda16_face_03 -l 2 )
@@ -356,5 +357,6 @@ SetLayerMedia(Cinematic Shot18 -i false spd 0.5)
 HondaS.Hide()
 Honda Yuuichiro.Hide()
 
+stopsong()
 killdotween()
 Load("Natasha Dream DEMO")
