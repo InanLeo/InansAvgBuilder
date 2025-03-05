@@ -138,10 +138,16 @@ public class VNMenuManager : MonoBehaviour
 
     }
 
-    public void Quit()
+    private void Quit()
     {
         Application.Quit();
     }
 
+    public void OnDemoFinish()
+    {
+        string localizedText = LocalizationManager.Instance.GetLocalizedString("end");
 
+
+        uiChiceMenu.Show(localizedText, new UIConfirmationMenu.ConfirmationButton(Home), new UIConfirmationMenu.ConfirmationButton(Quit));
+    }
 }

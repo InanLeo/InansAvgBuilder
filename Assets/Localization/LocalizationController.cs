@@ -19,7 +19,7 @@ public class LocalizationManager
             { "mainMenu", new Dictionary<string, string> { { "en", "Want to return to the main menu? " }, { "zh-Hans", "确定要返回主菜单吗？" } } },
             { "coverSave", new Dictionary<string, string> { { "en", "Want to overwrite the save file?" }, { "zh-Hans", "确定要覆盖存档吗？。" } } },
            { "deleteSave", new Dictionary<string, string> { { "en", "Want to delete the save file?" }, { "zh-Hans", "确定要删除存档吗？" } } },
-            { "dnd", new Dictionary<string, string> { { "en", "Welcome" }, { "zh-Hans", "欢迎" } } },
+            { "end", new Dictionary<string, string> { { "en", "Thank you playing! Please support us on steam and various social media if you like this game!" }, { "zh-Hans", "感谢您游玩我们的测试版内容！如果您喜欢这款游戏，请在steam和各种社交媒体上支持我们，关注最新消息！" } } },
             { "exit", new Dictionary<string, string> { { "en", "Exit" }, { "zh-Hans", "退出" } } }
         };
     }
