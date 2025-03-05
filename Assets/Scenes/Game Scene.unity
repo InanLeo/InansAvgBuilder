@@ -9144,6 +9144,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1991783960300785970, guid: e1e76ebb89e92d041b9b5587a9c3ae83, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1706715018}
+    - target: {fileID: 1991783960300785970, guid: e1e76ebb89e92d041b9b5587a9c3ae83, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: CloseRoot
+      objectReference: {fileID: 0}
     - target: {fileID: 2124329491121329291, guid: e1e76ebb89e92d041b9b5587a9c3ae83, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
