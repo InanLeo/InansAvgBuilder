@@ -104,10 +104,13 @@ public class ConfigMenu : MenuPage
     [System.Serializable]
     public class UI_ITEMS
     {
-        [SerializeField] private Color button_selectedColor;
-        [SerializeField] private Color button_UnselectedColor;
-        [SerializeField] private Color Text_selectedColor;
-        [SerializeField] private Color Text_UnselectedColor;
+        [Header("Button Sprites")]
+        [SerializeField] private Sprite selectedSprite;  // Sprite for selected button
+        [SerializeField] private Sprite unselectedSprite; // Sprite for unselected button
+
+        [Header("Toggle Sprites")]
+        [SerializeField] private Sprite TselectedSprite;  // Sprite for selected button
+        [SerializeField] private Sprite TunselectedSprite; // Sprite for unselected button
 
         [Header("General")] 
         public Button Fullscreen;
@@ -125,19 +128,16 @@ public class ConfigMenu : MenuPage
 
         public void SetButtonColors(Button A, Button B, bool selectedA)
         {
-            A.GetComponent<Image>().color = selectedA ? button_selectedColor : button_UnselectedColor;
-            B.GetComponent<Image>().color = !selectedA ? button_selectedColor : button_UnselectedColor;
-
-            A.GetComponentInChildren<TextMeshProUGUI>().color = selectedA ? Text_selectedColor : Text_UnselectedColor;
-            B.GetComponentInChildren<TextMeshProUGUI>().color = !selectedA ? Text_selectedColor : Text_UnselectedColor;
+            A.GetComponent<Image>().sprite = selectedA ? selectedSprite : unselectedSprite;
+            B.GetComponent<Image>().sprite = !selectedA ? selectedSprite : unselectedSprite;
         }
 
         public void SetButtonColor(Button A, bool selectedA)
         {
-            A.GetComponent<Image>().color = selectedA ? button_selectedColor : button_UnselectedColor;
+           A.GetComponent<Image>().sprite = selectedA ? TselectedSprite : TunselectedSprite;
            
 
-            A.GetComponentInChildren<TextMeshProUGUI>().color = selectedA ? Text_selectedColor : Text_UnselectedColor;
+          // A.GetComponentInChildren<TextMeshProUGUI>().color = selectedA ? Text_selectedColor : Text_UnselectedColor;
             
         }
 
