@@ -19,6 +19,7 @@ public class SaveLoadSlot : MonoBehaviour
     [HideInInspector] public int fileNumber = 0;
     [HideInInspector] public string filePath = "";
 
+    [SerializeField] private UIConfirmationMenu uiChiceMenu;
     public void PopulatedDetails(SaveAndLoadMenu.MenuFunction function)
     {
         if (File.Exists(filePath))
@@ -62,8 +63,26 @@ public class SaveLoadSlot : MonoBehaviour
 
     public void Delete()
     {
+        string localizedText = LocalizationManager.Instance.GetLocalizedString("deleteSave");
+
+        uiChiceMenu.Show(localizedText,new UIConfirmationMenu.ConfirmationButton(OnConfirmDelete),new UIConfirmationMenu.ConfirmationButton(null));
+    }
+
+    private void OnConfirmDelete()
+    {
         File.Delete(filePath);
         PopulatedDetails(SaveAndLoadMenu.instance.menuFunction);
+    }
+
+    private void OnConfirmSave()
+    {
+        var activeSave = VNGameSave.activeFile;
+
+        activeSave.slotNumber = fileNumber;
+
+        activeSave.Save();
+
+        populatgeDetailsFromFile(SaveAndLoadMenu.instance.menuFunction, activeSave);
     }
 
     public void Load()
@@ -81,18 +100,20 @@ public class SaveLoadSlot : MonoBehaviour
 
             
         }
-       
     }
 
     public void Save()
     {
-        var activeSave = VNGameSave.activeFile;
+        if (File.Exists(filePath))
+        {
+            string localizedText = LocalizationManager.Instance.GetLocalizedString("deleteSave");
 
-        activeSave.slotNumber = fileNumber;
-        
-        activeSave.Save();
-
-        populatgeDetailsFromFile(SaveAndLoadMenu.instance.menuFunction, activeSave);
+            uiChiceMenu.Show(localizedText, new UIConfirmationMenu.ConfirmationButton(OnConfirmSave), new UIConfirmationMenu.ConfirmationButton(null));
+        }
+        else
+        {
+            OnConfirmSave();
+        }
     }
 
 }

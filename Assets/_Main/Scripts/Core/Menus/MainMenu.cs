@@ -25,6 +25,7 @@ public class MainMenu : MonoBehaviour
     private CanvasGroupController startImageCG;
 
     [SerializeField] private CanvasGroup bubbles;
+    [SerializeField] private UIConfirmationMenu uiChiceMenu;
 
  
     private void Awake()
@@ -44,17 +45,26 @@ public class MainMenu : MonoBehaviour
     }
 
     // Update is called once per frame
-    public void StartNewGame()
+    public void ClickStartNewGame()
+    {
+        //string localizedText = LocalizationManager.Instance.GetLocalizedString("newGame");
+        
+
+       // uiChiceMenu.Show(localizedText, new UIConfirmationMenu.ConfirmationButton(StartNewGame),new UIConfirmationMenu.ConfirmationButton(null));
+        StartNewGame();
+    }
+
+
+
+    private void StartNewGame()
     {
         pureNewGame = true;
 
-       
-            VNGameSave.activeFile = new VNGameSave();
-        
+
+        VNGameSave.activeFile = new VNGameSave();
+
         VNGameSave.activeFile = new VNGameSave();
         StartCoroutine(StartingGame());
-
-       
     }
 
     public void ContinueGame()

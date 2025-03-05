@@ -71,7 +71,7 @@ namespace COMMANDS
 
         private static void ToMainScene()
         {
-            VNMenuManager.instance.Click_Home();
+            VNMenuManager.instance.ClickHome();
 
 
         }

@@ -17,7 +17,7 @@ public class VNMenuManager : MonoBehaviour
     [SerializeField] private MenuPage[] pages;
 
     private CanvasGroupController rootCG;
-
+    [SerializeField] private UIConfirmationMenu uiChiceMenu;
     private void Awake()
     {
         if (instance == null)
@@ -115,14 +115,30 @@ public class VNMenuManager : MonoBehaviour
         isOpen = false;
     }
     //
-    public void Click_Home()
+    public void Home()
     {
         VN_Configuration.activeConfig.Save();
 
         UnityEngine.SceneManagement.SceneManager.LoadScene(MainMenu.MAIN_MENU_SCENE);
     }
+    public void ClickHome()
+    {
+        string localizedText = LocalizationManager.Instance.GetLocalizedString("mainMenu");
+        
 
-    public void Click_Quit()
+        uiChiceMenu.Show(localizedText, new UIConfirmationMenu.ConfirmationButton(Home), new UIConfirmationMenu.ConfirmationButton(null));
+
+    }
+    public void ClickQuit()
+    {
+        string localizedText = LocalizationManager.Instance.GetLocalizedString("quit");
+        
+
+        uiChiceMenu.Show(localizedText, new UIConfirmationMenu.ConfirmationButton(Quit), new UIConfirmationMenu.ConfirmationButton(null));
+
+    }
+
+    public void Quit()
     {
         Application.Quit();
     }
