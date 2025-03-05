@@ -1232,13 +1232,13 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+      - m_Target: {fileID: 120084238805692218}
+        m_TargetAssemblyTypeName: ConfigMenu, Assembly-CSharp
+        m_MethodName: SetSoundVolume
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -3418,9 +3418,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e6ca95371654934f8b89f2cc30eac95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  masterMixer: {fileID: 24300002, guid: e575d4324ca7b4284b6408dd8059778a, type: 2}
   musicMixer: {fileID: 3560266582823623969, guid: e575d4324ca7b4284b6408dd8059778a, type: 2}
   sfxMixer: {fileID: -3221853996099732228, guid: e575d4324ca7b4284b6408dd8059778a, type: 2}
   voiceMixer: {fileID: 3093327503572276855, guid: e575d4324ca7b4284b6408dd8059778a, type: 2}
+  audioFalloffCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: -80
+      inSlope: 568.0824
+      outSlope: 568.0824
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.07398274
+    - serializedVersion: 3
+      time: 0.25
+      value: -25
+      inSlope: 74.0176
+      outSlope: 74.0176
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.215783
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.5
+      value: -10
+      inSlope: 41
+      outSlope: 41
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 22
+      outSlope: 22
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &480811492
 GameObject:
   m_ObjectHideFlags: 0
@@ -7804,13 +7847,13 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+      - m_Target: {fileID: 120084238805692218}
+        m_TargetAssemblyTypeName: ConfigMenu, Assembly-CSharp
+        m_MethodName: SetMusicVolume
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -8340,13 +8383,13 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+      - m_Target: {fileID: 120084238805692218}
+        m_TargetAssemblyTypeName: ConfigMenu, Assembly-CSharp
+        m_MethodName: SetVoiceVolume
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -10536,13 +10579,13 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+      - m_Target: {fileID: 120084238805692218}
+        m_TargetAssemblyTypeName: ConfigMenu, Assembly-CSharp
+        m_MethodName: SetMastVolume
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -11440,6 +11483,7 @@ MonoBehaviour:
     StopSkipBeforeChoice: {fileID: 4358026461892964338}
     architectspeed: {fileID: 8927064671995298913}
     autoreadSpeed: {fileID: 8213732284404010694}
+    MasterVolume: {fileID: 1998786746}
     musicVolume: {fileID: 1474845150}
     SFXVolume: {fileID: 139607851}
     VoiceVolume: {fileID: 1595525675}
@@ -12033,7 +12077,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 33.20999, y: 2}
+  m_AnchoredPosition: {x: 63.619896, y: 2}
   m_SizeDelta: {x: -515.78, y: 0.000015259}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &277909034483016284
@@ -15522,7 +15566,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 122.69997, y: 33.839985}
+  m_AnchoredPosition: {x: -242.9, y: 33.839985}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1483635841272799833
@@ -21342,7 +21386,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 588.6, y: -449}
+  m_AnchoredPosition: {x: 578.6, y: -449}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4086800666640294909
@@ -22414,7 +22458,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 33.160004, y: 0.5399933}
+  m_AnchoredPosition: {x: 63, y: 0.5399933}
   m_SizeDelta: {x: -515.67993, y: 1.0800146}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &4458121961387547900
@@ -22600,7 +22644,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 122.7, y: 33.839977}
+  m_AnchoredPosition: {x: -242.89992, y: 33.839977}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4534910897038759985
@@ -25349,7 +25393,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 32.610016, y: 0.80999756}
+  m_AnchoredPosition: {x: 62.2, y: 0.80999756}
   m_SizeDelta: {x: -514.57996, y: 1.6200011}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &5525420530990979557
@@ -28494,7 +28538,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 122.69997, y: 37.000008}
+  m_AnchoredPosition: {x: -242.89995, y: 37.000008}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6643359157505955890
@@ -30866,7 +30910,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 122.69997, y: 34.9}
+  m_AnchoredPosition: {x: -242.89995, y: 34.9}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &7374825367289173780
@@ -35341,7 +35385,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 36.98999, y: 2.050003}
+  m_AnchoredPosition: {x: 67.4, y: 2.050003}
   m_SizeDelta: {x: -504.62, y: 4.1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8983026066815957571

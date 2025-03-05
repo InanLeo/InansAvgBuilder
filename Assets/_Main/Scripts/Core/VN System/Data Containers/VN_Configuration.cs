@@ -21,9 +21,11 @@ public class VN_Configuration
 
     //Audio settings
     public float musicVolume = 1f;
+    public float MasterVolume = 1f;
     public float sfxVolume = 1f;
     public float voicesVolume = 1f;
 
+    public bool MasterMuted = false;
     public bool musicMuted = false;
     public bool sfxMuted = false;
     public bool voicesMuted = false;
@@ -61,6 +63,12 @@ public class VN_Configuration
         //set the value of the architect and auto reader speed
         ui.architectspeed.value = dialogueTextSpeed;
         ui.autoreadSpeed.value = dialogueAutoReadSpeed;
+
+        //set the audio mixer volumes
+        ui.musicVolume.value = musicVolume;
+        ui.SFXVolume.value = sfxVolume;
+        ui.VoiceVolume.value = voicesVolume;
+        ui.MasterVolume.value = MasterVolume;
     }
 
     public void Save()

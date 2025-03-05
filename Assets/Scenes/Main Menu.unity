@@ -1696,13 +1696,13 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+      - m_Target: {fileID: 429394308}
+        m_TargetAssemblyTypeName: ConfigMenu, Assembly-CSharp
+        m_MethodName: SetMusicVolume
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -2206,7 +2206,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 122.69997, y: 40.000008}
+  m_AnchoredPosition: {x: -242.99992, y: 33.940002}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &394134461
@@ -2461,7 +2461,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 33.160004, y: 0.5399933}
+  m_AnchoredPosition: {x: 59.899994, y: 0.5399933}
   m_SizeDelta: {x: -515.67993, y: 1.0800146}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &424824639
@@ -2649,6 +2649,7 @@ MonoBehaviour:
     StopSkipBeforeChoice: {fileID: 394134461}
     architectspeed: {fileID: 528373107}
     autoreadSpeed: {fileID: 686469157}
+    MasterVolume: {fileID: 811428350}
     musicVolume: {fileID: 219699186}
     SFXVolume: {fileID: 911488964}
     VoiceVolume: {fileID: 705212106}
@@ -3836,7 +3837,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 33.20999, y: 2}
+  m_AnchoredPosition: {x: 62.900055, y: 2}
   m_SizeDelta: {x: -515.78, y: 0.000015259}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &521959417
@@ -4223,8 +4224,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 25.599998, y: 32.59996}
-  m_SizeDelta: {x: 324.71, y: 20}
+  m_AnchoredPosition: {x: 22.61, y: 32.59996}
+  m_SizeDelta: {x: 318.73, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &528373107
 MonoBehaviour:
@@ -6082,13 +6083,13 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+      - m_Target: {fileID: 429394308}
+        m_TargetAssemblyTypeName: ConfigMenu, Assembly-CSharp
+        m_MethodName: SetVoiceVolume
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -6753,7 +6754,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &795253573
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6975,13 +6976,13 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+      - m_Target: {fileID: 429394308}
+        m_TargetAssemblyTypeName: ConfigMenu, Assembly-CSharp
+        m_MethodName: SetMastVolume
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -7814,13 +7815,13 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+      - m_Target: {fileID: 429394308}
+        m_TargetAssemblyTypeName: ConfigMenu, Assembly-CSharp
+        m_MethodName: SetSoundVolume
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -8883,7 +8884,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 36.98999, y: 2.050003}
+  m_AnchoredPosition: {x: 67.19998, y: 0.69999695}
   m_SizeDelta: {x: -504.62, y: 4.1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1007142110
@@ -10752,7 +10753,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 122.69997, y: 41.060013}
+  m_AnchoredPosition: {x: -242.99992, y: 35}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1193439688
@@ -13471,7 +13472,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 32.610016, y: 0.80999756}
+  m_AnchoredPosition: {x: 59.700012, y: 0.80999756}
   m_SizeDelta: {x: -514.57996, y: 1.6200011}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1493075971
@@ -14006,7 +14007,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 122.69997, y: 37.000008}
+  m_AnchoredPosition: {x: -243, y: 37.000008}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1539309202
@@ -16067,7 +16068,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 122.7, y: 40}
+  m_AnchoredPosition: {x: -242.9999, y: 33.939995}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1882919816
@@ -29092,7 +29093,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pureNewGame: 0
   FlowChartNewgame: 0
-  menuMusic: {fileID: 0}
+  menuMusic: {fileID: 8300000, guid: c30d4386afca86649b8fb0af316baf60, type: 3}
   mainPanel: {fileID: 970148061}
   startImage: {fileID: 0}
   bubbles: {fileID: 1322513027}
@@ -30621,9 +30622,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e6ca95371654934f8b89f2cc30eac95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  masterMixer: {fileID: 24300002, guid: e575d4324ca7b4284b6408dd8059778a, type: 2}
   musicMixer: {fileID: 3560266582823623969, guid: e575d4324ca7b4284b6408dd8059778a, type: 2}
   sfxMixer: {fileID: -3221853996099732228, guid: e575d4324ca7b4284b6408dd8059778a, type: 2}
   voiceMixer: {fileID: 3093327503572276855, guid: e575d4324ca7b4284b6408dd8059778a, type: 2}
+  audioFalloffCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: -80.260864
+      inSlope: 617.6689
+      outSlope: 617.6689
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.09146827
+    - serializedVersion: 3
+      time: 0.25
+      value: -25
+      inSlope: 29.563604
+      outSlope: 29.563604
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.41251075
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.5092567
+      value: -10
+      inSlope: 40.136345
+      outSlope: 40.136345
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 22.414978
+      outSlope: 22.414978
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!114 &6439062603453853655
 MonoBehaviour:
   m_ObjectHideFlags: 0

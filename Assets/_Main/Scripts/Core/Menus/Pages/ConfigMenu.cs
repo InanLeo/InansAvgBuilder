@@ -6,6 +6,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using DIALOGUE;
+using UnityEngine.Audio;
 
 
 public class ConfigMenu : MenuPage
@@ -17,6 +18,7 @@ public class ConfigMenu : MenuPage
 
     [SerializeField] public UI_ITEMS ui;
 
+   
     private VN_Configuration config => VN_Configuration.activeConfig;
     // Start is called before the first frame update
 
@@ -122,6 +124,7 @@ public class ConfigMenu : MenuPage
         public Slider architectspeed, autoreadSpeed;
 
         [Header("Audio")]
+        public Slider MasterVolume;
         public Slider musicVolume;
         public Slider SFXVolume;
         public Slider VoiceVolume;
@@ -207,5 +210,42 @@ public class ConfigMenu : MenuPage
         }
 
        
+    }
+
+    public void SetMusicVolume()
+    {
+        config.musicVolume = ui.musicVolume.value;
+        AudioMixerGroup mixer = AudioManager.instance.musicMixer;
+        AnimationCurve audioFalloff = AudioManager.instance.audioFalloffCurve;
+
+        mixer.audioMixer.SetFloat(AudioManager.MUSIC_VOLUME_PARAMETER_NAME, audioFalloff.Evaluate(config.musicVolume));
+
+    }
+
+    public void SetSoundVolume()
+    {
+        config.sfxVolume = ui.SFXVolume.value;
+        AudioMixerGroup mixer = AudioManager.instance.sfxMixer;
+        AnimationCurve audioFalloff = AudioManager.instance.audioFalloffCurve;
+
+        mixer.audioMixer.SetFloat(AudioManager.SFX_VOLUME_PARAMETER_NAME, audioFalloff.Evaluate(config.sfxVolume));
+    }
+
+    public void SetVoiceVolume()
+    {
+        config.voicesVolume = ui.VoiceVolume.value;
+        AudioMixerGroup mixer = AudioManager.instance.voiceMixer;
+        AnimationCurve audioFalloff = AudioManager.instance.audioFalloffCurve;
+
+        mixer.audioMixer.SetFloat(AudioManager.VOICES_VOLUME_PARAMETER_NAME, audioFalloff.Evaluate(config.voicesVolume));
+    }
+
+    public void SetMastVolume()
+    {
+        config.MasterVolume = ui.MasterVolume.value;
+        AudioMixerGroup mixer = AudioManager.instance.masterMixer;
+        AnimationCurve audioFalloff = AudioManager.instance.audioFalloffCurve;
+
+        mixer.audioMixer.SetFloat(AudioManager.MASTER_VOLUME_PARAMETER_NAME, audioFalloff.Evaluate(config.MasterVolume));
     }
 }

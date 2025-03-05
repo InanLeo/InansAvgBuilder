@@ -5,6 +5,11 @@ using UnityEngine.Audio;
 
 public class AudioManager : MonoBehaviour
 {
+    public const string MASTER_VOLUME_PARAMETER_NAME = "MasterVolume";
+    public const string MUSIC_VOLUME_PARAMETER_NAME = "MusicVolume";
+    public const string SFX_VOLUME_PARAMETER_NAME = "SFXVolume";
+    public const string VOICES_VOLUME_PARAMETER_NAME = "VoicesVolume";
+
     private const string SFX_PARENT_NAME = "SFX";
     private const string SFX_NAME_FORMAT = "SFX - [{0}]";
     [SerializeField] public const float TRACK_TRANSITION_SPEED = 0.5f;
@@ -12,10 +17,12 @@ public class AudioManager : MonoBehaviour
     
     public static AudioManager instance { get; private set; }
 
+    public AudioMixerGroup masterMixer;
     public AudioMixerGroup musicMixer;
     public AudioMixerGroup sfxMixer;
     public AudioMixerGroup voiceMixer;
 
+    public AnimationCurve audioFalloffCurve;
     private Transform sfxRoot;
 
     public Dictionary<int, AudioChannel> channels = new Dictionary<int, AudioChannel>();

@@ -41,7 +41,7 @@ public class MainMenu : MonoBehaviour
         startImageCG = new CanvasGroupController(this, startImage);
 
         
-        // AudioManager.instance.PlayTrack(menuMusic,channel:0, startingVolume: 1);
+        AudioManager.instance.PlayTrack(menuMusic,channel:0, startingVolume: 1);
     }
 
     // Update is called once per frame
