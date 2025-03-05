@@ -22,7 +22,7 @@ MonoBehaviour:
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     nameFontSize: 30
-    dialogueFontSize: 34.39
+    dialogueFontSize: 31
     spriteScale: 1
     sprites:
       _serializedList:
@@ -85,7 +85,7 @@ MonoBehaviour:
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     nameFontSize: 30
-    dialogueFontSize: 34.39
+    dialogueFontSize: 31
     spriteScale: 1
     sprites:
       _serializedList:
@@ -112,7 +112,7 @@ MonoBehaviour:
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     nameFontSize: 30
-    dialogueFontSize: 34.39
+    dialogueFontSize: 31
     spriteScale: 1
     sprites:
       _serializedList:
@@ -149,7 +149,7 @@ MonoBehaviour:
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     nameFontSize: 30
-    dialogueFontSize: 34.39
+    dialogueFontSize: 31
     spriteScale: 1
     sprites:
       _serializedList:
@@ -184,7 +184,7 @@ MonoBehaviour:
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     nameFontSize: 30
-    dialogueFontSize: 34.39
+    dialogueFontSize: 31
     spriteScale: 1
     sprites:
       _serializedList:
@@ -235,7 +235,7 @@ MonoBehaviour:
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     nameFontSize: 30
-    dialogueFontSize: 34.39
+    dialogueFontSize: 31
     spriteScale: 1
     sprites:
       _serializedList:
@@ -270,7 +270,7 @@ MonoBehaviour:
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     nameFontSize: 30
-    dialogueFontSize: 34.39
+    dialogueFontSize: 31
     spriteScale: 1
     sprites:
       _serializedList: []
@@ -285,7 +285,7 @@ MonoBehaviour:
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     nameFontSize: 30
-    dialogueFontSize: 34.39
+    dialogueFontSize: 31
     spriteScale: 1
     sprites:
       _serializedList:
@@ -320,7 +320,7 @@ MonoBehaviour:
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     nameFontSize: 30
-    dialogueFontSize: 34.39
+    dialogueFontSize: 31
     spriteScale: 1
     sprites:
       _serializedList:
@@ -371,7 +371,7 @@ MonoBehaviour:
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     nameFontSize: 30
-    dialogueFontSize: 34.39
+    dialogueFontSize: 31
     spriteScale: 1
     sprites:
       _serializedList:
@@ -418,7 +418,7 @@ MonoBehaviour:
     nameFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
     dialogueFont: {fileID: 11400000, guid: 3c1c27624af36b745aa8a7a8bc01a5c2, type: 2}
     nameFontSize: 30
-    dialogueFontSize: 34.39
+    dialogueFontSize: 31
     spriteScale: 1
     sprites:
       _serializedList:
@@ -449,7 +449,7 @@ MonoBehaviour:
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     nameFontSize: 30
-    dialogueFontSize: 34.39
+    dialogueFontSize: 31
     spriteScale: 1
     sprites:
       _serializedList:
@@ -492,7 +492,7 @@ MonoBehaviour:
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     nameFontSize: 24.2
-    dialogueFontSize: 34.39
+    dialogueFontSize: 31
     spriteScale: 1
     sprites:
       _serializedList:
@@ -557,7 +557,7 @@ MonoBehaviour:
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     nameFontSize: 30
-    dialogueFontSize: 34.39
+    dialogueFontSize: 31
     spriteScale: 1
     sprites:
       _serializedList:
@@ -594,7 +594,7 @@ MonoBehaviour:
     nameFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     dialogueFont: {fileID: 11400000, guid: 0e7526bb6f39fef47b07eea9775a140d, type: 2}
     nameFontSize: 30
-    dialogueFontSize: 34.39
+    dialogueFontSize: 31
     spriteScale: 1
     sprites:
       _serializedList: []
