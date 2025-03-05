@@ -291,6 +291,55 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 15657391}
   m_CullTransparentMesh: 1
+--- !u!1 &22348320
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 22348322}
+  - component: {fileID: 22348321}
+  m_Layer: 0
+  m_Name: Volume
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &22348321
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 22348320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: f68fe9281b5994c49b29a303781402dc, type: 2}
+--- !u!4 &22348322
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 22348320}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -7.8123837, y: 2.22557, z: -0.022395385}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &48335288
 GameObject:
   m_ObjectHideFlags: 0
@@ -12077,7 +12126,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 63.619896, y: 2}
+  m_AnchoredPosition: {x: 63.619904, y: 2}
   m_SizeDelta: {x: -515.78, y: 0.000015259}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &277909034483016284
@@ -25393,7 +25442,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 62.2, y: 0.80999756}
+  m_AnchoredPosition: {x: 62.200012, y: 0.80999756}
   m_SizeDelta: {x: -514.57996, y: 1.6200011}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &5525420530990979557
@@ -35385,7 +35434,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 67.4, y: 2.050003}
+  m_AnchoredPosition: {x: 67.399994, y: 2.050003}
   m_SizeDelta: {x: -504.62, y: 4.1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8983026066815957571
@@ -36302,3 +36351,4 @@ SceneRoots:
   - {fileID: 1516029886}
   - {fileID: 415151436}
   - {fileID: 693024178}
+  - {fileID: 22348322}
