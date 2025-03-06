@@ -41,7 +41,7 @@ public class MainMenu : MonoBehaviour
         startImageCG = new CanvasGroupController(this, startImage);
 
         
-        AudioManager.instance.PlayTrack(menuMusic,channel:0, startingVolume: 1, loop:true);
+        AudioManager.instance.PlayTrack(menuMusic,channel:1, startingVolume: 1, loop:true);
     }
 
     // Update is called once per frame
@@ -111,7 +111,7 @@ public class MainMenu : MonoBehaviour
         {
             rotationSequence.Kill();
         }
-        AudioManager.instance.StopTrack(0);
+        AudioManager.instance.StopTrack(1);
         // 如果对象销毁，确保相关动画被终止
 
     }

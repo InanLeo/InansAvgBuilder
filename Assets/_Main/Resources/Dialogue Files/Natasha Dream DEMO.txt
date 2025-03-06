@@ -29,7 +29,7 @@ narrator "上午的工作意外的顺利。 快到午餐时间，我一边收拾
 Playsfx(Demo娜塔莎_Vib2t)
 
 narrator "手机在口袋里短短地振动了两下，意味着有消息来了。我几乎不怎么社交，因此，会发到这部手机上的消息寥寥无几。"
-
+playsong(-s Pale_Woman_maou_bgm_piano17)
 narrator "我唤醒手机，心不在焉地扫向屏幕。"
 
 narrator "千惠美：{a} 昴奶奶已死。{a} 娜塔莎。"
@@ -43,7 +43,7 @@ Kiyooka Chiemi "{s 1.4}不好意思，之后的内容请您和我的同事山下
 
 SetLayerMedia(Cinematic Shot51 -l 0 -i true)
 
-playsong(-s Pale_Woman_maou_bgm_piano17)
+
 narrator "{s 1}我乘上前往京都的希望号新干线。离我的座位不远处坐了一伙外国游客，列车还未出发时他们就在七嘴八舌地用我听不懂的语言议论，搞得车厢里异常地吵闹。"
 
 SetLayerMedia(Cinematic Shot56 -l 0 -i true)
@@ -58,12 +58,14 @@ SetLayerMedia(Cinematic Shot55 -l 0 -i true)
 wait(0.3)
 SetLayerMedia(Cinematic Shot18 -l 0 -i false -spd 0.5)
 
+
 Playsfx(DemoNatashaVib3t)
+stop()
 narrator ".{wa 0.8} .{wa 0.8} .{wa 0.8}   .{wa 0.8} .{wa 0.8} ."
 
 togglememory()
 
-
+playsong(-s Memory_of_Chiemi_maou_bgm_piano02)
 narrator "清岗昴是我母亲的姐姐，也是我的恩人。她在我的母亲失踪以后主动担起了抚养我的责任。"
 
 
@@ -113,7 +115,7 @@ narrator "我隐约感觉到自己似乎正处于某个重大的时刻，但在�
 narrator "我恨自己迟钝的感觉无法从错综复杂的现实的线缕中挖掘出属于昴的那一条。我对于死亡太过无知了，所以只能期望从逝者的面容中得到直接的领悟。"
 
 
-
+stopsong()
 Playsfx(Demo娜塔莎_Vib2t)
 narrator ".{wa 0.5} .{wa 0.5} .{wa 0.5}   .{wa 0.5} .{wa 0.5} ."
 
@@ -156,6 +158,7 @@ narrator ".{wa 0.5} .{wa 0.5} .{wa 0.5}   .{wa 0.5} .{wa 0.5} ."
 togglememory()
 ClearLayerMedia(Cinematic -i false -spd 0.8)
 
+playsong(-s Memory_of_Chiemi_maou_bgm_piano02)
 Kiyooka Chiemi.highlight()
 Kiyooka Chiemi "{s 0.7}请问这位小姐是？"
 Kiyooka Chiemi.unHighlight()
@@ -256,10 +259,13 @@ Kiyooka Subaru.SetSprite(Subaru_face_03 -l 2)
 
 SetLayerMedia(Cinematic Shot18 -l 0 -i false -spd 0.8)
 Playsfx(DemoNatashaVib3t)
+stopsong()
 narrator ".{wa 0.5} .{wa 0.5} .{wa 0.5}   .{wa 0.5} .{wa 0.5} ."
 
 unhighlist(Natasha)
 unhighlist("Kiyooka Subaru")
+
+playsong(-s Pale_Woman_maou_bgm_piano17)
 
 SetLayerMedia(Cinematic Shot71 -l 0 -i true)
 narrator "下了车，我跟随着人流，向市内电车的方向走去。从新干线的车站到电车中间需要穿过一条与铁轨并行的马路，我同刚才那些外国人一道，等待着红灯转绿。"
@@ -476,7 +482,7 @@ narrator "周遭黯淡的景象赋予了只此一棵大树水底生物般的特�
 
 narrator "我看得出了神，连娜塔莎握住了我的手都没注意到。"
 
-stopsong()
+
 unhighlist("Kiyooka Chiemi")
 unhighlist("Kiyooka Natasha")
 killdotween()

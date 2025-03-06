@@ -30,7 +30,7 @@ narrator "The morning work went surprisingly well. As lunchtime approached, I ti
 Playsfx(DemoÄÈËþÉ¯_Vib2t)
 
 narrator "My phone vibrated briefly in my pocket, signaling a new message. I hardly socialized, so messages on this phone were rare."
-
+playsong(-s Pale_Woman_maou_bgm_piano17)
 narrator "I woke the phone and glanced at the screen absentmindedly."
 
 narrator "Chiemi: {a}Grandma Subaru has passed away. {a}Natasha."
@@ -42,7 +42,7 @@ Client "...Ms. Kiyooka? Are you still there?"
 
 Kiyooka Chiemi "{s 1.4}I'm sorry, but please discuss the rest with my colleague Yamashita. I have an urgent matter to attend to. My apologies."
 
-playsong(-s Pale_Woman_maou_bgm_piano17)
+
 SetLayerMedia(Cinematic Shot51 -l 0 -i true)
 narrator "{s 1}I boarded the Nozomi Shinkansen bound for Kyoto. Not far from my seat was a group of foreign tourists. They chattered in a strange tongue, making unusual noise in the carriage before we departed."
 
@@ -60,9 +60,10 @@ wait(0.3)
 SetLayerMedia(Cinematic Shot18 -l 0 -i false -spd 0.5)
 
 Playsfx(DemoNatashaVib3t)
+stopsong()
 narrator ".{wa 0.8}.{wa 0.8}.{wa 0.8} .{wa 0.8}.{wa 0.8}.{wa 0.8}."
 
-
+playsong(-s Memory_of_Chiemi_maou_bgm_piano02)
 SetLayerMedia(Cinematic Shot55 -l 0)
 narrator "Kiyooka Subaru was my mother's elder sister and my benefactor. After my mother disappeared, she took it upon herself to raise me."
 
@@ -158,6 +159,7 @@ togglememory()
 ClearLayerMedia(Cinematic -i false -spd 0.8)
 
 Kiyooka Chiemi.highlight()
+playsong(-s Memory_of_Chiemi_maou_bgm_piano02)
 Kiyooka Chiemi "{s 0.7}And whom may I know is this young lady?"
 Kiyooka Chiemi.unHighlight()
 Natasha.highlight()
@@ -255,10 +257,12 @@ Kiyooka Subaru.SetSprite(Subaru_face_03 -l 2)
 
 SetLayerMedia(Cinematic Shot18 -l 0 -i false -spd 0.8)
 Playsfx(DemoNatashaVib3t)
+stopsong()
 narrator ".{wa 0.5} .{wa 0.5} .{wa 0.5}   .{wa 0.5} .{wa 0.5} ."
 
 unhighlist(Natasha)
 unhighlist("Kiyooka Subaru")
+playsong(-s Pale_Woman_maou_bgm_piano17)
 
 SetLayerMedia(Cinematic Shot71 -l 0 -i true)
 narrator "After getting off the train, I followed the crowd toward the city tram. To get from the Shinkansen station to the tram, I had to cross a road running parallel to the tracks. Along with the foreigners from earlier, I waited for the traffic light to turn green."
@@ -474,7 +478,7 @@ narrator "The dim surroundings lent the solitary tree an aquatic quality, as if 
 
 narrator "I was so entranced that I didn't even notice Natasha holding my hand."
 
-stopsong()
+
 unhighlist("Kiyooka Chiemi")
 unhighlist("Kiyooka Natasha")
 killdotween()

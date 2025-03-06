@@ -448,7 +448,9 @@ Yuri "{s 0.6}Alright, no strange comment, no sudden movement of your head, it ti
 Asako "{s 0.2}Hmmm...{s 1}"
 
 stopsong()
-SetLayerMedia(Cinematic Shot18 -i false spd 0.5)
+chapter()
+ClearLayerMedia(Cinematic)
+ClearLayerMedia(Background)
 Yuri.Hide()
 Asako.Hide()
 unhighlist(Asako)

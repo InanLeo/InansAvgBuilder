@@ -1,7 +1,7 @@
 wait(0.1)
 SetLayerMedia(Cinematic Shot923 -s 0.3)
 narrator "The origins of the Honda family trace back to that great ancestor who was renowned as the undefeated gatekeeper."
-
+SetLayerMedia(Cinematic Shot923 -s 0.3)
 narrator "However, when it came to Meiji Restoration, the head of this branch family, desperate to continue the family line, had his second son adopted into another family, losing the family name that had been passed down from their ancestors."
 narrator "It wasn't until Honda Gaku's great-grandfather (who at the time had taken the surname Kuwahara upon adoption) that the family began to regain prominence. Through his courage and intelligence, he earned a government scholarship to study advanced Western medicine in Germany."
 narrator "After returning to Japan, he worked at the University of Tokyo's Medical School Hospital, and was soon appointed as a professor, gradually accumulating both connections and wealth."
@@ -27,6 +27,7 @@ narrator "when Honda was sixteen, he woke up in the middle of the night due to t
 SetLayerMedia(Cinematic Shot29 -l 6 -i true)
 narrator "As he left his second-floor bedroom, making his way in the dark toward the northern bathroom, his sharp senses detected the muffled sound of an engine and low voices coming from downstairs."
 playsfx(DemoHonda_carAndCorwd)
+playsong(-s Pale_Woman_maou_bgm_piano17)
 narrator "Honda remembered rumors among his classmates about thieves who targeted wealthy homes. Though he wasn't frightened, he moved quietly and peered outside through the window facing the street. In the dim light, only a few streetlights faintly illuminated a distant intersection."
 
 SetLayerMedia(Cinematic Shot30 -l 7 -i true)
@@ -70,6 +71,7 @@ SetLayerMedia(Cinematic Shot36 -l 13 -i true)
 narrator "Honda suddenly woke up, the light from the gap in the curtains shining brightly on his pillow. He still tasted a rust-like aftertaste on his tongue, and his pulse raced in his ears."
 narrator "..."
 
+stopsong()
 SetLayerMedia(Cinematic Shot33 -l 14 -i true)
 narrator "The Honda family had strict rules. At seven o'clock every morning, the family gathered in the dining room on the first floor for breakfast. "
 narrator "As Honda descended the stairs, he briefly glanced at the dark wool carpet, trying to notice the disarray of footprints in the waves of wool."
@@ -353,7 +355,9 @@ unhighlist(HondaS)
 unhighlist("Honda Yuuichiro")
 ClearLayerMedia(Background)
 ClearLayerMedia(Cinematic)
-SetLayerMedia(Cinematic Shot18 -i false spd 0.5)
+chapter()
+ClearLayerMedia(Cinematic)
+ClearLayerMedia(Background)
 
 HondaS.Hide()
 Honda Yuuichiro.Hide()

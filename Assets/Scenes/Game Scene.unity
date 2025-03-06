@@ -8335,7 +8335,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c197429be425bf84288fe33497b15db8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  canvasGroup: {fileID: 0}
+  canvasGroup: {fileID: 1513517122}
   fadeInDuration: 1
   fadeOutDuration: 1
   blockRaycastTime: 5
@@ -13559,7 +13559,6 @@ GameObject:
   - component: {fileID: 168594182297788036}
   - component: {fileID: 434765862640873451}
   - component: {fileID: 8676426179219956876}
-  - component: {fileID: 8676426179219956877}
   m_Layer: 5
   m_Name: Content
   m_TagString: Untagged
@@ -34713,22 +34712,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &8676426179219956877
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 617964741806336918}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c197429be425bf84288fe33497b15db8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  canvasGroup: {fileID: 0}
-  fadeInDuration: 1
-  fadeOutDuration: 1
-  blockRaycastTime: 3
 --- !u!114 &8678914402814664569
 MonoBehaviour:
   m_ObjectHideFlags: 0

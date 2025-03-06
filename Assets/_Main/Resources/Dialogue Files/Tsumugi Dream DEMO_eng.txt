@@ -319,7 +319,9 @@ Little Tsumugi "{s 0.5}Gaku-nii...{s 1}"
 narrator "Honda's reply was on tip of his tongue, but he saw that Tsumugi's eyes were shut, as though the call came from her dreams."
 narrator "Honda held his breath, only to realize that Tsumugi had no intention for another word. Only the sound of her brown hair brushing against the fabric, like the distant waves of the sea, filled Honda's senses. Along with the slight but real weight of the child, it all became his world."
 
-SetLayerMedia(Cinematic Shot18 -i false spd 0.5
+chapter()
+ClearLayerMedia(Cinematic)
+ClearLayerMedia(Background)
 stopsong()
 
 unhighlist(HondaM)

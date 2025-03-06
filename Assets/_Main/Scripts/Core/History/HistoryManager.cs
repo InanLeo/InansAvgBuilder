@@ -14,6 +14,8 @@ namespace History
         public static HistoryManager instance { get; private set; }
         public List<HistoryState> history = new List<HistoryState>();
 
+        public bool isViewHistory => navigation.isViewingHistory;
+
         private HistoryNavigation navigation;
         public HistoryLogManager logManager { get; private set; }
         private void Awake()

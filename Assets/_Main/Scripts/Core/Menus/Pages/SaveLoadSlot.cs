@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using System.IO;
+using History;
 using VISUALNOVEL;
 
 public class SaveLoadSlot : MonoBehaviour
@@ -76,6 +77,11 @@ public class SaveLoadSlot : MonoBehaviour
 
     private void OnConfirmSave()
     {
+        if (HistoryManager.instance.isViewHistory)
+        {
+            uiChiceMenu.Show("you can not save while viewing history", new UIConfirmationMenu.ConfirmationButton(null), new UIConfirmationMenu.ConfirmationButton(null));
+            return;
+        }
         var activeSave = VNGameSave.activeFile;
 
         activeSave.slotNumber = fileNumber;

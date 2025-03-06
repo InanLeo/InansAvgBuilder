@@ -1,7 +1,7 @@
 wait(0.1)
 SetLayerMedia(Cinematic Shot923 -s 0.3)
 narrator "本多家的渊源可追溯至那位被誉为不败门神的伟大祖先；"
-
+SetLayerMedia(Cinematic Shot923 -s 0.3)
 narrator "然而到版籍奉还时，作为旁支家，当时的家主为了延续香火而主动将次子入赘到其他人家，将祖先留下的姓名也丢去了。"
 narrator "直到本多的曾祖父（彼时赘姓桑原）凭借一身胆识取得公派留学的资格，前往德国学习先进的西方医学。"
 narrator "归来后于东京帝国大学医科部附属医院工作，不久后受聘为教授，渐渐累积起人脉与财富。"
@@ -27,6 +27,7 @@ narrator "时年十六岁的本多因尿意而起夜。"
 SetLayerMedia(Cinematic Shot29 -l 6 -i true)
 narrator "当他走出二楼的卧室，正要摸黑走向朝北的卫生间时，少年敏锐的感官捕捉到了楼下有汽车发动机的闷响和低沉的人语。"
 playsfx(DemoHonda_carAndCorwd)
+playsong(-s Pale_Woman_maou_bgm_piano17)
 narrator "本多想起同学之间传说专挑富人家下手的飞贼，虽然没有感到害怕，但还是蹑手蹑脚地从临街的窗户向外眺望，昏暗中只有几盏路灯隐约照亮了远处的路口。"
 
 SetLayerMedia(Cinematic Shot30 -l 7 -i true)
@@ -70,6 +71,7 @@ SetLayerMedia(Cinematic Shot36 -l 13 -i true)
 narrator "本多猛地睁开眼，窗帘缝隙中的光线明晃晃的照在枕头上。他感到铁锈般的回味仍然残留在舌尖，脉搏中回响着急促的心跳声。"
 narrator "……"
 
+stopsong()
 SetLayerMedia(Cinematic Shot33 -l 14 -i true)
 narrator "本多家家规严格，早上七点时一家人要齐聚在一楼的餐厅吃早饭"
 narrator "本多下楼时瞥了瞥深色的地毯，羊毛的波浪中似有凌乱的脚印般。"
@@ -352,7 +354,9 @@ unhighlist(HondaS)
 unhighlist("Honda Yuuichiro")
 ClearLayerMedia(Background)
 ClearLayerMedia(Cinematic)
-SetLayerMedia(Cinematic Shot18 -i false spd 0.5)
+chapter()
+ClearLayerMedia(Cinematic)
+ClearLayerMedia(Background)
 
 HondaS.Hide()
 Honda Yuuichiro.Hide()

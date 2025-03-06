@@ -446,7 +446,8 @@ Yuri "“{s 0.6}好了，不许说怪话，头不要乱动，我会觉得痒的�
 Asako "“{s 0.2}嗯……” {s 1}"
 stopsong()
 
-SetLayerMedia(Cinematic Shot18 -i false spd 0.5)
+ClearLayerMedia(Cinematic)
+ClearLayerMedia(Background)
 Yuri.Hide()
 Asako.Hide()
 unhighlist(Asako)
