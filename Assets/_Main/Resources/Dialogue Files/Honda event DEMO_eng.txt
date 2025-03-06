@@ -26,7 +26,7 @@ narrator "when Honda was sixteen, he woke up in the middle of the night due to t
 
 SetLayerMedia(Cinematic Shot29 -l 6 -i true)
 narrator "As he left his second-floor bedroom, making his way in the dark toward the northern bathroom, his sharp senses detected the muffled sound of an engine and low voices coming from downstairs."
-playsfx(Demo本多：汽车发动机的闷响和低沉的人语)
+playsfx(DemoHonda_carAndCorwd)
 narrator "Honda remembered rumors among his classmates about thieves who targeted wealthy homes. Though he wasn't frightened, he moved quietly and peered outside through the window facing the street. In the dim light, only a few streetlights faintly illuminated a distant intersection."
 
 SetLayerMedia(Cinematic Shot30 -l 7 -i true)
@@ -35,7 +35,7 @@ SetLayerMedia(Cinematic Shot30 -l 7 -i true)
 narrator "Looking out, Honda saw a spacious business SUV parked outside, with several indistinct figures unloading something from the car. "
 narrator "One person was standing by, directing the others. Honda saw a female face, pale like the moonlight. He realized that the men were moving a stretcher with a woman on it."
 narrator "Surrounded by dark trench coats, the men's figure formed a barrier around the stretcher. The woman's face, contorted with pain, was captured in fleeting side profiles. The vehicle drove away silently like a ghost. Images that would have appeared absurd and lonely became eerily harmonious through Honda's secret glance."
-stopsfx(Demo本多：汽车发动机的闷响和低沉的人语)
+stopsfx(DemoHonda_carAndCorwd)
 narrator "Honda even thought he heard a low, agonized groan, "
 narrator "though from the second floor, such a faint sound would have been inaudible."
 
@@ -156,12 +156,12 @@ narrator "Honda's nerves tightened as he thought about the people from that nigh
 
 SetLayerMedia(Cinematic Shot43 -l 1 -i true)
 narrator "Once in the backyard, "
-playsfx(Demo本多：锁声)
+playsfx(DemoHonda_lock)
 
 narrator "his father unlocked a gate separating the house from the clinic's back door, silently waiting for Honda to pass through before locking the gate back to its norm."
 narrator "The steel lock glinted sharply under the pale sunlight, stinging Honda's eyes."
 
-stopsfx(Demo本多：锁声)
+stopsfx(DemoHonda_lock)
 SetLayerMedia(Cinematic Shot46 -l 1 -i true)
 narrator "Inside the clinic, there was no light, but he faintly heard the sound of music from a nearby elementary school."
 narrator "His father didn't stop, continuing to walk in the dark towards the second floor."
@@ -181,7 +181,7 @@ Honda Yuuichiro.setposition(-x 0.74 -y 1.7)
 
 HondaS.show()
 Honda Yuuichiro.show()
-playsfx(Demo本多：switch声)
+playsfx(DemoHonda_switch)
 narrator "His father turned on the light and gestured for Honda to enter."
 Honda Yuuichiro.setLeft()
 HondaS.move(-x 0.22 -y -0.6 -spe 0.5 -sm true)

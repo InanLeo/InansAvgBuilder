@@ -7,14 +7,14 @@ narrator "It was about ten years ago, at a New Year's banquet after the first sh
 
 SetLayerMedia(background banquet01 -i true)
 ClearLayerMedia(Cinematic Shot01 -s 0.3)
-Playsfx(Demo¸ßÒ°¼—£ºÄÐ½Å²½)
+Playsfx(DemoTsumugi_maleStep)
 Playsong(-s New_Year_Bonquet_maou_bgm_piano30)
 narrator "At that time, Takano still had the somber and imposing demeanor of a martial artist."
 
 
 narrator "He and Honda's father, Honda Yuichiro, engaged in light conversation, mocking the idle and incompetent people at the party."
 createcharacter("Takano Shou" true false )
-Stopsfx(Demo¸ßÒ°¼—£ºÄÐ½Å²½)
+Stopsfx(DemoTsumugi_maleStep)
 
 Takano Shou "Who is the person currently fawning over His Highness?"
 
@@ -45,7 +45,7 @@ SetLayerMedia(Cinematic Shot07 -s -i true)
 narrator "Honda shook off his distaste and glanced around."
 
 
-Playsfx(Demo¸ßÒ°¼—£ºÅ®½Å²½)
+Playsfx(DemoTsumugi_femaleStep)
 narrator "His wandering gaze landed on his mother and Takano Sho's wife, Yoshiko, approaching. "
 
 SetLayerMedia(Cinematic Shot09 -s -i true)
@@ -54,7 +54,7 @@ narrator "Yoshiko was wearing a kimono of houmongi with an indigo and peony patt
 narrator "It's said that Takano had once hoped for a son to be his inheritor, but after his daughter was born, he never spoke of children again."
 narrator "Instead, his wife Yoshiko had been quietly reaching for medical helps in hopes of having a son. It was from these circumstances that Takano Sho and Honda Yuichiro became acquainted."
 
-Stopsfx(Demo¸ßÒ°¼—£ºÅ®½Å²½)
+Stopsfx(DemoTsumugi_femaleStep)
 SetLayerMedia(Cinematic Shot08 -s 0.3)
 narrator "The two women walked through the crowd across the hall, pausing occasionally to exchange pleasantries before finally reaching Honda."
 SetLayerMedia(Cinematic Shot10 -i true)
@@ -122,7 +122,7 @@ Takano Yoshiko.SetSprite(Yoshiko_face_02 -l 2)
 HondaM.SetSprite(Honda20_face_00 -l 2)
 HondaM.unhighlight()
 narrator "Yoshiko's greeting exhibited her respect with well-prepared graceful movements. Honda wondered to himself if it was now Tsumugi's turn to bow, but instead, she yawned in front of his father."
-Playsfx(Demo¸ßÒ°¼—£º¹þÇ·Éù)
+Playsfx(DemoTsumugi_haqian)
 
 Takano Yoshiko.SetSprite(Yoshiko_face_05 -l 2)
 Takano Yoshiko "{s 1.25}Tsumugi, watch your manners."
@@ -230,13 +230,13 @@ Little Tsumugi "Gaku-nii is so boring!"
 
 Little Tsumugi.SetSprite(xxc_face_06 -l 2), Little Tsumugi.SetSprite(xxc_body_sleep -l 0)
 narrator "Tsumugi said this in a pouting face and suddenly ran off."
-Playsfx(Demo¸ßÒ°¼—£º¶ùÍ¯ÅÜÉù)
+Playsfx(DemoTsumugi_childRun)
 
 Little Tsumugi.SetSprite(xxc_face_fade -l 1), Little Tsumugi.SetSprite(xxc_body_happy -l 0)
 Little Tsumugi.Hide();
 narrator "If she hurt herself while running, it would be a huge mistake on Honda's part. "
 narrator "He quickly followed her."
-Stopsfx(Demo¸ßÒ°¼—£º¶ùÍ¯ÅÜÉù)
+Stopsfx(DemoTsumugi_childRun)
 Little Tsumugi.SetSprite(xxc_face_08 -l 1), Little Tsumugi.SetSprite(xxc_body_stand -l 0)
 
 narrator "The young girl's steps weren't particularly fast, so Honda kept his pace slow, carefully following her. "

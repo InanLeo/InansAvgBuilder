@@ -24,15 +24,29 @@ namespace DIALOGUE
 
         public float speed { get; set; } = 1f;
 
+
         public bool isOn => co_running != null;
-        private Coroutine co_running = null;
+        public Coroutine co_running = null;
 
         public DialogueContinuePrormpt dialoguePrompt;
 
         [SerializeField] private TextMeshProUGUI StatusText;
         [HideInInspector] public bool allowToggle = true;
+        public static AutoReader instance;
 
+        void Awake()
+        {
+            // Ensure only one instance exists
+            if (instance == null)
+            {
+                instance = this;
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
 
+        }
         public void Initialize(ConversationManager conversationManager)
         {
             this.conversationManager = conversationManager;

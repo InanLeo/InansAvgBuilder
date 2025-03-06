@@ -58,7 +58,7 @@ SetLayerMedia(Cinematic Shot55 -l 0 -i true)
 wait(0.3)
 SetLayerMedia(Cinematic Shot18 -l 0 -i false -spd 0.5)
 
-Playsfx(Demo娜塔莎_Vib3t)
+Playsfx(DemoNatashaVib3t)
 narrator ".{wa 0.8} .{wa 0.8} .{wa 0.8}   .{wa 0.8} .{wa 0.8} ."
 
 togglememory()
@@ -150,7 +150,7 @@ Kiyooka Subaru.Show();
 highlist("Kiyooka Subaru")
 
 
-Playsfx(Demo娜塔莎_Vib3t)
+Playsfx(DemoNatashaVib3t)
 narrator ".{wa 0.5} .{wa 0.5} .{wa 0.5}   .{wa 0.5} .{wa 0.5} ."
 
 togglememory()
@@ -255,7 +255,7 @@ Kiyooka Subaru.unhighlight()
 Kiyooka Subaru.SetSprite(Subaru_face_03 -l 2)
 
 SetLayerMedia(Cinematic Shot18 -l 0 -i false -spd 0.8)
-Playsfx(Demo娜塔莎_Vib3t)
+Playsfx(DemoNatashaVib3t)
 narrator ".{wa 0.5} .{wa 0.5} .{wa 0.5}   .{wa 0.5} .{wa 0.5} ."
 
 unhighlist(Natasha)
@@ -480,5 +480,5 @@ stopsong()
 unhighlist("Kiyooka Chiemi")
 unhighlist("Kiyooka Natasha")
 killdotween()
-Playsfx(Demo娜塔莎_Vib3t)
+Playsfx(DemoNatashaVib3t)
 Mainsecene()

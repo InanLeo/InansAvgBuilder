@@ -26,7 +26,7 @@ narrator "时年十六岁的本多因尿意而起夜。"
 
 SetLayerMedia(Cinematic Shot29 -l 6 -i true)
 narrator "当他走出二楼的卧室，正要摸黑走向朝北的卫生间时，少年敏锐的感官捕捉到了楼下有汽车发动机的闷响和低沉的人语。"
-playsfx(Demo本多：汽车发动机的闷响和低沉的人语)
+playsfx(DemoHonda_carAndCorwd)
 narrator "本多想起同学之间传说专挑富人家下手的飞贼，虽然没有感到害怕，但还是蹑手蹑脚地从临街的窗户向外眺望，昏暗中只有几盏路灯隐约照亮了远处的路口。"
 
 SetLayerMedia(Cinematic Shot30 -l 7 -i true)
@@ -35,7 +35,7 @@ SetLayerMedia(Cinematic Shot30 -l 7 -i true)
 narrator "本多的视线投下，看到门外停着一辆宽敞的商务SUV，几个看不清面孔的人正在将什么货物从车内搬出。"
 narrator "还有一个人站在一旁指挥。及至本多看见女人惨白如月光的脸时，他才意识到这些人搬运的是一副载着人的担架。"
 narrator "包围着担架，由男人们的风衣构成的深色屏障、以不同瞬间的侧面描绘着痛苦神情的女人的脸、幽灵般无声驶走的载具，这一切本来充满荒诞和寂寥，却因本多的窥视得以构成诡秘的和谐。"
-stopsfx(Demo本多：汽车发动机的闷响和低沉的人语)
+stopsfx(DemoHonda_carAndCorwd)
 narrator "本多觉得自己甚至听到了一声沉痛的呻吟声。"
 narrator "然而从二楼的距离，断然是听不到如此轻微的声音的。"
 
@@ -156,12 +156,12 @@ narrator "本多想到那天晚上的人们或许也是从这里穿过的，稍�
 
 SetLayerMedia(Cinematic Shot43 -l 1 -i true)
 narrator "进入后院"
-playsfx(Demo本多：锁声)
+playsfx(DemoHonda_lock)
 
 narrator "父亲用钥匙打开了隔开家宅和诊所后门之间的栅栏门，无言地等待本多穿过，随后亲自关上了门，重新上锁。"
 narrator "不锈钢的锁构随着动作在清冷的阳光下反射出锐利的闪光，刺痛了本多的眼睛。"
 
-stopsfx(Demo本多：锁声)
+stopsfx(DemoHonda_lock)
 SetLayerMedia(Cinematic Shot46 -l 1 -i true)
 narrator "诊所内全然没有阳光，本多隐约听到附近小学传来的音乐声。"
 narrator "父亲没有停下，继续摸黑向楼上走去。"
@@ -181,7 +181,7 @@ Honda Yuuichiro.setposition(-x 0.74 -y 1.7)
 
 HondaS.show()
 Honda Yuuichiro.show()
-playsfx(Demo本多：switch声)
+playsfx(DemoHonda_switch)
 narrator "父亲打开照明，示意本多进来。"
 Honda Yuuichiro.setLeft()
 HondaS.move(-x 0.22 -y -0.6 -spe 0.5 -sm true)

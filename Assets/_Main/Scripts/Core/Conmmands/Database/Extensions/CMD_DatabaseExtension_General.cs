@@ -28,7 +28,8 @@ namespace COMMANDS
 
             database.AddCommand("load", new Action<string[]>(LoadNewDialogueFile));
             database.AddCommand("next", new Action(NextLine));
-            database.AddCommand("Mainsecene", new Action(ToMainScene)); 
+            database.AddCommand("Mainsecene", new Action(ToMainScene));
+            database.AddCommand("chapter", new Action(Chapter));
 
             database.AddCommand("togglememory", new Action(ToggleMemory));
             database.AddCommand("showmemory", new Action(ShowMemory));
@@ -58,6 +59,13 @@ namespace COMMANDS
         private static void Killdotween()
         {
             DOTween.KillAll();
+
+
+        }
+
+        private static void Chapter()
+        {
+            WhiteScreenController.Instance.TriggerFade();
 
 
         }
