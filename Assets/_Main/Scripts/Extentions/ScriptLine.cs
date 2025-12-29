@@ -1,114 +1,126 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using Sirenix.OdinInspector;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
-using System.IO;
 
-#if UNITY_EDITOR
-using UnityEditor;
-#endif
-
-// 1. ¶¨ÒåÃ¿Ò»ĞĞ½Å±¾µÄÊı¾İ½á¹¹
+// -----------------------------------------------------------
+// 1. æ•°æ®ç»“æ„ (ScriptLine)
+// -----------------------------------------------------------
 [System.Serializable]
+[HideReferenceObjectPicker] // éšè—å¯¹è±¡é€‰æ‹©å™¨
+[InlineProperty]            // ã€æ ¸å¿ƒä¿®å¤ã€‘è®©å†…å®¹ç›´æ¥æ˜¾ç¤ºï¼Œå½»åº•å»æ‰æŠ˜å ç®­å¤´å’Œ"Element X"
 public class ScriptLine
 {
-    [HideInInspector]
-    public string RawLine; // Ô­Ê¼ÎÄ±¾£¬ÓÃÓÚµ÷ÊÔ
+    [HideInInspector] public string RawLine;
+    [HideInInspector] public LineType Type;
 
-    [EnumToggleButtons, HideLabel]
-    public LineType Type;
+    // --- ç•Œé¢å¸ƒå±€ (Naninovel é£æ ¼) ---
 
-    // --- ¶Ô°×Ä£Ê½ÏÔÊ¾ ---
+    // ================== å¯¹ç™½æ¨¡å¼ (Dialogue) ==================
+    // å¸ƒå±€é€»è¾‘ï¼š[è§’è‰²å(80px)] [å†…å®¹(è‡ªåŠ¨å¡«å……)]
+
     [ShowIf("Type", LineType.Dialogue)]
-    [HorizontalGroup("LineContent"), LabelWidth(60), LabelText("½ÇÉ«")]
-    [GUIColor(0.7f, 1f, 0.7f)] // ÂÌÉ«Ãû×Ö
+    [HorizontalGroup("Row", Width = 80)] // å·¦ä¾§ï¼šå›ºå®šå®½åº¦æ˜¾ç¤ºè§’è‰²å
+    [HideLabel]                          // éšè— "CharacterName" å­—æ ·
+    [GUIColor(1f, 0.8f, 0.6f)]           // æ¨¡ä»¿ Naninovel çš„æ©™è‰²åå­—
+    [VerticalGroup("Row/Left")]
     public string CharacterName;
 
     [ShowIf("Type", LineType.Dialogue)]
-    [HorizontalGroup("LineContent"), HideLabel]
-    [MultiLineProperty(3)] // ÔÊĞí¶àĞĞÎÄ±¾
+    [HorizontalGroup("Row")]             // å³ä¾§ï¼šå‰©ä½™ç©ºé—´å…¨éƒ¨ç»™å¯¹ç™½
+    [HideLabel]
+    [TextArea(1, 10)]                    // å…è®¸æ–‡æœ¬è‡ªåŠ¨æ¢è¡Œ
+    [VerticalGroup("Row/Right")]
     public string DialogueText;
 
-    // --- ÃüÁîÄ£Ê½ÏÔÊ¾ ---
+    // ================== å‘½ä»¤æ¨¡å¼ (Command) ==================
+    // å¸ƒå±€é€»è¾‘ï¼š[æ•´è¡Œæ˜¾ç¤ºå‘½ä»¤]
+
     [ShowIf("Type", LineType.Command)]
-    [HorizontalGroup("LineContent"), HideLabel]
-    [GUIColor(0.6f, 0.8f, 1f)] // À¶É«±³¾°
+    [HorizontalGroup("Row")]
+    [HideLabel]
+    [GUIColor(0.65f, 0.75f, 0.85f)]      // æ¨¡ä»¿ Naninovel çš„è“ç°è‰²å‘½ä»¤æ¡
+    [TextArea(1, 10)]
     public string CommandText;
 
-    // ¹¹Ôìº¯Êı
-    public ScriptLine(string raw)
-    {
-        RawLine = raw;
-        Parse(raw);
-    }
+    // --- æ„é€ ä¸è§£æ ---
+    public ScriptLine(string raw) { RawLine = raw; Parse(raw); }
+    public ScriptLine() { }
 
-    // ¼òµ¥µÄ½âÎöÂß¼­£¬ÊÊÅäÄãµÄÎÄ±¾¸ñÊ½
     private void Parse(string line)
     {
         line = line.Trim();
-        // ¹ıÂËµô ÕâÖÖ±êÇ©£¬Èç¹ûÄã²»ĞèÒªÏÔÊ¾Ëü
-        line = Regex.Replace(line, @"\", "").Trim();
+        try { line = Regex.Replace(line, @"\", "").Trim(); } catch { }
 
         if (string.IsNullOrEmpty(line)) return;
 
-        // ÕıÔòÆ¥Åä£º ½ÇÉ«Ãû "¶Ô°×ÄÚÈİ"
-        // ÀıÈç£ºnarrator "The origins..." »ò Honda "Father..."
-        var match = Regex.Match(line, @"^([^\s]+)\s+""(.*)""");
+        int firstQuote = line.IndexOf('"');
+        // ç®€å•åˆ¤æ–­ï¼šæœ‰å¼•å·ä¸”ä¸ä»¥ @ æˆ– # å¼€å¤´ï¼Œè§†ä¸ºå¯¹ç™½
+        if (firstQuote > 0 && !line.StartsWith("@") && !line.StartsWith("#"))
+        {
+            string namePart = line.Substring(0, firstQuote).Trim();
+            if (!namePart.Contains("(") && !namePart.Contains(")"))
+            {
+                Type = LineType.Dialogue;
+                CharacterName = namePart;
+                string content = line.Substring(firstQuote + 1);
+                if (content.EndsWith("\"")) content = content.Substring(0, content.Length - 1);
+                DialogueText = content;
+                return;
+            }
+        }
 
-        if (match.Success)
-        {
-            Type = LineType.Dialogue;
-            CharacterName = match.Groups[1].Value;
-            DialogueText = match.Groups[2].Value;
-        }
-        else
-        {
-            // Èç¹û²»ÊÇ¶Ô°×£¬ÎÒÃÇ¾ÍÈÏÎªÊÇÃüÁî£¨SetLayerMedia, playsfx µÈ£©
-            Type = LineType.Command;
-            CommandText = line;
-        }
+        Type = LineType.Command;
+        CommandText = line;
     }
 }
 
 public enum LineType { Dialogue, Command }
 
-// 2. ¾ç±¾ÈİÆ÷ ScriptableObject
+// -----------------------------------------------------------
+// 2. è„šæœ¬å®¹å™¨ (ScriptableObject)
+// -----------------------------------------------------------
 [CreateAssetMenu(fileName = "NewChapter", menuName = "VN/Script Chapter")]
 public class VisualNovelScript : SerializedScriptableObject
 {
-    [Title("Visual Novel Script", "ÀàËÆÓÚ Naninovel µÄ¿ÉÊÓ»¯±à¼­", TitleAlignments.Centered)]
+    
 
-    [BoxGroup("Import Tools"), LabelText("Ô´ÎÄ±¾ÎÄ¼ş (.txt)")]
-    public TextAsset SourceTextFile;
+    // --- å·¥å…·æ  ---
+    [HorizontalGroup("Toolbar", PaddingRight = 5)]
+    [BoxGroup("Toolbar/File", ShowLabel = false)]
+    [HideLabel]
+    [LabelWidth(60)]
+    [SuffixLabel("æ‹–å…¥ .txt", Overlay = true)]
+    public TextAsset SourceFile;
 
-    [BoxGroup("Import Tools")]
-    [Button("´ÓÎÄ±¾½âÎöµ¼Èë", ButtonSizes.Large), GUIColor(0, 1, 0)]
-    public void ImportFromText()
+    [BoxGroup("Toolbar/Actions", ShowLabel = false)]
+    [Button("Import / Reload", ButtonSizes.Medium), GUIColor(0.2f, 0.8f, 0.4f)]
+    public void Import()
     {
-        if (SourceTextFile == null) return;
-
+        if (SourceFile == null) return;
         Lines.Clear();
-        // °´ĞĞ¶ÁÈ¡
-        string[] rawLines = SourceTextFile.text.Split('\n');
-
+        string[] rawLines = SourceFile.text.Split('\n');
         foreach (var line in rawLines)
         {
-            if (string.IsNullOrWhiteSpace(line)) continue;
-            Lines.Add(new ScriptLine(line));
+            if (!string.IsNullOrWhiteSpace(line)) Lines.Add(new ScriptLine(line));
         }
     }
 
-    [Space(10)]
-    [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "GetLabel")]
-    [LabelText("½Å±¾ÄÚÈİ")]
+    [Space(5)]
+
+    // --- æ ¸å¿ƒåˆ—è¡¨è®¾ç½® ---
+    [ListDrawerSettings(
+        ShowIndexLabels = true,      // ä¿ç•™å·¦ä¾§çš„ 0, 1, 2 è¡Œå· (æ¨¡ä»¿ä»£ç ç¼–è¾‘å™¨)
+        DraggableItems = true,       // å…è®¸æ‹–æ‹½
+        ShowPaging = false,          // å…³æ‰åˆ†é¡µï¼Œè®©å®ƒåƒé•¿æ–‡æœ¬ä¸€æ ·æ»šåŠ¨
+        ShowItemCount = false,       // éšè—å³ä¸‹è§’çš„ "List<ScriptLine>" è®¡æ•°
+        CustomAddFunction = "AddLine"
+    )]
+    [LabelText(" ")] // éšè—åˆ—è¡¨æ ‡é¢˜
     public List<ScriptLine> Lines = new List<ScriptLine>();
 
-    // ÓÃÓÚÔÚÁĞ±íÊÕÆğÊ±ÏÔÊ¾ÕªÒª
-    private string GetLabel(ScriptLine line)
+    private ScriptLine AddLine()
     {
-        if (line.Type == LineType.Dialogue)
-            return $"[{line.CharacterName}]: {line.DialogueText.Substring(0, Mathf.Min(line.DialogueText.Length, 30))}";
-        else
-            return $"<Command>: {line.CommandText}";
+        return new ScriptLine() { Type = LineType.Dialogue, CharacterName = "New", DialogueText = "..." };
     }
 }
