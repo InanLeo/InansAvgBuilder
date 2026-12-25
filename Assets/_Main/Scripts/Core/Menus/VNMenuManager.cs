@@ -18,6 +18,7 @@ public class VNMenuManager : MonoBehaviour
 
     private CanvasGroupController rootCG;
     [SerializeField] private UIConfirmationMenu uiChiceMenu;
+    internal UIConfirmationMenu ConfirmationMenu => uiChiceMenu;
     private void Awake()
     {
         if (instance == null)
@@ -110,6 +111,9 @@ public class VNMenuManager : MonoBehaviour
 
     public void CloseRoot()
     {
+        if (activePage is SaveAndLoadMenu slots)
+            slots.CancelConfirmation();
+
         rootCG.Hide(immediate: true);
         rootCG.SetInteractabelState(false);
         isOpen = false;

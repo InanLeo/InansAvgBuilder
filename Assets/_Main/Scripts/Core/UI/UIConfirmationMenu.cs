@@ -1,6 +1,5 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
+using UnityEngine.Events;
 using TMPro;
 using UnityEngine;
 
@@ -20,38 +19,85 @@ public class UIConfirmationMenu : MonoBehaviour
 
     [SerializeField] private TextMeshProUGUI title;
 
-    private GameObject[] activeOptions;
+    private UnityAction onYes;
+    private UnityAction onNo;
+    private int requestId;
 
     void Awake()
     {
         instance = this;
     }
-    // Start is called before the first frame update
+
     void Start()
     {
         rootCG = new CanvasGroupController(this, root);
         bannerCG = new CanvasGroupController(this, banner);
     }
 
-    // Update is called once per frame
+    private void OnDisable()
+    {
+        ClearRequest();
+    }
+
+    private void ClearRequest()
+    {
+        requestId++;
+        if (onYes != null && yesButton != null)
+            yesButton.onClick.RemoveListener(onYes);
+        if (onNo != null && noButton != null)
+            noButton.onClick.RemoveListener(onNo);
+        onYes = null;
+        onNo = null;
+    }
 
     public void Show(string title, params ConfirmationButton[] options)
     {
+        ClearRequest();
         if (options.Length == 0)
         {
-            Debug.LogError("Confirmation menu need more than 1 button");
+            Debug.LogError("Confirmation menu requires an option");
+            Hide();
+            return;
         }
 
         this.title.text = title;
+        int id = requestId;
+        ConfirmationButton yes = options[0];
+        ConfirmationButton no = options.Length > 1 ? options[1] : new ConfirmationButton(null);
+        onYes = () => Resolve(id, yes);
+        onNo = () => Resolve(id, no);
+        yesButton.onClick.AddListener(onYes);
+        noButton.onClick.AddListener(onNo);
+        ShowPanel();
+    }
 
-        CreateOptionButton(options);
-        bannerCG.Show(1, true);
-        rootCG.Show(4f);
-        rootCG.SetInteractabelState(true);
+    internal Action ShowCancelable(string title, Action confirm)
+    {
+        Show(title, new ConfirmationButton(confirm), new ConfirmationButton(null));
+        int id = requestId;
+        return () =>
+        {
+            if (this != null && requestId == id)
+                Hide();
+        };
+    }
+
+    private void Resolve(int id, ConfirmationButton option)
+    {
+        if (id != requestId)
+            return;
+
+        // Retire this request before the callback can open another dialog.
+        if (option.autoCloseOnQuit)
+            Hide();
+        else
+            ClearRequest();
+        option.action?.Invoke();
     }
 
     public void Hide()
     {
+        ClearRequest();
         bannerCG.Hide(1, true);
         rootCG.Hide(4f);
         rootCG.SetInteractabelState(false);
@@ -59,56 +105,24 @@ public class UIConfirmationMenu : MonoBehaviour
 
     public void ShowConUI()
     {
-        bannerCG.Show(1,true);
+        ClearRequest();
+        ShowPanel();
+    }
+
+    private void ShowPanel()
+    {
+        bannerCG.Show(1, true);
         rootCG.Show(4f);
         rootCG.SetInteractabelState(true);
     }
 
     public void HideConUI()
     {
-        bannerCG.Hide(1, true);
-        rootCG.Hide(4f);
-        rootCG.SetInteractabelState(false);
-    }
-
-    private void CreateOptionButton(ConfirmationButton[] options)
-    {
-        if (options.Length >= 2)
-        {
-
-            ConfirmationButton option1 = options[0];
-            ConfirmationButton option2 = options[1];
-
-            if (option1.action != null)
-            {
-                yesButton.onClick.AddListener(()=> option1.action.Invoke());
-            }
-
-            if (option2.action != null)
-            {
-                noButton.onClick.AddListener(() => option2.action.Invoke());
-            }
-
-            if(option2.autoCloseOnQuit)
-                noButton.onClick.AddListener(() => Hide());
-            if (option1.autoCloseOnQuit)
-                yesButton.onClick.AddListener(() => Hide());
-        }
-        else if (options.Length == 1)
-        {
-            ConfirmationButton option1 = options[0];
-
-            if (option1.action != null)
-            {
-                yesButton.onClick.AddListener(() => option1.action.Invoke());
-            }
-            Debug.LogError("Confirmation option is 1 ");
-        }
+        // The prefab invokes this persistent No handler before runtime listeners.
+        if (onNo != null)
+            onNo();
         else
-        {
-            Debug.LogError("Confirmation menu need more than 1 button");
-        }
-        
+            Hide();
     }
 
     public struct ConfirmationButton

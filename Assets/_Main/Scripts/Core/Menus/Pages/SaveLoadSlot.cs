@@ -62,11 +62,24 @@ public class SaveLoadSlot : MonoBehaviour
         }
     }
 
+    private UIConfirmationMenu Dialog => uiChiceMenu != null ? uiChiceMenu : VNMenuManager.instance.ConfirmationMenu;
+
+    private void Confirm(string title, System.Action action)
+    {
+        int slot = fileNumber;
+        string path = filePath;
+        SaveAndLoadMenu.instance.ConfirmSlot(Dialog, title, () =>
+        {
+            if (this != null && fileNumber == slot && filePath == path)
+                action();
+        });
+    }
+
     public void Delete()
     {
         string localizedText = LocalizationManager.Instance.GetLocalizedString("deleteSave");
 
-        uiChiceMenu.Show(localizedText,new UIConfirmationMenu.ConfirmationButton(OnConfirmDelete),new UIConfirmationMenu.ConfirmationButton(null));
+        Confirm(localizedText, OnConfirmDelete);
     }
 
     private void OnConfirmDelete()
@@ -79,7 +92,7 @@ public class SaveLoadSlot : MonoBehaviour
     {
         if (HistoryManager.instance.isViewHistory)
         {
-            uiChiceMenu.Show("you can not save while viewing history", new UIConfirmationMenu.ConfirmationButton(null), new UIConfirmationMenu.ConfirmationButton(null));
+            Dialog.Show("you can not save while viewing history", new UIConfirmationMenu.ConfirmationButton(null), new UIConfirmationMenu.ConfirmationButton(null));
             return;
         }
         var activeSave = VNGameSave.activeFile;
@@ -114,7 +127,7 @@ public class SaveLoadSlot : MonoBehaviour
         {
             string localizedText = LocalizationManager.Instance.GetLocalizedString("deleteSave");
 
-            uiChiceMenu.Show(localizedText, new UIConfirmationMenu.ConfirmationButton(OnConfirmSave), new UIConfirmationMenu.ConfirmationButton(null));
+            Confirm(localizedText, OnConfirmSave);
         }
         else
         {

@@ -1,8 +1,8 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — P0 objective baseline reviewed with known defects. P1a verified in isolated Editor Play Mode. P1b through P8 remain open.
+**Status** — P0 objective baseline reviewed with known defects. P1a and P1b verified in isolated Editor Play Mode. P1c through P8 remain open.
 
-**Next proposed work** — P1b — Bind each confirmation to its original slot and action. Verify cancellation before confirming another slot in each scene. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — P1c — Isolate damaged slots, handle missing previews and correct the overwrite prompt. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -277,6 +277,19 @@ Keep the existing on-disk format throughout P1.
 
 About seven minutes including three sequential Editor launches. The checkout recompiled with zero errors or warnings. Only the isolated copy entered Play. Original slot and settings counts and latest modification times matched P0.
 
+### P1b confirmation lifetime at `5cf0351` (2026-12-25 UTC)
+
+The dialog removes only its own listeners and retires each request before running the selected action. Slot confirmations check the original number and path. Refreshing or closing the page cancels only its outstanding request. Main Menu's eight unassigned slot references use the existing scene manager dialog. Game Scene retains its assigned dialog. The prefab's persistent No callback (`HideConUI`) resolves the negative option once. Use `Hide` for dismissal without an action. No scene, prefab or save format changes.
+
+**Isolated Editor Play Mode.** Use the P1a batch flags with `-executeMethod ConfirmationRegression.Begin -fixturePageN` in the local copy. Replace N with an unused page from 2 to 10. The probe creates two sets of three temporary records with previews, one for Main Menu and one for Game Scene after New Game. Invoke the serialized Delete and No buttons on A, then Delete and Yes on B. Compare A and C byte for byte, check B's file and Load button, and compare the active file reference. No desktop input or standalone build.
+
+- **Before** (`p1b-before.log`, page 2). Six checks passed and two failed. Main Menu threw at `SaveLoadSlot.Delete` line 69. Game Scene removed both 12 and 13 after cancelling 12 and confirming 13.
+- **After** (`p1b-after.log`, page 3). 38/38 passed. Only 18 and 21 lost their save files. The separate thumbnails remain under the existing deletion policy. Both scenes rejected late and repeated confirmations, preserved unrelated listeners and kept replacement prompts open.
+- **Extended** (`p1b-reuse.log`, page 4). 56/56 passed including the earlier cases. Only 26 and 29 lost their save files. Checked slot and path rebinding, stale delegates, disable, scene change and nested negative callbacks. The in-game overwrite prompt was cancelled without writing. The local probe now includes these extra checks.
+- **Regression** (`p1a-post-confirm.log`). Archived only the generated fixtures in the isolated copy under `P0Evidence/P1b-Fixtures`. Cold load and browsing passed 23/23. Both original disposable pairs retained their hashes. The checkout stayed out of Play and original data counts and latest modification times matched P0.
+
+About eleven minutes including four sequential launches. The checkout recompiled with no errors and one obsolete API warning in `StyleHierarchy.cs`. The isolated Editor SearchDatabase exception recurred. Foreground interaction and actual overwrite writes were not tested. P1c still needs the correct overwrite prompt and recovery for missing images and damaged files.
+
 ## P2 — Give each playthrough a lifecycle
 
 **Prerequisite.** P1 can read a candidate without activating it.
@@ -434,7 +447,7 @@ Keep previews isolated from live saves and restore the prior display on exit. Re
 
 - [x] **P0** — Verify all isolation boundaries. Record the Yuri opening, memory sequence and flower-choice baseline.
 - [x] **P1a** — Browse and paginate without changing the active slot, visible line or player name.
-- [ ] **P1b** — Cancel A, then confirm B. Verify only B changes through each menu entry.
+- [x] **P1b** — Cancel A, then confirm B. Verify only B changes through each menu entry.
 - [ ] **P1c** — Cover empty, missing-preview, image-only and damaged slots without blocking other slots.
 - [ ] **Milestone A** — Record observed and pending results, confirm the original saves and preferences are intact and identify the next requested task.
 

@@ -20,6 +20,26 @@ public class SaveAndLoadMenu : MenuPage
 
     public Texture emptyFileImage;
 
+    private System.Action cancelConfirmation;
+
+    internal void ConfirmSlot(UIConfirmationMenu dialog, string title, System.Action confirm)
+    {
+        CancelConfirmation();
+        cancelConfirmation = dialog.ShowCancelable(title, confirm);
+    }
+
+    internal void CancelConfirmation()
+    {
+        cancelConfirmation?.Invoke();
+        cancelConfirmation = null;
+    }
+
+    public override void Close(bool closeAllMenus = false)
+    {
+        CancelConfirmation();
+        base.Close(closeAllMenus);
+    }
+
     private void Awake()
     {
         if (instance == null)
@@ -44,6 +64,7 @@ public class SaveAndLoadMenu : MenuPage
 
     public void PopulateSaveSlotForPage(int pageNumber)
     {
+        CancelConfirmation();
         currentPage = pageNumber;
         int startingFile = ((currentPage - 1) * slotsPerPage) +1;
         int endingFile = startingFile + slotsPerPage - 1;
