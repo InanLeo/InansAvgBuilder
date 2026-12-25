@@ -2,7 +2,7 @@
 
 **Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership, manual reveal and advance, Auto pause, manual takeover, history, choice, text entry and held confirmation across scenes are verified in isolated Editor Play Mode. Text speed restoration and Inspector diagnostics passed automated checks. P3 remains open. P4 through P8 have not started.
 
-**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Review Auto timing ownership and Skip separately before closing P3. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Resolve Auto and quick-read timing and unread Skip policy before closing P3. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -467,7 +467,21 @@ Read effective speed and timing settings from the same source as the settings UI
 
 **Inspector and verification.** Select the active DialogueSystem in Game Scene during Play Mode. Its read-only section shows the session identity, input owner, wait reason, text factors, stored Auto preference, quick-read multiplier and the scheduled reading delay when present. This is the initial delay for the current timer, not a countdown. Run `Tests/Editor/ReadingSources.cs` as `ReadingSources.Begin` in the disposable batch copy. `p3-speed-after.log` and `p3-speed-repeat.log` each passed 21/21, including custom Editor creation, manual and menu ownership, scheduled delay, timer cleanup and both Auto endpoints. `*-post-speed.log` passed 498 prior checks across P1 (116), P2 (235) and P3 (147). No visual Inspector or standalone check.
 
-**Open P3 gates.** Decide how the Auto preference should map to a timed delay, including the zero endpoint and legacy quick-read binding. Review Skip separately. Inspector layout, perceived pacing, OS delivery and Milestone A player interaction remain open.
+### P3 timing audit and Skip pause at `5d65751` (2026-12-25 UTC)
+
+Both production Settings pages expose the same three left-to-right sliders. The isolated probe checked interactability after opening the page and waiting one second. English labels come from the UI string table. The first two defaults are stored preferences. The third is a scene value.
+
+| Label | Range | Default | Current effect |
+| --- | --- | --- | --- |
+| Text Speed | 0.3–0.7 | 0.5 | Reveal multiplier |
+| Auto Read Speed | 0–1 | 0.5 | Saved preference. Normal Auto still measured 1.500–1.501 s at 0, 0.5 and 1 on the opening |
+| Skip Speed | 0–1 | 0 | Moving it copies the Auto preference to quick-read speed. Its own value does not control Skip cadence |
+
+**Scripted quick-read.** Both Yuri opening scripts use `next()` at line 29. In `p3-audit-three.log` (probe archived in `P0Evidence/P3-TimingAudit`) the probe entered at cursor 27, advanced through the command and observed cursor 29. At initial speed 1, quick-read waited 0.500 s. Setting Auto to 0.5, 0.25 or 0 and then changing the Skip slider yielded 1.501 s, 3.501 s and positive infinity respectively. At zero the cursor stayed put for 2.3 s before manual Space cancelled quick-read and advanced to 30. Skip still fired after 0.050 s at that setting. This audit records existing behavior. It does not endorse an infinite timer. A preliminary probe starting directly on the command timed out and was excluded.
+
+**Skip ownership.** The P3 reading policy requires pausing under menus and loss of focus. `p3-skip-before.log` failed 5/11 checks. Six prompts fired during Settings and another five in the separate focus-loss case. Two destroyed RawImage exceptions came from `GraphicObject.Fading` at line 204 during those runs. Keep this as a presentation risk. Skip now counts its existing 0.05 s only while reading is allowed in both Skip paths. `Tests/Editor/SkipOwnership.cs` uses the Game Scene button event and simulated focus. Both `p3-skip-after.log` and `p3-skip-repeat.log` passed 11/11, including remaining time, cancellation and manual takeover. The first run measured 0.030 s remaining after 0.020 s of active time. The other seven P3 suites passed 168 checks. No physical input or standalone verification.
+
+**Open P3 gates.** Authoring.md distinguishes ordinary Auto from quick-read. Design.md and Checks.md require human pacing review and give no slider curve or zero policy. Decide how to map the stored preference and whether to decouple scripted quick-read from the Skip slider. No timing remap here. Skip-unread defaults to false, but no read-state check gates Skip advancement. Review unread behavior separately. The six explicit P3 exit scenarios have automated evidence. Keep P3 open pending timing decisions. Read-only P4 comparison can proceed under the dependency rule. P5 still requires both phases. Inspector layout, perceived pacing, OS delivery and Milestone A interaction remain pending.
 
 ## P4 — Define script contracts and compare them read-only
 

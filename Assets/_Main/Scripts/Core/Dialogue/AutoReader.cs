@@ -130,6 +130,22 @@ namespace DIALOGUE
 #endif
         }
 
+        private IEnumerator WaitForSkip()
+        {
+            while (ReadingPaused)
+                yield return null;
+
+            architect.ForceComplete();
+            float remaining = 0.05f;
+            do
+            {
+                yield return null;
+                if (!ReadingPaused)
+                    remaining -= Time.deltaTime;
+            }
+            while (remaining > 0f || ReadingPaused);
+        }
+
         private IEnumerator AutoRead()
         {
 
@@ -156,8 +172,7 @@ namespace DIALOGUE
                 //skip
                 else
                 {
-                    architect.ForceComplete();
-                    yield return new WaitForSeconds(0.05f);
+                    yield return WaitForSkip();
                 }
 
                 DialogueSystem.instance.OnSystemPrompt_next();
@@ -251,8 +266,7 @@ namespace DIALOGUE
             }
             else
             {
-                architect.ForceComplete();
-                yield return new WaitForSeconds(0.05f);
+                yield return WaitForSkip();
             }
 
             DialogueSystem.instance.OnSystemPrompt_next();
