@@ -7,8 +7,7 @@ namespace DIALOGUE
 {
     public class AutoReader : MonoBehaviour
     {
-        private const int DEFAULT_CHARACTER_READ_PER_SECOND = 18;
-        private const float READ_TIME_PADDING = 0.5f;
+        private const float QUICK_CHARACTERS_PER_SECOND = 98f;
         private const float MIN_READ_TIME = 1f;
         private const float MAX_READ_TIME = 99f;
 
@@ -22,8 +21,21 @@ namespace DIALOGUE
 
         public bool skip { get; set; } = false;
 
-        public float speed { get; set; } = 1f;
+        // Scripted next() keeps its original 1x timing independently of both sliders.
+        public float speed => 1f;
 
+        public float AutoDelay
+        {
+            get
+            {
+                float value = VN_Configuration.activeConfig?.dialogueAutoReadSpeed ?? 0.5f;
+                if (float.IsNaN(value)) value = 0.5f;
+                // Lerp clamps legacy values outside the normalized slider range.
+                return value <= 0.5f
+                    ? Mathf.Lerp(3f, 1.5f, value * 2f)
+                    : Mathf.Lerp(1.5f, 0.5f, value * 2f - 1f);
+            }
+        }
 
         public bool isOn => co_running != null;
         public Coroutine co_running = null;
@@ -108,10 +120,13 @@ namespace DIALOGUE
                     elapsed += Time.deltaTime;
             }
 
-            float rate = quick ? DEFAULT_CHARACTER_READ_PER_SECOND + 80f : DEFAULT_CHARACTER_READ_PER_SECOND;
-            float duration = Mathf.Clamp(architect.tmpro.textInfo.characterCount / rate, MIN_READ_TIME, MAX_READ_TIME);
-            float remaining = Mathf.Clamp(duration - elapsed, MIN_READ_TIME, MAX_READ_TIME);
-            remaining = quick ? (remaining / speed) - 0.5f : remaining + READ_TIME_PADDING;
+            float remaining = AutoDelay;
+            if (quick)
+            {
+                float duration = Mathf.Clamp(architect.tmpro.textInfo.characterCount / QUICK_CHARACTERS_PER_SECOND,
+                    MIN_READ_TIME, MAX_READ_TIME);
+                remaining = Mathf.Clamp(duration - elapsed, MIN_READ_TIME, MAX_READ_TIME) - 0.5f;
+            }
 #if UNITY_EDITOR
             ScheduledDelay = remaining;
             QuickDelay = quick;

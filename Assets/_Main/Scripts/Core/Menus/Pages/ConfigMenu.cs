@@ -49,7 +49,6 @@ public class ConfigMenu : MenuPage
             ui.autoreadSpeed.onValueChanged.RemoveListener(StoreAutoReadPreference);
     }
 
-    // Persist the slider independently of the existing quick-read timing callback.
     private void StoreAutoReadPreference(float value)
     {
         config.dialogueAutoReadSpeed = value;
@@ -209,22 +208,8 @@ public class ConfigMenu : MenuPage
         
     }
 
-    public void SetAutoSpeed()
-    {
-        config.dialogueAutoReadSpeed = ui.autoreadSpeed.value;
-
-        if (DialogueSystem.instance != null)
-        {
-            AutoReader autoReader = DialogueSystem.instance.autoReader;
-
-            if (autoReader != null)
-            {
-                autoReader.speed = config.dialogueAutoReadSpeed; // the speed is the reversed.
-            }
-        }
-
-       
-    }
+    // Both scenes still reference this callback on Skip Speed. It owns no reading timer.
+    public void SetAutoSpeed() { }
 
     public void SetMusicVolume()
     {

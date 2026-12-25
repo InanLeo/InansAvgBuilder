@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 开场和章节 | [Visual Novel Configuration](<../../Assets/_Main/Configuration/Visual Novel Configuration.asset>) 的 `StartingFile` 控制新档起点。后续查 [Dialogue Files](<../../Assets/_Main/Resources/Dialogue Files>) 中的 `Load`。 | 从主菜单新开档。读档会恢复已保存的会话，不能用它判断新起点。 |
 | 字体与立绘 | [Dialogue System Configuration](<../../Assets/_Main/Configuration/Dialogue System Configuration.asset>)、[角色配置](<../../Assets/_Main/Configuration/Character Configuration Asset.asset>) 和实际角色图层。 | 先查说话人配置、字体回退、行内命令和运行时高亮，再对照中英长句和旁白。保留已有字段拼写。 |
-| 显字与自动阅读 | `ConfigMenu.SetTextSpeed` 写 `TextArchitect.speedMultiplier`，`SetAutoSpeed` 写 `AutoReader.speed`。当前 `QuickAutoRead` 使用这个速度，普通 `AutoRead` 另算等待时间。 | 分开记录出字时长和出字完毕后的等待。先排除行内 `{s ...}`、`{wa ...}`、`wait` 和跳读。 |
+| 显字与自动阅读 | `ConfigMenu.SetTextSpeed` → `TextArchitect.speedMultiplier` · `dialogueAutoReadSpeed` → `AutoReader.AutoDelay` (3 / 1.5 / 0.5 s) · `next()` 1× · Skip 0.05 s | 分开记录出字时长和出字完毕后的等待。先排除行内 `{s ...}`、`{wa ...}`、`wait` 和跳读。 |
 | 画面与声音 | `Conmmands/Database/Extensions` 里的 `CDM_DatabaseExtension_GraphicPanels` 和 `CMD_DatabaseExtension_Audio`。 | 对照 `FilePaths`、图层、轨道、循环及停止条件。检查打断、回看和跨章节是否重复播放或留下上一张图。 |
 
 中文对白按原名读取，英文经 `FileManager.ReadTextAsset(TextAsset)` 加 `_eng`。在 Unity 导入前确认两份文本和对应 `.meta`，对齐角色名、命令、参数、变量、选择分支和章节出口。允许为翻译调整行数。部分旧脚本与对白文件编码不同，先按原编码打开。菜单和提示还要看 `Assets/Localization/` 的表、语言选择和 `LocalizationManager`。

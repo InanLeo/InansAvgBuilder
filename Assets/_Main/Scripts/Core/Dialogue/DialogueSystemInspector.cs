@@ -33,9 +33,10 @@ namespace DIALOGUE
 
             if (VN_Configuration.activeConfig != null)
                 EditorGUILayout.LabelField("自动阅读偏好（设置）", VN_Configuration.activeConfig.dialogueAutoReadSpeed.ToString("0.###"));
-            EditorGUILayout.LabelField("快读倍率（默认或快进回调）", reader.speed.ToString("0.###"));
+            EditorGUILayout.LabelField("剧本快读倍率（固定）", reader.speed.ToString("0.###"));
             EditorGUILayout.LabelField("本次阅读等待", Interval(reader));
-            EditorGUILayout.HelpBox("普通自动阅读按字数和显示耗时计时，另加 0.5 秒。自动阅读偏好不直接控制此间隔。", MessageType.None);
+            EditorGUILayout.LabelField("下次自动阅读等待（秒）", reader.AutoDelay.ToString("0.###"));
+            EditorGUILayout.HelpBox("显字结束后按当前设置计时。慢速 3 秒，默认 1.5 秒，快速 0.5 秒。快进间隔固定为 0.05 秒。", MessageType.None);
         }
 
         public static string Owner(DialogueSystem game)

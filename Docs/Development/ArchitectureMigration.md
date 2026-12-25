@@ -481,7 +481,25 @@ Both production Settings pages expose the same three left-to-right sliders. The 
 
 **Skip ownership.** The P3 reading policy requires pausing under menus and loss of focus. `p3-skip-before.log` failed 5/11 checks. Six prompts fired during Settings and another five in the separate focus-loss case. Two destroyed RawImage exceptions came from `GraphicObject.Fading` at line 204 during those runs. Keep this as a presentation risk. Skip now counts its existing 0.05 s only while reading is allowed in both Skip paths. `Tests/Editor/SkipOwnership.cs` uses the Game Scene button event and simulated focus. Both `p3-skip-after.log` and `p3-skip-repeat.log` passed 11/11, including remaining time, cancellation and manual takeover. The first run measured 0.030 s remaining after 0.020 s of active time. The other seven P3 suites passed 168 checks. No physical input or standalone verification.
 
-**Open P3 gates.** Authoring.md distinguishes ordinary Auto from quick-read. Design.md and Checks.md require human pacing review and give no slider curve or zero policy. Decide how to map the stored preference and whether to decouple scripted quick-read from the Skip slider. No timing remap here. Skip-unread defaults to false, but no read-state check gates Skip advancement. Review unread behavior separately. The six explicit P3 exit scenarios have automated evidence. Keep P3 open pending timing decisions. Read-only P4 comparison can proceed under the dependency rule. P5 still requires both phases. Inspector layout, perceived pacing, OS delivery and Milestone A interaction remain pending.
+### P3 approved Auto timing at `07e10f7` (2026-12-25 UTC)
+
+**Decision.** Keep the existing normalized `dialogueAutoReadSpeed` key and 0.5 default. Once reveal and authored waits finish, ordinary Auto samples that preference for the new timer. Linearly interpolate 3 to 1.5 seconds over 0 to 0.5, then 1.5 to 0.5 seconds over 0.5 to 1. Clamp out-of-range values at the endpoints and use the midpoint for absent settings or NaN. A paused timer retains its remaining time. Changing the preference affects the next timer.
+
+**Separate clocks.** Scripted `next()` retains its 1× calculation (98 characters per second, subtract active reveal time with the existing clamps, then subtract 0.5 seconds). No slider divides that delay. The scenes still reference the legacy Skip Speed callback, which now leaves all clocks alone. Skip retains its 0.05 second interval. The Inspector distinguishes stored preference, next Auto delay, fixed quick multiplier and the currently scheduled delay.
+
+**Reproduction.** In the isolated copy seed only `dialogueAutoReadSpeed` to 0.25 in the disposable `Assets/gameData/vnconfig.cfg` before starting the Editor. Run `-batchmode -nographics -noaudio -executeMethod ReadingSources.Begin -legacyAuto` with a fresh log. Restore the disposable profile after exit. The old reader loaded 0.25 but waited 1.500 seconds. Moving Skip Speed with Auto at zero scheduled infinity at Chinese Yuri cursor 29. The baseline harness timed out after this stalled route (`p3-map-before.log`). The revised probe disables the previous reader between routes and checks the exact scheduled delay.
+
+| Stored preference | Expected post-reveal seconds | First measured seconds |
+| ---: | ---: | ---: |
+| 0 | 3 | 3.001 |
+| 0.25 loaded at startup | 2.25 | 2.250 |
+| 0.5 default | 1.5 | 1.500 |
+| 0.75 | 1 | 1.000 |
+| 1 | 0.5 | 0.500 |
+
+**Evidence.** The initial timing runs passed 56/56 twice (`p3-map-after.log`, `p3-map-ReadingSources.log`). The expanded probe passed 66/66 with the startup fixture (`p3-map-reveal.log`) and 65/65 using the normal entry with the default 0.5 profile (`p3-map-default.log`). Prior isolated checks passed 99/99 (Auto 32, Skip 11, prompts 18, menus 17, history 21). The menu and Game Scene restored 0.25 before any Auto slider edit. In both locales the probe read the production Yuri text through FileManager and entered at cursor 27. Line 29 ran `next()` with the Skip slider moved. Auto preference 0 yielded a 0.500 second quick delay and one advance. With preference 0.25 virtual Space during the scheduled delay took over in 0.001 seconds. Both paths held cursor 30 with the prompt visible after reveal and no duplicate advance. The expanded probe also checked actual TMP text and takeover during reveal. In both languages the latter stayed at cursor 29 with a visible prompt until a distinct Space moved to 30. The P0 visibility risk did not recur in these simulations. Skip measured 0.050 seconds and resumed with 0.030 after 0.020 active seconds. The existing Editor SearchDatabase index exception preceded the probe. Skip logged a DOTween safe-mode warning for a destroyed CanvasGroup during a fade. No visual or hardware verification here.
+
+**Open P3 gates.** The six explicit exit scenarios have automated evidence. Skip-unread defaults to false, but no read-state check gates Skip advancement. Review that policy separately before closing P3. Inspector layout, perceived pacing, physical input and Milestone A interaction remain pending. P5 still requires both P3 and P4.
 
 ## P4 — Define script contracts and compare them read-only
 
