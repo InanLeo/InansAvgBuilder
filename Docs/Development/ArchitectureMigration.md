@@ -1,8 +1,8 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — P0 Editor baseline recorded for both languages with known defects. Windows build failed. Standalone runtime checks are blocked. P1–P8 are pending.
+**Status** — P0 Editor baseline recorded for both languages with known defects. Windows x64 build passed. Cold start exposed a localization preload error. Standalone checks remain open. P1–P8 are pending.
 
-**Next proposed work** — Review the Windows compiler and URP blockers, then revisit the [first delivery checklist](#first-delivery-checklist). The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Investigate asset table preloading in the isolated player, then revisit the [first delivery checklist](#first-delivery-checklist). The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -198,6 +198,18 @@ Removed the unused `UnityEditor.Rendering` import from `CanvasGroupController.cs
 - Lines 11144–11181 show the remaining URP build validation failure. Unity exited 1, CLI exited 6. Only `GoldfishP0.provenance.json` was produced in the output directory. No player was launched. The player preference key, slot directory and gameData directory remained absent. Standalone checks and P0 remain open.
 
 **Rendering decision pending.** The live StandaloneWindows64 Editor reported `enableRenderCompatibilityMode == false` and no `URP_COMPATIBILITY_MODE` symbol. URP 17.3.0 checks the serialized value (1) in `URPBuildDataValidator.cs` lines 55–69. Without the symbol, `RenderGraphSettings.cs` lines 72–101 return false at runtime and `UniversalRenderPipeline.cs` lines 884–904 execute Render Graph. Adding the symbol would honor the stored 1 and switch to the legacy renderer. The validator's **Use Render Graph** option clears the stored flag and preserves the observed Editor path. **Keep Compatibility Mode** adds the symbol. Neither option was applied.
+
+### P0 Render Graph and Windows player verification (2026-12-25 UTC)
+
+At `2df30ae` the active Editor used Render Graph. URP 17.3.0 maps **Use Render Graph** to `SetCompatibilityModeFromUpgrade(false)`, which assigns just `m_EnableRenderCompatibilityMode`. Tested that one-line change from 1 to 0 in isolation before applying it to the checkout. No symbol, package, shader or renderer changes. The original Editor remained out of Play. After refresh the stored flag and effective compatibility getter both returned false, the recompile command reported up to date and the console had zero errors.
+
+**Visual comparison.** In `Goldfish-P0-a503e17-0601`, run `P0Render.Begin` with the `P0CaseBefore` and `P0CaseAfter` arguments separately. Each prefix identifies a log and three 1920×1080 PNGs. Both focused runs used the same URP asset with compatibility off, hit New Game through the Input System and stopped at the same Chinese opening line and prompt (cursor 2). RGB channels matched exactly in the menu and mid-fade (panel alpha 0.4971 and 0.4965). The dialogue differences were confined to the animated prompt at x=981–1009, y=933–961, maximum channel difference 10/255. See `render-check.png`. Both logs contain a pre-existing Editor SearchDatabase index exception also observed in `cn1.log`.
+
+**Build evidence.** Follow the Windows baseline procedure above. The first trial in `Goldfish-P0-Win-2df30ae-0700` succeeded (build.log lines 20017–20018). Unity populated the copy's `m_RuntimeSettings` during player serialization, consistent with `RenderPipelineGraphicsSettingsContainer.OnBeforeSerialize`. Those generated entries were excluded from the checkout. A second fresh copy in `Goldfish-P0-Win-2df30ae-0706` used the corrected checkout directly. All 198 scripts and the global settings asset matched before build. Both Windows x64 Mono builds exited 0. The second build log confirms Addressables success at line 11113 and player success at lines 20015–20016. The raw log also reports missing or invalid scripts in Game Scene and NewChapter.asset (11359, 14234) and D3D11 division by zero warnings in CRT.shadergraph (11749, 11754). No fixes to these assets were attempted.
+
+**Cold start with a localization error.** The second build's app.info matched company `P0Win2df30ae0706` and product `GoldfishP0Win0706`. Confirmed an unused player key, no existing settings or slots, no linked output paths and an empty or absent product directory. Ran `Player/GoldfishP0.exe -noaudio -screen-fullscreen 0 -screen-width 1280 -screen-height 720` from the Player directory. The D3D11 window responded after 15 seconds and closed normally (exit 0). Verified the new HKCU/Software company/product key, LocalLow company/product Player.log and 341-byte GoldfishP0_Data/gameData/vnconfig.cfg. No slot directory was created.
+
+Player.log reported `OperationException : Failed to initialize localization, could not preload asset tables.` Nine bundles were present under StreamingAssets. Cause and visible impact remain unverified. A byte-matched copy is in `Goldfish-P0-Win-2df30ae-0706/first-start.log`. Keep P0 open for standalone localization, actual slot and preview writes, save/load across processes, OS focus recovery and separate human review. No P1 work started.
 
 ## P1 — Make slot operations safe
 
