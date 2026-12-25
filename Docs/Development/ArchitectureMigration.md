@@ -510,6 +510,8 @@ Both production Settings pages expose the same three left-to-right sliders. The 
 
 [Video lifecycle and recovery](LegacyContracts.md#silent-video-lifecycle-at-b496dee-2026-12-25-utc) passed 98/98 twice with 133 identical rows. Each run confirmed playback and frame advancement at 13 checkpoints. Chinese Natasha 292 rejected the duplicate flag and left the video running until 306. English 289 replaced it with Shot74. Recreating a saved muted video or settling a muted fade lost the mute flag. Two interruption cases each reproduced a destroyed-image exception. One created target survived menu entry with an active video and disappeared by the next opening. Clearing before menu entry avoided that retention. These are legacy observations, with no audiovisual sign-off or runtime change. P4 remains read-only.
 
+[Command coverage](LegacyContracts.md#command-coverage-at-31ffb48-2026-12-25-utc) passed 37/37 twice with 98 identical rows. Of 60 scoped registrations, 30 appear in production. Bare Wait dispatched concurrently while lowercase wait blocked. A prompt stopped a newer process before the waiter. Only the last attached termination action survived, and unload skipped it. Script, handler, presentation and nested regressions passed 49/49, 23/23, 69/69 and 78/78. The matrix separates observed behavior from unused source paths and open decisions. Shared contracts, stable IDs and author mappings remain open. No playback change or P5 entry.
+
 ### Compatibility cases from the initial review
 
 | Case | Required handling |

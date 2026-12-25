@@ -213,6 +213,65 @@ The probe retains numeric identities only. It counts tracked objects in Resource
 
 The observations establish delayed release in this Editor sequence. They do not establish a permanent leak or standalone memory behavior.
 
-## Next read-only slice
+## Command coverage at `31ffb48` (2026-12-25 UTC)
 
-Keep affected content off a new execution path. Review remaining command ranges, units, termination rules and unused registrations against the P4 checklist. Full resume playback, content versioning and author-approved mappings remain open. Leave video lifecycle changes for the responsible migration phase. P3 speed and Skip decisions remain separate. No P5 change.
+Copy [CommandCoverage.cs](../../Tests/Editor/CommandCoverage.cs) into the isolated copy's `Assets/Editor`. Run a hidden Editor with `-batchmode -nographics -noaudio -job-worker-count 2 -projectPath <copy> -executeMethod CommandCoverage.Begin -logFile <new-log>`. Use the isolation checks above. Compare lines starting with `P4f `. Two runs each passed 37/37 with 98 identical rows. The Editor also logged the known SearchDatabase index exception outside the probe.
+
+### Observed dispatch and termination
+
+| Scope | Registered | Seen in eight production files | Unused there |
+| --- | ---: | ---: | ---: |
+| Global | 47 | 19 | 28 |
+| Character | 12 | 10 | 2 |
+| Sprite | 1 | 1 | 0 |
+
+The registry trace includes delegate, signature and occurrence count. The scan classifies dotted calls by method in this corpus. It does not require a live receiver or successful binding. Of 1,423 events, three lack registrations (one `stop`, two `Honda Yuuichiro`). One registered call fails on duplicate arguments. See the 1,419 projections above. The probe confirmed shared delegates for global hide/show, stopvoice/stopsfx and movecharacter/actor move.
+
+- Stepping the actual command iterator with two long delays dispatched one before blocking for `wait`, `[wait]Wait` and `[wait]process_1p`. Bare `Wait` and `process_1p` dispatched both. Stopping a blocking process allowed the next command. The group yielded a final frame. An unknown nonblocking `stop()` logged and continued. `[wait]stop()` logged and dereferenced a missing wrapper.
+- With another process started after the waiter, setting the internal prompt flag stopped the **newer** process. The second prompt stopped the waiter. This exercises command ownership directly without hardware input or an assertion about the intended Skip policy.
+- Natural completion of a 0.02 second wait called only the last of two attached termination actions. Explicit current-stop removed the last process and ran its action once. Empty current-stop threw `InvalidOperationException`. Stop-all ran two callbacks in insertion order and repeating it was harmless. Unloading to the menu marked the pending process done without running its callback. The opening cursor stayed at 2 before unload.
+- Direct enumeration found scaled `WaitForSeconds` payloads of 0.25, 0 and −1. Empty and invalid text yielded nothing. The probe never scheduled a negative delay. Example `process` yielded six one-second waits, `process_1p(2)` three and negative or invalid integers none. Two arguments to `process_mp` yielded two two-second waits.
+
+### Units and lifetime from source
+
+Read this with [production lookup order](#production-lookup-order). Numbers below describe the current consumers and observed projections, including defaults. They do not define accepted ranges. [Authoring](Authoring.md) permits translated line splits and separates text timing, Auto and script waits. It gives no general numeric bounds or cancellation policy for these handlers.
+
+`CommandManager` dispatches actions and iterators with zero parameters, the first string (empty if missing), or the argument array. Command keys are folded to lowercase. The implicit wait test in `ConversationManager.Line_RunCommands` uses exact spelling. An action can launch work that outlives dispatch. An iterator can only hold the wrapper for what it yields. After dialogue input the conversation loop stops outstanding processes. Command-only lines skip that cleanup. Neither wrapper completion nor a termination callback guarantees all child fades, tweens or audio have stopped.
+
+| Production group | Current units, completion and stop boundaries |
+| --- | --- |
+| wait, next, chapter, Mainsecene, togglememory, killdotween | 60 projected waits span 0.1–1 scaled seconds. Next enables quick Auto. Chapter triggers the separate white fade with a three-second real-time wait. Mainsecene calls OnDemoFinish. Memory toggles its controller. KillAll reaches DOTween globally. Those five actions supply no completion fence. |
+| Load | File key and enqueue flag. Starts or queues a conversation built from lines without its file identifier. Dispatch does not wait for chapter exit. |
+| createcharacter, highlist, unhighlist, autohighlight | Actions create and optionally show, register or remove a name for highlighting, or toggle the highlighter. Enabling an animated creation does not wait for the show. |
+| setposition, move, setscale, setpriority, setleft/right | Coordinates scale with available anchor span. Set x −0.22…1.73 and y −4.5…1.7, move x 0.22…3 and y −3.4…3. Clamping to 0…1 would change staging. All 16 moves read speed 1. Smooth interpolation uses speed × frame delta, otherwise 0.35 × speed anchor units per scaled second. Animated move yields motion and settles the target on termination. Uniform scale 1…3.6 can launch an independent 0.5 second tween. Priority is an integer (both 3). Facing is immediate. |
+| Actor show/hide, highlight/unhighlight, SetSprite | Animated visibility yields the character routine, which starts a 0.3 second fade and yields one frame. The callback sets visibility. Highlight changes yield the transition and settle immediately on termination. Sprite indices span 0…3 across actors. Animated sprite replacement yields the transition with a final sprite callback. Its alpha step caches 3 × speed × initial frame delta. All 486 reads give speed 0.1, including immediate calls. |
+| Global highlight/unhighlight | Production calls have no targets. With targets the iterator polls transition flags. The `-o` / `-only` flag (default false) can invert the effect on other actors. Review the callback's repeated selected list before promising settlement for others. |
+| SetLayerMedia, ClearLayerMedia | Integer depth 0…20 for sets, −1…3 for clears (−1 means all). Set speeds 0.5…1.2, clear 0.5…1. Immediate bypasses transition. Opacity moves by 3 × speed per scaled second. Animated set yields the transition and can reissue the target on termination. Clear starts work without waiting for fade completion. See interruption and video probes above. |
+| playsong, stopsong, playsfx, stopsfx | Actions. Track channel is an integer (all songs 1). Volume and start volume are source levels (1 and 0), pitch is a multiplier (1). Track level moves by 0.5 per scaled second. The parsed track immediate flag is not forwarded. Nonlooping effects schedule destruction at clip length / pitch + 1 seconds. Zero pitch needs a policy. Stop uses a channel or active track name for songs and a clip name for effects. |
+
+### Unused registrations
+
+These are source paths in `Core/Conmmands/Database/Extensions` and their consumers. Registration and delegate identity were observed. Only the example delays above were enumerated here. Do not enable an unused command on the strength of this inventory.
+
+| Global unless qualified | Arguments, effects and limits |
+| --- | --- |
+| print, lambda, process and their _1p and _mp variants (9) | Print and lambda log with no argument, first string or all arguments. Process iterators use inclusive 0…5, inclusive 0…n for an integer or two seconds per argument. No completion callback. |
+| showdb, hidedb, showui, hideui | Yield the container fade. Dialogue box takes no arguments. UI reads `-spd/-speed` 1 and `-i/-immediate` false. Canvas alpha moves by speed per scaled second. No command finalizer for separately hosted fades. |
+| showmemory, hidememory, togglecrt | Actions open or close the memory root. CRT uses an absolute `-e/-enabled` boolean defaulting true despite its name. |
+| setplayername, setalignment, setfontstyle, setspacingoptions | Actions. First string writes `activeFile.playerName`. Alignment `-a/-alignment` 1 center, 2 MidlineJustified, otherwise TopLeft. Style `-fs/-fontstyle` 1…4 toggles bold, italic, underline or strike, otherwise resets. Both integers default to 5. Spacing lowercases `-o/-options` and assigns `-n/-number` (float 0) directly to the TMP character, word, line or paragraph field. Unknown values warn. Missing option risks null dereference. |
+| sort, movecharacter, show, hide | Sort reverses resolved names and assigns increasing priorities above remaining actors. Move takes the actor first. Both visibility keys call ShowAll. With no resolved actors they exit. Immediate defaults false. Animated calls poll reveal flags and register one visibility action per actor, of which only the last survives. |
+| playambience, stopambience, playvoice, stopvoice | Actions. Ambience uses `-a/-ambience` and song parameters with channel 0. Empty stop selects 0, otherwise channel integer or name. Voice uses `-s/-SFX` in the voice directory with volume 1, pitch 1 and loop false. Stopvoice uses StopSFX's first case-insensitive clip match under the effects root. |
+| Actor setcolor | `-c/-color` selects red, blue, green, black, yellow, cyan or magenta. Unknown names warn and return clear. Speed defaults 1 and immediate true. Animated execution starts an independent transition and exits the iterator with a final color action. |
+| Actor facedarken | Requires a sprite actor and material `-m/-material`. Reads `-l/-layer` 0 but writes slots 0 and 1 regardless. Check single-layer actors. `-inty/-intensity` defaults 1, speed 1 intensity unit per scaled second. Yields one frame while the controller fades separately. No finalizer. |
+
+### P4 evidence and decisions
+
+| Diagnostic coverage | Legacy evidence | What remains |
+| --- | --- | --- |
+| Eight production scripts and separate Chinese sample | LegacyContracts 49/49 and earlier PanelOwnership 29/29. Source anchors and branch outcomes above. | Author review of different assets, effects, ordering and ambiguous split or repeated anchors. |
+| Typed projections and dependencies | HandlerContracts 23/23. All 4,837 reads matched. | Resolve missing keys, malformed arguments, undeclared receivers, duplicate flags and unknown commands before routing affected content. Preserve accepted defaults. |
+| Presentation and source positions | PresentationContracts 69/69, BranchContracts 78/78. | Legacy interruption, nested return and substitution defects need explicit compatibility decisions. File offsets alone cannot support safe restoration. |
+| Video | Earlier VideoContracts 98/98 twice. | Mute loss, interrupted image access and release timing are baseline findings. Audiovisual judgment remains separate. |
+| Dispatch and completion | CommandCoverage 37/37 twice. All 60 scoped registrations inventoried. | Decide supported aliases, numeric bounds, cancellation ownership and finalization. Do not infer author intent from global hide, ambiguous `-s`, duplicate `-l` or the observed wait spelling. |
+
+The current read-only survey covers the requested inputs. No further broad replay is needed before review. P4 remains open. The probes are not shared typed registration, stable chapter/node/segment IDs or a maintained translation map. The plan lists a Chinese Story Validator as useful P4 tooling. A read-only reference or source navigator could proceed separately without selecting new behavior. Review blocking content and author mappings before implementing a new consumer. Keep P3 speed and Skip decisions separate. P5 requires both phases.
