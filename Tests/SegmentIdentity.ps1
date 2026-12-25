@@ -1,0 +1,17 @@
+# Run in a fresh PowerShell 7.4+ process. Compile into memory only. No Editor or game data.
+#requires -Version 7.4
+$ErrorActionPreference = 'Stop'
+$core = Join-Path $PSScriptRoot '../Assets/_Main/Scripts/Core'
+$files = @(
+    "$PSScriptRoot/SegmentIdentity.cs"
+    "$core/Dialogue/DialogueParser.cs"
+    "$core/Dialogue/Data Container/DialogueLine.cs"
+    "$core/Dialogue/Data Container/DL_DIALOGUE_DATA.cs"
+    "$core/Dialogue/Data Container/DL_COMMAND_DATA.cs"
+    "$core/Dialogue/Data Container/DL_SPEAKER_DATA.cs"
+    "$core/Dialogue/Managers/Conversation.cs"
+    "$core/VN System/Data Containers/VN_ConversationData.cs"
+    "$core/VN System/Data Containers/VN_ConversationdataCompressed.cs"
+)
+Add-Type -Path $files
+[SegmentIdentity]::Run((Join-Path $PSScriptRoot '../Assets/_Main/Resources/Dialogue Files'))
