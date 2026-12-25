@@ -1,8 +1,8 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — P0 Editor baseline recorded for both languages with known defects. Windows x64 build passed. Cold start exposed a localization preload error. Standalone checks remain open. P1–P8 are pending.
+**Status** — P0 Editor baseline recorded for both languages with known defects. Windows x64 build passed. Cold start exposed a localization preload error. Standalone opening, slot reload and focus observations are recorded below. P0 review remains open. P1–P8 are pending.
 
-**Next proposed work** — Once window access is approved, verify language selection, first dialogue, save previews, cold load and OS focus recovery in the isolated 0706 player, then revisit the [first delivery checklist](#first-delivery-checklist). The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Review the P0 observations against the [first delivery checklist](#first-delivery-checklist) and retain the outstanding human checks. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -235,6 +235,23 @@ Separate diagnostic build in `Goldfish-P0-Win-2df30ae-0700/Trace`. The copy reta
 - **Separate shutdown symptom.** Four logs contain an ArgumentNullException after the probe finished, from MainMenu.OnDestroy through AudioChannel.TryStartVolumeLeveling. This was observed under headless teardown. Its relevance to interactive play remains unknown.
 
 The error tracks replacing an in-flight initialization. A consumer waiting on that first handle can still observe failure. Delaying the entire Start body also postpones language button binding and leaves English selected temporarily. Verify initial paint, immediate language clicks and first dialogue in both languages before adopting any timing change. No production localization fix applied.
+
+### P0 interactive Windows opening and slot write at `23f4d1f` (2026-12-25 UTC)
+
+Used the unmodified 0706 player with its existing disposable identity and audio disabled. The slot directory was absent before the run. The settled menu selected Simplified Chinese. New Game displayed the Chinese opening with the Unknown speaker and night exterior. Save on the first empty slot produced a timestamp and a scene thumbnail. After returning, the first line was still visible at the Space check. A dialogue click showed the greeting and lit window. Use these two states for the cold-load comparison. These observations do not establish the language of the first rendered frame.
+
+- `window-cn.log` records the write under `LocalLow/P0Win2df30ae0706/GoldfishP0Win0706/appdata/Save Files`. Slot 1 produced `1.vns` (27386 bytes) and a readable `1.jpg` (92009 bytes, 320×180) showing the first line. SHA-256 prefixes 71BDB2E53F86 and 1B5983148CBA respectively remained unchanged across three process restarts.
+- `window-cn.log`, `window-cold.log`, `window-reload.log` and `window-min.log` each report the preload error. It did not prevent the observed Chinese opening or save. On restart, the menu rendered but the input tool reported `foreground window did not report a process id`. File persistence is verified. Slot selection and reconstruction, English selection and dialogue, early language clicks and OS focus during Auto remain pending. No game-side input failure has been established.
+
+### P0 standalone comparison at `23f4d1f` (2026-12-25 UTC)
+
+After focus was restored, a separate 0706 process (`window-live.log`, audio disabled) used the existing slot without overwriting it.
+
+- **Cold and in-game load.** Main Menu → Load Game → slot 1 showed the night thumbnail dated 26-12-25 09:55:18. Loading retyped the Chinese opening with Unknown, an unlit window and the advance prompt. One dialogue click showed the greeting and lit window. From a fresh Chinese game at that greeting, Load → slot 1 restored the same opening and the same next click result. Both file hashes still matched the write run. The comparison covers visible progression. The standalone player did not expose its numeric cursor or active file reference.
+- **OS focus.** Alt+Tab removed window focus and a targeted Shift restored it. After about five seconds away in manual mode the completed Chinese opening still waited for input. After about sixteen seconds away with A.Play enabled, the first observed frame on return still showed the English opening and AUTO. Playback then advanced. One Space attempt did not visibly stop Auto. Clicking A.Play cleared the badge and held the line. Background frames and Space delivery were not observed.
+- **Language.** The menu kept bilingual labels when the selection moved to English. New Game displayed “Yuri, you little brat, how dare you come back so late...” with English controls and an English return prompt. Returning selected Simplified Chinese again. The preload exception persisted without blocking these checks. The log also reported a missing DOTween target in a CanvasGroup fade. No production timing change was made. Check first paint and immediate clicks before changing locale initialization.
+
+**P0 checkpoint.** P0 remains open for review of the observations and known defects above. Original Editor file counts and latest modification times were unchanged. Human review of normal-speed readability, atmosphere, transitions and audio balance remains open. The Windows checks do not establish mix quality or full-route parity outside the Editor.
 
 ## P1 — Make slot operations safe
 
