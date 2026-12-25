@@ -1,8 +1,8 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu input ownership is verified in isolated Editor Play Mode. P3 remains open. P4 through P8 have not started.
+**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership and manual reveal and advance boundaries are verified in isolated Editor Play Mode. P3 remains open. P4 through P8 have not started.
 
-**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Continue P3 with printing versus advancing and prompt identity. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Continue P3 with Auto pause under menus and manual takeover. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -409,7 +409,17 @@ Read effective speed and timing settings from the same source as the settings UI
 - **After** (`p3-menu-action.log`, then `p3-menu-submit.log`). 17/17 in each run. Polling the global keyboard initially missed a held confirm. Checking the bound Next action instead kept cursor 2 and zero prompts through dismissal, another button event and release. Load and confirmation panels blocked dialogue. Fresh Enter, including a same-frame button event in the extended run, reached 6 once. Two subsequent button events emitted one prompt and reached 7.
 - **Regression** (isolated `*-post-menu.log` runs). Profile 93/93, cold start 9/9, teardown 60/60, replacement 22/22, isolation 51/51, browsing 23/23, confirmation 58/58 and recovery 35/35. The existing pre-play Editor SearchDatabase exception remains.
 
-**Open P3 gates.** Test printing versus advancing, stale requests across prompts and sessions, held input across scene and focus changes, history return, choices and text fields, and Auto pause and takeover. Review effective speed sources and Inspector diagnostics separately. Same-frame suppression alone does not establish prompt identity. The Milestone A interactive check and human review remain pending.
+### P3 reveal and advance at `7013fbb` (2026-12-25 UTC)
+
+**Behavior.** During printing the first confirm still accelerates and a second can complete the text. A fresh confirm at the wait advances. A reveal request expires when printing ends. Replacing a conversation clears pending requests even at the same cursor. The conversation manager records when each conversation, reveal and wait begins. Keyboard input uses the action timestamp. The existing dialogue button keeps its authored listener and records pointer-down time per pointer for the release event. No cooldown, binding, text speed or Auto timer changed.
+
+**Reproduction.** Follow the MenuInput isolation instructions with [PromptInput.cs](../../Tests/Editor/PromptInput.cs) and `-executeMethod PromptInput.Begin`. The probe starts a new game and replays the original opening at cursor 2 through `Say`. One case forces text completion after click dispatch but before the coroutine can consume the request. Another queues a virtual Space with its original reveal timestamp after the wait begins. The pointer test dispatches uGUI down, up and click events to ScreenClick on either side of natural completion. These are simulated inputs without physical raycasts or desktop interaction.
+
+- **Before** (`p3-reveal-pointer-before.log`). 5/18 failed. The completion race, delayed Space and cross-prompt pointer release each left cursor 2 without a fresh confirm. A pending click accelerated the replacement at the same cursor in both observations.
+- **After** (`p3-reveal-after.log` and `p3-reveal-repeat.log`). 18/18 twice. All three stale inputs left the completed opening waiting at 2. Delayed Space reached the action but emitted no new prompt. A replacement started at normal speed. Fresh Space, a new pointer press and a combined Enter/button submit each advanced once to 6 in their respective runs.
+- **Regression** (isolated `*-post-reveal.log`). Menu input 17/17, P2 profile and cold startup 102/102, teardown 60/60, replacement 22/22, isolation 51/51 and P1 browsing, confirmation and recovery 116/116. The existing Editor SearchDatabase exception still appears before play.
+
+**Open P3 gates.** Verify held input across scene and focus changes, Auto pause and takeover, history return, choices and text fields. Check effective speeds and Inspector diagnostics separately. This batch covers manual input at reveal and wait boundaries and conversation replacement. Other delayed producers, including Auto and asynchronous command completions, remain unverified. Milestone A interaction and human review remain pending.
 
 ## P4 — Define script contracts and compare them read-only
 

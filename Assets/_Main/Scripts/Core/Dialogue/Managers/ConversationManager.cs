@@ -24,6 +24,8 @@ namespace DIALOGUE
 
         public TextArchitect architect = null;
         private bool userPrompt = false;
+        private bool revealRequested;
+        internal double PromptStartedAt { get; private set; }
         private LogicalLineManager logicalLineManager;
 
         public Conversation conversation => (conversationQueue.isEmpty() ? null : conversationQueue.top);
@@ -51,7 +53,10 @@ namespace DIALOGUE
         {
             if (allowUserprompts)
             {
-                userPrompt = true;
+                if (architect.isBuilding)
+                    revealRequested = true;
+                else
+                    userPrompt = true;
             }
             
         }
@@ -59,6 +64,9 @@ namespace DIALOGUE
         public Coroutine StartConversation(Conversation conversation)
         {
             StopConversation();
+            userPrompt = false;
+            revealRequested = false;
+            PromptStartedAt = Time.realtimeSinceStartupAsDouble;
             conversationQueue.Clear();
 
             Enqueue(conversation);
@@ -294,6 +302,7 @@ namespace DIALOGUE
 
         IEnumerator BuildDialogue(string dialogues, bool append = false)
         {
+            PromptStartedAt = Time.realtimeSinceStartupAsDouble;
             dialogues = TagManager.Inject(dialogues);
 
             //build dialogue
@@ -310,7 +319,7 @@ namespace DIALOGUE
             //wait for dialogue to build
             while (architect.isBuilding)
             {
-                if (userPrompt)
+                if (revealRequested || userPrompt)
                 {
                     if (!architect.hurryUp)
                     {
@@ -321,15 +330,20 @@ namespace DIALOGUE
                         architect.ForceComplete();
                     }
 
+                    revealRequested = false;
                     userPrompt = false;
                 }
                 // Debug.Log("Dialogue is still building...");
                 yield return null;
             }
+
+            // Text may finish between the input callback and this coroutine's next tick.
+            revealRequested = false;
         }
 
         IEnumerator WaitForUserInput()
         {
+            PromptStartedAt = Time.realtimeSinceStartupAsDouble;
             dialogueSystem.prormpt.Show();
             while (!userPrompt)
             {

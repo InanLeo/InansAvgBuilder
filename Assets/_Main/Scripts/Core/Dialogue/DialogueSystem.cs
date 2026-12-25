@@ -7,11 +7,35 @@ using CHARACTERS;
 
 
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 
 namespace DIALOGUE
 {
 
+
+    // uGUI sends Button.onClick on release. Keep the press time without changing the authored listener.
+    internal sealed class DialoguePress : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
+    {
+        internal DialogueSystem owner;
+        private readonly Dictionary<int, double> presses = new Dictionary<int, double>();
+
+        public void OnPointerDown(PointerEventData data)
+        {
+            if (data.button == PointerEventData.InputButton.Left)
+                presses[data.pointerId] = Time.realtimeSinceStartupAsDouble;
+        }
+
+        public void OnPointerUp(PointerEventData data)
+        {
+            if (data.button != PointerEventData.InputButton.Left || !presses.TryGetValue(data.pointerId, out double time))
+                return;
+
+            presses.Remove(data.pointerId);
+            if (owner != null && data.eligibleForClick)
+                owner.RecordRelease(time);
+        }
+    }
 
     public class DialogueSystem : MonoBehaviour
     {
@@ -81,6 +105,18 @@ namespace DIALOGUE
 
             architect = new TextArchitect(dialogueContainer.dialogueText);
             conversationManager = new ConversationManager(architect);
+            foreach (var button in mainCanvas.GetComponentsInChildren<Button>(true))
+            {
+                for (int i = 0; i < button.onClick.GetPersistentEventCount(); i++)
+                {
+                    if (button.onClick.GetPersistentTarget(i) != this ||
+                        button.onClick.GetPersistentMethodName(i) != nameof(OnUserPrompt_next))
+                        continue;
+
+                    button.gameObject.AddComponent<DialoguePress>().owner = this;
+                    break;
+                }
+            }
 
             CGController = new CanvasGroupController(this, mainCanvas);
             CGDGboxController = new CanvasGroupController(this, dialogueCanvas);
@@ -101,9 +137,25 @@ namespace DIALOGUE
             Inputs.CheckRelease();
         }
 
+        private int releaseFrame = -1;
+        private double pressTime;
+
+        internal void RecordRelease(double time)
+        {
+            releaseFrame = Time.frameCount;
+            pressTime = time;
+        }
+
         public void OnUserPrompt_next()
         {
-            if (instance != this || !Inputs.TryConfirm())
+            double time = releaseFrame == Time.frameCount ? pressTime : Time.realtimeSinceStartupAsDouble;
+            releaseFrame = -1;
+            ConfirmAt(time);
+        }
+
+        internal void ConfirmAt(double time)
+        {
+            if (instance != this || time < conversationManager.PromptStartedAt || !Inputs.TryConfirm())
                 return;
 
             onUserPrompt_Next?.Invoke();

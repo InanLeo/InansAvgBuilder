@@ -105,7 +105,7 @@ namespace DIALOGUE
         {
             var dialogue = DialogueSystem.instance;
             if (dialogue != null)
-                dialogue.OnUserPrompt_next();
+                dialogue.ConfirmAt(c.time);
         }
 
         private static bool CanUseHistory => DialogueSystem.instance != null &&
