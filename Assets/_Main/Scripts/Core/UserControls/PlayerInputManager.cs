@@ -47,7 +47,11 @@ namespace DIALOGUE
         private static bool LogOpen => HistoryManager.instance != null &&
             HistoryManager.instance.logManager != null && HistoryManager.instance.logManager.isOpen;
 
-        internal bool ReadingPaused => !focused || MenuOwnsInput || LogOpen;
+        private static bool PanelOpen =>
+            (ChoicePanel.instance != null && ChoicePanel.instance.isWaitingOnUserChoice) ||
+            (InputPanel.instance != null && InputPanel.instance.isWaitingOnUserInput);
+
+        internal bool ReadingPaused => !focused || MenuOwnsInput || LogOpen || PanelOpen;
 
         internal void SetFocus(bool value)
         {
@@ -59,8 +63,10 @@ namespace DIALOGUE
                 WaitForRelease();
         }
 
-        internal bool CanToggleLog => focused && !MenuOwnsInput && !waitingForRelease && blockedFrame != Time.frameCount;
-        internal bool CanRoute => CanToggleLog && !LogOpen;
+        private bool CanInteract => focused && !MenuOwnsInput && !waitingForRelease && blockedFrame != Time.frameCount;
+        internal bool CanSubmitPanel => CanInteract && !LogOpen;
+        internal bool CanToggleLog => CanInteract && (LogOpen || !PanelOpen);
+        internal bool CanRoute => CanSubmitPanel && !PanelOpen;
 
         internal bool TryConfirm()
         {

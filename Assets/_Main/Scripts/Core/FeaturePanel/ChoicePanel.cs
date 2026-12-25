@@ -138,13 +138,15 @@ public class ChoicePanel : MonoBehaviour
 
     private void AcceptAnswer(int index)
     {
-        if(index < 0 || index > lastDecision.choices.Length - 1)
+        if (!isWaitingOnUserChoice || !DialogueSystem.instance.Inputs.CanSubmitPanel ||
+            index < 0 || index >= lastDecision.choices.Length)
         {
             return;
         }
 
         lastDecision.answerIndex = index;
         isWaitingOnUserChoice = false;
+        DialogueSystem.instance.Inputs.WaitForRelease();
         Hide();
     }
 

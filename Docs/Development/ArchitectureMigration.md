@@ -1,8 +1,8 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership, manual reveal and advance, Auto pause, manual takeover and history input are verified in isolated Editor Play Mode. P3 remains open. P4 through P8 have not started.
+**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership, manual reveal and advance, Auto pause, manual takeover, history, choice and text entry input are verified in isolated Editor Play Mode. P3 remains open. P4 through P8 have not started.
 
-**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Continue P3 with choice and text field ownership. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Continue P3 with held controls across scene changes. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -439,7 +439,17 @@ Read effective speed and timing settings from the same source as the settings UI
 
 **Regression.** In the same copy, `*-post-history.log` covers menu input (17), prompt input (18), Auto (32), scene lifetime (60), session isolation (51) and save previews (23). All 201 checks passed.
 
-**Open P3 gates.** Test choice and text field input, and held controls across scene changes. Review speed sources, Inspector diagnostics and Skip separately. The zero-speed question, perceived pacing, OS delivery and Milestone A player interaction remain open.
+### P3 choice and text entry at `bcc9db1` (2026-12-25 UTC)
+
+**Baseline.** `p3-panel-baseline.log` recorded 17 failed checks out of 29, including cascading failures. Enter reached the dialogue event during a choice. Both Space and Enter reached it during text entry. Forced duplicate callbacks could replace the first answer or accepted text. This stress case bypasses button interactivity and does not establish that ordinary double-clicks always reach the listener.
+
+**Behavior.** A pending choice or text request owns input ahead of dialogue and history shortcuts. Reading timers pause while the panel waits. Higher menus and the open log retain priority. The first valid submission settles the pending request. The closing frame and held confirm cannot advance the next line. Existing branch scripts, the nonempty text rule, submit buttons and speed settings are unchanged.
+
+**Verification.** Run `Tests/Editor/PanelOwnership.cs` as `PanelOwnership.Begin` using the disposable batch setup. `p3-panel-after.log` and `p3-panel-repeat.log` each passed 29/29. After Main Menu and the opening, the probe queues `testing/Load2` from index 6 through the production dialogue and choice handlers. Both runs start each branch at 32/27, submit a scene button and deliver duplicate and conflicting callbacks. Raelin yields 42/27 at child start 19 and Stella 32/37 at 23. A fresh Space returns each to parent cursor 27 with one conversation. A short in-memory input script uses the scene TMP field and submit button. Empty input is rejected, accepted text survives a late submit, and the interpolated line waits for fresh confirmation. Virtual keys, direct field assignment and dispatched UI events do not cover OS typing, IME, pointer raycasts or visual focus.
+
+**Regression.** `*-post-panel.log` passed 439 checks in the same isolated copy across P1 (116), P2 (235) and prior P3 (88).
+
+**Open P3 gates.** Test held controls across scene changes. Review speed sources, Inspector diagnostics and Skip separately. The zero-speed question, perceived pacing, OS delivery and Milestone A player interaction remain open.
 
 ## P4 — Define script contracts and compare them read-only
 

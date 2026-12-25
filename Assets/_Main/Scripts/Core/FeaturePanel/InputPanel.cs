@@ -107,6 +107,7 @@ public class InputPanel : MonoBehaviour
         // Indicate that the system is no longer waiting for user input
         // 表明系统不再等待用户输入
         isWaitingOnUserInput = false;
+        DialogueSystem.instance.Inputs.WaitForRelease();
     }
 
     // Method called when the accept button is clicked
@@ -115,7 +116,7 @@ public class InputPanel : MonoBehaviour
     {
         // Return if the input field is empty
         // 如果输入字段为空则返回
-        if (inputField.text == string.Empty)
+        if (!isWaitingOnUserInput || !DialogueSystem.instance.Inputs.CanSubmitPanel || !HasValidText())
             return;
 
         // Store the user's input
