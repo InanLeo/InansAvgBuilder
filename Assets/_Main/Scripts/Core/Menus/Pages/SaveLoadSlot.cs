@@ -21,45 +21,57 @@ public class SaveLoadSlot : MonoBehaviour
     [HideInInspector] public string filePath = "";
 
     [SerializeField] private UIConfirmationMenu uiChiceMenu;
+
+    private Texture2D preview;
+    private string PreviewPath => Path.ChangeExtension(filePath, VNGameSave.SCREENSHOT_FILT_TYPE);
+
     public void PopulatedDetails(SaveAndLoadMenu.MenuFunction function)
     {
-        if (File.Exists(filePath))
+        bool exists = File.Exists(filePath);
+        VNGameSave file = exists ? VNGameSave.Read(filePath) : null;
+        bool readable = file != null && file.slotNumber == fileNumber;
+
+        number.text = fileNumber.ToString();
+        date.text = readable ? file.timestamp : exists
+            ? LocalizationManager.Instance.GetLocalizedString("unreadableSave")
+            : "EMPTY FILE";
+        deleteButton.gameObject.SetActive(exists);
+        loadButton.gameObject.SetActive(readable && function == SaveAndLoadMenu.MenuFunction.load);
+        saveButton.gameObject.SetActive(function == SaveAndLoadMenu.MenuFunction.save);
+
+        ReleasePreview();
+        PreviewImage.texture = SaveAndLoadMenu.instance.emptyFileImage;
+        if (!readable || !File.Exists(PreviewPath))
+            return;
+
+        try
         {
-            VNGameSave file = VNGameSave.Read(filePath);
-            populatgeDetailsFromFile(function, file);
+            byte[] data = File.ReadAllBytes(PreviewPath);
+            preview = new Texture2D(2, 2);
+            if (ImageConversion.LoadImage(preview, data))
+            {
+                PreviewImage.texture = preview;
+                return;
+            }
         }
-        else
+        catch (System.Exception e) when (e is IOException || e is System.UnauthorizedAccessException ||
+                                         e is System.ArgumentException || e is UnityException)
         {
-            populatgeDetailsFromFile(function, null);
+            Debug.LogWarning($"Cannot read preview for slot {fileNumber}: {e.Message}");
         }
+        ReleasePreview();
     }
 
-    private void populatgeDetailsFromFile(SaveAndLoadMenu.MenuFunction function, VNGameSave file)
+    private void ReleasePreview()
     {
-        if (file == null)
-        {
-            date.text = $"EMPTY FILE";
-            number.text = $"{fileNumber}";
-            deleteButton.gameObject.SetActive(false);
-            loadButton.gameObject.SetActive(false);
+        if (preview != null)
+            Destroy(preview);
+        preview = null;
+    }
 
-            saveButton.gameObject.SetActive(function == SaveAndLoadMenu.MenuFunction.save);
-            PreviewImage.texture = SaveAndLoadMenu.instance.emptyFileImage;
-        }
-        else
-        {
-            number.text = $"{fileNumber}";
-            date.text = $"{file.timestamp}";
-            deleteButton.gameObject.SetActive(true);
-            loadButton.gameObject.SetActive(function == SaveAndLoadMenu.MenuFunction.load);
-            saveButton.gameObject.SetActive(function == SaveAndLoadMenu.MenuFunction.save);
-
-            byte[] data = File.ReadAllBytes(file.screenshotPath);
-
-            Texture2D screenshotPreview = new Texture2D(1, 1);
-            ImageConversion.LoadImage(screenshotPreview, data);
-            PreviewImage.texture = screenshotPreview;
-        }
+    private void OnDestroy()
+    {
+        ReleasePreview();
     }
 
     private UIConfirmationMenu Dialog => uiChiceMenu != null ? uiChiceMenu : VNMenuManager.instance.ConfirmationMenu;
@@ -101,12 +113,18 @@ public class SaveLoadSlot : MonoBehaviour
 
         activeSave.Save();
 
-        populatgeDetailsFromFile(SaveAndLoadMenu.instance.menuFunction, activeSave);
+        PopulatedDetails(SaveAndLoadMenu.instance.menuFunction);
     }
 
     public void Load()
     {
-        VNGameSave file = VNGameSave.Load(filePath, false);
+        VNGameSave file = File.Exists(filePath) ? VNGameSave.Load(filePath, false) : null;
+        if (file == null)
+        {
+            PopulatedDetails(SaveAndLoadMenu.instance.menuFunction);
+            return;
+        }
+
         SaveAndLoadMenu.instance.Close(closeAllMenus: true);
 
         if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == MainMenu.MAIN_MENU_SCENE)
@@ -123,9 +141,9 @@ public class SaveLoadSlot : MonoBehaviour
 
     public void Save()
     {
-        if (File.Exists(filePath))
+        if (File.Exists(filePath) || File.Exists(PreviewPath))
         {
-            string localizedText = LocalizationManager.Instance.GetLocalizedString("deleteSave");
+            string localizedText = LocalizationManager.Instance.GetLocalizedString("coverSave");
 
             Confirm(localizedText, OnConfirmSave);
         }

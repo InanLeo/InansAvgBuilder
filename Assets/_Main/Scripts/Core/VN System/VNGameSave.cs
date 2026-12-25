@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.IO;
 using History;
 using UnityEngine;
 using DIALOGUE;
@@ -40,18 +41,38 @@ namespace VISUALNOVEL
 
         internal static VNGameSave Read(string filePath)
         {
-            return FileManager.Load<VNGameSave>(filePath, ENCRYPT);
+            try
+            {
+                VNGameSave save = FileManager.Load<VNGameSave>(filePath, ENCRYPT);
+                if (save == null || save.newGame || save.activeState?.dialogue == null ||
+                    save.historyLogs == null || save.variables == null ||
+                    save.activeConversations == null || save.activeConversations.Length == 0)
+                    return null;
+
+                // A copied or renamed save must not redirect a later write to another slot.
+                if (int.TryParse(Path.GetFileNameWithoutExtension(filePath), out int slot) && save.slotNumber != slot)
+                    return null;
+
+                return save;
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException)
+            {
+                Debug.LogWarning($"Cannot read save '{filePath}': {e.Message}");
+                return null;
+            }
         }
 
         public static VNGameSave Load(string filePath, bool activateOnLoad = false)
         {
             VNGameSave save = Read(filePath);
-            
+            if (save == null)
+                return null;
+
             activeFile = save;
 
-            if(activateOnLoad)
+            if (activateOnLoad)
                 save.Activate();
-            
+
             return save;
         }
 

@@ -1,8 +1,8 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — P0 objective baseline reviewed with known defects. P1a and P1b verified in isolated Editor Play Mode. P1c through P8 remain open.
+**Status** — P0 objective baseline reviewed with known defects. P1a through P1c verified in isolated Editor Play Mode. Milestone A review and P2 through P8 remain open.
 
-**Next proposed work** — P1c — Isolate damaged slots, handle missing previews and correct the overwrite prompt. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Review Milestone A against the first delivery checklist, including pending standalone and human checks. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -290,6 +290,18 @@ The dialog removes only its own listeners and retires each request before runnin
 
 About eleven minutes including four sequential launches. The checkout recompiled with no errors and one obsolete API warning in `StyleHierarchy.cs`. The isolated Editor SearchDatabase exception recurred. Foreground interaction and actual overwrite writes were not tested. P1c still needs the correct overwrite prompt and recovery for missing images and damaged files.
 
+### P1c slot recovery at `d546087` (2026-12-25 UTC)
+
+The legacy reader rejects decode failures, incomplete top-level session data and conflicting numeric slot IDs before assigning the active file. The menu reads the thumbnail beside the selected file, releases its own preview textures and falls back to the existing placeholder. Image-only slots cannot load. Saving over either file requires confirmation. No repair, renaming, automatic deletion or format change.
+
+**Isolated Play Mode.** Use the local `RecoveryRegression.Begin` probe with `-batchmode -noaudio -job-worker-count 2 -fixturePageN` and an unused page from 5 to 10. Keep graphics enabled for screenshot writes. Add `-testEnglish` for English. The eight positions are a valid pair, missing image, malformed record, orphan image, invalid image, conflicting slot ID, empty slot and valid control. Enter Main Menu then New Game and use the serialized buttons. Compare slot bytes, active reference and number, name, current text, cursor and history across browsing and cancellation.
+
+- **Before** (`p1c-before.log`, page 5). 15 passed and 13 failed. A missing image stopped page population in both scenes. Individual retries exposed a JSON exception, an invalid preview and a mismatched slot. Overwrite displayed the delete prompt.
+- **After** (`p1c-after.log`, Chinese page 6, 33/33 and `p1c-english.log`, English page 7, 35/35). Delete and overwrite prompts differed in each language. Cancelled overwrite of the control, malformed record and image-only slot left all files intact. Confirmed overwrite changed the first record and preview only. Invalidating a record after preview left live progress intact on selection. Loading without a thumbnail reached 218. The extended English run also reloaded the new save at 2 with `LiveName`.
+- **Regression.** `p1b-post-recovery.log` passed 58/58 using complete disposable saves. `p1a-post-recovery.log` passed 23/23. The two P0 test pairs retained their hashes. Generated fixtures are archived separately under `P0Evidence/P1c-Fixtures`. Original Editor counts and latest modification times matched P0. No Play in the checkout.
+
+About ten minutes including five sequential launches. The checkout compiled with one existing obsolete API warning in `StyleHierarchy.cs`. The isolated SearchDatabase exception recurred. No desktop input or standalone build. A decodable same-name image has no reliable legacy identifier linking it to a particular revision. Deep validation of nested story data and interrupted writes remain outside P1. Review Milestone A before proceeding.
+
 ## P2 — Give each playthrough a lifecycle
 
 **Prerequisite.** P1 can read a candidate without activating it.
@@ -448,7 +460,7 @@ Keep previews isolated from live saves and restore the prior display on exit. Re
 - [x] **P0** — Verify all isolation boundaries. Record the Yuri opening, memory sequence and flower-choice baseline.
 - [x] **P1a** — Browse and paginate without changing the active slot, visible line or player name.
 - [x] **P1b** — Cancel A, then confirm B. Verify only B changes through each menu entry.
-- [ ] **P1c** — Cover empty, missing-preview, image-only and damaged slots without blocking other slots.
+- [x] **P1c** — Cover empty, missing-preview, image-only and damaged slots without blocking other slots.
 - [ ] **Milestone A** — Record observed and pending results, confirm the original saves and preferences are intact and identify the next requested task.
 
 ## Effort and review
