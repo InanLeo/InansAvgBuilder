@@ -22,6 +22,7 @@ public class UIConfirmationMenu : MonoBehaviour
     private UnityAction onYes;
     private UnityAction onNo;
     private int requestId;
+    internal bool IsOpen { get; private set; }
 
     void Awake()
     {
@@ -36,6 +37,7 @@ public class UIConfirmationMenu : MonoBehaviour
 
     private void OnDisable()
     {
+        IsOpen = false;
         ClearRequest();
     }
 
@@ -97,6 +99,9 @@ public class UIConfirmationMenu : MonoBehaviour
 
     public void Hide()
     {
+        if (IsOpen)
+            DIALOGUE.InputRouter.MenuClosed();
+        IsOpen = false;
         ClearRequest();
         bannerCG.Hide(1, true);
         rootCG.Hide(4f);
@@ -111,6 +116,7 @@ public class UIConfirmationMenu : MonoBehaviour
 
     private void ShowPanel()
     {
+        IsOpen = true;
         bannerCG.Show(1, true);
         rootCG.Show(4f);
         rootCG.SetInteractabelState(true);

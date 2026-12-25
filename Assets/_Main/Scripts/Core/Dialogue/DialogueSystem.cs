@@ -94,8 +94,18 @@ namespace DIALOGUE
             }
         }
 
+        internal InputRouter Inputs { get; } = new InputRouter();
+
+        private void Update()
+        {
+            Inputs.CheckRelease();
+        }
+
         public void OnUserPrompt_next()
         {
+            if (instance != this || !Inputs.TryConfirm())
+                return;
+
             onUserPrompt_Next?.Invoke();
 
             if (autoReader != null && autoReader.isOn)

@@ -11,6 +11,7 @@ public class VNMenuManager : MonoBehaviour
 
     private MenuPage activePage = null;
     private bool isOpen = false;
+    internal bool IsOpen => isOpen;
     
    
     [SerializeField] private CanvasGroup root;
@@ -116,6 +117,8 @@ public class VNMenuManager : MonoBehaviour
 
         rootCG.Hide(immediate: true);
         rootCG.SetInteractabelState(false);
+        if (isOpen)
+            DIALOGUE.InputRouter.MenuClosed();
         isOpen = false;
     }
     //

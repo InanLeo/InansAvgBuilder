@@ -1,8 +1,8 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 through P8 have not started.
+**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu input ownership is verified in isolated Editor Play Mode. P3 remains open. P4 through P8 have not started.
 
-**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Begin P3 with menu input ownership and a held-confirm regression. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Continue P3 with printing versus advancing and prompt identity. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -398,6 +398,18 @@ Read effective speed and timing settings from the same source as the settings UI
 **Fallback.** Restore the previous routing path and remove only the new subscriptions and timers. One active input policy governs each run.
 
 **Recommended pause.** At milestone B, the demo should support continued writing, sprite work and presentation tuning. P4 diagnostics can follow independently if content authoring takes priority over replacing the runner.
+
+### P3 menu input at `9de5b8b` (2026-12-25 UTC)
+
+**Scope.** Both scenes subscribe to General actions. Only Game Scene has a dialogue target. Keep the authored Next binding and ScreenClick event. The dialogue scene owns an `InputRouter` that rejects manual confirmation under a menu or confirmation panel, on the dismissal frame and while Next remains held after dismissal. Both entry points share one accepted confirmation per frame. Menu ownership also gates the three history shortcuts. System prompts, reading timers and speed bindings are unchanged.
+
+**Reproduction.** In a P2 disposable copy, place [MenuInput.cs](../../Tests/Editor/MenuInput.cs) in `Assets/Editor`. Run with `-batchmode -nographics -noaudio -job-worker-count 2 -projectPath <copy> -executeMethod MenuInput.Begin -logFile <log>`. The probe pairs a virtual keyboard with each scene's PlayerInput, counts performed actions and dispatches pointer events to the bound ScreenClick button. It opens and closes test menus programmatically. This tests the event receiver without a desktop, physical pointer raycast or player build.
+
+- **Before** (`p3-menu-paired.log`). 13/17 failed. Main Menu Space threw in OnNext. Enter under Settings advanced cursor 2 to 3. The Load page admitted both dialogue and log input. Two same-frame button events emitted two requests. An earlier unpaired probe lacked a verified keyboard action and was excluded.
+- **After** (`p3-menu-action.log`, then `p3-menu-submit.log`). 17/17 in each run. Polling the global keyboard initially missed a held confirm. Checking the bound Next action instead kept cursor 2 and zero prompts through dismissal, another button event and release. Load and confirmation panels blocked dialogue. Fresh Enter, including a same-frame button event in the extended run, reached 6 once. Two subsequent button events emitted one prompt and reached 7.
+- **Regression** (isolated `*-post-menu.log` runs). Profile 93/93, cold start 9/9, teardown 60/60, replacement 22/22, isolation 51/51, browsing 23/23, confirmation 58/58 and recovery 35/35. The existing pre-play Editor SearchDatabase exception remains.
+
+**Open P3 gates.** Test printing versus advancing, stale requests across prompts and sessions, held input across scene and focus changes, history return, choices and text fields, and Auto pause and takeover. Review effective speed sources and Inspector diagnostics separately. Same-frame suppression alone does not establish prompt identity. The Milestone A interactive check and human review remain pending.
 
 ## P4 — Define script contracts and compare them read-only
 

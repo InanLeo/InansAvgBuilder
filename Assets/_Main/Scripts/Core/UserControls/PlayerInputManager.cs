@@ -8,6 +8,54 @@ using UnityEngine.InputSystem;
 
 namespace DIALOGUE
 {
+    internal sealed class InputRouter
+    {
+        private int blockedFrame = -1;
+        private bool waitingForRelease;
+        private InputAction next;
+
+        internal static bool MenuOwnsInput =>
+            (VNMenuManager.instance != null && VNMenuManager.instance.IsOpen) ||
+            (UIConfirmationMenu.instance != null && UIConfirmationMenu.instance.IsOpen);
+
+        internal static void MenuClosed()
+        {
+            var dialogue = DialogueSystem.instance;
+            if (dialogue != null)
+                dialogue.Inputs.WaitForRelease();
+        }
+
+        internal void Bind(InputAction confirm)
+        {
+            next = confirm;
+            waitingForRelease = next.IsPressed();
+        }
+
+        internal void WaitForRelease()
+        {
+            blockedFrame = Time.frameCount;
+            waitingForRelease = next != null && next.IsPressed();
+        }
+
+        internal void CheckRelease()
+        {
+            if (waitingForRelease && !next.IsPressed())
+                waitingForRelease = false;
+        }
+
+        internal bool CanRoute => !MenuOwnsInput && !waitingForRelease && blockedFrame != Time.frameCount;
+
+        internal bool TryConfirm()
+        {
+            if (!CanRoute)
+                return false;
+
+            // Keyboard and the screen button can report the same submit in one frame.
+            blockedFrame = Time.frameCount;
+            return true;
+        }
+    }
+
     public class PlayerInputManager : MonoBehaviour
     {
         private PlayerInput input;
@@ -20,6 +68,12 @@ namespace DIALOGUE
             input = GetComponent<PlayerInput>();
 
             InitializaAction();
+        }
+
+        private void Start()
+        {
+            if (DialogueSystem.instance != null)
+                DialogueSystem.instance.Inputs.Bind(input.actions["Next"]);
         }
 
         private void InitializaAction()
@@ -49,21 +103,31 @@ namespace DIALOGUE
 
         public void OnNext(InputAction.CallbackContext c)
         {
-            DialogueSystem.instance.OnUserPrompt_next();
+            var dialogue = DialogueSystem.instance;
+            if (dialogue != null)
+                dialogue.OnUserPrompt_next();
         }
+
+        private static bool CanUseHistory => DialogueSystem.instance != null &&
+            DialogueSystem.instance.Inputs.CanRoute && HistoryManager.instance != null;
 
         public void OnHistoryBack(InputAction.CallbackContext c)
         {
-            HistoryManager.instance.GoBack();
+            if (CanUseHistory)
+                HistoryManager.instance.GoBack();
         }
 
         public void OnHistoryForward(InputAction.CallbackContext c)
         {
-            HistoryManager.instance.GoForward();
+            if (CanUseHistory)
+                HistoryManager.instance.GoForward();
         }
 
         public void OnHistoryToggleLog(InputAction.CallbackContext c)
         {
+            if (!CanUseHistory)
+                return;
+
             var logs = HistoryManager.instance.logManager;
 
             if (!logs.isOpen)
