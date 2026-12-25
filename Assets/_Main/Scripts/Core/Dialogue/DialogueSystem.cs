@@ -132,6 +132,11 @@ namespace DIALOGUE
 
         internal InputRouter Inputs { get; } = new InputRouter();
 
+        private void OnApplicationFocus(bool focused)
+        {
+            Inputs.SetFocus(focused);
+        }
+
         private void Update()
         {
             Inputs.CheckRelease();

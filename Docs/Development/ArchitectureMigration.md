@@ -1,8 +1,8 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership and manual reveal and advance boundaries are verified in isolated Editor Play Mode. P3 remains open. P4 through P8 have not started.
+**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership, manual reveal and advance, Auto pause and manual takeover are verified in isolated Editor Play Mode. P3 remains open. P4 through P8 have not started.
 
-**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Continue P3 with Auto pause under menus and manual takeover. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Continue P3 with history return and log input ownership. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -419,7 +419,17 @@ Read effective speed and timing settings from the same source as the settings UI
 - **After** (`p3-reveal-after.log` and `p3-reveal-repeat.log`). 18/18 twice. All three stale inputs left the completed opening waiting at 2. Delayed Space reached the action but emitted no new prompt. A replacement started at normal speed. Fresh Space, a new pointer press and a combined Enter/button submit each advanced once to 6 in their respective runs.
 - **Regression** (isolated `*-post-reveal.log`). Menu input 17/17, P2 profile and cold startup 102/102, teardown 60/60, replacement 22/22, isolation 51/51 and P1 browsing, confirmation and recovery 116/116. The existing Editor SearchDatabase exception still appears before play.
 
-**Open P3 gates.** Verify held input across scene and focus changes, Auto pause and takeover, history return, choices and text fields. Check effective speeds and Inspector diagnostics separately. This batch covers manual input at reveal and wait boundaries and conversation replacement. Other delayed producers, including Auto and asynchronous command completions, remain unverified. Milestone A interaction and human review remain pending.
+### P3 Auto ownership at `0bd1b7a` (2026-12-25 UTC)
+
+**Behavior.** Auto retains its immediate first advance when enabled on completed text. Normal and quick reading count scaled time only while the game has focus and neither a menu nor a confirmation owns input. Keep the remaining delay in the active coroutine so a manual cancellation cannot leave a separate resume task. A blocked toggle cannot start a new run. Cancelling quick-read restores permission to show the continue prompt. Focus recovery uses the existing release guard.
+
+**Reproduction.** Follow the isolated MenuInput setup with [AutoOwnership.cs](../../Tests/Editor/AutoOwnership.cs) and `-executeMethod AutoOwnership.Begin`. Replay the actual opening at cursor 2. Dispatch the bound Auto button, pair a virtual keyboard and use the screen button for takeover. Inject Unity focus callbacks on the dialogue object. No OS focus change, physical raycast, build or standalone run.
+
+- **Before** (`p3-auto-focus-before.log`). 13/32 failed. The completed opening waited 1.501 seconds in the control. Settings, a covering confirmation and simulated focus loss did not hold the line. An Auto button event under Settings restarted a cancelled run. Quick-read advanced under the menu, and clicking while quick-read was printing left the continue prompt suppressed. Fresh Enter already stopped normal Auto.
+- **After** (`p3-auto-after.log`, `p3-auto-repeat.log`). 32/32 twice. The first run measured 1.500 seconds of active delay for the control, Settings followed by confirmation, and focus loss. Pauses began about 0.55 seconds into the delay. The probe compares active time with the control within 0.16 seconds. Fresh Enter after closing Load advanced once to 6 and remained there for 2.6 seconds. A held Enter across focus recovery required release. Quick-read resumed once after dismissal and manual cancellation restored the prompt at 2.
+- **Regression** (isolated `*-post-auto.log`). Menu 17/17, reveal 18/18, P2 235/235, P1 116/116. The existing Editor SearchDatabase exception still appears before play.
+
+**Open P3 gates.** Test history return and log ownership, choice and text field input, and held controls across scene changes. Review speed sources, Inspector diagnostics and Skip separately. The existing active Skip interval and quick-read speed binding, including the zero-speed question, are unchanged. The focus test validates callback handling only. OS delivery, perceived pacing and the Milestone A player interaction remain separate checks.
 
 ## P4 — Define script contracts and compare them read-only
 

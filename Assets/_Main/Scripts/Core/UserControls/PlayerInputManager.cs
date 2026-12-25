@@ -43,7 +43,20 @@ namespace DIALOGUE
                 waitingForRelease = false;
         }
 
-        internal bool CanRoute => !MenuOwnsInput && !waitingForRelease && blockedFrame != Time.frameCount;
+        private bool focused = true;
+        internal bool ReadingPaused => !focused || MenuOwnsInput;
+
+        internal void SetFocus(bool value)
+        {
+            if (focused == value)
+                return;
+
+            focused = value;
+            if (focused)
+                WaitForRelease();
+        }
+
+        internal bool CanRoute => !ReadingPaused && !waitingForRelease && blockedFrame != Time.frameCount;
 
         internal bool TryConfirm()
         {

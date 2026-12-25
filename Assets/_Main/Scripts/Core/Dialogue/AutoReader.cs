@@ -61,9 +61,11 @@ namespace DIALOGUE
             StatusText.text = string.Empty;
         }
 
+        private bool ReadingPaused => DialogueSystem.instance.Inputs.ReadingPaused;
+
         public void Enable()
         {
-            if (isOn)
+            if (isOn || ReadingPaused)
             {
                 return;
             }
@@ -79,9 +81,38 @@ namespace DIALOGUE
             }
 
             StopCoroutine(co_running);
+            dialoguePrompt.CanShowPrormpt = true;
             skip = false;
             co_running = null;
             StatusText.text = string.Empty;
+        }
+
+        private IEnumerator WaitForReadingTime(bool quick)
+        {
+            while (!architect.isBuilding && !conversationManager.isWaitingOnAutuTimer)
+                yield return null;
+
+            float elapsed = 0f;
+            while (architect.isBuilding || conversationManager.isWaitingOnAutuTimer)
+            {
+                yield return null;
+                if (!ReadingPaused)
+                    elapsed += Time.deltaTime;
+            }
+
+            float rate = quick ? DEFAULT_CHARACTER_READ_PER_SECOND + 80f : DEFAULT_CHARACTER_READ_PER_SECOND;
+            float duration = Mathf.Clamp(architect.tmpro.textInfo.characterCount / rate, MIN_READ_TIME, MAX_READ_TIME);
+            float remaining = Mathf.Clamp(duration - elapsed, MIN_READ_TIME, MAX_READ_TIME);
+            remaining = quick ? (remaining / speed) - 0.5f : remaining + READ_TIME_PADDING;
+
+            // Keep the remaining delay in this coroutine so Disable also cancels a paused read.
+            do
+            {
+                yield return null;
+                if (!ReadingPaused)
+                    remaining -= Time.deltaTime;
+            }
+            while (remaining > 0f || ReadingPaused);
         }
 
         private IEnumerator AutoRead()
@@ -104,22 +135,7 @@ namespace DIALOGUE
                 //read and wait
                 if (!skip)
                 {
-                    while (!architect.isBuilding && !conversationManager.isWaitingOnAutuTimer)
-                    {
-                        yield return null;
-                    }
-
-                    float timeStart = Time.time;
-
-                    while (architect.isBuilding || conversationManager.isWaitingOnAutuTimer)
-                        yield return null;
-
-                    float timeToRead = Mathf.Clamp((float)architect.tmpro.textInfo.characterCount/DEFAULT_CHARACTER_READ_PER_SECOND, MIN_READ_TIME, MAX_READ_TIME);
-                    timeToRead = Mathf.Clamp(timeToRead - (Time.time - timeStart), MIN_READ_TIME, MAX_READ_TIME);
-
-                    timeToRead = (timeToRead ) + READ_TIME_PADDING;
-
-                    yield return new WaitForSeconds(timeToRead);
+                    yield return WaitForReadingTime(false);
                 }
 
                 //skip
@@ -138,7 +154,7 @@ namespace DIALOGUE
 
         public void Toggle_Auto()
         {
-            if (!allowToggle)
+            if (!allowToggle || ReadingPaused)
             {
                 // update needed on ui
                 return;
@@ -165,7 +181,7 @@ namespace DIALOGUE
 
         public void Toggle_Skip()
         {
-            if (!allowToggle)
+            if (!allowToggle || ReadingPaused)
             {
                 // update needed on ui
                 return;
@@ -213,22 +229,7 @@ namespace DIALOGUE
 
             if (!skip)
             {
-                while (!architect.isBuilding && !conversationManager.isWaitingOnAutuTimer)
-                {
-                    yield return null;
-                }
-
-                float timeStart = Time.time;
-
-                while (architect.isBuilding || conversationManager.isWaitingOnAutuTimer)
-                    yield return null;
-
-                float timeToRead = Mathf.Clamp((float)architect.tmpro.textInfo.characterCount / (DEFAULT_CHARACTER_READ_PER_SECOND+80f), MIN_READ_TIME, MAX_READ_TIME);
-                timeToRead = Mathf.Clamp(timeToRead - (Time.time - timeStart), MIN_READ_TIME, MAX_READ_TIME);
-
-                timeToRead = (timeToRead / speed) - 0.5f;
-
-                yield return new WaitForSeconds(timeToRead);
+                yield return WaitForReadingTime(true);
             }
             else
             {
