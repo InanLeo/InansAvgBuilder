@@ -2,7 +2,7 @@
 
 **Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership, manual reveal and advance, Auto pause, manual takeover, history, choice, text entry and held confirmation across scenes are verified in isolated Editor Play Mode. Text speed restoration and Inspector diagnostics passed automated checks. P3 remains open. P4 read-only comparison is in progress. P5 through P8 have not started.
 
-**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Resolve Auto and quick-read timing and unread Skip policy before closing P3. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Prepare stable segment identity and read persistence for the approved Skip policy in the [P3 handoff](#p3-handoff-for-the-next-thread-2026-12-25-utc). Auto and scripted quick-read timing are verified. Run the retained Milestone A player check when the desktop is available. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -499,7 +499,28 @@ Both production Settings pages expose the same three left-to-right sliders. The 
 
 **Evidence.** The initial timing runs passed 56/56 twice (`p3-map-after.log`, `p3-map-ReadingSources.log`). The expanded probe passed 66/66 with the startup fixture (`p3-map-reveal.log`) and 65/65 using the normal entry with the default 0.5 profile (`p3-map-default.log`). Prior isolated checks passed 99/99 (Auto 32, Skip 11, prompts 18, menus 17, history 21). The menu and Game Scene restored 0.25 before any Auto slider edit. In both locales the probe read the production Yuri text through FileManager and entered at cursor 27. Line 29 ran `next()` with the Skip slider moved. Auto preference 0 yielded a 0.500 second quick delay and one advance. With preference 0.25 virtual Space during the scheduled delay took over in 0.001 seconds. Both paths held cursor 30 with the prompt visible after reveal and no duplicate advance. The expanded probe also checked actual TMP text and takeover during reveal. In both languages the latter stayed at cursor 29 with a visible prompt until a distinct Space moved to 30. The P0 visibility risk did not recur in these simulations. Skip measured 0.050 seconds and resumed with 0.030 after 0.020 active seconds. The existing Editor SearchDatabase index exception preceded the probe. Skip logged a DOTween safe-mode warning for a destroyed CanvasGroup during a fade. No visual or hardware verification here.
 
-**Open P3 gates.** The six explicit exit scenarios have automated evidence. Skip-unread defaults to false, but no read-state check gates Skip advancement. Review that policy separately before closing P3. Inspector layout, perceived pacing, physical input and Milestone A interaction remain pending. P5 still requires both P3 and P4.
+### P3 handoff for the next thread (2026-12-25 UTC)
+
+**Tested HEAD** `8d68d53b05944e84c62dfe1f5a344354c50b6fb5` on `Develop`. Start with [Project.md](Project.md), this [plan](ArchitectureMigration.md) and [LegacyContracts.md](LegacyContracts.md#p4-evidence-and-decisions). Recheck HEAD and the working tree. Use English for code, comments, documentation, logs and tests. Use Chinese for Editor labels, prompts, tooltips and menus. Preserve both player locales.
+
+**Objective evidence.** The isolated Unity 6000.3.8f1 Editor compiled and ran the matching Core and test sources. The table combines ten gap runs (`*-handoff-8d68d53.log`) with verified `p3-map-*.log` results from the same sources. Counts are assertions.
+
+| Phase | Evidence | Result |
+| --- | --- | ---: |
+| P1 | Preview, confirmation, damaged slots and overwrite | 116/116 |
+| P2 | Session isolation and replacement, scene teardown, profile and cold reload | 235/235 |
+| P3 | Menu, reveal, Auto, history and Skip (99), panel and scene changes (59), ReadingSources with saved 0.25 (66) | 224/224 |
+
+The separate default-profile run passed 65/65. See the approved timing section above for the 3 / 1.5 / 0.5 second curve, scripted 1× and Skip at 0.05 seconds. All six explicit input exit scenarios have automated evidence. Keep Milestone B open until the approved policy below is implemented and verified. Inspector presentation, pacing, physical input and the retained Milestone A player check await desktop access and human review.
+
+**Approved policy, pending implementation.** With Skip Unread off, skip only previously read segments and stop at the first unread one. With it on, unread segments may also be skipped. Neither mode may select an option or submit text.
+
+**Current state.** Both `skipUnreadText` and `continueSkippingAfterChoice` initialize to false. The tracked Editor `Assets/gameData/vnconfig.cfg` stores true for both. The isolated profile stores false for both. In Main Menu and Game Scene both serialized toggles start on with empty persistent listener lists. `VN_Configuration.Load` does not explicitly restore them. The two ConfigMenu methods invert stored flags. These source observations do not establish what a live click does. AutoReader has no read check. After a manual answer, `LL_Choice` queues the branch and disables active Skip if the configuration exists and `continueSkippingAfterChoice` is false. True leaves active Skip alone. It does not choose an answer or start Skip.
+
+- Preserve saved choices. Test missing config and all four saved flag combinations in both scenes and after restart. Check displayed state, stored preference and effective behavior separately. Verify the polarity of `StopSkipBeforeChoice`. With each unread setting, replay read → unread → read in both languages, including reload. Verify the first unread segment remains available with the option off. Require deliberate choice and text submission in both modes. Test both resume settings separately after manual selection, including an unread branch entry. No automatic selection or duplicate input.
+- Decide what counts as read, whether it crosses saves, sessions or languages, and how unknown or changed content behaves. Slot history evicts entries beyond 100. Positional conversation ranges can silently decode different content after translation. Neither is a durable read ledger. No read IDs, persistence change or unread behavior were introduced here.
+
+**Next P4 slice for the fresh thread.** Prototype a read-only mapping fixture for stable chapter, branch, node and segment identity. Use the Natasha 358–359 / English 354–355 offset, split speech at 27 and the separate Chinese Load2 arms in [the diagnostics](LegacyContracts.md#translation-and-stable-identity). Test insertion, repeated text, nested returns and ambiguous pairs. Require explicit author mapping where uncertain. Establish durable read persistence and reload tests before switching Skip. No cursor or history fallback. Keep unresolved content off new playback paths. P5 requires both P3 and P4.
 
 ## P4 — Define script contracts and compare them read-only
 
