@@ -41,6 +41,12 @@ namespace History
             DialogueSystem.instance.onClear += LogCurrentState;
         }
 
+        private void OnDestroy()
+        {
+            if (instance == this)
+                instance = null;
+        }
+
         public void LogCurrentState()
         {
             HistoryState state = HistoryState.Capture();

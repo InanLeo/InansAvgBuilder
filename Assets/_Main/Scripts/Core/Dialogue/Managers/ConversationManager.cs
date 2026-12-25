@@ -69,6 +69,13 @@ namespace DIALOGUE
 
         }
 
+        internal void Release()
+        {
+            // Unity stops the owning scene's coroutines when it destroys the dialogue object.
+            process = null;
+            conversationQueue.Clear();
+        }
+
         public void StopConversation()
         {
             if (!isRunning)

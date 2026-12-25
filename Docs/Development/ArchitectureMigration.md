@@ -1,8 +1,8 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 is in progress. New-game isolation, in-game replacement and damaged queue rejection are verified in Editor Play Mode. P3 through P8 have not started.
+**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 is in progress. New-game isolation, in-game replacement, damaged queue rejection and repeated scene teardown are verified in Editor Play Mode. P3 through P8 have not started.
 
-**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Check P2 scene teardown and service lifetimes across repeated menu returns. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Review P2 startup, settings and gallery retention and remaining scene ownership. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -351,7 +351,15 @@ Slot selection prepares the complete conversation queue before replacing the ses
 - **After** (`p2-load-after.log`, 17/17, then `p2-load-queue.log`, 22/22). B restored 37 without calling A. An inline opening with a completed compressed parent retained both entries. Rejection preserved the same file, history, name binding, visible dialogue and queue. The next advance moved from 2 to 6. Both files kept their bytes. Main Menu rejected the damaged slot and then loaded the valid slot at 2.
 - **Regression** (`p2-session-post-load.log`, `p1a-post-load.log`, `p1b-post-load.log`, `p1c-post-load.log`). Session isolation 51/51, preview 23/23, confirmation 58/58 and recovery 35/35. The existing Editor SearchDatabase exception still appears before play.
 
-**Open P2 work.** Check scene subscriptions, pending work and application services across repeated returns to the menu. Validation covers conversation records and ranges, not rollback of arbitrary presentation failures after activation. Legacy scalar inference remains ambiguous. No standalone run this batch.
+### P2 scene teardown at `e30fbea` (2026-12-25 UTC)
+
+**Reproduction.** Use the P2 disposable setup with [SceneLifetime.cs](../../Tests/Editor/SceneLifetime.cs) and `-executeMethod SceneLifetime.Begin`. Start three games through Main Menu. Use Home twice while navigating history and once with Auto enabled. Leave a 60-second wait outstanding each time. Retain the old managed publishers to simulate late notifications after Unity destroys their native objects.
+
+- **Before** (`p2-life-split.log`). 33 of 60 checks failed. Destroyed scene objects remained in static fields. Old prompt and clear listeners stayed attached. A test notification reached the retired listener in both subsequent games. Conversation, Auto and command handles reported unfinished work. The audio service already survived all seven scene checkpoints as one instance. Separately, `p2-life-before.log` showed Main Menu starting an audio fade after the service was destroyed at shutdown.
+- **After** (`p2-life-after.log`). 60/60 passed. The dialogue publisher clears both event lists on destruction. Unity stops scene coroutines. Owners clear the queue, command list, handles and tested static references without running command skip actions. Main Menu still stops its track when the audio service exists. No destroyed-audio exception appeared on exit.
+- **Regression** (`p2-load-post-life.log`, `p2-session-post-life.log`, `p1a-post-life.log`, `p1b-post-life.log`, `p1c-post-life.log`). Replacement 22/22, session isolation 51/51, preview 23/23, confirmation 58/58 and recovery 35/35. The pre-play Editor SearchDatabase exception remains.
+
+**P2 review.** The explicit exit examples now pass in isolated Editor Play Mode. Review the existing Main Menu startup path, settings and gallery retention, and remaining scene owners before closing P2. This sample covers dialogue, history, Auto, a pending command and audio service identity. It does not certify every tween, video callback or presentation failure. Legacy scalar inference remains ambiguous. No standalone run this batch.
 
 About thirteen minutes including seven sequential Editor launches. The checkout stayed out of Play and compiled with the existing `StyleHierarchy.cs` warning. The isolated SearchDatabase exception recurred. The original and final probes intermittently reported a destroyed AudioManager during Editor shutdown after the result line. Track this separately from live menu transitions.
 

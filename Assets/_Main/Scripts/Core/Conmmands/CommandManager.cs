@@ -55,6 +55,21 @@ namespace COMMANDS
 
         }
 
+        private void OnDestroy()
+        {
+            if (instance != this)
+                return;
+
+            // Unity stops these coroutines on unload. Skip handlers would apply final poses to a retiring scene.
+            foreach (var process in activeProcess)
+            {
+                if (process.runningProcess != null)
+                    process.runningProcess.isDone = true;
+            }
+            activeProcess.Clear();
+            instance = null;
+        }
+
         public CoroutineWrapper Execute(string commandName, params string[] args)
         {
             if (commandName.Contains(SUB_COMMAND_IDENTIFIER))

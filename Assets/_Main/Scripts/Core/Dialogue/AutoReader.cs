@@ -47,6 +47,14 @@ namespace DIALOGUE
             }
 
         }
+
+        private void OnDestroy()
+        {
+            co_running = null;
+            if (instance == this)
+                instance = null;
+        }
+
         public void Initialize(ConversationManager conversationManager)
         {
             this.conversationManager = conversationManager;

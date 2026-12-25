@@ -109,7 +109,12 @@ public class MainMenu : MonoBehaviour
         {
             rotationSequence.Kill();
         }
-        AudioManager.instance.StopTrack(1);
+        if (instance == this)
+        {
+            instance = null;
+            if (AudioManager.instance != null)
+                AudioManager.instance.StopTrack(1);
+        }
         // 如果对象销毁，确保相关动画被终止
 
     }

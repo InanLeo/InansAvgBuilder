@@ -61,6 +61,17 @@ namespace DIALOGUE
             
         }
 
+        private void OnDestroy()
+        {
+            if (instance != this)
+                return;
+
+            onUserPrompt_Next = null;
+            onClear = null;
+            conversationManager?.Release();
+            instance = null;
+        }
+
         bool _initialized = false;
 
         private void Initialize()
