@@ -74,7 +74,13 @@ public class VariableStore
 
     }
 
-    public static Dictionary<string, Database> databases = new Dictionary<string, Database>(){{DEFAULT_DATABASE_NAME, new Database(DEFAULT_DATABASE_NAME) }};
+    public static Dictionary<string, Database> databases => VISUALNOVEL.VNManager.Session.Databases;
+
+    internal static Dictionary<string, Database> CreateDatabases()
+    {
+        return new Dictionary<string, Database> { { DEFAULT_DATABASE_NAME, new Database(DEFAULT_DATABASE_NAME) } };
+    }
+
     private static Database defaultDatabase => databases[DEFAULT_DATABASE_NAME];
     public static bool CreateDatabase(string name)
     {

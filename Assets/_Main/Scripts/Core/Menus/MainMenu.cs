@@ -59,11 +59,7 @@ public class MainMenu : MonoBehaviour
     private void StartNewGame()
     {
         pureNewGame = true;
-
-
-        VNGameSave.activeFile = new VNGameSave();
-
-        VNGameSave.activeFile = new VNGameSave();
+        VNManager.BeginSession(new VNGameSave());
         StartCoroutine(StartingGame());
     }
 
@@ -74,14 +70,14 @@ public class MainMenu : MonoBehaviour
 
     public void LoadGame(VNGameSave file)
     {
-        VNGameSave.activeFile = file;
+        VNManager.BeginSession(file);
         StartCoroutine(StartingGame());
     }
 
     public void StartGameOnflowChart()
     {
         FlowChartNewgame = true;
-        VNGameSave.activeFile = new VNGameSave();
+        VNManager.BeginSession(new VNGameSave());
         StartCoroutine(StartingGame());
     }
 

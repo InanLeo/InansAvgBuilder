@@ -1,8 +1,8 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 through P8 have not started.
+**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 is in progress. New-game isolation is verified in Editor Play Mode. P3 through P8 have not started.
 
-**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Review the P2 session boundary before implementation. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Test P2 session replacement during in-game load and rejection of invalid candidates. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -329,6 +329,21 @@ Both menu and in-game loading should follow the same sequence. Read a candidate,
 **Exit.** Set a variable in A, return to the menu and start B. No values or callbacks from A reach B. Repeat the cycle and verify a single set of bindings. A failed load leaves the old session usable or the main menu open.
 
 **Fallback.** Retain the original `MainMenu` and `VNManager` entry points. Restore the previous startup path as a unit. Never synchronize two mutable variable stores.
+
+### P2 first session boundary at `eb26b80` (2026-12-25 UTC)
+
+New Game and menu load start a fresh `GameSession`. `VNGameSave.activeFile` and `VariableStore.databases` address its file and single variable table. The scene binds `VN.mainCharName` to that session. Destroying the owning VNManager returns these accessors to an empty scope. The existing conversation manager still advances the story. No changes to serialized save fields, dialogue, settings or gallery data.
+
+**Reproduction.** In a disposable copy following P0 isolation, set company `P0Isolation` and use a unique product. Copy [SessionIsolation.cs](../../Tests/Editor/SessionIsolation.cs) into the copy's `Assets/Editor`. Run Unity with `-batchmode -nographics -noaudio -job-worker-count 2 -projectPath <copy> -executeMethod SessionIsolation.Begin -logFile <log>`. The test exits the isolated Editor itself. It uses the Main Menu and Home entry points without keyboard or mouse input.
+
+- **Before** (`p2-session-before.log`). 16 of 39 checks failed over three new games. The menu kept the active file and bindings. Local values and a registered setter survived. A retained name setter wrote to the next game. The opening cursor, empty history and single history listener already matched expectations.
+- **Isolation** (`p2-session-after.log`). 39/39 passed. Extending the test with a fourth entry through Main Menu exposed three missing legacy variables (`p2-legacy-before.log`). The old setter updated only existing entries. Create missing entries after applying the original Boolean, integer, float and string inference order. Untagged strings that resemble numbers remain ambiguous.
+- **Final** (`p2-legacy-after.log`). 51/51 passed with the checked-in test. Each new game opened at cursor 2 with one fresh name binding. The in-memory legacy candidate restored the player, a default Boolean, named integer and string. Retained bindings could not reach the current file.
+- **P1 regression** (local `p1a-post-session.log`, `p1b-post-session.log`, `p1c-post-session.log`). 23/23, 58/58 and 35/35 passed. Cold menu load reached 216 and in-game load reached 218. A confirmed overwrite reloaded at 2 with the expected name. A record damaged after preview did not replace active progress. The original 35 tracked data files matched P0. The Milestone A executable stayed unchanged.
+
+**Open P2 work.** An in-game load still replaces the file in the current session. Verify that variables absent from the selected file and retained callbacks cannot cross that boundary. Validate candidates before replacing a session in either scene. A damaged top-level record is covered, but failure during deeper restoration and general subscription teardown remain unverified. No standalone run this batch.
+
+About thirteen minutes including seven sequential Editor launches. The checkout stayed out of Play and compiled with the existing `StyleHierarchy.cs` warning. The isolated SearchDatabase exception recurred. The original and final probes intermittently reported a destroyed AudioManager during Editor shutdown after the result line. Track this separately from live menu transitions.
 
 ## P3 — Route input and separate reading modes from story waits
 

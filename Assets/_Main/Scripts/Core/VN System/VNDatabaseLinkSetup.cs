@@ -12,9 +12,10 @@ namespace VISUALNOVEL
     {
         public void SetupExternalLinks()
         {
-            VariableStore.CreateVariable("VN.mainCharName", "", () => VNGameSave.activeFile.playerName, value => VNGameSave.activeFile.playerName =  value);
-
-            
+            GameSession session = VNManager.Session;
+            VariableStore.CreateVariable("VN.mainCharName", "",
+                () => session.File.playerName,
+                value => session.File.playerName = value);
         }
     }
 }

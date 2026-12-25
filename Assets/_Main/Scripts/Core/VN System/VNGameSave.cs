@@ -15,7 +15,11 @@ namespace VISUALNOVEL
     [System.Serializable]
     public class VNGameSave
     {
-        public static VNGameSave activeFile = null;
+        public static VNGameSave activeFile
+        {
+            get => VNManager.Session.File;
+            set => VNManager.Session.File = value;
+        }
 
         public const string FILE_TYPE = ".vns";
         public const string SCREENSHOT_FILT_TYPE = ".jpg";
@@ -240,18 +244,17 @@ namespace VISUALNOVEL
         {
             foreach (var variable in variables)
             {
-                string val = variable.value;
+                // Legacy slots store strings. Keep the existing inference order.
+                object value = variable.value;
+                if (bool.TryParse(variable.value, out bool flag))
+                    value = flag;
+                else if (int.TryParse(variable.value, out int number))
+                    value = number;
+                else if (float.TryParse(variable.value, out float amount))
+                    value = amount;
 
-              
-
-                if (bool.TryParse(val, out bool b_val))
-                    VariableStore.TrySetValue(variable.name, b_val);
-                else if(int.TryParse(val, out int i_val))
-                    VariableStore.TrySetValue(variable.name, i_val);
-                else if(float.TryParse(val, out float f_val))
-                    VariableStore.TrySetValue(variable.name, f_val);
-                else 
-                    VariableStore.TrySetValue(variable.name, val);
+                if (!VariableStore.TrySetValue(variable.name, value))
+                    VariableStore.CreateVariable(variable.name, value);
             }
         }
     }

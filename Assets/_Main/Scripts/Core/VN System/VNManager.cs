@@ -6,33 +6,44 @@ using DIALOGUE;
 
 namespace VISUALNOVEL
 {
+    internal sealed class GameSession
+    {
+        internal VNGameSave File;
+        internal readonly Dictionary<string, VariableStore.Database> Databases = VariableStore.CreateDatabases();
+    }
 
-   
     public class VNManager : MonoBehaviour
     {
         public static VNManager instance { get; private set; }
+
+        // An empty scope keeps menu lookups independent of the last playthrough.
+        internal static GameSession Session { get; private set; } = new GameSession();
 
         [SerializeField] private VisualNovelSO config;
 
         public Camera mainCamera;
 
+        internal static void BeginSession(VNGameSave file)
+        {
+            Session = new GameSession { File = file };
+        }
+
         private void Awake()
         {
-           
-                instance = this;
+            instance = this;
+            if (Session.File == null)
+                BeginSession(new VNGameSave());
 
-                
-                VNDatabaseLinkSetup linkSetup = GetComponent<VNDatabaseLinkSetup>();
-                linkSetup.SetupExternalLinks();
+            GetComponent<VNDatabaseLinkSetup>().SetupExternalLinks();
+        }
 
-                if (VNGameSave.activeFile == null)
-                {
-                    VNGameSave.activeFile = new VNGameSave();
-                }
+        private void OnDestroy()
+        {
+            if (instance != this)
+                return;
 
-
-               
-           
+            instance = null;
+            Session = new GameSession();
         }
 
         private void Start()
