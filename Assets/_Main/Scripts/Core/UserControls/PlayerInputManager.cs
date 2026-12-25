@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using History;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 
 namespace DIALOGUE
@@ -28,18 +29,31 @@ namespace DIALOGUE
         internal void Bind(InputAction confirm)
         {
             next = confirm;
-            waitingForRelease = next.IsPressed();
+            waitingForRelease = ConfirmHeld();
+        }
+
+        private bool ConfirmHeld()
+        {
+            // A newly enabled Button action can be idle while a bound key is already down.
+            if (next == null)
+                return false;
+
+            foreach (var control in next.controls)
+                if (control is ButtonControl button && button.isPressed)
+                    return true;
+
+            return next.IsPressed();
         }
 
         internal void WaitForRelease()
         {
             blockedFrame = Time.frameCount;
-            waitingForRelease = next != null && next.IsPressed();
+            waitingForRelease = ConfirmHeld();
         }
 
         internal void CheckRelease()
         {
-            if (waitingForRelease && !next.IsPressed())
+            if (waitingForRelease && !ConfirmHeld())
                 waitingForRelease = false;
         }
 

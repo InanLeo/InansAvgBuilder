@@ -1,8 +1,8 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership, manual reveal and advance, Auto pause, manual takeover, history, choice and text entry input are verified in isolated Editor Play Mode. P3 remains open. P4 through P8 have not started.
+**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership, manual reveal and advance, Auto pause, manual takeover, history, choice, text entry and held confirmation across scenes are verified in isolated Editor Play Mode. P3 remains open. P4 through P8 have not started.
 
-**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Continue P3 with held controls across scene changes. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Continue P3 with a review of speed sources and Inspector diagnostics. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -449,7 +449,17 @@ Read effective speed and timing settings from the same source as the settings UI
 
 **Regression.** `*-post-panel.log` passed 439 checks in the same isolated copy across P1 (116), P2 (235) and prior P3 (88).
 
-**Open P3 gates.** Test held controls across scene changes. Review speed sources, Inspector diagnostics and Skip separately. The zero-speed question, perceived pacing, OS delivery and Milestone A player interaction remain open.
+### P3 held confirmation at `6a539d2` (2026-12-25 UTC)
+
+**Baseline.** `p3-scene-baseline.log` failed 7/30 checks including downstream cursor checks. With Enter held from Main Menu, the newly enabled Next button action reported idle despite its bound key being down. An overlapping Space and a screen click reached dialogue before neutral after New Game and Main Menu load. In-game load retained its existing action and passed. Device state was sampled after dynamic input updates because the Editor update callback can read a different state.
+
+**Change.** At binding and while waiting for release, the router checks the button controls resolved by Next as well as the action. The existing action asset, bindings, menu handlers and dialogue timing remain unchanged.
+
+**Verification.** Use `Tests/Editor/SceneConfirm.cs` as `SceneConfirm.Begin` in the disposable batch copy with the read-only P0 Yuri slot 1 fixture at cursor 218. The probe checks its SHA-256 before entering Play Mode. The initial fix run passed 29/30 with one fixed-time sample still at opening transition cursor 5. The final probe waits for the next completed prompt. `p3-scene-ready.log` and `p3-scene-repeat.log` each passed 30/30. Enter remained down through New Game, in-game slot selection and Home followed by Main Menu slot selection. Overlapping Space, a screen click and release left the prompt intact. A new Space advanced once from 2 to 6 or from 218 to 221. The probe pairs a virtual keyboard before scene Start, simulates focus, calls menu handlers and dispatches button events. OS delivery, physical UI navigation and pointer raycasts remain unverified.
+
+**Regression.** `*-post-scene.log` passed 468 prior checks across P1 (116), P2 (235) and P3 (117).
+
+**Open P3 gates.** Review speed sources, Inspector diagnostics and Skip separately. The zero-speed question, perceived pacing, OS delivery and Milestone A player interaction remain open.
 
 ## P4 — Define script contracts and compare them read-only
 
