@@ -2,7 +2,7 @@
 
 **Status** — P0 Editor baseline recorded for both languages with known defects. Windows x64 build passed. Cold start exposed a localization preload error. Standalone checks remain open. P1–P8 are pending.
 
-**Next proposed work** — Investigate asset table preloading in the isolated player, then revisit the [first delivery checklist](#first-delivery-checklist). The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Once window access is approved, verify language selection, first dialogue, save previews, cold load and OS focus recovery in the isolated 0706 player, then revisit the [first delivery checklist](#first-delivery-checklist). The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -210,6 +210,31 @@ At `2df30ae` the active Editor used Render Graph. URP 17.3.0 maps **Use Render G
 **Cold start with a localization error.** The second build's app.info matched company `P0Win2df30ae0706` and product `GoldfishP0Win0706`. Confirmed an unused player key, no existing settings or slots, no linked output paths and an empty or absent product directory. Ran `Player/GoldfishP0.exe -noaudio -screen-fullscreen 0 -screen-width 1280 -screen-height 720` from the Player directory. The D3D11 window responded after 15 seconds and closed normally (exit 0). Verified the new HKCU/Software company/product key, LocalLow company/product Player.log and 341-byte GoldfishP0_Data/gameData/vnconfig.cfg. No slot directory was created.
 
 Player.log reported `OperationException : Failed to initialize localization, could not preload asset tables.` Nine bundles were present under StreamingAssets. Cause and visible impact remain unverified. A byte-matched copy is in `Goldfish-P0-Win-2df30ae-0706/first-start.log`. Keep P0 open for standalone localization, actual slot and preview writes, save/load across processes, OS focus recovery and separate human review. No P1 work started.
+
+### P0 standalone locale selection comparison at `b19954e` (2026-12-25 UTC)
+
+Reused the isolated 0706 player above with its own preferences and configuration. Kept the same audio and screen flags and used a separate log per launch. Only the initial locale argument varied in the follow-up runs. All logs contain the input system shutdown marker. No slot directory was created.
+
+| Initial argument | Evidence in Goldfish-P0-Win-2df30ae-0706 | Asset table preload error |
+| --- | --- | --- |
+| None | first-start.log, default1.log | 2 of 2 |
+| `-language=en` | en1.log, English selector match | 1 of 1 |
+| `-language=zh-Hans` | zh1.log, zh2.log, Simplified Chinese selector matches | 0 of 2 |
+
+**Working hypothesis.** Both locale groups have preloaded RawImage tables. The player contains nine local bundles including asset tables, localized assets and string tables for both locales. Localization 1.5.8 tries command line, system and specific English selectors in that order. Main Menu assigns the Chinese locale to `LocalSelector.defaultLocale`. Its Start method replaces a different selection immediately. A locale change releases tables and resets the preload handle in LocalizedDatabase, while InitializationOperation requires a succeeded handle. The result is consistent with a switch during initialization. The windowed logs alone do not establish timing or individual table status. The English argument confirms initial selection only.
+
+**Pending.** Window access timed out before input or screenshots. Verify both menus and first lines through the language buttons, then test save and preview creation, restart, load and OS focus recovery. The headless comparison below isolates timing. Interactive checks remain pending. Preserve the authored language content and keep human review separate.
+
+### P0 headless locale timing at `b19954e` (2026-12-25 UTC)
+
+Separate diagnostic build in `Goldfish-P0-Win-2df30ae-0700/Trace`. The copy retains the diagnostic executable and LocalSelector.trace.txt alongside the original script backup. The isolated source script was restored byte for byte after testing. The probe recorded the original and replacement initialization handles and optionally yielded the first handle before running the original Start body. Six `-batchmode -nographics -noaudio` runs exited 0. No window interaction, screenshots or slot writes. Frame numbers describe headless operation only.
+
+- **Immediate switch.** Default and both English runs selected en, then assigned zh-Hans in frame 1. The original operation failed with the asset table preload message in 3/3. Its replacement succeeded in 3/3. See traceDefault, traceEn and traceEnRepeat logs.
+- **Wait first.** With `-traceWait`, default and English starts completed the initial load before switching. Both handles succeeded in 2/2 (traceWaitDefault frames 43 and 56, traceWaitEn frames 29 and 43). Starting directly in zh-Hans retained one successful handle (traceZh).
+- **Availability.** At four seconds all six runs had zh-Hans selected, both preload operations successful and all three Chinese tables cached before explicit queries. English tables were also cached in the three immediate-switch runs only. All 36 explicit table queries succeeded. RawImage had 5 entries per language, UIStringTable 32 each and DialogueLocalTable 529 Chinese and 527 English. This does not establish translation parity, nested asset availability or visible output.
+- **Separate shutdown symptom.** Four logs contain an ArgumentNullException after the probe finished, from MainMenu.OnDestroy through AudioChannel.TryStartVolumeLeveling. This was observed under headless teardown. Its relevance to interactive play remains unknown.
+
+The error tracks replacing an in-flight initialization. A consumer waiting on that first handle can still observe failure. Delaying the entire Start body also postpones language button binding and leaves English selected temporarily. Verify initial paint, immediate language clicks and first dialogue in both languages before adopting any timing change. No production localization fix applied.
 
 ## P1 — Make slot operations safe
 
