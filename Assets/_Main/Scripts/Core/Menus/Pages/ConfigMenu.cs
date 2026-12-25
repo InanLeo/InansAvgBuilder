@@ -38,6 +38,8 @@ public class ConfigMenu : MenuPage
         SetAvailableResolutions();
 
         LoadConfig();
+        // Restoring the authored slider minimum does not fire onValueChanged.
+        SetTextSpeed();
         ui.autoreadSpeed.onValueChanged.AddListener(StoreAutoReadPreference);
     }
 

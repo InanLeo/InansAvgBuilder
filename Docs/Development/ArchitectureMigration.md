@@ -1,8 +1,8 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership, manual reveal and advance, Auto pause, manual takeover, history, choice, text entry and held confirmation across scenes are verified in isolated Editor Play Mode. P3 remains open. P4 through P8 have not started.
+**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership, manual reveal and advance, Auto pause, manual takeover, history, choice, text entry and held confirmation across scenes are verified in isolated Editor Play Mode. Text speed restoration and Inspector diagnostics passed automated checks. P3 remains open. P4 through P8 have not started.
 
-**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Continue P3 with a review of speed sources and Inspector diagnostics. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Review Auto timing ownership and Skip separately before closing P3. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -459,7 +459,15 @@ Read effective speed and timing settings from the same source as the settings UI
 
 **Regression.** `*-post-scene.log` passed 468 prior checks across P1 (116), P2 (235) and P3 (117).
 
-**Open P3 gates.** Review speed sources, Inspector diagnostics and Skip separately. The zero-speed question, perceived pacing, OS delivery and Milestone A player interaction remain open.
+### P3 reading sources at `6e6de7a` (2026-12-25 UTC)
+
+**Text speed.** `p3-speed-before.log` failed 1/14 checks. Setting 0.3 in Main Menu restored the profile and Game Scene slider to 0.3 but left the architect at its 0.5 default. The slider already starts at 0.3, so restoring it emits no change event. ConfigMenu now applies the restored slider through SetTextSpeed after loading. Live changes at 0.3, 0.5 and 0.7 match the profile and architect. Effective text speed is character base speed times this multiplier times the script segment modifier.
+
+**Timing decision pending.** On the same opening, normal Auto at preference 0 and 1 waited 1.501 and 1.500 seconds respectively before the fix. AutoReader uses 18 characters per second, clamps estimated duration and the delay after subtracting reveal time to 1–99 seconds each, then adds 0.5 seconds. The Auto slider stores a preference. Both scenes bind SetAutoSpeed to the skip slider, which copies that preference to quick-read speed (observed 0.62). Quick-read divides its computed delay by that speed before subtracting 0.5 seconds. Zero can produce an infinite wait. The active Skip path uses a separate 0.05 second wait. No slider remapping, speed formula or Skip changes here.
+
+**Inspector and verification.** Select the active DialogueSystem in Game Scene during Play Mode. Its read-only section shows the session identity, input owner, wait reason, text factors, stored Auto preference, quick-read multiplier and the scheduled reading delay when present. This is the initial delay for the current timer, not a countdown. Run `Tests/Editor/ReadingSources.cs` as `ReadingSources.Begin` in the disposable batch copy. `p3-speed-after.log` and `p3-speed-repeat.log` each passed 21/21, including custom Editor creation, manual and menu ownership, scheduled delay, timer cleanup and both Auto endpoints. `*-post-speed.log` passed 498 prior checks across P1 (116), P2 (235) and P3 (147). No visual Inspector or standalone check.
+
+**Open P3 gates.** Decide how the Auto preference should map to a timed delay, including the zero endpoint and legacy quick-read binding. Review Skip separately. Inspector layout, perceived pacing, OS delivery and Milestone A player interaction remain open.
 
 ## P4 — Define script contracts and compare them read-only
 

@@ -58,6 +58,11 @@ namespace DIALOGUE
         }
 
         private bool focused = true;
+
+#if UNITY_EDITOR
+        internal bool HasFocus => focused;
+        internal bool WaitingForRelease => waitingForRelease;
+#endif
         private static bool LogOpen => HistoryManager.instance != null &&
             HistoryManager.instance.logManager != null && HistoryManager.instance.logManager.isOpen;
 

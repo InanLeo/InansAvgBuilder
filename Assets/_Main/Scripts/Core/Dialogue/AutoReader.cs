@@ -61,6 +61,11 @@ namespace DIALOGUE
             StatusText.text = string.Empty;
         }
 
+#if UNITY_EDITOR
+        internal float? ScheduledDelay { get; private set; }
+        internal bool QuickDelay { get; private set; }
+#endif
+
         private bool ReadingPaused => DialogueSystem.instance.Inputs.ReadingPaused;
 
         public void Enable()
@@ -81,6 +86,9 @@ namespace DIALOGUE
             }
 
             StopCoroutine(co_running);
+#if UNITY_EDITOR
+            ScheduledDelay = null;
+#endif
             dialoguePrompt.CanShowPrormpt = true;
             skip = false;
             co_running = null;
@@ -104,6 +112,10 @@ namespace DIALOGUE
             float duration = Mathf.Clamp(architect.tmpro.textInfo.characterCount / rate, MIN_READ_TIME, MAX_READ_TIME);
             float remaining = Mathf.Clamp(duration - elapsed, MIN_READ_TIME, MAX_READ_TIME);
             remaining = quick ? (remaining / speed) - 0.5f : remaining + READ_TIME_PADDING;
+#if UNITY_EDITOR
+            ScheduledDelay = remaining;
+            QuickDelay = quick;
+#endif
 
             // Keep the remaining delay in this coroutine so Disable also cancels a paused read.
             do
@@ -113,6 +125,9 @@ namespace DIALOGUE
                     remaining -= Time.deltaTime;
             }
             while (remaining > 0f || ReadingPaused);
+#if UNITY_EDITOR
+            ScheduledDelay = null;
+#endif
         }
 
         private IEnumerator AutoRead()
@@ -213,6 +228,9 @@ namespace DIALOGUE
             if (co_running != null)
             {
                 StopCoroutine(co_running);
+#if UNITY_EDITOR
+                ScheduledDelay = null;
+#endif
             }
             co_running = StartCoroutine(QuickAutoRead());
         }
