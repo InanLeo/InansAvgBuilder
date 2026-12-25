@@ -1,8 +1,8 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — P0 preflight recorded. Runtime acceptance is partial. P1–P8 are pending.
+**Status** — P0 partially verified. History, slot browsing and cold stage restoration defects reproduced. P1–P8 are pending.
 
-**Next proposed work** — Finish P0 in a focused, isolated Editor, then revisit the [first delivery checklist](#first-delivery-checklist). The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Complete the P0 Chinese route, interruption, focus and audio checks on isolated data, then revisit the [first delivery checklist](#first-delivery-checklist). The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -104,16 +104,16 @@ Started on clean `Develop` including the three planning files. No staged or untr
 - Unity 6000.3.8f1, CLI 1.4.0 and Pipeline 1.1.0. Package lock: URP 17.3.0, uGUI 2.0.0, Input System 1.18.0, Localization 1.5.8, Addressables 2.8.1 and Test Framework 1.6.0. Desktop default 1920 x 1080, both input systems, background disabled, custom Play options disabled.
 - Original Editor: `unity recompile` returned `up_to_date` (generation 2, failed and compilationFailed false). Console had zero errors and one warning before and after. No project test assembly identified. No Play in this checkout.
 - Inventory by filename only: 15 saves, 19 previews, four unpaired images and an existing `vnconfig.cfg`. No slot contents inspected. Exclude both data directories and their sidecars from the copy. Use empty directories, no links and unique company and product names. Check the resolved paths before Play. `ConfigMenu.OnApplicationQuit` and `MainMenu.StartingGame` can save settings. Never copy test output back.
-- Static findings before migration: `SaveLoadSlot.PopulatedDetails` calls `VNGameSave.Load(filePath,false)`, which assigns `activeFile` before checking activation. Overwrite uses the delete prompt key. Runtime reproduction is pending.
+- Static findings before migration: `SaveLoadSlot.PopulatedDetails` calls `VNGameSave.Load(filePath,false)`, which assigns `activeFile` before checking activation. Overwrite uses the delete prompt key. Browsing reproduced below. Overwrite prompt not exercised.
 
 | Route | Static evidence and repeatable comparison with [Checks.md](Checks.md) | Isolated Editor |
 | --- | --- | --- |
-| VN-01 | Main Menu button to Game Scene, then `VNManager` reads the Yuri asset (GUID `bc3b08ba5a6858b428d5c2253b193fe6`). Shot19 and Shot20 are on lines 2 and 5. Compare one press after printing with one during printing. | Chinese opening reached twice. One simulated advance under modified focus and device conditions. Printing, Enter, mouse hit testing and visual order pending. |
-| Yuri memory | Chinese line 200 starts memory, 201 hides Yuri, 205 creates HondaL, 361 shows Yuri and 363 ends memory. Compare identity, visibility and restored layers. | Pending |
-| VN-02 | In a separate Chinese session load `testing/Load2` without changing StartingFile. From 32/27, select each option independently with rapid repeated clicks. Expect 42/27 or 32/37 and one parent return. | Pending |
-| VN-03 | After two entries, go back and forward, toggle the log and restore focus. Compare text, speaker, background, audio and the first subsequent advance. | Pending |
-| VN-04 | Use newly generated disposable slots. Browse and cancel, then compare an in-game load with a cold menu load including history, thumbnail and next line. | Pending |
-| VN-05 | All eight scripts present. Both chains link Yuri to Tsumugi to Honda to Natasha to `Mainsecene()`. Interrupt Honda layer clears and Natasha video replacement, check stale effects, return to menu and start again. | Full routes pending |
+| VN-01 | Main Menu button to Game Scene, then `VNManager` reads the Yuri asset (GUID `bc3b08ba5a6858b428d5c2253b193fe6`). Shot19 and Shot20 are on lines 2 and 5. Compare one press after printing with one during printing. | Chinese opening reached twice. One simulated advance under modified focus and device conditions. See the subsequent focused checks below. |
+| Yuri memory | Chinese line 200 starts memory, 201 hides Yuri, 205 creates HondaL, 361 shows Yuri and 363 ends memory. Compare identity, visibility and restored layers. | See normal-speed return comparison below |
+| VN-02 | In a separate Chinese session load `testing/Load2` without changing StartingFile. From 32/27, select each option independently with rapid repeated clicks. Expect 42/27 or 32/37 and one parent return. | Both branches observed below |
+| VN-03 | After two entries, go back and forward, toggle the log and restore focus. Compare text, speaker, background, audio and the first subsequent advance. | Speaker mismatch reproduced below |
+| VN-04 | Use newly generated disposable slots. Browse and cancel, then compare an in-game load with a cold menu load including history, thumbnail and next line. | Editor paths compared below. Cold stage mismatch |
+| VN-05 | All eight scripts present. Both chains link Yuri to Tsumugi to Honda to Natasha to `Mainsecene()`. Interrupt Honda layer clears and Natasha video replacement, check stale effects, return to menu and start again. | English traversal recorded below. Chinese ending and targeted interruptions pending |
 
 Isolated Windows Editor batch runs (audio disabled, no focus): checked both Editor paths and a distinct persistent directory under P0Isolation/GoldfishP00601 before Play. Dispatched a uGUI pointer click to the interactable Main Menu New Game button. Both runs reached Game Scene and the first Chinese line at cursor 2. The copy created its own vnconfig.cfg.
 
@@ -123,6 +123,40 @@ Isolated Windows Editor batch runs (audio disabled, no focus): checked both Edit
 The first import reported an Editor SearchDatabase index exception. A TestDialogueFile class warning also appeared. Neither prevented scene entry. About nine minutes elapsed through preflight and the two runs, including import and input retry. No human review this batch.
 
 Standalone build, actual persistent storage routing, cold launch and human pacing review remain pending. Keep P0 open and leave production data untouched until the outstanding checks are recorded.
+
+### P0 focused Editor checks at `3385500` (2026-12-25 UTC)
+
+Reused the isolated Windows copy with empty slots and its own generated preferences. Checked game scripts, scenes, input actions, VN configuration and dialogue samples against the checkout. Each case started in Main Menu with Game View focused, background play off, audio disabled and 1920 x 1080 output. Virtual mouse down and release crossed frames through the Input System UI module. The raycast hit New Game. A virtual keyboard paired to PlayerInput drove General actions. Cursor indices below are zero-based. These checks cover software input only.
+
+- **VN-01, Chinese.** Space, Enter and a click on `ScreenClick` in separate runs at 1 of 19 characters each left the full first line waiting at cursor 2. After completion, Enter, Space and a second click respectively each advanced to cursor 6 with Asako's greeting. A separate Space after natural completion also advanced once. Pointer runs showed Shot19 before and Shot20 after. In the first pointer run, frames 1230 and 1531 preceded prompt events at 1232 and 1533. Readback at frame 2340 showed all five characters including punctuation.
+- **Yuri memory.** After the opening, advanced with Space at prompts using 5x time scale. Yuri root ID -5712 was visible at 198, hidden at 216 with HondaL visible and memory overlay alpha 1, then visible again with HondaL hidden at the completed 364 line. The overlay began fading out at 362. Full layer restoration, final overlay alpha and normal-speed timing remain unverified.
+- **VN-02.** In separate zh-Hans sessions after the opening, queued `testing/Load2` via `DialogueSystem.Say` without editing StartingFile. At cursor 9 with 32/27, clicked each option twice about 120 ms apart. Raelin yielded 42/27 at child start 19 and Stella 32/37 at start 23. Each matching narration remained stable for three seconds. One Space returned to parent cursor 27, queue depth one, with unchanged values. In a Raelin repeat the second click hit ScreenClick after the choice closed (frame 3977, 3 of 48 characters). A dialogue prompt fired at 3979. No duplicate reward or skipped narration observed. Record this input crossing into dialogue for P3.
+- **VN-03, existing defect.** At Shot20 cursor 7 with three history entries, press Left then Right. The last history entry is the first segment of the current line. Returning restored the full question and Shot20 but changed the speaker from the bilingual unknown label to `0` in three of three runs. Confirmed in Game View screenshots. `DialogueData.Apply` assigns the saved speaker then calls `NameContainer.Show()`, whose default argument overwrites it. Backquote opened and closed the log. One Space reached cursor 8 with Asako. Focus loss and audio remain pending.
+
+Six launches took about ten minutes including setup and review. Local evidence in the isolated copy includes `fg1.log` through `fg6.log`, the probes under `P0Evidence/` and `p0-live.png` versus `p0-restored.png`. No runtime source changes. The Editor SearchDatabase exception recurred. Next, check normal-speed stage restoration, focus and audio, then VN-04 on disposable slots and VN-05 in both languages. Standalone and human review remain open.
+
+### P0 slot and cold restart comparison at `3385500` (2026-12-25 UTC)
+
+**VN-04, Windows Editor.** Used the focused input setup above in the isolated copy. Began with an empty slot directory. Clicked through the actual menu, save, return and load buttons. Used Space at waits. Traversal used up to 6x time scale outside the sampled windows, with normal speed at save, load and the return from memory. Audio was disabled. No production slots were opened.
+
+1. In Chinese, save slot 2 at the completed Honda line (cursor 216, Background09, memory alpha 1, 100 history entries). Advance to Asako at 218 and save slot 1. Both produced a save and a 480 x 270 preview. Each current snapshot listed Asako and HondaL only. Yuri was hidden but still present in the running session.
+2. Advance to 221. Opening Load changed `VNGameSave.activeFile` from the slot 1 object to a different object for slot 2. Return left slot 2 active. Cursor 221, Honda's text, layers and history count did not change. The player name and linked variable stayed empty, so preservation of nonempty names is untested. Opening Save at 218 had already replaced the slot 2 object with a different instance for the same slot.
+3. Reopen Load and select slot 2. Compare with closing the isolated Editor, launching a new process and selecting Load from Main Menu. In the fresh process, opening the list changed the active reference from null to slot 2 before selection. Both paths resumed at 216 with Honda, Background09 and 100 history entries. One Space reached Asako at 218, matching uninterrupted playback. Both save and preview pairs retained identical hashes across the restart.
+
+| Observation | Uninterrupted | In-game load | Fresh Editor load |
+| --- | --- | --- | --- |
+| Cursor 216, completed line | Yuri hidden, HondaL visible, memory alpha 1 | Same, existing Yuri root retained | Yuri absent, HondaL visible, alpha 0. Screenshot lacks the memory vignette |
+| Cursor 364, after the return | Asako, Background07, Yuri visible, HondaL hidden, alpha 0 | Not followed beyond 218 | Same text and background, Yuri absent, HondaL hidden, alpha 1 |
+
+**Existing defects.** Browsing changes the active save even on cancellation. `CharacterData.Capture` skips hidden actors and `HistoryState` does not capture the memory flag. After cold loading, the log reported missing Yuri command targets for position, scale, two sprite calls and Show. The subsequent memory toggle turned the effect on. Matching the first line and next input did not establish stage equivalence.
+
+Local evidence in the isolated copy: `slot1.log` (save and in-game load), `slot2.log` (cold), `slot3.log` (uninterrupted), `slot-source.png`, `P0CaseSave-loaded.png`, `P0CaseCold-loaded.png` and `P0CaseControl-return.png`. Probe sources are in `P0Evidence/`. No standalone build was launched.
+
+**VN-05, English traversal.** Selected English with the Main Menu language button. Used normal speed for the opening, then 10x time scale and virtual Space for traversal. During the first run (`slot4.log`, probe `full.cs.txt`), Space during text reveal after `next()` left Yuri cursor 29 with completed text, Auto off and the prompt hidden at frames 9138 and 13376. The probe waited for the prompt and stopped there. Further manual input was not tested. This is a prompt visibility risk, not proof of a hard lock. Inspect `AutoReader.Disable` and the end of `QuickAutoRead` when testing manual takeover.
+
+In the second run (`slot5.log`, `natural.cs.txt`), withheld Space during automatic reading. Quick reading completed and the prompt was enabled again at 31. Observed four English conversations in order: Yuri (461 lines), Tsumugi (337), Honda (366), Natasha (486). The ending dialog appeared at frame 22624. Clicking its affirmative button returned to Main Menu in zh-Hans at 22807. New Game then opened Chinese Shot19 at cursor 2 with zero history. Record the language reset for review. The log included 1,424 font atlas warnings for SourceHanSerifCN-Medium-6 SDF, missing Honda Mon and Honda Yuuichiro command targets and three missing sound clip messages. This run establishes chapter traversal only. Check glyphs, media and timing separately.
+
+**Checkpoint.** About twelve minutes including Editor launches and the English retry. P0 remains open. Complete the Chinese route through the ending and restart, exercise interrupted Honda layer and Natasha video changes, and check focus recovery and audio. Track standalone storage and cold launch separately before standalone acceptance. Human pacing and presentation review remain pending. Keep these baseline defects distinct from migration regressions.
 
 ## P1 — Make slot operations safe
 
