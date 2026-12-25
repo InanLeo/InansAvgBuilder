@@ -1,8 +1,8 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 is in progress. New-game isolation, in-game replacement, damaged queue rejection and repeated scene teardown are verified in Editor Play Mode. P3 through P8 have not started.
+**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 through P8 have not started.
 
-**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Review P2 startup, settings and gallery retention and remaining scene ownership. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Begin P3 with menu input ownership and a held-confirm regression. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -312,7 +312,7 @@ About ten minutes including five sequential launches. The checkout compiled with
 
 **Pending interactive check.** No player launch or desktop input this batch. Before launch, recheck `app.info` for `GoldfishTestAc3a8d5c/GoldfishA1810`, the empty matching LocalLow directory, absent player preference key and absent `Player/GoldfishA_Data/gameData`. Use fresh disposable slots only. Save two distinct lines, browse and cancel, verify the overwrite prompt, restart and load, then cancel deletion of A and confirm B. Check the next line and the surviving preview. Keep the P0 language timing and human presentation reviews separate.
 
-**Next boundary.** P1 can read a candidate without activation, meeting the P2 prerequisite. The next proposed task is a two-session variable and callback isolation test. P2 implementation has not started.
+**Next boundary.** P1 can read a candidate without activation, meeting the P2 prerequisite. See the P2 acceptance matrix below.
 
 ## P2 — Give each playthrough a lifecycle
 
@@ -359,7 +359,24 @@ Slot selection prepares the complete conversation queue before replacing the ses
 - **After** (`p2-life-after.log`). 60/60 passed. The dialogue publisher clears both event lists on destruction. Unity stops scene coroutines. Owners clear the queue, command list, handles and tested static references without running command skip actions. Main Menu still stops its track when the audio service exists. No destroyed-audio exception appeared on exit.
 - **Regression** (`p2-load-post-life.log`, `p2-session-post-life.log`, `p1a-post-life.log`, `p1b-post-life.log`, `p1c-post-life.log`). Replacement 22/22, session isolation 51/51, preview 23/23, confirmation 58/58 and recovery 35/35. The pre-play Editor SearchDatabase exception remains.
 
-**P2 review.** The explicit exit examples now pass in isolated Editor Play Mode. Review the existing Main Menu startup path, settings and gallery retention, and remaining scene owners before closing P2. This sample covers dialogue, history, Auto, a pending command and audio service identity. It does not certify every tween, video callback or presentation failure. Legacy scalar inference remains ambiguous. No standalone run this batch.
+### P2 acceptance at `a324fef` (2026-12-25 UTC)
+
+**Objective exit passed in isolated Editor Play Mode.** The existing Main Menu is the startup entry. Its New Game and Load actions create or accept sessions, ConfigMenu reads preferences, and the slot menu uses the save reader. The game scene binds the session and owns story presentation. The existing audio service survives the round trip.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Read a candidate without activating it | Pass | Preview 23/23, confirmation 58/58 and recovery 35/35 in `p1a-post-profile.log`, `p1b-post-profile.log` and `p1c-post-profile.log` |
+| New Game A, Home, B and repeat | Pass | `p2-session-post-profile.log` 51/51. Fresh variables and name binding, no writes from retired setters |
+| Replace a session and reject a damaged queue in both scenes | Pass | `p2-load-post-profile.log` 22/22. The previous game advances and Main Menu can retry a valid slot |
+| Release listeners and pending work | Pass | `p2-life-post-profile.log` 60/60. Three Home cycles from history or Auto with a pending wait and one persistent audio service |
+| Preserve preferences, gallery data and scene ownership | Pass | `p2-profile-after.log` 93/93. New Game, in-game Load, Home, menu Load, Home, New Game, Home. One set of menu services, live actor and panel managers, prior stage and camera destroyed on return |
+| Cold profile startup | Pass | `p2-profile-cold.log` 9/9. A new Editor process loaded both unique unlock keys and restored the sliders and saved settings |
+
+**Preference defect.** Both scenes route `SetAutoSpeed` from the skip slider. Moving the auto-read slider alone lost its selection on the next scene load. The final valid-range baseline failed 21/93 (`p2-profile-before.log`). ConfigMenu now records the auto-read slider value after loading preferences and removes its listener on destruction. The test changed text speed from 0.53 to 0.61 and Auto from 0.67 to 0.62. It also checked SFX volume 0.43, the skip-unread flag, and the unchanged quick-read multiplier. Earlier exploratory probes used an out-of-range text speed or assumed that Auto should retime quick-read. They do not define acceptance.
+
+**Reproduction.** Follow the P2 isolation instructions with [ProfileLifetime.cs](../../Tests/Editor/ProfileLifetime.cs). Use a disposable configuration, no existing gallery and an empty page. Run `-executeMethod ProfileLifetime.Begin -fixturePage7`, then repeat in a new process with `-verifyProfile` and a separate log. The test writes a disposable slot and calls `GalleryConfig.UnlockImage` twice for each of two synthetic keys. No production unlock caller was found. This checks persistence, not authored unlock triggers or gallery artwork.
+
+**Scope and follow-up.** No objective P2 blocker remains. The isolated Milestone A player interaction and human review of reading rhythm, transitions and mix remain separate. No standalone run here. P3 should review the existing skip slider callback and the quick-read timer's division by speed, including zero. Timing, every possible tween or video callback, legacy scalar ambiguity and full presentation rollback were outside this batch. The existing Editor SearchDatabase exception still appears before play.
 
 About thirteen minutes including seven sequential Editor launches. The checkout stayed out of Play and compiled with the existing `StyleHierarchy.cs` warning. The isolated SearchDatabase exception recurred. The original and final probes intermittently reported a destroyed AudioManager during Editor shutdown after the result line. Track this separately from live menu transitions.
 

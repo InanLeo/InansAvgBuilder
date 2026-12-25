@@ -38,7 +38,19 @@ public class ConfigMenu : MenuPage
         SetAvailableResolutions();
 
         LoadConfig();
+        ui.autoreadSpeed.onValueChanged.AddListener(StoreAutoReadPreference);
+    }
 
+    private void OnDestroy()
+    {
+        if (ui.autoreadSpeed != null)
+            ui.autoreadSpeed.onValueChanged.RemoveListener(StoreAutoReadPreference);
+    }
+
+    // Persist the slider independently of the existing quick-read timing callback.
+    private void StoreAutoReadPreference(float value)
+    {
+        config.dialogueAutoReadSpeed = value;
     }
 
     private void LoadConfig()
