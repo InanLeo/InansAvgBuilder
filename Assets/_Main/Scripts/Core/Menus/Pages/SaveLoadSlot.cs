@@ -25,7 +25,7 @@ public class SaveLoadSlot : MonoBehaviour
     {
         if (File.Exists(filePath))
         {
-            VNGameSave file = VNGameSave.Load(filePath,false);
+            VNGameSave file = VNGameSave.Read(filePath);
             populatgeDetailsFromFile(function, file);
         }
         else

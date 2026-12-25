@@ -1,8 +1,8 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — P0 Editor baseline recorded for both languages with known defects. Windows x64 build passed. Cold start exposed a localization preload error. Standalone opening, slot reload and focus observations are recorded below. P0 review remains open. P1–P8 are pending.
+**Status** — P0 objective baseline reviewed with known defects. P1a verified in isolated Editor Play Mode. P1b through P8 remain open.
 
-**Next proposed work** — Review the P0 observations against the [first delivery checklist](#first-delivery-checklist) and retain the outstanding human checks. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — P1b — Bind each confirmation to its original slot and action. Verify cancellation before confirming another slot in each scene. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -251,7 +251,7 @@ After focus was restored, a separate 0706 process (`window-live.log`, audio disa
 - **OS focus.** Alt+Tab removed window focus and a targeted Shift restored it. After about five seconds away in manual mode the completed Chinese opening still waited for input. After about sixteen seconds away with A.Play enabled, the first observed frame on return still showed the English opening and AUTO. Playback then advanced. One Space attempt did not visibly stop Auto. Clicking A.Play cleared the badge and held the line. Background frames and Space delivery were not observed.
 - **Language.** The menu kept bilingual labels when the selection moved to English. New Game displayed “Yuri, you little brat, how dare you come back so late...” with English controls and an English return prompt. Returning selected Simplified Chinese again. The preload exception persisted without blocking these checks. The log also reported a missing DOTween target in a CanvasGroup fade. No production timing change was made. Check first paint and immediate clicks before changing locale initialization.
 
-**P0 checkpoint.** P0 remains open for review of the observations and known defects above. Original Editor file counts and latest modification times were unchanged. Human review of normal-speed readability, atmosphere, transitions and audio balance remains open. The Windows checks do not establish mix quality or full-route parity outside the Editor.
+**P0 checkpoint.** Review accepted the objective VN-01 through VN-05 record for P1. First-frame language selection and immediate clicks remain unverified. Original Editor file counts and latest modification times were unchanged. Human review of normal-speed readability, atmosphere, transitions and audio balance remains open. The Windows checks do not establish mix quality or full-route parity outside the Editor.
 
 ## P1 — Make slot operations safe
 
@@ -264,6 +264,18 @@ Keep the existing on-disk format throughout P1.
 **Exit.** Browse, paginate and cancel with no state change. Cancel deletion of A and confirm B on disposable slots. Only B changes. Verify each scene entry. A damaged slot or missing image cannot block other slots.
 
 **Fallback.** Revert only the affected preview or dialog path. Keep browsing read-only if the target of a destructive action is uncertain. Retain the P1 protections through later migrations.
+
+### P1a read-only previews at `f01ac15` (2026-12-25 UTC)
+
+`VNGameSave.Read` uses the existing decoder without assigning the active file. Slot population uses Read. Selecting a slot still uses Load and the existing scene or in-game activation path. No slot fields, file formats or scene bindings changed.
+
+**Reproduction.** In the isolated P0 Editor copy with the two VN-04 disposable pairs, run the local `Assets/Editor/PreviewRegression.cs` entry `-batchmode -nographics -noaudio -job-worker-count 2 -executeMethod PreviewRegression.Begin`. Start at Main Menu with no active file. Open Load, check both previews, visit page 2, return to page 1 and close. Load slot 2, set the live player name to `LiveName`, repeat the page cycle for Load and Save, then select slot 1. Repeat in a separate process with `-freshGame` to start a new game after the menu check. This exercises menu methods and serialized Load button callbacks in Play Mode without desktop input.
+
+- **Before** (`p1a-before.log`). Fourteen assertions failed. The menu activated slot 2 while browsing. In game the active reference changed and the linked name became empty. The visible text, cursor and history stayed in place.
+- **After** (`p1a-after.log`, `p1a-new.log`). All 23 assertions passed in each run. Both runs kept the menu reference null. In game the same active object, slot, name, linked variable, text, cursor and history list with the same entries survived both page cycles and cancellation. Slot 2 resumed at 216 with 100 history entries. New Game opened at 2. Explicit in-game selection of slot 1 resumed at 218 in both runs. Both save and thumbnail pairs retained their SHA-256 hashes.
+- **Limits.** The existing Editor SearchDatabase exception recurred. No physical input, standalone rebuild, destructive confirmation or damaged slot tests in this batch. P1b and P1c remain open.
+
+About seven minutes including three sequential Editor launches. The checkout recompiled with zero errors or warnings. Only the isolated copy entered Play. Original slot and settings counts and latest modification times matched P0.
 
 ## P2 — Give each playthrough a lifecycle
 
@@ -420,8 +432,8 @@ Keep previews isolated from live saves and restore the prior display on exit. Re
 
 ## First delivery checklist
 
-- [ ] **P0** — Verify all isolation boundaries. Record the Yuri opening, memory sequence and flower-choice baseline.
-- [ ] **P1a** — Browse and paginate without changing the active slot, visible line or player name.
+- [x] **P0** — Verify all isolation boundaries. Record the Yuri opening, memory sequence and flower-choice baseline.
+- [x] **P1a** — Browse and paginate without changing the active slot, visible line or player name.
 - [ ] **P1b** — Cancel A, then confirm B. Verify only B changes through each menu entry.
 - [ ] **P1c** — Cover empty, missing-preview, image-only and damaged slots without blocking other slots.
 - [ ] **Milestone A** — Record observed and pending results, confirm the original saves and preferences are intact and identify the next requested task.
