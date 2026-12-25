@@ -33,6 +33,16 @@ namespace DIALOGUE
 
         private ConversationQueue conversationQueue;
 
+        // A segment waiting on its signal has not replaced the visible segment yet.
+        public DialogueSegmentSource? CurrentSegment { get; private set; }
+        public DialogueSegmentSource? PendingSegment { get; private set; }
+
+        private void ClearSegmentSource()
+        {
+            CurrentSegment = null;
+            PendingSegment = null;
+        }
+
         public bool allowUserprompts = true;
         public ConversationManager(TextArchitect architect)
         {
@@ -79,6 +89,7 @@ namespace DIALOGUE
 
         internal void Release()
         {
+            ClearSegmentSource();
             // Unity stops the owning scene's coroutines when it destroys the dialogue object.
             process = null;
             conversationQueue.Clear();
@@ -86,6 +97,7 @@ namespace DIALOGUE
 
         public void StopConversation()
         {
+            ClearSegmentSource();
             if (!isRunning)
             {
                 return;
@@ -128,7 +140,7 @@ namespace DIALOGUE
                 else
                 {
                     if (line.hasDialogue)
-                        yield return Line_RunDialogue(line);
+                        yield return Line_RunDialogue(currentConversation, line);
 
 
                     if (line.hasComands)
@@ -145,6 +157,7 @@ namespace DIALOGUE
                     }
                 }
 
+                ClearSegmentSource();
                 TryAdanceConversation(currentConversation);
                 isOnLogicalLine =false;
             }
@@ -168,7 +181,7 @@ namespace DIALOGUE
             }
         }
 
-        IEnumerator Line_RunDialogue(DialogueLine line)
+        IEnumerator Line_RunDialogue(Conversation owner, DialogueLine line)
         {
             if (line.hasSpeaker)
             {
@@ -180,7 +193,7 @@ namespace DIALOGUE
                 dialogueSystem.dialogueContainer.Show();
             }
 
-            yield return BuildLineSegments(line.dialoguesData);
+            yield return BuildLineSegments(owner, owner.GetProgress(), line.dialoguesData);
 
         }
 
@@ -249,13 +262,16 @@ namespace DIALOGUE
             yield return null;
         }
 
-        IEnumerator BuildLineSegments(DL_DIALOGUE_DATA line)
+        IEnumerator BuildLineSegments(Conversation owner, int localIndex, DL_DIALOGUE_DATA line)
         {
             for(int i = 0; i < line.segments.Count; i++)
             {
                 DL_DIALOGUE_DATA.DIALOGUE_SEGMENT segment = line.segments[i];
 
+                PendingSegment = owner.SegmentSource(localIndex, i + 1);
                 yield return WaitForDialogueSegmentSignalToBeTriggered(segment);
+                CurrentSegment = PendingSegment;
+                PendingSegment = null;
 
                 yield return BuildDialogue(segment.dialogues, segment.appendText);
             }

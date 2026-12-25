@@ -39,6 +39,9 @@ namespace DIALOGUE.LogicalLines
 
             Conversation newcConversation = new Conversation(selectedChoice.resultLines, file: currentConversation.file, fileStartIndex: selectedChoice.startIndex, fileEndIndex: selectedChoice.endIndex);
             DialogueSystem.instance.conversationManager.conversation.SetProgress(data.endingIndex - currentConversation.fileStartIndex);
+            newcConversation.SetOrigin(currentConversation.Origin?.Child(DialogueOrigin.Route.Choice,
+                panel.lastDecision.answerIndex, progress, currentConversation.GetProgress() + 1,
+                selectedChoice.resultLines, selectedChoice.parentIndices));
             DialogueSystem.instance.conversationManager.EnqueuePriority(newcConversation);
 
             AutoReader autoReader = DialogueSystem.instance.autoReader;
@@ -95,7 +98,13 @@ namespace DIALOGUE.LogicalLines
                     isFirstChoice = false;
                     continue;
                 }
+                int before = choice.resultLines.Count;
                 AddLineToResult(line, ref choice, ref encapsulationDepth);
+                if (choice.resultLines.Count > before && data.parentIndices != null)
+                {
+                    choice.parentIndices ??= new List<int>();
+                    choice.parentIndices.Add(data.parentIndices[i]);
+                }
             }
 
             if (!choices.Contains(choice))
@@ -144,6 +153,7 @@ namespace DIALOGUE.LogicalLines
         {
             public string title;
             public List<string> resultLines;
+            public List<int> parentIndices;
             public int startIndex;
             public int endIndex;
         }

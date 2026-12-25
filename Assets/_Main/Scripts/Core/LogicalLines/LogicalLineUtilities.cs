@@ -14,6 +14,7 @@ namespace DIALOGUE.LogicalLines
             public struct EncapsulatedData
             {
                 public List<string> lines;
+                internal List<int> parentIndices;
                 public int startingIndex;
                 public int endingIndex;
 
@@ -33,6 +34,8 @@ namespace DIALOGUE.LogicalLines
 
                 EncapsulatedData data = new EncapsulatedData { lines = new List<string>(),startingIndex = (startingIndex + parentStartingIndex), endingIndex = 0 };
 
+                // Keep actual parent indices even when nested delimiters are filtered out.
+                if (conversation.Origin != null) data.parentIndices = new List<int>();
                 for (int i = startingIndex; i < conversation.Count; i++)
                 {
                     string line = conversation.GetLines()[i];
@@ -40,6 +43,7 @@ namespace DIALOGUE.LogicalLines
                     if (ripHeaderAndEcapsulators || (encapsulationDepth>0 && !IsEncapsulationEnd(line)))
                     {
                         data.lines.Add(line);
+                        data.parentIndices?.Add(i);
                     }
                    
 

@@ -10,6 +10,7 @@ $files = @(
     "$core/Dialogue/Data Container/DL_COMMAND_DATA.cs"
     "$core/Dialogue/Data Container/DL_SPEAKER_DATA.cs"
     "$core/Dialogue/Managers/Conversation.cs"
+    "$core/Dialogue/Managers/DialogueOrigin.cs"
     "$core/VN System/Data Containers/VN_ConversationData.cs"
     "$core/VN System/Data Containers/VN_ConversationdataCompressed.cs"
 )

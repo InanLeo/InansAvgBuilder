@@ -2,7 +2,7 @@
 
 **Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership, manual reveal and advance, Auto pause, manual takeover, history, choice, text entry and held confirmation across scenes are verified in isolated Editor Play Mode. Text speed restoration and Inspector diagnostics passed automated checks. P3 remains open. P4 read-only comparison is in progress. P5 through P8 have not started.
 
-**Next proposed work** — Trace verified segment origins in isolation using the [P4 fixture](LegacyContracts.md#minimum-mapping-and-next-implementation), then test read persistence for the approved Skip policy in the [P3 handoff](#p3-handoff-for-the-next-thread-2026-12-25-utc). Auto and scripted quick-read timing are verified. Run the retained Milestone A player check when the desktop is available. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Validate a reviewed mapping against [observed segment origins](LegacyContracts.md#live-conversation-provenance-at-b211033-2026-12-25-utc), then test read persistence for the approved Skip policy in the [P3 handoff](#p3-handoff-for-the-next-thread-2026-12-25-utc). Auto and scripted quick-read timing are verified. Run the retained Milestone A player check when the desktop is available. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -557,6 +557,13 @@ The separate default-profile run passed 65/65. See the approved timing section a
 
 New Game and Load currently lose source identity when constructing conversations. Next, capture resolved origin and validate a test-only mapping in isolation through both entry points and child branches. Then verify a separate versioned profile ledger and fail-safe behavior before enabling Skip. Read completion and translation sharing remain proposals. No runtime, script, save, preference or phase switch. P3 and P4 remain open.
 
+### Live source and branch tracing at `b211033` (2026-12-25 UTC)
+
+[Isolated Editor evidence](LegacyContracts.md#live-conversation-provenance-at-b211033-2026-12-25-utc). New Game and Load retain the verified resource key, locale and imported byte version in memory. Choice and condition extraction carry the actual parent rows. ConversationManager exposes pending and current segment origins. This is observation only. Legacy queues retain their format and supply no verified origin. No read IDs, ledger, changed Skip behavior or new runner.
+
+The Chinese and English probes passed 79/79 and 29/29 with the same 17 and 6 ordered route rows as before. Both timed appends measured 0.500 seconds before and after. The earlier nested execution defect remains visible. Two direct-start controls missed the expected Tsumugi entry before the change. The paired runs used the same short wait before Load. Regression checks passed for nested contracts (78), choices and text input (29), session replacement (22), reading sources (65) and the offline fixture (37). About 14 minutes including fresh import and serial Editor runs. No standalone launch, physical input, full traversal or human acceptance.
+
+**Next.** Validate a small, explicit mapping against the actual imported version and parser contract in isolation. Check branch and return evidence and reject unknown or stale entries before assigning any semantic key. Then prove durable, independent read storage. P3 and P4 remain open.
 ### Compatibility cases from the initial review
 
 | Case | Required handling |

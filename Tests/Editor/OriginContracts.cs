@@ -1,0 +1,280 @@
+// Isolated batch Editor only. Use -executeMethod OriginContracts.Begin with optional -originEnglish.
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Security.Cryptography;
+using DIALOGUE;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Localization.Settings;
+using UnityEngine.UI;
+using VISUALNOVEL;
+
+[InitializeOnLoad]
+public static class OriginContracts
+{
+    private const string Timer = "Goldfish.OriginContracts.Deadline";
+    private const string Folder = "Dialogue Files/";
+    private const string Nested = "P4OriginNested";
+    private static readonly string[] Chapters = { "Yuri event DEMO", "Tsumugi Dream DEMO", "Honda event DEMO", "Natasha Dream DEMO" };
+    private static readonly bool English = Environment.GetCommandLineArgs().Contains("-originEnglish");
+    private static string Locale => English ? "en" : "zh-Hans";
+    private static string Key(string name) => Folder + name + (English ? "_eng" : "");
+    private static IEnumerator steps;
+    private static int frame, checks;
+    private static string stage;
+    private static DialogueSystem game;
+    private static ConversationManager Manager => game.conversationManager;
+    private static bool Waiting => game.prormpt.isShowing && !Manager.architect.isBuilding;
+    private static TextAsset synthetic;
+
+    static OriginContracts() => EditorApplication.update += Tick;
+
+    public static void Begin()
+    {
+        string project = Directory.GetParent(Application.dataPath).FullName;
+        if (!Application.isBatchMode || Directory.Exists(Path.Combine(project, ".git")) ||
+            File.Exists(Path.Combine(project, ".git")) || Application.companyName != "P0Isolation" ||
+            !Application.persistentDataPath.EndsWith("/P0Isolation/" + Application.productName) ||
+            Path.GetFullPath(FilePaths.gameSaves).Replace('\\', '/') != Application.dataPath + "/Appdata/Save Files/" ||
+            FilePaths.root != Application.dataPath + "/gameData/")
+            throw new InvalidOperationException("Use an isolated Editor copy with a disposable product identity.");
+
+        EditorSceneManager.OpenScene("Assets/Scenes/Main Menu.unity");
+        SessionState.SetFloat(Timer, (float)EditorApplication.timeSinceStartup + 150);
+        EditorApplication.EnterPlaymode();
+    }
+
+    private static void Tick()
+    {
+        double deadline = SessionState.GetFloat(Timer, 0);
+        if (deadline == 0) return;
+        int result = 0;
+        try
+        {
+            if (EditorApplication.timeSinceStartup > deadline)
+                throw new TimeoutException(stage + " cursor=" + game?.conversationManager?.conversationProgress);
+            if (!EditorApplication.isPlaying || Time.frameCount < 10 || frame == Time.frameCount) return;
+            frame = Time.frameCount;
+            steps ??= Run();
+            if (steps.MoveNext()) return;
+        }
+        catch (Exception ex)
+        {
+            Debug.LogException(ex);
+            result = 2;
+        }
+        (steps as IDisposable)?.Dispose();
+        SessionState.EraseFloat(Timer);
+        Debug.Log($"P4g exit={result} locale={Locale} checks={checks} stage={stage}");
+        EditorApplication.Exit(result);
+    }
+
+    private static void Check(bool ok, string message)
+    {
+        if (!ok) throw new InvalidDataException(stage + " " + message);
+        checks++;
+        Debug.Log($"P4g PASS {stage} {message}");
+    }
+
+    private static void Observe(string chapter, int row, int part, string path = "")
+    {
+        var asset = Resources.Load<TextAsset>(Key(chapter));
+        string raw = asset.text.Replace("\r\n", "\n").Split('\n')[row - 1];
+        var speech = DialogueParser.Parse(raw).dialoguesData;
+        string text = string.Concat(speech.segments.Take(part).Select(s => TagManager.Inject(s.dialogues)));
+        if (Manager.conversation.CurrentLine() != raw || Manager.architect.currentText != text)
+            Debug.Log($"P4mismatch cursor={Manager.conversationProgress} count={Manager.conversation.Count} raw={Manager.conversation.CurrentLine() == raw} target={text.Length} actual={Manager.architect.currentText.Length} found={Array.IndexOf(asset.text.Replace("\r\n", "\n").Split('\n'), Manager.conversation.CurrentLine()) + 1}");
+        Check(Waiting && Manager.conversation.CurrentLine() == raw && Manager.architect.currentText == text,
+            $"speech {chapter} {row}.{part}");
+        Debug.Log($"P4route {Locale} {chapter} {row}.{part} cursor={Manager.conversationProgress} depth={Manager.GetConversationQueue().Length}");
+        var current = Manager.CurrentSegment.Value;
+        var origin = current.Origin;
+        using (var sha = SHA256.Create())
+            Check(current.Line == row && current.Segment == part && origin.ResourceKey == Key(chapter) &&
+                origin.Locale == Locale && origin.Version == BitConverter.ToString(sha.ComputeHash(asset.bytes)).Replace("-", "") &&
+                origin == Manager.conversation.Origin, "resolved source and version");
+        var route = new List<string>();
+        for (var p = origin; p.Parent != null; p = p.Parent)
+            route.Add($"{p.Branch}{p.ChoiceIndex}@{p.BranchLine}>{p.ReturnLine}");
+        Check(string.Join("/", route) == path, "branch and return " + string.Join("/", route));
+    }
+
+    private static void Answer(int option)
+    {
+        var panel = ChoicePanel.instance;
+        var layout = (VerticalLayoutGroup)new SerializedObject(panel).FindProperty("buttonLayoutGroup").objectReferenceValue;
+        var buttons = layout.GetComponentsInChildren<Button>().Where(b => b.gameObject.activeInHierarchy).ToArray();
+        Check(panel.isWaitingOnUserChoice && buttons.Length == 2, "waiting for manual choice");
+        buttons[option].onClick.Invoke();
+        Check(!panel.isWaitingOnUserChoice && panel.lastDecision.answerIndex == option, "answer " + option);
+    }
+
+    private static void Load(string name)
+    {
+        game.prormpt.Hide();
+        game.Say(new Conversation(new List<string> { "wait(0.1)", "Load(\"" + name + "\")" }));
+    }
+
+    private sealed class Provider : ResourcesAPI
+    {
+        protected override UnityEngine.Object Load(string path, Type type) =>
+            path == Folder + Nested && type == typeof(TextAsset) ? synthetic : base.Load(path, type);
+    }
+
+    // Observe the exact frame of the assignment without replacing the backing value.
+    private sealed class Reward : VariableStore.Variable
+    {
+        public readonly VariableStore.Variable Original;
+        public Conversation Writer;
+        public Reward(VariableStore.Variable original) => Original = original;
+        public override object Get() => Original.Get();
+        public override void Set(object value)
+        {
+            Writer = Manager.conversation;
+            Original.Set(value);
+        }
+    }
+
+    private static IEnumerator Run()
+    {
+        stage = "opening";
+        LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales.Single(l => l.Identifier.Code == Locale);
+        MainMenu.instance.ClickStartNewGame();
+        while ((game = DialogueSystem.instance) == null || !Waiting) yield return null;
+        Observe(Chapters[0], 3, 1);
+        var first = Manager.conversation;
+        var encode = typeof(VNGameSave).GetMethod("GetConversationData", BindingFlags.NonPublic | BindingFlags.Instance);
+        var decode = typeof(VNGameSave).GetMethod("ReadConversation", BindingFlags.NonPublic | BindingFlags.Static);
+        var saved = ((string[])encode.Invoke(new VNGameSave(), null)).Single();
+        var restored = (Conversation)decode.Invoke(null, new object[] { saved });
+        Check(saved == JsonUtility.ToJson(new VN_ConversationData { conversation = first.GetLines(), progress = 2 }) &&
+            restored.CurrentLine() == first.CurrentLine() && first.file == "", "unchanged inline save and restore");
+        Check(restored.Origin == null, "legacy inline has no origin");
+        var compressed = new VN_ConversationdataCompressed {
+            fileName = Folder + Chapters[0], startIndex = 2, endIndex = 2, Compressedprogress = 0
+        };
+        var ranged = (Conversation)decode.Invoke(null, new object[] { JsonUtility.ToJson(compressed) });
+        Check(ranged.CurrentLine() == first.CurrentLine() && ranged.Origin == null,
+            "unversioned range has no origin even with matching text");
+        game.OnSystemPrompt_next();
+        yield return null;
+        while (!Waiting || Manager.conversationProgress != 6) yield return null;
+        Observe(Chapters[0], 7, 1);
+        game.OnSystemPrompt_next();
+        while (!Manager.isWaitingOnAutuTimer) yield return null;
+        float start = Time.time;
+        Check(Manager.PendingSegment?.Line == 8 && Manager.PendingSegment?.Segment == 2 &&
+            Manager.CurrentSegment?.Segment == 1, "timed append pending");
+        while (Manager.isWaitingOnAutuTimer) yield return null;
+        float delay = Time.time - start;
+        Debug.Log($"P4time {Locale} append={delay:F3}");
+        Check(Mathf.Abs(delay - 0.5f) < 0.12f, "authored append timing");
+        while (!Waiting) yield return null;
+        Observe(Chapters[0], 8, 2);
+
+        for (int i = 1; i < Chapters.Length; i++)
+        {
+            stage = Chapters[i];
+            var previous = Manager.conversation;
+            Check(previous.GetLines().Last().Contains("Load("), "authored exit");
+            float settle = Time.time + 2f;
+            while (Time.time < settle) yield return null;
+            game.prormpt.Hide();
+            Manager.StopConversation();
+            // Let StartCoroutine publish its handle before synchronous Load replaces the queue.
+            game.Say(new Conversation(new List<string> { "wait(0.1)", previous.GetLines().Last() }));
+            while (Manager.conversation == previous || Manager.conversation == null || Manager.conversationProgress < 2 || !Waiting) yield return null;
+            Observe(Chapters[i], i == 3 ? 12 : 3, 1);
+        }
+
+        stage = "reload";
+        game.prormpt.Hide();
+        game.Say(restored);
+        while (!Waiting) yield return null;
+        Check(Manager.architect.currentText == DialogueParser.Parse(first.GetLines()[2]).dialoguesData.rawData,
+            "restored visible opening");
+        Check(!Manager.CurrentSegment.HasValue && !Manager.PendingSegment.HasValue, "no stale origin on restore");
+        first.GetLines().Insert(0, "inserted");
+        Check(first.Origin == null, "mutated source rejected");
+        if (English) yield break;
+
+        for (int option = 0; option < 2; option++)
+        {
+            stage = "flowers" + option;
+            const string flowers = "testing/Load2";
+            Load(flowers);
+            while (!Waiting) yield return null;
+            Observe(flowers, 5, 1);
+            game.OnSystemPrompt_next();
+            while (!ChoicePanel.instance.isWaitingOnUserChoice) yield return null;
+            for (int t = 0; t < 4; t++) yield return null;
+            var variables = VariableStore.GetDatabase(option == 0 ? "Raelin" : "Stella").Variables;
+            var reward = new Reward(variables["love"]);
+            variables["love"] = reward;
+            try
+            {
+                Answer(option);
+                while (!Waiting || Manager.GetConversationQueue().Length != 2) yield return null;
+            }
+            finally { variables["love"] = reward.Original; }
+            var arm = reward.Writer.Origin;
+            Check(arm.Branch == DialogueOrigin.Route.Choice && arm.ChoiceIndex == option &&
+                arm.BranchLine == 10 && arm.SourceLine(0) == (option == 0 ? 13 : 15) &&
+                arm.ReturnLine == 17 && arm.Parent == Manager.conversation.Origin.Parent, "choice assignment source");
+            Observe(flowers, option == 0 ? 20 : 24, 1, option == 0 ? "If@18>26" : "Else@18>26");
+            Check(VariableStore.TryGetValue("Raelin.love", out var r) && Convert.ToInt32(r) == (option == 0 ? 42 : 32) &&
+                VariableStore.TryGetValue("Stella.love", out var s) && Convert.ToInt32(s) == (option == 0 ? 27 : 37),
+                "single reward");
+            game.OnSystemPrompt_next();
+            while (!Waiting || Manager.GetConversationQueue().Length != 1) yield return null;
+            Observe(flowers, 28, 1);
+        }
+
+        stage = "nested";
+        if (ResourcesAPI.overrideAPI != null) throw new InvalidOperationException("Existing resource provider");
+        synthetic = new TextAsset(string.Join("\n", new[] {
+            "choice \"outer\"", "{", "-path", "choice \"nested\"", "{", "-inside",
+            "if ($p4Number > 0)", "{", "narrator \"same\"", "}", "else", "{", "narrator \"same\"", "}", "innerReturn",
+            "-alternate", "other", "}", "outerReturn", "-outside", "outside", "}", "rootReturn"
+        })) { name = Nested };
+        ResourcesAPI.overrideAPI = new Provider();
+        try
+        {
+            Check(VariableStore.CreateVariable("p4Number", 42), "fixture variable");
+            foreach (bool positive in new[] { true, false })
+            {
+                VariableStore.TrySetValue("p4Number", positive ? 42 : 0);
+                Load(Nested);
+                for (int i = 0; i < 2; i++)
+                {
+                    while (!ChoicePanel.instance.isWaitingOnUserChoice) yield return null;
+                    for (int t = 0; t < 4; t++) yield return null;
+                    Answer(0);
+                }
+                while (!Waiting) yield return null;
+                // Existing nested offset defect skips the inner return and loses the false arm.
+                if (positive)
+                {
+                    Observe(Nested, 9, 1, "If@7>/Choice0@4>19/Choice0@1>23");
+                    game.OnSystemPrompt_next();
+                    while (!Waiting || Manager.GetConversationQueue().Length != 2) yield return null;
+                }
+                Observe(Nested, 19, 1, "Choice0@1>23");
+                game.OnSystemPrompt_next();
+                while (!Waiting || Manager.GetConversationQueue().Length != 1) yield return null;
+                Observe(Nested, 23, 1);
+            }
+        }
+        finally
+        {
+            ResourcesAPI.overrideAPI = null;
+            UnityEngine.Object.Destroy(synthetic);
+            VariableStore.RemoveVariable("p4Number");
+        }
+    }
+}

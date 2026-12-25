@@ -68,41 +68,54 @@ public class FileManager
 
     public static List<string> ReadTextAsset(TextAsset asset, bool includeBlankLines = true)
     {
-        string localeCode = LocalizationSettings.SelectedLocale.Identifier.Code;
-        List<string> lines = new List<string>();
-        string fileName = asset.name;
-        if (localeCode == "en")
-        {
-            fileName += "_eng";
+        var file = ResolveDialogue(asset, LocalizationSettings.SelectedLocale.Identifier.Code, out _);
+        return ReadLines(file.text, includeBlankLines);
+    }
 
-            string filePath = FilePaths.GetPathToResources(FilePaths.resources_dialogueFiles, fileName);
-            TextAsset file = Resources.Load<TextAsset>(filePath);
-            Debug.Log(fileName);
-            using (StringReader sr = new StringReader(file.text))
+    // Keep the legacy inline save path even for a known source. A resource key alone cannot
+    // prove the edition or branch of a restored conversation.
+    internal static DIALOGUE.Conversation ReadConversation(TextAsset asset, string resourceKey = null)
+    {
+        string locale = LocalizationSettings.SelectedLocale.Identifier.Code;
+        var file = ResolveDialogue(asset, locale, out string localizedKey);
+        var lines = ReadLines(file.text, true);
+        var conversation = new DIALOGUE.Conversation(lines);
+        string key = localizedKey ?? resourceKey ?? FilePaths.resources_dialogueFiles + asset.name;
+        // StartingFile is a serialized reference and may live outside the expected folder.
+        if (Resources.Load<TextAsset>(key) == file)
+        {
+            using (var hash = System.Security.Cryptography.SHA256.Create())
             {
-                while (sr.Peek() > -1)
-                {
-                    string line = sr.ReadLine();
-                    if (includeBlankLines || !string.IsNullOrWhiteSpace(line))
-                        lines.Add(line);
-                }
+                string version = System.BitConverter.ToString(hash.ComputeHash(file.bytes)).Replace("-", "");
+                conversation.SetOrigin(new DIALOGUE.DialogueOrigin(key, locale, version, lines));
             }
         }
-        else
-        {
-            using (StringReader sr = new StringReader(asset.text))
-            {
-                while (sr.Peek() > -1)
-                {
-                    string line = sr.ReadLine();
-                    if (includeBlankLines || !string.IsNullOrWhiteSpace(line))
-                        lines.Add(line);
-                }
-            }
+        return conversation;
+    }
 
-           
+    private static TextAsset ResolveDialogue(TextAsset asset, string locale, out string localizedKey)
+    {
+        localizedKey = null;
+        if (locale != "en") return asset;
+        string fileName = asset.name + "_eng";
+        localizedKey = FilePaths.GetPathToResources(FilePaths.resources_dialogueFiles, fileName);
+        TextAsset file = Resources.Load<TextAsset>(localizedKey);
+        Debug.Log(fileName);
+        return file;
+    }
+
+    private static List<string> ReadLines(string text, bool includeBlankLines)
+    {
+        var lines = new List<string>();
+        using (var reader = new StringReader(text))
+        {
+            while (reader.Peek() > -1)
+            {
+                string line = reader.ReadLine();
+                if (includeBlankLines || !string.IsNullOrWhiteSpace(line))
+                    lines.Add(line);
+            }
         }
-       // Debug.Log(asset.name);
         return lines;
     }
 

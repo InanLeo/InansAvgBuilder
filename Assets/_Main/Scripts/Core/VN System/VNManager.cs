@@ -58,8 +58,7 @@ namespace VISUALNOVEL
         {
             if (VNGameSave.activeFile.newGame )//&& !MainMenu.instance.FlowChartNewgame
             {
-                List<string> lines = FileManager.ReadTextAsset(config.StartingFile);
-                Conversation start = new Conversation(lines);
+                Conversation start = FileManager.ReadConversation(config.StartingFile);
                 DialogueSystem.instance.Say(start);
                // MainMenu.instance.pureNewGame = false;
             }

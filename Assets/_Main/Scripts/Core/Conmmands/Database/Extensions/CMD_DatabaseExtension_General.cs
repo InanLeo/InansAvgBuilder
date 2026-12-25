@@ -123,8 +123,7 @@ namespace COMMANDS
                 return;
             }
 
-            List<string> lines = FileManager.ReadTextAsset(file, includeBlankLines: true);
-            Conversation newConversation = new Conversation(lines);
+            Conversation newConversation = FileManager.ReadConversation(file, filePath);
 
             if (enqueue)
             {

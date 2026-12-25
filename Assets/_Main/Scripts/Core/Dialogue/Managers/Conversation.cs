@@ -7,6 +7,19 @@ namespace DIALOGUE
     {
         private List<string> lines = new List<string>();
         private int progress = 0;
+        private DialogueOrigin origin;
+
+        public DialogueOrigin Origin => origin != null && origin.Matches(lines) ? origin : null;
+
+        internal void SetOrigin(DialogueOrigin value) => origin = value;
+
+        internal DialogueSegmentSource? SegmentSource(int localIndex, int segment)
+        {
+            var source = Origin;
+            int? line = source?.SourceLine(localIndex);
+            if (!line.HasValue) return null;
+            return new DialogueSegmentSource(source, line.Value, segment);
+        }
 
         public string file { get; private set; }
         public int fileStartIndex { get; private set; }

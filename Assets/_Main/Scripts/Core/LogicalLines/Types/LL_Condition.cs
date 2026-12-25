@@ -54,6 +54,9 @@ namespace DIALOGUE.LogicalLines
                 selData.endingIndex -= 1;
 
                 Conversation newConversation = new Conversation(selData.lines, file: currentConversation.file, fileStartIndex:selData.startingIndex, fileEndIndex:selData.endingIndex);
+                var branch = conditionResult ? DialogueOrigin.Route.If : DialogueOrigin.Route.Else;
+                newConversation.SetOrigin(currentConversation.Origin?.Child(branch, null, currentProgess,
+                    currentConversation.GetProgress() + 1, selData.lines, selData.parentIndices));
                 DialogueSystem.instance.conversationManager.EnqueuePriority(newConversation);
             }
           
