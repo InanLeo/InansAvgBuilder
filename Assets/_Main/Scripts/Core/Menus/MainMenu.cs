@@ -70,7 +70,9 @@ public class MainMenu : MonoBehaviour
 
     public void LoadGame(VNGameSave file)
     {
-        VNManager.BeginSession(file);
+        if (file == null || !file.TryBeginLoad())
+            return;
+
         StartCoroutine(StartingGame());
     }
 

@@ -9,6 +9,7 @@ namespace VISUALNOVEL
     internal sealed class GameSession
     {
         internal VNGameSave File;
+        internal List<Conversation> PendingQueue;
         internal readonly Dictionary<string, VariableStore.Database> Databases = VariableStore.CreateDatabases();
     }
 
@@ -23,9 +24,11 @@ namespace VISUALNOVEL
 
         public Camera mainCamera;
 
-        internal static void BeginSession(VNGameSave file)
+        internal static void BeginSession(VNGameSave file, List<Conversation> queue = null)
         {
-            Session = new GameSession { File = file };
+            Session = new GameSession { File = file, PendingQueue = queue };
+            if (instance != null)
+                instance.GetComponent<VNDatabaseLinkSetup>().SetupExternalLinks();
         }
 
         private void Awake()
@@ -33,8 +36,8 @@ namespace VISUALNOVEL
             instance = this;
             if (Session.File == null)
                 BeginSession(new VNGameSave());
-
-            GetComponent<VNDatabaseLinkSetup>().SetupExternalLinks();
+            else
+                GetComponent<VNDatabaseLinkSetup>().SetupExternalLinks();
         }
 
         private void OnDestroy()

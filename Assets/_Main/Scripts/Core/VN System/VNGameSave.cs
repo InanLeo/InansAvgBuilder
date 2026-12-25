@@ -69,10 +69,8 @@ namespace VISUALNOVEL
         public static VNGameSave Load(string filePath, bool activateOnLoad = false)
         {
             VNGameSave save = Read(filePath);
-            if (save == null)
+            if (save == null || !save.TryBeginLoad())
                 return null;
-
-            activeFile = save;
 
             if (activateOnLoad)
                 save.Activate();
@@ -99,6 +97,11 @@ namespace VISUALNOVEL
 
         public void Activate()
         {
+            if (!TryBeginLoad())
+                return;
+
+            var queue = VNManager.Session.PendingQueue;
+            VNManager.Session.PendingQueue = null;
             if (activeState != null)
             {
                 activeState.Load();
@@ -110,7 +113,10 @@ namespace VISUALNOVEL
 
             SetVariableData();
 
-            SetConversationData();
+            var manager = DialogueSystem.instance.conversationManager;
+            manager.StartConversation(queue[0]);
+            for (int i = 1; i < queue.Count; i++)
+                manager.Enqueue(queue[i]);
 
             DialogueSystem.instance.prormpt.Hide();
         }
@@ -147,76 +153,64 @@ namespace VISUALNOVEL
             return retData.ToArray();
         }
 
-        private void SetConversationData()
+        internal bool TryBeginLoad()
         {
-            for (int i = 0; i < activeConversations.Length; i++)
+            if (activeFile == this && VNManager.Session.PendingQueue != null)
+                return true;
+
+            if (newGame || activeState?.dialogue == null || historyLogs == null || variables == null ||
+                activeConversations == null || activeConversations.Length == 0 ||
+                historyLogs.Any(state => state?.dialogue == null) ||
+                variables.Any(variable => string.IsNullOrWhiteSpace(variable?.name)))
+                return false;
+
+            // Resolve every queued conversation before changing the live file, bindings or scene.
+            var queue = new List<Conversation>(activeConversations.Length);
+            try
             {
-                try
+                foreach (string data in activeConversations)
                 {
-                    string data = activeConversations[i];
-                    Conversation conversation = null;
-
-                    //Debug.Log($"尝试加载对话 {i}: {data}");
-
-                    var fullData = JsonUtility.FromJson<VN_ConversationData>(data);
-
-                    if (fullData != null && fullData.conversation.Count >0 && fullData.conversation != null)
+                    var conversation = ReadConversation(data);
+                    // A parent at the end of its last branch can be queued behind that branch.
+                    if (conversation == null || conversation.GetProgress() < 0 ||
+                        conversation.GetProgress() > conversation.Count || (queue.Count == 0 && conversation.HasReachEnd()))
                     {
-                        conversation = new Conversation(fullData.conversation, fullData.progress);
-                       // Debug.Log($"加载了完整对话，共 {fullData.conversation.Count} 行。");
+                        Debug.LogWarning($"Cannot restore conversation {queue.Count} in slot {slotNumber}.");
+                        return false;
                     }
-                    else
-                    {
-                        var compressedData = JsonUtility.FromJson<VN_ConversationdataCompressed>(data);
-                        if (compressedData != null && compressedData.fileName != string.Empty)
-                        {
-                            TextAsset file = Resources.Load<TextAsset>(compressedData.fileName);
-                            if (file == null)
-                            {
-                                Debug.LogError($"资源文件 {compressedData.fileName} 未找到。");
-                                continue;
-                            }
-
-                            int count = compressedData.endIndex - compressedData.startIndex + 1;
-                            List<string> lines = FileManager.ReadTextAsset(file)
-                                .Skip(compressedData.startIndex)
-                                .Take(count)
-                                .ToList();
-
-                           // Debug.Log($"加载了压缩对话，共 {lines.Count} 行。");
-
-                            conversation = new Conversation(
-                                lines,
-                                compressedData.Compressedprogress,
-                                compressedData.fileName,
-                                compressedData.startIndex,
-                                compressedData.endIndex
-                            );
-                        }
-                        else
-                        {
-                            Debug.LogError($"未知的对话格式！无法从 VNGameSave 重新加载对话，数据：{data}");
-                        }
-                    }
-
-                    if (conversation != null && conversation.GetLines().Count > 0)
-                    {
-                        if (i == 0)
-                        {
-                            DialogueSystem.instance.conversationManager.StartConversation(conversation);
-                        }
-                        else
-                        {
-                            DialogueSystem.instance.conversationManager.Enqueue(conversation);
-                        }
-                    }
-                }
-                catch (System.Exception e)
-                {
-                    Debug.LogError($"在提取保存的对话数据时遇到错误: {e}");
-                    continue;
+                    queue.Add(conversation);
                 }
             }
+            catch (Exception e) when (e is ArgumentException || e is UnityException || e is NullReferenceException)
+            {
+                Debug.LogWarning($"Cannot restore conversation {queue.Count} in slot {slotNumber}: {e.Message}");
+                return false;
+            }
+
+            VNManager.BeginSession(this, queue);
+            return true;
+        }
+
+        private static Conversation ReadConversation(string data)
+        {
+            var full = JsonUtility.FromJson<VN_ConversationData>(data);
+            if (full?.conversation != null && full.conversation.Count > 0)
+                return new Conversation(full.conversation, full.progress);
+
+            var saved = JsonUtility.FromJson<VN_ConversationdataCompressed>(data);
+            if (string.IsNullOrEmpty(saved?.fileName) || saved.startIndex < 0 || saved.endIndex < saved.startIndex)
+                return null;
+
+            var file = Resources.Load<TextAsset>(saved.fileName);
+            if (file == null)
+                return null;
+
+            var lines = FileManager.ReadTextAsset(file);
+            if (lines == null || saved.endIndex >= lines.Count)
+                return null;
+
+            return new Conversation(lines.GetRange(saved.startIndex, saved.endIndex - saved.startIndex + 1),
+                saved.Compressedprogress, saved.fileName, saved.startIndex, saved.endIndex);
         }
 
         private VN_VariableData[] GetVariableData()

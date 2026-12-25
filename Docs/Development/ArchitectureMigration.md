@@ -1,8 +1,8 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 is in progress. New-game isolation is verified in Editor Play Mode. P3 through P8 have not started.
+**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 is in progress. New-game isolation, in-game replacement and damaged queue rejection are verified in Editor Play Mode. P3 through P8 have not started.
 
-**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Test P2 session replacement during in-game load and rejection of invalid candidates. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Check P2 scene teardown and service lifetimes across repeated menu returns. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -341,7 +341,17 @@ New Game and menu load start a fresh `GameSession`. `VNGameSave.activeFile` and 
 - **Final** (`p2-legacy-after.log`). 51/51 passed with the checked-in test. Each new game opened at cursor 2 with one fresh name binding. The in-memory legacy candidate restored the player, a default Boolean, named integer and string. Retained bindings could not reach the current file.
 - **P1 regression** (local `p1a-post-session.log`, `p1b-post-session.log`, `p1c-post-session.log`). 23/23, 58/58 and 35/35 passed. Cold menu load reached 216 and in-game load reached 218. A confirmed overwrite reloaded at 2 with the expected name. A record damaged after preview did not replace active progress. The original 35 tracked data files matched P0. The Milestone A executable stayed unchanged.
 
-**Open P2 work.** An in-game load still replaces the file in the current session. Verify that variables absent from the selected file and retained callbacks cannot cross that boundary. Validate candidates before replacing a session in either scene. A damaged top-level record is covered, but failure during deeper restoration and general subscription teardown remain unverified. No standalone run this batch.
+### P2 session replacement at `b63251d` (2026-12-25 UTC)
+
+Slot selection prepares the complete conversation queue before replacing the session. Menu and in-game loads use the same check. The new session owns the pending queue until activation and receives a fresh variable table and player-name binding. Browsing still reads only the outer record. A rejected selection uses the existing localized unreadable label and keeps the load page available.
+
+**Reproduction.** Follow the isolated setup above with [SessionReplacement.cs](../../Tests/Editor/SessionReplacement.cs), `-executeMethod SessionReplacement.Begin -fixturePage7` and a fresh log. Choose an unused page from 3 through 10. The test writes two encrypted disposable slots and invokes the load buttons in both scenes. It refuses occupied paths.
+
+- **Before** (`p2-load-before.log`). 10 of 17 checks failed. A value absent from B survived, a setter from A intercepted B's number, and A's name binding could change B. A malformed second conversation replaced live history and the first conversation. Main Menu also entered the game.
+- **After** (`p2-load-after.log`, 17/17, then `p2-load-queue.log`, 22/22). B restored 37 without calling A. An inline opening with a completed compressed parent retained both entries. Rejection preserved the same file, history, name binding, visible dialogue and queue. The next advance moved from 2 to 6. Both files kept their bytes. Main Menu rejected the damaged slot and then loaded the valid slot at 2.
+- **Regression** (`p2-session-post-load.log`, `p1a-post-load.log`, `p1b-post-load.log`, `p1c-post-load.log`). Session isolation 51/51, preview 23/23, confirmation 58/58 and recovery 35/35. The existing Editor SearchDatabase exception still appears before play.
+
+**Open P2 work.** Check scene subscriptions, pending work and application services across repeated returns to the menu. Validation covers conversation records and ranges, not rollback of arbitrary presentation failures after activation. Legacy scalar inference remains ambiguous. No standalone run this batch.
 
 About thirteen minutes including seven sequential Editor launches. The checkout stayed out of Play and compiled with the existing `StyleHierarchy.cs` warning. The isolated SearchDatabase exception recurred. The original and final probes intermittently reported a destroyed AudioManager during Editor shutdown after the result line. Track this separately from live menu transitions.
 

@@ -122,6 +122,11 @@ public class SaveLoadSlot : MonoBehaviour
         if (file == null)
         {
             PopulatedDetails(SaveAndLoadMenu.instance.menuFunction);
+            if (File.Exists(filePath))
+            {
+                date.text = LocalizationManager.Instance.GetLocalizedString("unreadableSave");
+                loadButton.gameObject.SetActive(false);
+            }
             return;
         }
 
