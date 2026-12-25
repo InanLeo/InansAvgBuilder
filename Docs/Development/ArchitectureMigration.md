@@ -1,8 +1,8 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — P0 objective baseline reviewed with known defects. P1a through P1c verified in isolated Editor Play Mode. Milestone A review and P2 through P8 remain open.
+**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 through P8 have not started.
 
-**Next proposed work** — Review Milestone A against the first delivery checklist, including pending standalone and human checks. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Review the P2 session boundary before implementation. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -302,6 +302,18 @@ The legacy reader rejects decode failures, incomplete top-level session data and
 
 About ten minutes including five sequential launches. The checkout compiled with one existing obsolete API warning in `StyleHierarchy.cs`. The isolated SearchDatabase exception recurred. No desktop input or standalone build. A decodable same-name image has no reliable legacy identifier linking it to a particular revision. Deep validation of nested story data and interrupted writes remain outside P1. Review Milestone A before proceeding.
 
+### Milestone A review at `c3a8d5c` (2026-12-25 UTC)
+
+**P1 exit.** Reviewed the four post-fix Editor runs above against all 198 matching checkout scripts. Browsing and cancellation preserved live progress (23/23). Both scene entries isolated destructive confirmations (58/58). Chinese and English recovery runs kept the control slot usable and verified overwrite and thumbnail writes (33/33 and 35/35). These are 149 passing assertions across overlapping scenarios. No additional Play run was needed.
+
+**Original data.** All 35 tracked data files matched `a503e17` and the checkout matched HEAD. No extra or ignored files in the two data directories. The 15 saves, 19 previews including four unpaired images, and one preferences file retained the P0 counts and latest modification times. The original Editor stayed out of Play.
+
+**Windows build.** One background Windows x64 Mono build in `Goldfish-A-c3a8d5c-1810` beside the checkout. Follow the P0 clean-copy exclusions and build command with `Player/GoldfishA.exe` and `--args="-job-worker-count 2"`. Only the copy's company, product and Standalone identifier were changed for isolation. CLI and Unity exited 0. See `build.log` lines 11104 and 20009–20010, plus `Player/GoldfishA.provenance.json`. Verified both scene files in the output, the game assembly and nine bundles. The P0 missing script warnings for Game Scene and NewChapter and CRT division warnings recurred. About nine minutes including preparation and review.
+
+**Pending interactive check.** No player launch or desktop input this batch. Before launch, recheck `app.info` for `GoldfishTestAc3a8d5c/GoldfishA1810`, the empty matching LocalLow directory, absent player preference key and absent `Player/GoldfishA_Data/gameData`. Use fresh disposable slots only. Save two distinct lines, browse and cancel, verify the overwrite prompt, restart and load, then cancel deletion of A and confirm B. Check the next line and the surviving preview. Keep the P0 language timing and human presentation reviews separate.
+
+**Next boundary.** P1 can read a candidate without activation, meeting the P2 prerequisite. The next proposed task is a two-session variable and callback isolation test. P2 implementation has not started.
+
 ## P2 — Give each playthrough a lifecycle
 
 **Prerequisite.** P1 can read a candidate without activating it.
@@ -461,7 +473,7 @@ Keep previews isolated from live saves and restore the prior display on exit. Re
 - [x] **P1a** — Browse and paginate without changing the active slot, visible line or player name.
 - [x] **P1b** — Cancel A, then confirm B. Verify only B changes through each menu entry.
 - [x] **P1c** — Cover empty, missing-preview, image-only and damaged slots without blocking other slots.
-- [ ] **Milestone A** — Record observed and pending results, confirm the original saves and preferences are intact and identify the next requested task.
+- [x] **Milestone A** — Record observed and pending results, confirm the original saves and preferences are intact and identify the next requested task.
 
 ## Effort and review
 
