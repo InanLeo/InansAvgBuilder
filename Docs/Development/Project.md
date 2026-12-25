@@ -1,41 +1,47 @@
-# 金鱼 · Goldfish Syndrome
+# Goldfish Syndrome
 
-金鱼是用自研对白系统制作的 2D 单机视觉小说。Git 仓库根也是 Unity 工程根。以下为当前 Demo 的场景、代码和资源接线。发行平台、完整分支数量、时长、最低配置和帧预算待定。
+**Required reading for every task.** Read this project card together with the full [architecture migration plan](ArchitectureMigration.md) before working on Goldfish. This card describes the current demo. Check migration status and evidence in the plan before relying on a proposed system.
 
-[仓库协作](../../AGENTS.md) · [制作与数据](Authoring.md) · [设计与试玩](Design.md) · [验收路线](Checks.md) · [Unity CLI](UnityCLI.md) · [版本控制](VersionControl.md)
+Goldfish Syndrome is a single-player 2D visual novel with a custom dialogue system. The Git and Unity roots coincide. Release platforms, total branches, playtime, minimum specifications and frame budget remain open.
 
-## 从主菜单到 Demo 结束
+[Project instructions](../../AGENTS.md) · [Authoring and data](Authoring.md) · [Design and playtesting](Design.md) · [Acceptance routes](Checks.md) · [Unity CLI](UnityCLI.md) · [Version control](VersionControl.md)
 
-1. [构建场景表](../../ProjectSettings/EditorBuildSettings.asset)先启用 [Main Menu](<../../Assets/Scenes/Main Menu.unity>)，再启用 [Game Scene](<../../Assets/Scenes/Game Scene.unity>)。主菜单可选简中或 English。「新游戏」经 `MainMenu.ClickStartNewGame` 建立新档，淡出、保存偏好并切场。主菜单读档经 `MainMenu.LoadGame` 传入已有档案。
-2. [VNManager](<../../Assets/_Main/Scripts/Core/VN System/VNManager.cs>) 在 `Awake` 建立变量链接，`Start` 时加载。新档读 [Visual Novel Configuration](<../../Assets/_Main/Configuration/Visual Novel Configuration.asset>) 的 `StartingFile`，经 `FileManager.ReadTextAsset` 建会话。旧档调用 `VNGameSave.Activate`。同一配置里的 `FlowChartChoice` 不控制这个新档入口。
-3. 当前起点是 [Yuri event DEMO](<../../Assets/_Main/Resources/Dialogue Files/Yuri event DEMO.txt>)。英文读取同名的 [_eng 文件](<../../Assets/_Main/Resources/Dialogue Files/Yuri event DEMO_eng.txt>)。两套文本的 `Load` 依次转到 `Tsumugi Dream DEMO`、`Honda event DEMO`、`Natasha Dream DEMO`。末尾 `Mainsecene()` 调用 `VNMenuManager.OnDemoFinish`，提供返回主页或退出的选择。保持既有脚本命令拼写。
-4. 玩家可逐句推进、自动阅读、跳读或暂时回看。优先防止漏读、一次输入跨过多句、重放副作用和丢失进度。选项、条件和变量运算另有[分支样例](<../../Assets/_Main/Resources/Dialogue Files/testing/Load2.txt>)，单独验收。
+## Language conventions
 
-## 谁改变状态
+Use English for code, comments, technical documents and internal logs. Use Chinese for conversations and Unity Editor labels, enum display names, menus, tooltips, validation messages and guidance. Preserve serialized identifiers and the bilingual player-facing content pipeline.
 
-| 入口 | 责任和读回位置 |
+## From Main Menu to the demo ending
+
+1. [Build settings](../../ProjectSettings/EditorBuildSettings.asset) enable [Main Menu](<../../Assets/Scenes/Main Menu.unity>) first, then [Game Scene](<../../Assets/Scenes/Game Scene.unity>). The menu offers Simplified Chinese and English. `MainMenu.ClickStartNewGame` creates a new save, fades out, saves preferences and changes scenes. `MainMenu.LoadGame` passes in an existing save.
+2. [VNManager](<../../Assets/_Main/Scripts/Core/VN System/VNManager.cs>) connects external variables in `Awake` and loads in `Start`. New games read `StartingFile` from [Visual Novel Configuration](<../../Assets/_Main/Configuration/Visual Novel Configuration.asset>) through `FileManager.ReadTextAsset` to create a conversation. Existing saves use `VNGameSave.Activate`. The configuration's `FlowChartChoice` does not select this entry point.
+3. The opening is [Yuri event DEMO](<../../Assets/_Main/Resources/Dialogue Files/Yuri event DEMO.txt>) or its [English variant](<../../Assets/_Main/Resources/Dialogue Files/Yuri event DEMO_eng.txt>). In both languages, `Load` leads through `Tsumugi Dream DEMO`, `Honda event DEMO` and `Natasha Dream DEMO`. The final `Mainsecene()` invokes `VNMenuManager.OnDemoFinish` and offers a return to the menu or exit. Preserve the command's exact spelling.
+4. Players can advance manually, use Auto or Skip, and temporarily revisit history. Guard against missed lines, double advancement, repeated side effects and lost progress. Check choices, conditions and variable arithmetic separately with the [branch sample](<../../Assets/_Main/Resources/Dialogue Files/testing/Load2.txt>).
+
+## Current state owners and entry points
+
+| Area | Where to look |
 | --- | --- |
-| 键盘与鼠标 | [VisualNovel Input](<../../Assets/_Main/Input/VisualNovel Input.inputactions>) 的 `General` 由 `PlayerInputManager` 订阅。Space 或 Enter 触发 `Next`，左右键回看和前进，反引号切换历史列表。游戏场景的点击回调也进入 `DialogueSystem.OnUserPrompt_next`。检查 uGUI 的 EventSystem、按钮焦点与遮罩。 |
-| 对白推进 | [ConversationManager](../../Assets/_Main/Scripts/Core/Dialogue/Managers/ConversationManager.cs) 持有队列和输入等待。`DialogueParser` 解析行，`TextArchitect` 显字。显字中推进会先加速或补完，等待输入时才继续。`AutoReader` 走系统推进，用户主动推进会停掉自动阅读。 |
-| 分支 | [LL_Choice](../../Assets/_Main/Scripts/Core/LogicalLines/Types/LL_Choice.cs) 等待 `ChoicePanel` 选择，按 `lastDecision.answerIndex` 调整父会话进度并把所选子会话排到队首。`LL_Operator` 改 `VariableStore`，`LL_Condition` 读取条件。`VNDatabaseLinkSetup` 绑定 `VN.mainCharName`。 |
-| 演出 | [命令注册目录](../../Assets/_Main/Scripts/Core/Conmmands/Database/Extensions)对应 `CommandManager`。背景、视频和遮罩看 `GraphicPanelManager` 与 `GraphicObject`，立绘看 `CharacterManager` 与 `CharacterHighlighter`，声音看 `AudioManager`、`AudioChannel` 和 `Main.mixer`。 |
-| 回看 | `HistoryManager` 在 `onClear` 捕获对白、角色、声音和图层，最多保留 100 条。`HistoryNavigation` 暂存当前画面并临时接管推进。回看与恢复槽位的状态范围不同。 |
-| 存档 | [VNGameSave](<../../Assets/_Main/Scripts/Core/VN System/VNGameSave.cs>) 保存当前快照、历史、会话与变量并生成截图。`SaveLoadSlot` 分主菜单切场与游戏内直接激活两条读档路径。填充列表会调用 `Load(..., false)`，注意它仍会设置 `activeFile`。 |
+| Keyboard and mouse | `PlayerInputManager` subscribes to `General` in [VisualNovel Input](<../../Assets/_Main/Input/VisualNovel Input.inputactions>). Space or Enter triggers `Next`. Left and right navigate history. Backquote toggles the log. Game Scene clicks also reach `DialogueSystem.OnUserPrompt_next`. Check the uGUI EventSystem, button focus and overlays. |
+| Dialogue | [ConversationManager](../../Assets/_Main/Scripts/Core/Dialogue/Managers/ConversationManager.cs) owns the queue and input waits. `DialogueParser` parses each line and `TextArchitect` reveals the text. Input during printing speeds up or completes the current text. A waiting conversation can then advance. `AutoReader` requests system advances. Manual advancement stops Auto. |
+| Branching | [LL_Choice](../../Assets/_Main/Scripts/Core/LogicalLines/Types/LL_Choice.cs) waits on `ChoicePanel`, adjusts the parent position using `lastDecision.answerIndex` and queues the chosen child at the front. `LL_Operator` writes to `VariableStore`. `LL_Condition` reads conditions. `VNDatabaseLinkSetup` binds `VN.mainCharName`. |
+| Presentation | [Command extensions](../../Assets/_Main/Scripts/Core/Conmmands/Database/Extensions) register with `CommandManager`. Follow `GraphicPanelManager` and `GraphicObject` for backgrounds, video and masks, `CharacterManager` and `CharacterHighlighter` for actors, and `AudioManager`, `AudioChannel` and `Main.mixer` for sound. |
+| History | `HistoryManager` captures dialogue, actors, audio and layers on `onClear` and keeps up to 100 entries. `HistoryNavigation` holds the live view and temporarily takes control of advancement. History and slot restoration cover different parts of the state. |
+| Saving and loading | [VNGameSave](<../../Assets/_Main/Scripts/Core/VN System/VNGameSave.cs>) saves a snapshot, history, conversations and variables and creates a screenshot. `SaveLoadSlot` either changes scenes from Main Menu or activates directly in game. Populating the list calls `Load(..., false)`, which currently still assigns `activeFile`. |
 
-**保护已存进度。** [FilePaths](../../Assets/_Main/Scripts/Core/IO/FilePaths.cs) 在 Editor 把槽位写入 `Assets/Appdata/Save Files/`（`.vns` 和 `.jpg`），独立程序写入 `Application.persistentDataPath/appdata/Save Files/`。偏好和图鉴另用 `Application.dataPath/gameData/`，对应 `vnconfig.cfg` 和 `gallery.vng`。Editor 里已有受 Git 跟踪的数据，开始游戏或退出 Play 也可能写配置。独立包需单独核对可写性。
+**Protect existing progress.** [FilePaths](../../Assets/_Main/Scripts/Core/IO/FilePaths.cs) directs Editor slots and thumbnails to `Assets/Appdata/Save Files/` and standalone slots to `Application.persistentDataPath/appdata/Save Files/`. Preferences and gallery data use `vnconfig.cfg` and `gallery.vng` under `Application.dataPath/gameData/`. Some Editor data is tracked by Git. Entering or leaving Play can write settings. Verify standalone write access separately.
 
-## 工程基线
+## Engineering baseline
 
-| 项目 | 当前事实 |
+| Area | Current configuration |
 | --- | --- |
-| 版本与平台 | [Unity 6000.3.8f1](../../ProjectSettings/ProjectVersion.txt)。编辑器为桌面目标，默认 1920 × 1080。优先检查键鼠、窗口缩放和失焦恢复。 |
-| 表现 | [包锁](../../Packages/packages-lock.json)记录 URP 17.3.0、uGUI 2.0.0、Input System 1.18.0、Localization 1.5.8、Addressables 2.8.1。对白用 TMP，动效含 DOTween，音频走 Unity。剧情文本与媒体有 `Resources` 路径依赖。 |
-| 渲染 | [GraphicsSettings](../../ProjectSettings/GraphicsSettings.asset) 默认指向 `Assets/_Main/URP/` 下的 URP 资产及 2D Renderer。[QualitySettings](../../ProjectSettings/QualitySettings.asset) 中 Standalone 默认 Ultra 另有覆盖引用，先核实对应资产是否解析和实际渲染器。 |
-| 输入与生命周期 | `activeInputHandler = 2`，保留新旧输入。`runInBackground = 0`，`m_EnterPlayModeOptionsEnabled = 0`。自定义重载选项当前未启用。改变前先验证静态实例、事件及本地化能连续初始化两轮。 |
-| 工具 | [包清单](../../Packages/manifest.json)含 Unity Pipeline，Test Framework 为间接依赖。主体脚本在 `Assets/_Main/Scripts/Core/`，编辑器样例在 `Assets/_Testing/Scripts/Editor/`。沿用相邻命名和序列化字段，保留源文件编码。 |
+| Version and platform | [Unity 6000.3.8f1](../../ProjectSettings/ProjectVersion.txt), desktop target, default 1920 × 1080. Check keyboard, mouse, window scaling and focus recovery. |
+| Presentation | The [package lock](../../Packages/packages-lock.json) lists URP 17.3.0, uGUI 2.0.0, Input System 1.18.0, Localization 1.5.8 and Addressables 2.8.1. Dialogue uses TMP. Transitions include DOTween. Audio uses Unity. Scripts and media depend on `Resources` paths. |
+| Rendering | [GraphicsSettings](../../ProjectSettings/GraphicsSettings.asset) refers to URP assets and a 2D Renderer under `Assets/_Main/URP/`. The default Standalone Ultra tier in [QualitySettings](../../ProjectSettings/QualitySettings.asset) has an override. Verify asset resolution and the active renderer. |
+| Input and lifecycle | Keep both input systems with `activeInputHandler = 2`. The project uses `runInBackground = 0` and `m_EnterPlayModeOptionsEnabled = 0`. Custom reload options are disabled. Before changing this, check static instances, subscriptions and localization across two Play sessions. |
+| Tools | The [manifest](../../Packages/manifest.json) includes Unity Pipeline. Test Framework is an indirect dependency. Core scripts live in `Assets/_Main/Scripts/Core/` and Editor samples in `Assets/_Testing/Scripts/Editor/`. Follow neighboring names and serialization conventions and preserve source encodings. |
 
-## 采用范围
+## Scope
 
-- 六项基础方法和八项专项从[仓库入口](../../AGENTS.md)按任务读取。桌面和输入对应设备与焦点。2D、美术方向、美术交付对应背景、立绘和 UI。声音、动效和纹理特效对应音轨、淡入淡出与转场遮罩。
-- 现阶段未启用 3D 玩法、模型图标、移动、Web、XR、多人、Steam Deck 部署、外部素材包抽取及调试菜单 CLI。已有类型名或 Unity 平台模块不足以证明需要这些流程。
-- 2026-12-24 接入通用开发约定。保留原工程的输入、渲染、资源、场景和存档方式。以后添加编辑器包、CLI 或 MCP 前先征得用户同意。技术栈或正式入口变化时同步更新本页。
+- The [repository instructions](../../AGENTS.md) link six general and eight specialist guides. Choose those relevant to input and focus, art and UI, or tracks, fades and transition masks.
+- The current scope excludes 3D gameplay, model icons, mobile, Web, XR, multiplayer, Steam Deck deployment, external asset pack extraction and a debug menu CLI. Confirm actual usage before relying on type names or installed platform modules.
+- The project adopted shared development conventions on 2026-12-24. Preserve its input, rendering, resources, scenes and storage behavior during ordinary work. Obtain consent before adding editor packages, CLI tools or MCP integrations. Update this card when the technology stack, production entry point or state ownership changes.

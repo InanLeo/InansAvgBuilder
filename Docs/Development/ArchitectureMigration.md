@@ -1,0 +1,285 @@
+# Goldfish Syndrome architecture migration
+
+**Status** — Planning complete. P0–P8 are pending. No runtime changes or acceptance results are recorded here yet.
+
+**Next proposed work** — P0, followed by the [first delivery checklist](#first-delivery-checklist). The first recommended stopping point for content development is the end of P3.
+
+Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
+
+When migration work changes a phase, update its status, evidence and next step here. Keep implemented behavior, verified behavior and open design decisions separate.
+
+**Language.** Write code, comments, internal diagnostics and technical documents in English. Use Chinese for conversation and user-facing Unity Editor text, including Inspector labels, enum display names, buttons, menus, tooltips, validation messages and tool instructions. Preserve serialized keys and authored dialogue in their original languages. Route player-facing text through the existing bilingual content pipeline.
+
+[Project instructions](../../AGENTS.md) · [Authoring](Authoring.md) · [Acceptance routes](Checks.md) · [Design review](Design.md) · [Version control](VersionControl.md)
+
+## Delivery map
+
+Keep the demo playable between changes. Protect player progress first, then make it possible to write and test story content without rebuilding the presentation stack.
+
+| Milestone | Phases | Deliverable | Main risk |
+| --- | --- | --- | --- |
+| A — Safe maintenance | P0–P1 | A reproducible baseline and safe slot operations on isolated data | Damaging existing saves |
+| B — Stable demo | P2–P3 | Clean session boundaries and predictable input across menus, history and reading modes | Late callbacks affecting a new session |
+| C — Story execution | P4–P5 | Author diagnostics and an independently testable story runner | Changing the meaning of old scripts |
+| D — State restoration | P6–P7 | A stage snapshot that resumes the correct story position | Losing hidden state or replaying effects |
+| E — Default switch | P8 | Both languages and all four chapters on the verified path, with a legacy import route | Removing a dependency used indirectly |
+
+P0 precedes P1, P2 and P3 in order. Read-only P4 diagnostics can begin after P0. P5 requires both P3 and P4. P6 needs the execution results from P5. P7 needs the stage model from P6. P8 decides when the new path can become the default.
+
+## Target architecture
+
+Use the DOMUS approach to explicit dependencies and state ownership. Keep the existing Unity entry points and introduce each responsibility where it is needed.
+
+```mermaid
+flowchart TD
+    Boot["GameBootstrap"] --> Session["GameSession"]
+    Boot --> Services["Settings and profile"]
+    Boot --> Bindings["Scene bindings"]
+    Input["InputRouter"] -->|Intent| Runner["StoryRunner"]
+    Script["Validated instructions"] --> Runner
+    Session -->|Owns| Runner
+    Runner -->|Commits targets| Stage["StageState"]
+    Stage --> Views["Unity presenters"]
+    Bindings --> Views
+    Views -->|Completion| Runner
+    Session -->|Snapshot| Save["SaveService"]
+    Save -->|Validated candidate| Session
+```
+
+- **One owner per state.** A session has one execution path. An old entry point may forward a request once. A second parser may compare instructions in memory. Two runners must never advance the same story, apply effects, change variables or write files together.
+- **Separate lifetimes.** Definition assets provide defaults. The current session holds mutable story data. Slots record resumable state. Settings and profile data survive session replacement. Scene objects own their temporary resources.
+- **Preserve content.** Keep the engine, script language, resource paths, audio backend, uGUI, both input systems and hand-authored scene wiring. Preserve GUIDs, serialized field names, persistent IDs, asset references and callbacks. Extract responsibilities from the current classes. Avoid a second global framework or an assembly per feature.
+- **Keep a working fallback.** Choose one execution path when opening a session. Trial P5–P7 with isolated data while the last verified path remains available. Switch paths by starting another session. Never replay an unsupported instruction with another runner mid-session.
+
+### What stays and what changes
+
+| Existing area | Treatment | Retain | Target responsibility |
+| --- | --- | --- | --- |
+| Main Menu, Game Scene, prefabs, uGUI, TMP, Animator, mixer and art | Keep | Scene order, authored values, assets and `UnityEvent` entries | Scene bindings connect existing components |
+| `VisualNovelSO`, `CharacterConfigSO`, `DialogueSystemConfigurationSO` | Keep as definitions | Starting file, character mappings, fonts and presentation defaults | Treat definitions as read-only during play |
+| Bilingual text, logical lines and commands | Keep the language | Exact spellings, aliases, placeholders, parameters and chapter exits | Share typed command definitions between parsing and validation |
+| `DialogueParser`, `DL_*`, `TagManager`, `CommandDatabase` | Refactor | Segments, speakers, tags, registration and compatible syntax | Parse independently of the active save. Resolve dynamic values during execution |
+| `MainMenu`, `VNManager`, `VNDatabaseLinkSetup`, `VariableStore` | Refactor | Existing entry points, Inspector references and external variable names | Create, replace and dispose of a session with its own variables |
+| `PlayerInputManager`, `AutoReader`, `ChoicePanel`, `InputPanel`, menus | Rewrite input arbitration | General actions, keyboard, mouse, buttons and animations | Route an intent to one owner. Let the runner determine whether it is legal |
+| `DialogueSystem`, `DialogueContainer`, `NameContainer` | Narrow the interface | Click handlers, name presentation, styles and continue prompt | Coordinate dialogue display and report completion |
+| `ConversationManager`, `Conversation`, `ConversationQueue`, `LL_*` | Rewrite progression | `Say`, reusable parsing and expression rules, branch semantics | `StoryRunner` owns the cursor, waits, branch stack and return positions |
+| `CommandManager`, `CommandProcess`, `CoroutineWrapper` | Rewrite scheduling | Compatible handlers and parameter names | Give each operation completion, fast-forward, cancellation and cleanup rules |
+| `TextArchitect`, `CharacterManager`, `GraphicPanelManager`, `AudioManager`, `MemoryController` | Refactor by medium | Text animation, sprites, layers, transitions, mixing, filters and loading | Present confirmed `StageState` targets and release temporary resources |
+| `HistoryState`, `HistoryNavigation`, `HistoryLogManager` | Rewrite capture and display restoration | History UI, log and 100-entry limit | Display past snapshots while live progress stays unchanged |
+| `VNGameSave`, `SaveLoadSlot`, `FileManager`, `ScreenShotMaster` | Rewrite save and restore flow | Legacy decoding, slot UI, thumbnail display and reusable file operations | `SaveService` prepares candidates and writes slots. The session accepts a valid replacement |
+| `VN_Configuration`, `GalleryConfig`, localization | Refactor | Language keys, font fallback, preferences, unlocks and existing menus | Keep settings and profile data independent of slot restoration |
+
+## P0 — Establish a protected baseline
+
+The plan was prepared against Unity `6000.3.8f1` on `Develop`. The original script review used `bdacc3a`. The repository was at `9942efe` when this plan was added. Record the actual revision, local changes, package versions, configuration, authored content and known issues again when implementation starts.
+
+1. Record the last verified working path and how to return to it while preserving unrelated edits. Label unobserved behavior as pending. Starting or exiting Play can write preferences.
+2. Identify and isolate every write location before exercising the game. Use disposable data and read-only copies where legacy samples are needed. Protect original data and unpaired previews.
+3. Start the production route in Main Menu. Record expected behavior, observed behavior and differences for each sample below. Keep the branch fixture separate and preserve the production `StartingFile`.
+
+| Scope | Current write location |
+| --- | --- |
+| Editor saves and previews | `Assets/Appdata/Save Files/` |
+| Standalone saves and previews | `Application.persistentDataPath/appdata/Save Files/` |
+| Settings and gallery | `Application.dataPath/gameData/` including `vnconfig.cfg` and `gallery.vng` |
+
+The original filename inventory found 15 `.vns` files and 19 `.jpg` files, including four previews without a matching save. This count says nothing about the contents or integrity of individual slots.
+
+| Sample | Exercise | Compare |
+| --- | --- | --- |
+| [Yuri opening](<../../Assets/_Main/Resources/Dialogue Files/Yuri event DEMO.txt>) | Shot19 to Shot20, single presses during and after printing, keyboard and click | Input consumption, wait and display order |
+| Yuri memory sequence | Original Chinese lines 201–363, Yuri hides, memory starts, Honda appears, Yuri returns, memory ends | Hidden actor identity and full stage restoration |
+| [Flower choice](<../../Assets/_Main/Resources/Dialogue Files/testing/Load2.txt>) | Each branch from identical initial values, repeated input and return to the parent | Exactly one variable change and one return |
+| Honda and Natasha | Remove layers, interrupt a transition, replace a video | Stale layers, resource release and repeated effects |
+| Both production languages | Yuri → Tsumugi → Honda → Natasha → `Mainsecene()` | Language pairing, chapter exits, return to menu and another new game |
+
+**Exit.** Keep a repeatable record for [VN-01 through VN-05](Checks.md). Separate static inspection, Editor observations, standalone results and human review. Identify existing defects separately from expected behavior. Preserve original data.
+
+**Fallback.** If any write path is uncertain, leave the live session and original files untouched and resolve isolation before exercising that path.
+
+## P1 — Make slot operations safe
+
+Keep the existing on-disk format throughout P1.
+
+1. **Preview.** Return slot ID, timestamp, thumbnail and health. Even if reading a legacy slot requires full deserialization, browsing must leave `VNGameSave.activeFile`, player name, current line and history intact. Contain failures within the affected slot.
+2. **Confirm.** Bind each dialog to one action, slot ID and request ID. Invalidate that request on cancel, reopen, page change and scene change. Preserve unrelated Inspector listeners. Check the eight unassigned dialog references in Main Menu separately from the shared dialog in Game Scene.
+3. **Recover.** Use the correct localized overwrite and delete prompts. Show a placeholder for a missing thumbnail. An unpaired image cannot create a loadable slot. Leave existing files in place.
+
+**Exit.** Browse, paginate and cancel with no state change. Cancel deletion of A and confirm B on disposable slots. Only B changes. Verify each scene entry. A damaged slot or missing image cannot block other slots.
+
+**Fallback.** Revert only the affected preview or dialog path. Keep browsing read-only if the target of a destructive action is uncertain. Retain the P1 protections through later migrations.
+
+## P2 — Give each playthrough a lifecycle
+
+**Prerequisite.** P1 can read a candidate without activating it.
+
+| Lifetime | Owner and responsibilities |
+| --- | --- |
+| Application | Use the existing Main Menu startup layer as the `GameBootstrap` entry. Explicitly connect session creation, preferences, save services and scene changes. Reuse the existing cross-scene audio lifetime. Returning to the menu must leave one set of services. |
+| Session | Create a `GameSession` for each new game. Give it the player name, typed variables and progress. Forward legacy `VariableStore` access and `VN.mainCharName` to that session. Reset local variables on a new game and retain settings and gallery data. |
+| Scene | Let `VNManager` bind the dialogue UI, actors, background layers and camera. Release scene-owned subscriptions, work and objects when unloading. Keep `ConversationManager` as the sole progress writer until the P5 handoff. |
+
+Both menu and in-game loading should follow the same sequence. Read a candidate, validate it, prepare its dependencies and scene bindings, then accept or reject it. P2 covers session identity and variables. Report uncertain legacy data. P6 and P7 add full stage restoration and versioned slots.
+
+**Exit.** Set a variable in A, return to the menu and start B. No values or callbacks from A reach B. Repeat the cycle and verify a single set of bindings. A failed load leaves the old session usable or the main menu open.
+
+**Fallback.** Retain the original `MainMenu` and `VNManager` entry points. Restore the previous startup path as a unit. Never synchronize two mutable variable stores.
+
+## P3 — Route input and separate reading modes from story waits
+
+| Decision | Owner | Behavior |
+| --- | --- | --- |
+| Who receives this action? | `InputRouter` | Route to the top visible modal, menu, history, choice, text field or dialogue surface |
+| Is it valid now? | Active story executor | Accelerate or complete printing, advance while waiting, accept a valid answer while choosing |
+| When should another request be made? | Reading policy | Manual, Auto and Skip. Pause timing in menus, history and loss of focus. Preserve manual takeover of Auto |
+| What does the player see? | UI and `TextArchitect` | Text progress, continue prompt and Auto or Skip indicator |
+
+Keep the current `PlayerInputManager` subscriptions and uGUI click entries. Forward the same intent through either path. Bind requests to a session and prompt. Reject duplicates and late completions. Wait for held controls to return to neutral after closing a menu, changing scenes or regaining focus. Keep advancing, finishing text, resuming and changing modes distinct.
+
+Read effective speed and timing settings from the same source as the settings UI. Expose the input owner, reason for waiting, text speed multiplier, Auto interval and their sources in the Inspector. Leave skipping unread text off by default when read tracking is incomplete. Review changes to skip behavior separately.
+
+**Exit.** Space in Main Menu cannot trigger dialogue. A click during printing cannot consume the next line. Holding Enter while closing a menu leaves the current line intact. Auto pauses under a menu. History returns to the live line. A repeated choice input resolves once.
+
+**Fallback.** Restore the previous routing path and remove only the new subscriptions and timers. One active input policy governs each run.
+
+**Recommended pause.** At milestone B, the demo should support continued writing, sprite work and presentation tuning. P4 diagnostics can follow independently if content authoring takes priority over replacing the runner.
+
+## P4 — Define script contracts and compare them read-only
+
+1. Extend the existing registration point with names, aliases, argument types, defaults, units, valid ranges, wait behavior and skip rules. Share definitions between parsing, validation and future tools. Convert raw arguments to typed instructions.
+2. Keep the text files authoritative. Preserve encoding, the `_eng` suffix, path case, command spelling, speaker aliases, variables and placeholders. Retain file, line, segment and source span for diagnostics. Cover quotations, commas, negative values, duplicate flags and nested blocks.
+3. Assign stable IDs to chapters, resumable nodes and segments where needed. Keep a maintainable mapping that survives inserted lines. Match translations by meaning across split and merged lines. Use line numbers for navigation only. Refer ambiguous mappings to the author.
+4. Compare all eight production files and the separate branch sample without changing playback. Classify differences as legacy-compatible, requiring an author decision, or blocking execution.
+
+### Compatibility cases from the initial review
+
+| Case | Required handling |
+| --- | --- |
+| 39 layer commands per language use `-s 0.3` | The layer handlers read `-spd` or `-speed`. Preserve existing timing during comparison. Review representative shots with audio before changing speed. Keep unrelated audio and character uses of `-s` intact. |
+| Natasha, original Chinese line 292, repeated `-l` | Locate both flags and report the duplicate. Leave the intended second argument unresolved until confirmed. |
+| Natasha, original line 63, `stop()` and `stopsong()` | Check the intended sound cue for each language. Preserve both originals until reviewed. |
+| `Mainsecene()`, `Load`, `next`, `chapter`, `togglememory` | Retain the exact spellings and document the ending, chapter load, quick reading, transition and memory behavior respectively. |
+| Global `hide` and actor `Hide` | Check registration, scope and real usage separately. |
+
+**Exit.** Each production file has a diagnostic result. Trace chapter references, speakers, assets, branches and known errors to their source. Keep content with unresolved blocking issues off the new execution path. Validation leaves the text unchanged.
+
+**Fallback.** Disable consumption of the new parse results. Keep confirmed ID mappings and diagnostics for the next attempt.
+
+## P5 — Extract StoryRunner from ConversationManager
+
+Move progress, wait handling, branch returns and command completion together. Select the new path only at session creation, initially on isolated data.
+
+| Step | Change | Acceptance example |
+| --- | --- | --- |
+| P5a — Linear dialogue | Preserve the `Say` entry. Give the runner the current instruction, segment offset, wait reason and next unexecuted instruction. `TextArchitect` displays text and reports completion. | Reach Shot20 from Shot19 in both languages. Distinguish pauses, appended text, completion and advancement. |
+| P5b — Branches | `LL_Choice`, `LL_Condition`, `LL_Input` and `LL_Operator` return requests or results. Only the runner commits changes and manages the parent, branch and return point. | Begin with Raelin 32 and Stella 27. Choosing Raelin gives 42 and 27. Choosing Stella gives 32 and 37. The parent narration resumes once. |
+| P5c — Commands and chapters | Keep the registry. Replace scheduling per operation. Define waits, parallel actions on a line, replacement versus queuing for `Load`, natural completion, fast-forward, cancellation and failure. Match callbacks to operation IDs. | An old completion cannot advance a new chapter. Report failed waits with a source location. Each chapter exit fires once. |
+
+Use simulated input and completion messages to verify the next instruction, variables and stage changes independently of Canvas, Animator and audio playback. Check the real presentation separately. Existing presentation methods may still run after they give up progress writes. Report unsupported instructions at their source without silently starting the legacy loop.
+
+**Exit.** All three samples give repeatable results, including duplicate input, interrupted operations and branch return. The new runner is the only writer for its test session. The verified production path remains available.
+
+**Fallback.** Start a fresh session on the previous path. Keep P1–P4 safety and diagnostic work. Keep P5–P7 experiments in isolated storage and leave original saves with the verified reader.
+
+## P6 — Move stage state one medium at a time
+
+`StoryRunner` commits logical results. `StageState` records confirmed targets. Presenters own interpolation, temporary materials and playback handles. After a medium moves over, use its confirmed state for history and restoration. Screenshots are previews only.
+
+| Step | Snapshot contents | Existing implementation and acceptance |
+| --- | --- | --- |
+| P6a — Actors and dialogue | Instance and definition IDs, visibility, speaker, display name, facing, order, position, scale, expression, highlight and text segment | Reuse `CharacterManager`, `Character_Sprite`, `TextArchitect`, sprites and fonts. Use definition or prefab defaults. Preserve hidden actors. Resolve `HondaL` to the correct actor even when the display name is Honda. |
+| P6b — Backgrounds and video | Panels, depth, empty layers, media IDs, video audio flags, filters and memory mode | Reuse `GraphicPanelManager`, `GraphicObject`, shaders and videos. Clear surplus layers, discard late callbacks and release owned materials and `RenderTexture` instances. |
+| P6c — Audio and timing | Persistent tracks per channel, loops, target volume and required parameters. Keep one-shot cues separate. | Reuse `AudioManager`, `AudioChannel`, `Main.mixer` and audio assets. Avoid duplicate tracks on menu, chapter, history and load transitions. Never replay one-shot cues on restore. |
+
+Every presenter must define four behaviors.
+
+- **Normal.** Animate at the authored pace. Report completion for operations that require a wait.
+- **Fast-forward.** Reach permitted targets immediately and commit required story effects. Stop at mandatory choices.
+- **Restore.** Apply confirmed values directly. If memory mode is active, set it active instead of replaying `togglememory`.
+- **Cancel.** Stop only owned coroutines, tweens, video preparation and audio work. Reject stale callbacks. Retire broad `KillAll` usage incrementally while preserving script entry points.
+
+**Exit.** Capture an in-memory snapshot during Honda's dialogue after Yuri leaves. Recreate the presenters and restore. Yuri still exists, remains hidden and can reappear. Layers, actors, filters and sustained audio agree with uninterrupted play. The initial target is logical and visual state agreement. Frame-accurate video, animation and sample-accurate music continuation are separate decisions.
+
+**Fallback.** Revert a single medium at the next session boundary. Keep a single writer for every property.
+
+## P7 — Prove restoration in memory before writing new saves
+
+### P7a — Define a resumable point
+
+Record both the line and segment currently on screen and the next unexecuted instruction after valid input. Include branch return positions, typed variables, pending choices, stage targets, a content version and a save format version. Persist data and stable IDs. Leave scene references, delegates and coroutines with their runtime owners.
+
+**Proposed initial behavior.** Capture at a completed segment waiting for input or an unanswered choice. During printing or transitions, show a localized pending message such as "Waiting for this segment to finish" and allow cancellation. Confirm success only after the write succeeds. Saving at arbitrary instants would require separate rules for partial text and concurrent presentation.
+
+### P7b — Keep history, slots and profile data separate
+
+| Scope | Data | Restore behavior |
+| --- | --- | --- |
+| Save slot | Visible and next positions, branch stack, variables, stage and recent history | Replace the session only after validating the whole candidate |
+| Reading history | Confirmed text, display name and historical stage, up to 100 entries | Temporarily display a past state. Return to live progress without resolving choices or unlocking gallery items again |
+| Player profile | Gallery and any future verified read markers | Retain across slot changes. A preference toggle alone cannot establish what has been read |
+| Settings | Supported language, display, volume and reading preferences | Apply through preferences. Loading an older slot preserves current device settings |
+| Transient activity | Held controls, dialog callbacks, timers, tweens and temporary focus | Clear stale requests. Resume in Manual mode by default under the proposed policy |
+
+History is read-only. Rewinding live choices and variables is a separate rollback feature.
+
+### P7c — Import legacy saves and write versioned slots
+
+1. Keep the legacy decoder read-only. Support inline conversation text with progress and file references with ranges and progress. Check the language and available content version before mapping chapter, node, segment and return positions. If cross-language alignment is uncertain, prefer the original story language and explain the limitation.
+2. Recover only uniquely supported values. Legacy data may omit hidden actors, variable types or exact segment offsets. Keep the original and explain any available legacy route. Offer earlier positions only with an explicit player choice.
+3. Prepare a candidate without mutating the live session. Decode, restore typed variables, validate references, prepare the stage and establish the correct wait. On success, replace the session once and invalidate old callbacks. On failure, retain the current game or main menu.
+4. Write the first import to a separate slot. Include content and schema identifiers. Write and verify a temporary file before replacement and keep the last valid revision. Track screenshot success separately. Show a placeholder for a missing preview and prevent stale pairings. Preserve the old settings and gallery readers. Review a storage migration separately if the standalone data directory proves unwritable.
+5. Classify each available legacy copy as **exact resume**, **player choice required**, **insufficient data** or **read failure**. Verify the first subsequent action before recording exact resume.
+
+**Exit.** Compare uninterrupted play, an in-game load and a cold launch followed by a menu load at the same point. Match the current and next lines, branch values, actors, layers and sustained tracks. Repeated choice input never adds twice. Memory mode never toggles twice. Cover missing thumbnails, truncated files, interrupted writes and unsupported future versions. Preserve original files.
+
+**Fallback.** Stop new-format writes. Keep old files, new files and the last valid revision. Tell players that the old build reads legacy slots only before switching formats.
+
+## P8 — Switch the default path using production evidence
+
+| Chapter | Main concern | Exit criteria |
+| --- | --- | --- |
+| Yuri | Opening, hidden actors, memory mode and chapter load | Start at Main Menu. Manual, Auto, Skip, history and cold restoration lead to the intended next story step. |
+| Tsumugi | Multiple actors, names containing spaces, combined expressions and transitions | Default scale, visibility, command scope and exit remain correct. |
+| Honda | Layered backgrounds, clearing and track changes | Restoration and fast changes leave no surplus layers or tracks. |
+| Natasha | Video, appended dialogue, bilingual command differences and ending | Both languages reach `Mainsecene()`. Returning to the menu and starting again carries no old callback. |
+
+1. Traverse the full route in Simplified Chinese and English. Record the isolated branch sample separately. Distinguish existing content issues, migration regressions and approved design changes.
+2. Record rule checks, real Editor input across two consecutive Play sessions, build results, Windows standalone cold-load behavior and human review of pacing and presentation separately. Follow the selected verification mode in [the project instructions](../../AGENTS.md). Mark unrun checks pending.
+3. Switch the default only after the production routes and legacy compatibility outcomes are understood. Inspect scene buttons, prefabs, animation events, reflected registrations and dynamic script references before retiring adapters. Keep bridges required by content or legacy saves. Avoid bulk asset resaves.
+
+**Exit.** Each session has one lifecycle and one writer for story progress. One input causes at most one valid result. The stage can be restored. A failed load preserves live progress. Branches are independently testable and both languages complete the four chapters in the real game.
+
+**Fallback.** Keep the last verified production path and the P1 safeguards if any critical route fails. Preserve both save generations and the supported route to read each.
+
+## Tooling and scope
+
+| Earliest phase | Useful tool | Deferred scope |
+| --- | --- | --- |
+| P2–P3 | Read-only Inspector fields for session identity, current input owner, wait reason, effective parameters and sources | A unified debug console |
+| P4 | Story Validator with Chinese messages and labels, chapter, language and severity filters, source navigation and shared command reference | A replacement text editor or mandatory batch conversion |
+| P5 | Single-step story debugger with current and next instructions, return points and variable changes | Full node graph editor |
+| After P6–P7 | Temporary Stage Preview from a validated snapshot, using real progression rules and explicit branch choices | Editable flowchart, cross-chapter rollback and a frame-level timeline |
+
+Keep previews isolated from live saves and restore the prior display on exit. Reuse authored files, character definitions and prefabs. For future asset editing, support Undo, correct dirty flags and explicit save scope. Writing new content, a full visual story editor and platform expansion are separate projects.
+
+## First delivery checklist
+
+- [ ] **P0** — Verify all isolation boundaries. Record the Yuri opening, memory sequence and flower-choice baseline.
+- [ ] **P1a** — Browse and paginate without changing the active slot, visible line or player name.
+- [ ] **P1b** — Cancel A, then confirm B. Verify only B changes through each menu entry.
+- [ ] **P1c** — Cover empty, missing-preview, image-only and damaged slots without blocking other slots.
+- [ ] **Milestone A** — Record observed and pending results, confirm the original saves and preferences are intact and identify the next requested task.
+
+## Effort and review
+
+Treat P0–P1 as a calibration exercise. The initial planning allowance of three to five sessions of two to three hours each was provisional. The earlier 80–140 hour estimate has no measured Codex runtime behind it. Keep the completion date open. Re-estimate from actual work, particularly after the first runner, stage and legacy import samples.
+
+| Record per work session | Purpose |
+| --- | --- |
+| Scope, revision, outcome and remaining work | Resume from the last concrete result |
+| Elapsed Codex task time, including time spent waiting for Unity | Track actual duration and identify compile, build and verification delays without double-counting |
+| Rework, failed attempts and user interventions | Separate technical delays from unresolved design decisions |
+| User review time and any blocking decisions | Budget the user's participation separately from the agent's work |
+| Evidence, skipped checks, known differences and fallback | Keep acceptance and recovery reproducible |
+
+Codex handles implementation, wiring, debugging, documentation and verification within the chosen test mode. The user reviews design choices, reading feel, presentation and the final playthrough. The initial review allowance is two to four hours plus one full playthrough if automatic verification is chosen. No testing mode has been selected by this plan.
