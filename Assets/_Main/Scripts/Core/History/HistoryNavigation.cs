@@ -40,6 +40,7 @@ public class HistoryNavigation : MonoBehaviour
             state = cachedState;
         }
 
+        DialogueSystem.instance.Inputs.WaitForRelease();
         state.Load();
 
         if (isOncacheState)
@@ -74,6 +75,7 @@ public class HistoryNavigation : MonoBehaviour
         }
 
         HistoryState state = history[progress];
+        DialogueSystem.instance.Inputs.WaitForRelease();
         state.Load();
         UpdateStatusText();
     }

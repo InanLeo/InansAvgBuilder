@@ -1,8 +1,8 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership, manual reveal and advance, Auto pause and manual takeover are verified in isolated Editor Play Mode. P3 remains open. P4 through P8 have not started.
+**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership, manual reveal and advance, Auto pause, manual takeover and history input are verified in isolated Editor Play Mode. P3 remains open. P4 through P8 have not started.
 
-**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Continue P3 with history return and log input ownership. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Continue P3 with choice and text field ownership. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -429,7 +429,17 @@ Read effective speed and timing settings from the same source as the settings UI
 - **After** (`p3-auto-after.log`, `p3-auto-repeat.log`). 32/32 twice. The first run measured 1.500 seconds of active delay for the control, Settings followed by confirmation, and focus loss. Pauses began about 0.55 seconds into the delay. The probe compares active time with the control within 0.16 seconds. Fresh Enter after closing Load advanced once to 6 and remained there for 2.6 seconds. A held Enter across focus recovery required release. Quick-read resumed once after dismissal and manual cancellation restored the prompt at 2.
 - **Regression** (isolated `*-post-auto.log`). Menu 17/17, reveal 18/18, P2 235/235, P1 116/116. The existing Editor SearchDatabase exception still appears before play.
 
-**Open P3 gates.** Test history return and log ownership, choice and text field input, and held controls across scene changes. Review speed sources, Inspector diagnostics and Skip separately. The existing active Skip interval and quick-read speed binding, including the zero-speed question, are unchanged. The focus test validates callback handling only. OS delivery, perceived pacing and the Milestone A player interaction remain separate checks.
+### P3 history input at `02cca13` (2026-12-25 UTC)
+
+**Baseline.** In the isolated Editor, `p3-history-before.log` recorded 10 failed checks out of 21, including cascading failures. Right still moved the review beneath the open log. Right plus a screen click on the same frame returned to live text and advanced from cursor 6 to 7. Auto moved from 2 to 5 while the log was open.
+
+**Ownership.** The log blocks manual confirmation, history arrows and reading timers. Backquote can still close it unless a higher menu owns input. Closing the log and applying a history step consume the frame and wait for held confirmation to release. Entering review still stops Auto. Returning to the live line enables manual input and the Auto toggle again.
+
+**Verification.** Run `Tests/Editor/HistoryOwnership.cs` as `HistoryOwnership.Begin` in the same disposable batch setup as AutoOwnership. The first corrected run passed 20/21 checks. Its final check sampled a fixed cursor after replacing a conversation during printing. The revised probe waits for the current line to finish before replay and measures the next Auto prompt directly. `p3-history-timed.log` and `p3-history-repeat.log` each passed 21/21. Space and Right both restored the live text, prompt, cursor and history count. A new Space after release advanced once to 7. The log held cursor 2 through the original Auto deadline and the remaining delay resumed after close. Virtual keyboard events and direct scene button dispatch cover logical input only. The P0 VN-03 speaker label defect remains open for display restoration work. These checks do not verify presentation, pointer raycasts or OS focus.
+
+**Regression.** In the same copy, `*-post-history.log` covers menu input (17), prompt input (18), Auto (32), scene lifetime (60), session isolation (51) and save previews (23). All 201 checks passed.
+
+**Open P3 gates.** Test choice and text field input, and held controls across scene changes. Review speed sources, Inspector diagnostics and Skip separately. The zero-speed question, perceived pacing, OS delivery and Milestone A player interaction remain open.
 
 ## P4 — Define script contracts and compare them read-only
 

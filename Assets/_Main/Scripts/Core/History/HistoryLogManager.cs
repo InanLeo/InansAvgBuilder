@@ -62,6 +62,7 @@ namespace History
             anim.Play("Close");
 
             isOpen = false;
+            DIALOGUE.InputRouter.MenuClosed();
         }
 
         public void AddLog(HistoryState state)

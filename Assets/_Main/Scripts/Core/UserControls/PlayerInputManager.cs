@@ -44,7 +44,10 @@ namespace DIALOGUE
         }
 
         private bool focused = true;
-        internal bool ReadingPaused => !focused || MenuOwnsInput;
+        private static bool LogOpen => HistoryManager.instance != null &&
+            HistoryManager.instance.logManager != null && HistoryManager.instance.logManager.isOpen;
+
+        internal bool ReadingPaused => !focused || MenuOwnsInput || LogOpen;
 
         internal void SetFocus(bool value)
         {
@@ -56,7 +59,8 @@ namespace DIALOGUE
                 WaitForRelease();
         }
 
-        internal bool CanRoute => !ReadingPaused && !waitingForRelease && blockedFrame != Time.frameCount;
+        internal bool CanToggleLog => focused && !MenuOwnsInput && !waitingForRelease && blockedFrame != Time.frameCount;
+        internal bool CanRoute => CanToggleLog && !LogOpen;
 
         internal bool TryConfirm()
         {
@@ -138,7 +142,8 @@ namespace DIALOGUE
 
         public void OnHistoryToggleLog(InputAction.CallbackContext c)
         {
-            if (!CanUseHistory)
+            if (DialogueSystem.instance == null || HistoryManager.instance == null ||
+                !DialogueSystem.instance.Inputs.CanToggleLog)
                 return;
 
             var logs = HistoryManager.instance.logManager;
