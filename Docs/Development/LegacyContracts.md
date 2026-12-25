@@ -172,6 +172,47 @@ The runtime variable pattern and four registered tag spellings matched zero occu
 
 Natasha 290 / 287 requests immediate ShotVedio01 on Cinematic depth 0 with no audio flag. The reader returns false for audio and the VideoClip overload defaults to true. [The layer handler](../../Assets/_Main/Scripts/Core/Conmmands/Database/Extensions/CDM_DatabaseExtension_GraphicPanels.cs#L170) passes the parsed flag on initial play. Only a non-immediate transition registers a termination call, which omits the audio argument. [GraphicData](../../Assets/_Main/Scripts/Core/History/Data%20Containers/GraphicData.cs#L99) captures useAudio but also omits it on restore. This is a source-level discrepancy. It does not establish audible output or an interruption on the authored immediate call. No video command was dispatched in this probe.
 
+## Silent video lifecycle at `b496dee` (2026-12-25 UTC)
+
+Copy [VideoContracts.cs](../../Tests/Editor/VideoContracts.cs) to the disposable project's `Assets/Editor`. Use a single hidden Editor with `-batchmode -force-d3d11 -noaudio -job-worker-count 2 -projectPath <copy> -executeMethod VideoContracts.Begin -logFile <new-log>`. Omit `-nographics` because this probe checks decoded frames and created targets. The guard requires the isolated identity and `-noaudio`. Only the test process sets AudioListener volume to zero.
+
+The probe runs selected production commands at the opening prompt, with separate synthetic controls. It does not advance the story, load a slot, change the locale or inspect pixels. Both `p4-video-evidence.log` and `p4-video-repeat.log` passed 98/98. 133 ordered `P4e ` lines matched. `VideoEvidence` records frame numbers, volumes and resource observations separately. Each run had 13 checks with a prepared, playing VideoPlayer at frame 2 or later and a created 3840 × 2160 target. The clip reported one audio track. No decoder errors were observed. The authored duplicate and two stale-renderer exceptions are expected baseline failures. The existing Unity Search indexing exception precedes the probe.
+
+### Authored Natasha paths
+
+Run the five commands per language below in order. The layer 1 setup settles first. Wait for the layer 0 video to advance, then allow one scaled second after the second Shot74 command before clearing depth 1. Omit intervening speech. Both languages initially route the looping ShotVedio01 to a muted AudioSource.
+
+| Event | Chinese | English |
+| --- | --- | --- |
+| Shot74 setup at depth 1 | 284 | 281 |
+| Immediate video at depth 0 | 290 | 287 |
+| Second Shot74 | 292 rejects duplicate `-l` before dispatch to the layer. Video remains current. | 289 targets depth 0. Video moves to the old list during the fade and is retired. |
+| Immediate clear at depth 1 | 296 leaves the original video and audio source live. | 293 leaves Shot74 at depth 0. The tracked video and audio source are gone. |
+| Immediate Shot77 at depth 0 | 306 retires the video. | 303 replaces Shot74. |
+
+This is an execution difference across languages. Preserve the original scripts and ask the author which layer and timing are intended before changing either.
+
+### Mute state and termination
+
+| Control | Observed result |
+| --- | --- |
+| Immediate video with omitted, true or false audio flag | Omitted and false start muted. True starts unmuted. Each flag persisted through the decode check. |
+| Apply a saved graphic with the same name and opposite audio flag | Both directions retain the same player and its current mute state. |
+| Clear the layer, then apply saved false or true | Both create a new unmuted player. The false value survives capture and JSON round-trip but is lost during application. |
+| Fade in with explicit false, then allow normal completion | The initial player is muted. The termination callback replaces it with an unmuted player. No destroyed-image exception. |
+| Stop the same fade early, or stop a slower fade after confirmed playback | Each stop reissues an unmuted player. Each stale fade later accesses a destroyed RawImage once. One player and one source survive each case. |
+
+The history controls call GraphicData.Capture, round-trip the selected layer through JsonUtility and call GraphicData.Apply, the graphics step shared by HistoryState.Load and save activation. Other recovery steps were not exercised. The synthetic fades use speed 0.5 for natural and early stop, 0.1 for the playing stop. They do not represent the authored immediate call. These are component mute flags. Audible output, synchronization and transition appearance need human review.
+
+### Lifetime and unload
+
+The probe retains numeric identities only. It counts tracked objects in Resources.FindObjectsOfTypeAll and samples RenderTexture.IsCreated separately. After history, natural completion, early stop and playing stop the scene retained 7, 9, 11 and 13 target objects respectively. Only one tracked player and source were live at each checkpoint. In both runs 12 of the 13 targets reported created after the playing stop. Object count alone does not establish GPU memory usage.
+
+- Load Main Menu via the same scene load as Home, omitting its preference write. After one second the player and audio source were gone. The last active target remained created, even after an explicit Resources.UnloadUnusedAssets. The prior manager compared equal to Unity null but retained a managed static reference. The clip was still in HistoryCache. These observations do not establish which reference retained the target.
+- Both fresh openings had zero prior targets. Repeat Chinese line 290 in each opening. Leave the video active in one and immediately clear the layer after decoding in the other. Before the scene load both still had a target. Only the active case retained it after menu entry and explicit unload. The cleared case ended with no tracked targets.
+
+The observations establish delayed release in this Editor sequence. They do not establish a permanent leak or standalone memory behavior.
+
 ## Next read-only slice
 
-Keep affected content off any new execution path. Check repeated video replacement and interruption, resource lifetime and mute state, then cover remaining command ranges, units and unused registrations. Full resume playback, content versioning and author-approved mappings remain open. P3 speed and Skip decisions remain separate. No P5 change.
+Keep affected content off a new execution path. Review remaining command ranges, units, termination rules and unused registrations against the P4 checklist. Full resume playback, content versioning and author-approved mappings remain open. Leave video lifecycle changes for the responsible migration phase. P3 speed and Skip decisions remain separate. No P5 change.

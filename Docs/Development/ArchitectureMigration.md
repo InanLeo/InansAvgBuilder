@@ -506,6 +506,10 @@ Both production Settings pages expose the same three left-to-right sliders. The 
 
 [Nested returns and substitution](LegacyContracts.md#nested-returns-and-substitution-at-aed7fee-2026-12-25-utc) passed 78/78 twice with 83 identical rows. Real Load2 choices restored their coordinates. A synthetic nested condition skipped returns with file offsets, while inline restoration reset those offsets. A suspended parent overrun failed load validation. A shifted Natasha action pair still decoded in range as blanks. Legacy type inference changed interpolation on fresh keys. Video audio defaults diverge in source, with runtime verification pending. Prior presentation, parameter, script and branch checks passed 69/69, 23/23, 49/49 and 29/29. P4 remains read-only.
 
+### Silent video diagnostics at `b496dee` (2026-12-25 UTC)
+
+[Video lifecycle and recovery](LegacyContracts.md#silent-video-lifecycle-at-b496dee-2026-12-25-utc) passed 98/98 twice with 133 identical rows. Each run confirmed playback and frame advancement at 13 checkpoints. Chinese Natasha 292 rejected the duplicate flag and left the video running until 306. English 289 replaced it with Shot74. Recreating a saved muted video or settling a muted fade lost the mute flag. Two interruption cases each reproduced a destroyed-image exception. One created target survived menu entry with an active video and disappeared by the next opening. Clearing before menu entry avoided that retention. These are legacy observations, with no audiovisual sign-off or runtime change. P4 remains read-only.
+
 ### Compatibility cases from the initial review
 
 | Case | Required handling |
