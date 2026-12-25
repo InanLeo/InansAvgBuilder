@@ -190,6 +190,15 @@ About eleven minutes including four launches. Local logs `cn1.log` through `cn4.
 
 **After a successful build.** Verify the built identity, resolved storage paths and write access in an unused location before exercising a new slot. Compare current and next lines, speaker, history, hidden actors, overlay, audio and thumbnail across a new player process. Test OS focus loss during Auto. Preserve the original data. Human review of normal-speed readability, transitions, perceived mix and cue intent in both languages remains separate.
 
+### P0 Windows player script fix (2026-12-25 UTC)
+
+Removed the unused `UnityEditor.Rendering` import from `CanvasGroupController.cs`. Editor recompile completed with zero errors. The isolated win64 Mono build used the same procedure as above, with company `P0Winba481ad0653` and product `GoldfishP0Win0653`. All 198 C# files matched the corrected checkout. No package or rendering configuration changed in the checkout.
+
+- `Goldfish-P0-Win-ba481ad-0653/build.log` line 9320 started player script compilation. Unity produced `Library/PlayerScriptAssemblies/Assembly-CSharp.dll` (203776 bytes). Line 11113 confirmed Addressables success in 13.034 seconds. Neither CS0234 nor the SBP error recurred.
+- Lines 11144–11181 show the remaining URP build validation failure. Unity exited 1, CLI exited 6. Only `GoldfishP0.provenance.json` was produced in the output directory. No player was launched. The player preference key, slot directory and gameData directory remained absent. Standalone checks and P0 remain open.
+
+**Rendering decision pending.** The live StandaloneWindows64 Editor reported `enableRenderCompatibilityMode == false` and no `URP_COMPATIBILITY_MODE` symbol. URP 17.3.0 checks the serialized value (1) in `URPBuildDataValidator.cs` lines 55–69. Without the symbol, `RenderGraphSettings.cs` lines 72–101 return false at runtime and `UniversalRenderPipeline.cs` lines 884–904 execute Render Graph. Adding the symbol would honor the stored 1 and switch to the legacy renderer. The validator's **Use Render Graph** option clears the stored flag and preserves the observed Editor path. **Keep Compatibility Mode** adds the symbol. Neither option was applied.
+
 ## P1 — Make slot operations safe
 
 Keep the existing on-disk format throughout P1.
