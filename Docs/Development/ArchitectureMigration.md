@@ -1,8 +1,8 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — Planning complete. P0–P8 are pending. No runtime changes or acceptance results are recorded here yet.
+**Status** — P0 preflight recorded. Runtime acceptance is partial. P1–P8 are pending.
 
-**Next proposed work** — P0, followed by the [first delivery checklist](#first-delivery-checklist). The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Finish P0 in a focused, isolated Editor, then revisit the [first delivery checklist](#first-delivery-checklist). The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -96,6 +96,33 @@ The original filename inventory found 15 `.vns` files and 19 `.jpg` files, inclu
 **Exit.** Keep a repeatable record for [VN-01 through VN-05](Checks.md). Separate static inspection, Editor observations, standalone results and human review. Identify existing defects separately from expected behavior. Preserve original data.
 
 **Fallback.** If any write path is uncertain, leave the live session and original files untouched and resolve isolation before exercising that path.
+
+### P0 preflight at `a503e17` (2026-12-25 UTC)
+
+Started on clean `Develop` including the three planning files. No staged or untracked changes or Git index lock. The existing Editor was idle with a clean scene and Play stopped. No game files changed. To reproduce, use the game files from this revision in a new disposable directory, leaving the current checkout and any later edits in place. No full playthrough has been verified in this session.
+
+- Unity 6000.3.8f1, CLI 1.4.0 and Pipeline 1.1.0. Package lock: URP 17.3.0, uGUI 2.0.0, Input System 1.18.0, Localization 1.5.8, Addressables 2.8.1 and Test Framework 1.6.0. Desktop default 1920 x 1080, both input systems, background disabled, custom Play options disabled.
+- Original Editor: `unity recompile` returned `up_to_date` (generation 2, failed and compilationFailed false). Console had zero errors and one warning before and after. No project test assembly identified. No Play in this checkout.
+- Inventory by filename only: 15 saves, 19 previews, four unpaired images and an existing `vnconfig.cfg`. No slot contents inspected. Exclude both data directories and their sidecars from the copy. Use empty directories, no links and unique company and product names. Check the resolved paths before Play. `ConfigMenu.OnApplicationQuit` and `MainMenu.StartingGame` can save settings. Never copy test output back.
+- Static findings before migration: `SaveLoadSlot.PopulatedDetails` calls `VNGameSave.Load(filePath,false)`, which assigns `activeFile` before checking activation. Overwrite uses the delete prompt key. Runtime reproduction is pending.
+
+| Route | Static evidence and repeatable comparison with [Checks.md](Checks.md) | Isolated Editor |
+| --- | --- | --- |
+| VN-01 | Main Menu button to Game Scene, then `VNManager` reads the Yuri asset (GUID `bc3b08ba5a6858b428d5c2253b193fe6`). Shot19 and Shot20 are on lines 2 and 5. Compare one press after printing with one during printing. | Chinese opening reached twice. One simulated advance under modified focus and device conditions. Printing, Enter, mouse hit testing and visual order pending. |
+| Yuri memory | Chinese line 200 starts memory, 201 hides Yuri, 205 creates HondaL, 361 shows Yuri and 363 ends memory. Compare identity, visibility and restored layers. | Pending |
+| VN-02 | In a separate Chinese session load `testing/Load2` without changing StartingFile. From 32/27, select each option independently with rapid repeated clicks. Expect 42/27 or 32/37 and one parent return. | Pending |
+| VN-03 | After two entries, go back and forward, toggle the log and restore focus. Compare text, speaker, background, audio and the first subsequent advance. | Pending |
+| VN-04 | Use newly generated disposable slots. Browse and cancel, then compare an in-game load with a cold menu load including history, thumbnail and next line. | Pending |
+| VN-05 | All eight scripts present. Both chains link Yuri to Tsumugi to Honda to Natasha to `Mainsecene()`. Interrupt Honda layer clears and Natasha video replacement, check stale effects, return to menu and start again. | Full routes pending |
+
+Isolated Windows Editor batch runs (audio disabled, no focus): checked both Editor paths and a distinct persistent directory under P0Isolation/GoldfishP00601 before Play. Dispatched a uGUI pointer click to the interactable Main Menu New Game button. Both runs reached Game Scene and the first Chinese line at cursor 2. The copy created its own vnconfig.cfg.
+
+1. Default background policy: simulated Space at frames 19152–19206 produced no prompt or cursor change. This does not establish a foreground defect.
+2. Control run only: enabled background processing, ignored focus, routed input to Game View and paired a virtual keyboard with PlayerInput. General/Next was enabled. Space down/up at frames 19484/19621 produced one prompt. Cursor 6 showed Asako's greeting at frame 29114 and remained there at readback. Repeat with normal settings and focus before accepting VN-01.
+
+The first import reported an Editor SearchDatabase index exception. A TestDialogueFile class warning also appeared. Neither prevented scene entry. About nine minutes elapsed through preflight and the two runs, including import and input retry. No human review this batch.
+
+Standalone build, actual persistent storage routing, cold launch and human pacing review remain pending. Keep P0 open and leave production data untouched until the outstanding checks are recorded.
 
 ## P1 — Make slot operations safe
 
