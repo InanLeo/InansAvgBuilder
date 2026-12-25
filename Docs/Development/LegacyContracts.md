@@ -131,6 +131,47 @@ Three synthetic controls use Shot00 and Shot20 across two reserved test depths i
 - Synthetic speech kept punctuation after variable expansion. For `wait($p4Probe),wait(1)` with 42, the second command starts at column 16 in the source and 10 in the expanded string. DialogueParser retained the raw line and bound 42 and 1. Preserve both coordinates. No command in this fixture was dispatched.
 - The synthetic choice child covers physical lines 4–11. Its eight lines contain an if/else with a false condition. The probe temporarily swaps the in-memory queue, runs LL_Condition and restores the queue synchronously. At offset zero it entered the else body at index 6 and set parent progress to 7. At offset 3 it left the same child on top at local progress 6. The normal advance then landed on the closing brace at local 7, skipping the else body. [LL_Condition](../../Assets/_Main/Scripts/Core/LogicalLines/Types/LL_Condition.cs#L36) uses the absolute close index to look up a local next line and to set local progress. This is a nested fixture failure, not a failure of the flat flower sample.
 
+## Nested returns and substitution at `aed7fee` (2026-12-25 UTC)
+
+Run [BranchContracts.cs](../../Tests/Editor/BranchContracts.cs) using the disposable zh-Hans Editor setup above with `-executeMethod BranchContracts.Begin`. Compare the ordered `P4d ` lines in `p4-branch-evidence.log` and `p4-branch-repeat.log`. Both passed 78/78 with 83 identical rows. The expected diagnostics are one rejected overrun and two errors from repeated missing variables. The active file and opening cursor 2 stayed unchanged.
+
+This test uses real LL_Choice execution, scene button callbacks, LL_Condition, conversation advancement and the [VNGameSave](../../Assets/_Main/Scripts/Core/VN%20System/VNGameSave.cs) queue encoder and reader. It temporarily substitutes an in-memory queue and supplies a synthetic TextAsset at a test-only key during synchronous reads. It consumes marker rows directly, mirroring the conversation loop's exhausted-parent check. No slot writes, successful session activation, physical input, full dialogue playback or locale change.
+
+### Control and nested fixture
+
+Coordinates below use zero-based inclusive file ranges and local progress. The active frame is first. For example, `6-14@0` is a nine-line child at its first line. Both real Load2 choices round-trip through the compressed reader. Their child ranges are 12–12 and 14–14. The parent is 0–147 at progress 16. Both return to physical line 17 after the child step.
+
+The synthetic fixture selects the first option twice. The third frame contains an if/else with identical speech in each arm and an inner return marker. Before the condition, both source modes produce `6-14@0 | 3-18@15 | 0-22@22`. Test both arms on the original queue and after restoring the same snapshot.
+
+| Path | True arm and return markers | False arm and return markers |
+| --- | --- | --- |
+| Original queue, either source mode | Speech at 8, outer, root | Outer, root |
+| File-backed restore | Speech at 8, outer, root | Outer, root |
+| Inline text restore | Speech at local 2, inner, outer, root | Speech at local 6, inner, outer, root |
+
+- **Offset defect.** File-backed restoration retains offsets. LL_Condition mixes file and local indices. After a true result the queue is `8-8@0 | 6-14@10 | 3-18@15 | 0-22@22`. All four frames decode individually, but the suspended parent's progress 10 exceeds its count 9. TryBeginLoad rejects frame 1 and preserves the current session. A false result drops the conditional frame before entering the else arm.
+- **Representation difference.** Inline restoration keeps all three bodies but resets their ranges to `0-8@0 | 0-15@15 | 0-22@22`. The condition now uses local coordinates. Both arms reach the inner marker. Treat the divergence as a migration risk. Do not select a preferred behavior based on the apparent success of one representation.
+- **Source drift.** Inserting a line before the fixture keeps the numerical ranges valid but moves the saved condition to a choice marker and the true-arm speech to an opening brace. Shortening the source below the root end causes rejection. Bounds checks alone miss the insertion.
+
+### Translation and stable identity
+
+The actual Natasha resource round-trips the Chinese Background15 and clear pair on lines 358–359. The same two commands occur on English 354–355. Substituting the imported English text under the isolated key at the Chinese range decodes two blanks. This tests coordinate drift without switching the player's locale. Chinese line 27 has a speaker while English 27–28 split the speech without one.
+
+A future mapping needs the chapter, branch path, node, segment, next instruction and each suspended return point. Store source version and separate raw and expanded positions for diagnostics. Identical arm text, shifted commands and translated splits rule out using line number or displayed text alone as identity. Keep ambiguous pairs for author review. No IDs assigned here.
+
+### Placeholder boundaries
+
+The runtime variable pattern and four registered tag spellings matched zero occurrences in the eight production files and 41 in Load2, including assignments. The following are isolated fixtures.
+
+- Repeated getters evaluate right to left. A counter starting at zero displays `3/2/1` on its first three reads. Adjacent references both expand and a trailing period survives. A backslash or extra dollar remains before the expanded value. Neither escapes the reference.
+- Negation flips bools and consumes the marker for other types. Repeated unknown variables remain literal with one error each. Tags expand before variables. A variable producing a tag and another variable does not trigger another pass.
+- In `wait($p4Number),wait($p4Number),wait(1)` with 42, command starts move from columns 1, 17, 33 to 1, 10, 19. Inserted spaces split unquoted command arguments. Quoted spaces stay together. Changing 42 to 7 between speech segments changes the next expansion while the already parsed command retains 42.
+- GetVariableData and SetVariableData on three fresh keys turn strings `007`, `false`, `plain` into integer, bool and string. The same interpolation with negation on the middle key changes from `007/false/plain` to `7/True/plain`. Existing bound variables may have different setter conversions.
+
+### Video boundary from source and argument checks
+
+Natasha 290 / 287 requests immediate ShotVedio01 on Cinematic depth 0 with no audio flag. The reader returns false for audio and the VideoClip overload defaults to true. [The layer handler](../../Assets/_Main/Scripts/Core/Conmmands/Database/Extensions/CDM_DatabaseExtension_GraphicPanels.cs#L170) passes the parsed flag on initial play. Only a non-immediate transition registers a termination call, which omits the audio argument. [GraphicData](../../Assets/_Main/Scripts/Core/History/Data%20Containers/GraphicData.cs#L99) captures useAudio but also omits it on restore. This is a source-level discrepancy. It does not establish audible output or an interruption on the authored immediate call. No video command was dispatched in this probe.
+
 ## Next read-only slice
 
-Retain the legacy results and keep affected content off a new execution path. Check nested true arms, deeper block returns, resume coordinates, repeated and escaped placeholders, remaining interruption and video boundaries, valid ranges, units and unused registrations. Review ambiguous mappings and stable IDs with the author. P3 timing decisions remain open. No production consumer or P5 change.
+Keep affected content off any new execution path. Check repeated video replacement and interruption, resource lifetime and mute state, then cover remaining command ranges, units and unused registrations. Full resume playback, content versioning and author-approved mappings remain open. P3 speed and Skip decisions remain separate. No P5 change.

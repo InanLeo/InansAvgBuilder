@@ -502,6 +502,10 @@ Both production Settings pages expose the same three left-to-right sliders. The 
 
 [Live presentation and source mapping](LegacyContracts.md#live-presentation-and-source-mapping-at-7dde943-2026-12-25-utc) passed 69/69 twice with identical traces. All 486 sprite lookups matched instantiated layers. Tsumugi 331 rejected the undeclared receiver. Interrupting Honda Shot47 reproduced a destroyed-image exception in each language. The natural controls cleared without that exception. Synthetic controls reproduced stale fade cleanup, two clear failures and a skipped nested else arm. Load2 variable substitution and both result spans matched. Prior typed, legacy and branch probes passed 23/23, 49/49 and 29/29. Keep P4 read-only pending further coverage and review. No runtime fixes in this batch.
 
+### Nested branch diagnostics at `aed7fee` (2026-12-25 UTC)
+
+[Nested returns and substitution](LegacyContracts.md#nested-returns-and-substitution-at-aed7fee-2026-12-25-utc) passed 78/78 twice with 83 identical rows. Real Load2 choices restored their coordinates. A synthetic nested condition skipped returns with file offsets, while inline restoration reset those offsets. A suspended parent overrun failed load validation. A shifted Natasha action pair still decoded in range as blanks. Legacy type inference changed interpolation on fresh keys. Video audio defaults diverge in source, with runtime verification pending. Prior presentation, parameter, script and branch checks passed 69/69, 23/23, 49/49 and 29/29. P4 remains read-only.
+
 ### Compatibility cases from the initial review
 
 | Case | Required handling |
