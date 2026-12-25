@@ -56,6 +56,44 @@ Preserve `Mainsecene` (demo finish), `Load` (resource name, optional enqueue), `
 
 For [layer media](../../Assets/_Main/Scripts/Core/Conmmands/Database/Extensions/CDM_DatabaseExtension_GraphicPanels.cs), preserve lookup order. Panel string comes first, then integer layer (set 0, clear -1), media string for set only, immediate bool false, transition speed float 1, blend name and optional video audio bool false. Aliases in order are `-p/-panel`, `-l/-layer`, `-m/-media`, `-i/-immediate`, `-spd/-speed`, `-b/-blend`, `-aud/-audio`. The probe mirrors through speed. Per language 39 numeric `-s 0.3` uses (21 Yuri, 4 Tsumugi, 14 Honda) and six bare `-s` uses in Tsumugi all resolve to speed 1. Do not add a global alias.
 
+## Typed handler comparison at `2cb0370` (2026-12-25 UTC)
+
+Run [HandlerContracts.cs](../../Tests/Editor/HandlerContracts.cs) as above with `-executeMethod HandlerContracts.Begin`. Compare the ordered `P4b ` lines in `p4-handler-fixtures.log` and `p4-handler-repeat.log`. Both passed 23/23 and all 3,716 rows matched. The Editor logged a pre-existing UnityEditor.Search.SearchDatabase indexing exception outside the probe. The opening cursor remained at 2.
+
+The probe resolves live delegate names and mirrors the lookup order in [the extensions](../../Assets/_Main/Scripts/Core/Conmmands/Database/Extensions). A separate token reader predicts which value supplies each lookup. All 4,837 predicted success flags and typed values matched calls to the actual `CommandParameters` reader. The lookup sequence itself comes from source review. Direct arguments, early returns and wait policy are projections. No scanned handler ran. Of 1,423 command occurrences across both languages, 1,419 have projections, three are unregistered and one throws during parameter construction. A projected receiver still needs to exist at dispatch.
+
+- `source` records imported file, line, inclusive command columns, parsed arguments and wait. Argument `@start+length` spans include source quotes. Positions use one-based UTF-16 units in the imported line, without byte offsets or stable IDs. Every token sequence must equal the runtime parse. This scanner covers the production subset only.
+- `typed` records scope, method, return type and values from named, positional or default sources. Join by file, line and columns. `issue` includes unused options and fallback speakers, so its 818 rows are not an error count. Compare the same speaker, action, effect and chapter exit across translations. Preserve the split and branch checks above.
+- Only 60 commands request a wait, all lowercase `wait` with scaled seconds. Per language the chapter totals are 11, 5, 4 and 10 in story order. Returning an enumerator alone does not make the conversation wait.
+
+### Production lookup order
+
+| Handler (occurrences across both languages) | Current inputs and defaults |
+| --- | --- |
+| createcharacter (30), highlist / unhighlist (22 / 24) | First string names the actor. Creation reads enabled and immediate, both false by default. The lists use the name directly. |
+| Actor SetSprite (486) | Skip receiver. Sprite string, layer integer 0, speed float 0.1. With a parsed speed, immediate stays false and the handler skips its lookup. Otherwise immediate defaults true. A transition registers the final sprite on termination. |
+| Actor setposition (68), move (16), setscale (63) | Position skips receiver and reads x and y floats defaulting to 0. Move also reads speed 1, smooth false and immediate false. Scale reads a float defaulting to 0 and immediate true. Move and scale include the inserted receiver in the parameter list. |
+| Actor Hide / Show (56 / 46), highlight / unhighlight (39 / 33) | Immediate bool defaults true for Hide and false for the other three. No speed lookup. Global highlight / unhighlight (2 / 6) have no targets here and exit before argument binding. |
+| Actor setpriority (2), setleft / setright (6 / 14) | Priority parses the next integer with fallback 0. Facing commands take the receiver. |
+| SetLayerMedia / ClearLayerMedia (246 / 62) | See layer order above. This probe continues through blend and video audio. The rejected duplicate is included in the set count. |
+| playsong (24), playsfx (28) | Song key, channel 1, volume 1, start volume 0, pitch 1, loop true, immediate false. SFX key, volume 1, pitch 1, loop false. Preserve case-sensitive `-SFX`. |
+| stopsong (19), stopsfx (10), Load (6) | Empty song input selects channel 1. SFX takes the first key. Load reads a file string and enqueue false. Check the base and paired resource names separately. |
+| autohighlight (14), chapter (6), killdotween (8), Mainsecene (2), next (2), togglememory (20) | Direct no-argument handlers. Keep the original names and behavior. |
+
+### Differential fixtures and decisions
+
+| Semantic anchor and source (Chinese / English) | Observation and disposition |
+| --- | --- |
+| Yuri body setup 73 / 73 | First command columns 1–33. `yuri_body_00` starts at 16, layer 0 at 32, speed 0.1 and immediate true by default. Preserve the three distinct commands on this line. |
+| Yuri cinematic clear 264 / 262 | `Shot23-i` at 27+8 supplies blend, layer defaults to -1 and speed to 1. `-s 0.3` remains unused. The blend key is absent. Review intent before changing the shot. |
+| Tsumugi 194–197 / 194–197 and 236, 243 / 236, 243 | Actor Hide ignores `-spd 0.5`. Trailing semicolons on Little Tsumugi Hide and Show leave a literal right parenthesis token, with unchanged bool defaults. Natasha 146–148 in both languages has the same suffix on Show. Retain legacy results. |
+| HondaS move 189 / 189 | Empty named `-y` falls through to positional -0.6 at 24+4. `-spe 0.5` is unused, speed is 1 and smooth is true. Do not infer a new alias. |
+| Natasha Background15 358 / 354 | Missing closing parenthesis drops the final `e` at column 50. `tru` at 47+3 fails bool conversion, so immediate is false. A syntax repair would change timing and needs review. |
+
+Each language has 15 explicit creations and 14 distinct names in chapter order. Honda Yuuichiro repeats at Honda 116 after Tsumugi 35. Tsumugi 331 calls `Honda Mon.Hide()` after declaring `Honda Mom` at 64. Dispatch checks `HasCharacter` before receiver injection. Keep this unresolved call off a new path pending validation of the live roster and author intent. No spelling substitution. All creation configs and prefab paths matched, and all 486 sprite keys resolved to non-null references in sprite or spriteSheet configs. Dialogue speakers without explicit configs (including narrator) can use defaults. Declaration order alone cannot prove live availability, layer validity or reconstruction after a load.
+
+The opening scene recognizes all projected panel names. Case-insensitive Resources path checks found 22 unresolved nonempty blend inputs across both languages. Each pair below is Chinese / English. Yuri 68/68, 112/111, 264/262, 280/278, 298/296, 343/344 and 355/357 supply `Shot00`, `Shot20`, `Shot23-i`, `Shot23`, `Shot23`, `spd` and `Shot18`. Tsumugi 9/9 supplies `Shot01`. Honda 20/20, 267/267 and 288/288 supply `Shot27`, `Shot47` and `Shot47`. Review these as possible positional fallback, without assuming missing artwork. The three English SFX misses above remain. No additional path misses for projected background image/video alternatives, music or chapter pairs. Path checks do not establish asset type, case portability or playback.
+
 ## Next read-only slice
 
-Capture per-handler argument consumption, type, default, unit, allowed range, wait and termination rules at the registration boundary. Keep raw tokens and spans before injection. Compare typed projections to the recorded legacy outcomes, including failure paths, before enabling any consumer. Scope-aware actor availability, remaining asset families, full nested branch traversal, placeholder checks, author-approved stable IDs and translated split mappings remain open. Keep P3 timing decisions separate. No P5 work here.
+Keep the unresolved global calls, duplicate argument, uncertain receiver and missing keys out of new execution. Check live roster and layer boundaries, nested blocks, placeholder and injection provenance, interruption and termination behavior, valid ranges and units, and author-reviewed split mappings and stable IDs. Cover unused registrations separately. P3 timing decisions remain open. No production consumer or P5 change.
