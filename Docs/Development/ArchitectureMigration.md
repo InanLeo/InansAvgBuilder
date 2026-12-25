@@ -496,7 +496,11 @@ Both production Settings pages expose the same three left-to-right sliders. The 
 
 ### Typed handler diagnostics at `2cb0370` (2026-12-25 UTC)
 
-[Handler comparison and fixtures](LegacyContracts.md#typed-handler-comparison-at-2cb0370-2026-12-25-utc) passed 23/23 twice with 3,716 identical rows. Of 1,423 production commands, 1,419 have source-linked projections. Three globals remain unregistered and one duplicate fails construction. All 4,837 typed lookups matched the legacy reader. All 486 sprite references resolved. Investigate the undeclared Honda Mon receiver, truncated Background15 immediate flags, 22 missing blend inputs and three SFX misses before enabling any new consumer. Legacy diagnostics passed 49/49 and the separate flower branch passed 29/29. P4 remains read-only. Live actor and layer availability, nested and injected source mapping, termination and author decisions remain open.
+[Handler comparison and fixtures](LegacyContracts.md#typed-handler-comparison-at-2cb0370-2026-12-25-utc) passed 23/23 twice with 3,716 identical rows. Of 1,423 production commands, 1,419 have source-linked projections. Three globals remain unregistered and one duplicate fails construction. All 4,837 typed lookups matched the legacy reader. All 486 sprite references resolved. Investigate the undeclared Honda Mon receiver, truncated Background15 immediate flags, 22 missing blend inputs and three SFX misses before enabling any new consumer. Legacy diagnostics passed 49/49 and the separate flower branch passed 29/29. P4 remains read-only.
+
+### Live boundary diagnostics at `7dde943` (2026-12-25 UTC)
+
+[Live presentation and source mapping](LegacyContracts.md#live-presentation-and-source-mapping-at-7dde943-2026-12-25-utc) passed 69/69 twice with identical traces. All 486 sprite lookups matched instantiated layers. Tsumugi 331 rejected the undeclared receiver. Interrupting Honda Shot47 reproduced a destroyed-image exception in each language. The natural controls cleared without that exception. Synthetic controls reproduced stale fade cleanup, two clear failures and a skipped nested else arm. Load2 variable substitution and both result spans matched. Prior typed, legacy and branch probes passed 23/23, 49/49 and 29/29. Keep P4 read-only pending further coverage and review. No runtime fixes in this batch.
 
 ### Compatibility cases from the initial review
 

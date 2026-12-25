@@ -94,6 +94,43 @@ Each language has 15 explicit creations and 14 distinct names in chapter order. 
 
 The opening scene recognizes all projected panel names. Case-insensitive Resources path checks found 22 unresolved nonempty blend inputs across both languages. Each pair below is Chinese / English. Yuri 68/68, 112/111, 264/262, 280/278, 298/296, 343/344 and 355/357 supply `Shot00`, `Shot20`, `Shot23-i`, `Shot23`, `Shot23`, `spd` and `Shot18`. Tsumugi 9/9 supplies `Shot01`. Honda 20/20, 267/267 and 288/288 supply `Shot27`, `Shot47` and `Shot47`. Review these as possible positional fallback, without assuming missing artwork. The three English SFX misses above remain. No additional path misses for projected background image/video alternatives, music or chapter pairs. Path checks do not establish asset type, case portability or playback.
 
+## Live presentation and source mapping at `7dde943` (2026-12-25 UTC)
+
+Run [PresentationContracts.cs](../../Tests/Editor/PresentationContracts.cs) in the disposable Editor copy with `-executeMethod PresentationContracts.Begin`. This probe creates and destroys scene objects in Play Mode. It exercises selected commands at the first prompt and restores the opening conversation queue at cursor 2. It does not save, run a whole chapter, render a visual comparison or play a video. The test deliberately asserts several legacy failures. A successful result means those failures were reproduced.
+
+Both `p4-live-evidence.log` and `p4-live-repeat.log` passed 69/69 with 76 identical ordered `P4c ` rows. Each observed exactly three destroyed-image exceptions and one rejected receiver with no unexpected errors during the probe. The earlier Unity Search indexing exception occurs before this observation window.
+
+### Character boundaries
+
+The probe follows creation order from the Chinese scripts through `CharacterManager.CreateCharacter`, without replaying the visibility options. It reuses that live roster for both language scans and checks prior declarations separately for each language. All 486 SetSprite calls resolve to an existing layer, renderer and sprite. Honda Mom has one layer and the other 13 characters each have four. This establishes structural availability, not full-route visibility.
+
+- Honda 116 repeats the Tsumugi 35 creation. The manager warns, returns null and preserves the original Honda Yuuichiro. Dispatching the actual Tsumugi 331 Hide against this roster rejects Honda Mon even with Honda Mom present. Keep the receiver unresolved for author review.
+- With Yuri hidden, the three commands from Yuri 73 set the face on layer 2. Immediate show retained the face. Default Hide retained the same receiver. Two overlapping sprite transitions ended on the latest face at full opacity, with both superseded renderers destroyed.
+- DestroyAllCharacters removed all logical entries in the same frame. Creating Yuri again gave a distinct hidden root. After two frames the old root and renderer were gone and the new instance was still registered.
+
+### Interruption controls
+
+The probe runs the exact Honda 262 and 267 Shot47 commands on Cinematic layer 1 in both languages, omitting intervening dialogue. Each pair starts with an empty depth. The interrupt calls `StopCurrentProcess` during fade-in. Both cases wait 0.85 scaled seconds before clearing and 0.8 after. The final clear leaves no current or old graphic.
+
+| Per language | Original renderer replaced | Destroyed RawImage exceptions |
+| --- | --- | --- |
+| Natural completion | Yes | 0 |
+| Interrupted | Yes | 1 |
+
+[CommandManager](../../Assets/_Main/Scripts/Core/Conmmands/CommandManager.cs) calls KillProcess on natural completion too. The termination callback reissues the texture immediately. On interruption, the previous fade still reaches [GraphicObject.Fading](../../Assets/_Main/Scripts/Core/Graphic%20Panels/GraphicObject.cs#L203). It clears old graphics before touching the destroyed renderer at line 204. This isolates a mechanism consistent with the P0 trace. It does not identify the cause of every media exception.
+
+Three synthetic controls use Shot00 and Shot20 across two reserved test depths in the same panel.
+
+1. Immediate replacement and clear released the first renderer and retained an empty depth. Stopping a slow Shot20 transition and starting a slower Shot00 fade let the stopped fade remove Shot20 while Shot00 was still fading. A third destroyed-image exception followed.
+2. Immediately clearing a layer with two predecessors threw InvalidOperationException and left one live Shot20 predecessor. [GraphicLayer.Clear](../../Assets/_Main/Scripts/Core/Graphic%20Panels/GraphicLayer.cs) iterates the list that `GraphicObject.Destory` removes entries from.
+3. A non-immediate clear during fade-in threw NullReferenceException and retained the current graphic. The fade-in guard at GraphicObject line 152 passes the fade-out handle to StopCoroutine.
+
+### Source and branch controls
+
+- The actual Load2 assignment on line 3 produced 60. Line 5 segment 1 retained `myVar = $myVar` through parsing and expanded to `myVar = 60` at the injection step. LL_Choice extracted the two result lines at physical lines 13 and 15. The separate PanelOwnership run covers branch settlement.
+- Synthetic speech kept punctuation after variable expansion. For `wait($p4Probe),wait(1)` with 42, the second command starts at column 16 in the source and 10 in the expanded string. DialogueParser retained the raw line and bound 42 and 1. Preserve both coordinates. No command in this fixture was dispatched.
+- The synthetic choice child covers physical lines 4–11. Its eight lines contain an if/else with a false condition. The probe temporarily swaps the in-memory queue, runs LL_Condition and restores the queue synchronously. At offset zero it entered the else body at index 6 and set parent progress to 7. At offset 3 it left the same child on top at local progress 6. The normal advance then landed on the closing brace at local 7, skipping the else body. [LL_Condition](../../Assets/_Main/Scripts/Core/LogicalLines/Types/LL_Condition.cs#L36) uses the absolute close index to look up a local next line and to set local progress. This is a nested fixture failure, not a failure of the flat flower sample.
+
 ## Next read-only slice
 
-Keep the unresolved global calls, duplicate argument, uncertain receiver and missing keys out of new execution. Check live roster and layer boundaries, nested blocks, placeholder and injection provenance, interruption and termination behavior, valid ranges and units, and author-reviewed split mappings and stable IDs. Cover unused registrations separately. P3 timing decisions remain open. No production consumer or P5 change.
+Retain the legacy results and keep affected content off a new execution path. Check nested true arms, deeper block returns, resume coordinates, repeated and escaped placeholders, remaining interruption and video boundaries, valid ranges, units and unused registrations. Review ambiguous mappings and stable IDs with the author. P3 timing decisions remain open. No production consumer or P5 change.
