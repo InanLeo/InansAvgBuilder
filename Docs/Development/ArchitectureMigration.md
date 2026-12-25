@@ -1,6 +1,6 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership, manual reveal and advance, Auto pause, manual takeover, history, choice, text entry and held confirmation across scenes are verified in isolated Editor Play Mode. Text speed restoration and Inspector diagnostics passed automated checks. P3 remains open. P4 through P8 have not started.
+**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership, manual reveal and advance, Auto pause, manual takeover, history, choice, text entry and held confirmation across scenes are verified in isolated Editor Play Mode. Text speed restoration and Inspector diagnostics passed automated checks. P3 remains open. P4 read-only comparison is in progress. P5 through P8 have not started.
 
 **Next proposed work** — Run the isolated Milestone A player check when the desktop is available. Resolve Auto and quick-read timing and unread Skip policy before closing P3. The first recommended stopping point for content development is the end of P3.
 
@@ -489,6 +489,10 @@ Both production Settings pages expose the same three left-to-right sliders. The 
 2. Keep the text files authoritative. Preserve encoding, the `_eng` suffix, path case, command spelling, speaker aliases, variables and placeholders. Retain file, line, segment and source span for diagnostics. Cover quotations, commas, negative values, duplicate flags and nested blocks.
 3. Assign stable IDs to chapters, resumable nodes and segments where needed. Keep a maintainable mapping that survives inserted lines. Match translations by meaning across split and merged lines. Use line numbers for navigation only. Refer ambiguous mappings to the author.
 4. Compare all eight production files and the separate branch sample without changing playback. Classify differences as legacy-compatible, requiring an author decision, or blocking execution.
+
+### Initial read-only comparison at `320a5fd` (2026-12-25 UTC)
+
+[Legacy command and bilingual trace](LegacyContracts.md) records all eight production files, the unpaired zh-Hans flower sample and the live registration scopes. Two isolated scans passed 49 checks each and emitted identical traces. The separate branch test passed 29/29. Validation found unresolved calls, a duplicate layer flag, speaker and timing differences, and three missing imported SFX keys. Keep affected content off the new execution path. Next, compare typed per-handler projections, source spans and asset references without changing playback. This does not close P3 or P4.
 
 ### Compatibility cases from the initial review
 
