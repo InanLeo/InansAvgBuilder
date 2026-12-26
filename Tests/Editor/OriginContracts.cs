@@ -1,4 +1,4 @@
-// Isolated batch Editor only. Use -executeMethod OriginContracts.Begin with optional -originEnglish.
+// Isolated batch Editor only. -originEnglish changes locale. -chapterRead requires fresh chapter keys.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -22,6 +22,7 @@ public static class OriginContracts
     private const string Nested = "P4OriginNested";
     private static readonly string[] Chapters = { "Yuri event DEMO", "Tsumugi Dream DEMO", "Honda event DEMO", "Natasha Dream DEMO" };
     private static readonly bool English = Environment.GetCommandLineArgs().Contains("-originEnglish");
+    private static readonly bool RecordEntries = Environment.GetCommandLineArgs().Contains("-chapterRead");
     private static string Locale => English ? "en" : "zh-Hans";
     private static string Key(string name) => Folder + name + (English ? "_eng" : "");
     private static IEnumerator steps;
@@ -149,7 +150,7 @@ public static class OriginContracts
         stage = "mapping";
         var manifest = Resources.Load<TextAsset>(DialogueSegmentMap.Resource);
         Check(DialogueSegmentMap.TryCreate(manifest.text, Resources.Load<TextAsset>, out map, out int row)
-            && map.Count >= 335, "partial manifest, error row " + row);
+            && map.Count >= 774, "partial manifest, error row " + row);
         Check(EditorApplication.ExecuteMenuItem("金鱼综合征/校验对白片段映射"), "validator entry");
         stage = "opening";
         LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales.Single(l => l.Identifier.Code == Locale);
@@ -224,7 +225,62 @@ public static class OriginContracts
             // Let StartCoroutine publish its handle before synchronous Load replaces the queue.
             game.Say(new Conversation(new List<string> { "wait(0.1)", previous.GetLines().Last() }));
             while (Manager.conversation == previous || Manager.conversation == null || Manager.conversationProgress < 2 || !Waiting) yield return null;
-            Observe(Chapters[i], i == 3 ? 12 : 3, 1);
+            if (i == 3)
+            {
+                Observe(Chapters[i], 12, 1);
+                continue;
+            }
+
+            bool dream = i == 1;
+            string prefix = dream ? "tsumugi/speech/" : "honda/speech/";
+            string entry = dream ? (English ? "u0553b0cf3369a7ee" : "ucdab6364ba9b1210") :
+                (English ? "u8d08e04d56c112da" : "u3561eb1f2cd27703");
+            entry = prefix + entry + "@1";
+            var active = Manager.conversation;
+            Observe(Chapters[i], 3, 1, unit: entry);
+            if (RecordEntries)
+            {
+                game.SendMessage("OnApplicationFocus", true);
+                yield return null;
+                Check(!new ReadLedger(map).HasRead(active, Manager.CurrentSegment), "natural reveal still unread");
+                game.OnUserPrompt_next();
+                while (Manager.conversationProgress != 4 || !Waiting) yield return null;
+                string second = dream ? (English ? "u25865e7825dc9c98" : "uc94e53c092721ee2") :
+                    (English ? "u432d74bc4d27348d" : "u41c1eb4bb63bfebb");
+                Observe(Chapters[i], 5, 1, unit: prefix + second + "@1");
+                string path = Path.Combine(FilePaths.runtimePath, "Profile", "read-ledger.dat");
+                Check(File.ReadAllLines(path).Contains(Locale + ":" + entry) &&
+                    !new ReadLedger(map).HasRead(active, Manager.CurrentSegment), "manual advance credited only the entry");
+            }
+
+            var samples = dream ? new (int row, int part, string id)[]
+            {
+                (24, 3, English ? null : "u3e40984343cb987c"),
+                (277, 1, English ? null : "uda378cc5761fde80")
+            } : new (int row, int part, string id)[]
+            {
+                (8, 1, English ? null : "ua7d5f76b9a32ea91"),
+                (72, 1, English ? "u4aaf4f4531ae9ca5" : "u220175ee3a483066"),
+                (334, 2, English ? "u30a72a73cfeba781" : "u38fe0da1683ae1bd")
+            };
+            string pause = null;
+            foreach (var sample in samples)
+            {
+                game.prormpt.Hide();
+                Manager.StopConversation();
+                active.SetProgress(sample.row - 1);
+                game.Say(active);
+                while (!Waiting) yield return null;
+                Observe(Chapters[i], sample.row, sample.part, unit: sample.id == null ? null : prefix + sample.id + "@1");
+                if (sample.row == 72) pause = Manager.architect.currentText;
+                if (sample.row == 334) Check(pause == Manager.architect.currentText, "repeated pause has distinct units");
+                if (English && (sample.row == 277 || sample.row == 8))
+                {
+                    string inner = dream ? "Hagoromo" : "Revive the Honda family";
+                    Check(active.CurrentLine().Contains(inner) && !Manager.architect.currentText.Contains(inner),
+                        "legacy inner quote truncates display, left unbound");
+                }
+            }
         }
 
         stage = "offset";

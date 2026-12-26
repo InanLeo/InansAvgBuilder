@@ -31,13 +31,14 @@ public static class SegmentMapContracts
         checks = 0;
         var manifest = File.ReadAllText(Path.Combine(root, "DialogueSegmentMap.txt"));
         var assets = new Dictionary<string, TextAsset>();
-        foreach (string key in new[] { "Yuri event DEMO", "Yuri event DEMO_eng", "Natasha Dream DEMO",
+        foreach (string key in new[] { "Yuri event DEMO", "Yuri event DEMO_eng", "Tsumugi Dream DEMO",
+            "Tsumugi Dream DEMO_eng", "Honda event DEMO", "Honda event DEMO_eng", "Natasha Dream DEMO",
             "Natasha Dream DEMO_eng", "testing/Load2" })
             assets["Dialogue Files/" + key] = new TextAsset {
                 bytes = File.ReadAllBytes(Path.Combine(root, "Dialogue Files", key + ".txt"))
             };
         TextAsset Load(string key) => assets.GetValueOrDefault(key);
-        Check(DialogueSegmentMap.TryCreate(manifest, Load, out var map, out var line) && map.Count >= 335,
+        Check(DialogueSegmentMap.TryCreate(manifest, Load, out var map, out var line) && map.Count >= 774,
             "checked-in subset, error row " + line);
 
         const string resource = "Dialogue Files/test";

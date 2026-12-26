@@ -442,7 +442,7 @@ The [manifest](../../Assets/_Main/Resources/DialogueSegmentMap.txt) preserves al
 
 The parser returns English 257 as speech despite an extra closing quote. This explains the one additional candidate beyond the earlier standalone-quote estimate. Leave it unbound. Line 29 starts `next()` for line 30. Reserve the latter for a separate quick-read decision even though deliberate manual takeover is possible. Do not transfer a final wait on an empty speed reset to a previous nonempty part. Unlisted and changed sources remain unknown.
 
-The [inventory](../../Tests/YuriCoverage.cs) calls the production parser, validates the complete manifest and resolves every candidate on the matching source. The following signal determines the current part's wait. A and C require confirmation of the current part before appending or clearing. S, WA and WC supply no such confirmation. Only the last part receives the line-end wait. Neither Yuri edition has a manual A or C boundary, choice, input or conditional route. This allocator accepts only pinned linear editions and rejects logical lines. Load2 and the nested test remain separate route checks. Never use a root fallback for unknown branches.
+The [inventory](../../Tests/ChapterCoverage.cs) calls the production parser, validates the complete manifest and resolves every candidate on the matching source. The following signal determines the current part's wait. A and C require confirmation of the current part before appending or clearing. S, WA and WC supply no such confirmation. Only the last part receives the line-end wait. Neither Yuri edition has a manual A or C boundary, choice, input or conditional route. This allocator accepts only pinned linear editions and rejects logical lines. Load2 and the nested test remain separate route checks. Never use a root fallback for unknown branches.
 
 ### Reproduce without editing assets
 
@@ -466,3 +466,32 @@ Isolated Unity Editor checks passed 156/156 Chinese, 87/87 English, 51/51 comple
 ### Next chapter
 
 Start with Tsumugi in both locales. Inventory the exact parser output including empty tails and mixed commands. Require explicit review of any branch frames before allocating units. Reuse all accepted assignments and append a separate edition-specific proposal for new spans. Validate repeated speech, authored timers, exclusions and the chapter return in the disposable Editor. Continue with Honda, then reconcile Natasha's split and displaced passages per locale. Keep the [mixed-read append gate](#required-later-skip-acceptance-case-unverified) separate.
+
+## Tsumugi and Honda coverage at `a24c5e4` (2026-12-26 UTC)
+
+The [manifest](../../Assets/_Main/Resources/DialogueSegmentMap.txt) keeps the original 335 bindings as an unchanged prefix and adds four pinned editions, for 774 total. The two chapters have no authored choice, input, condition, manual A or C signal, or `next()` command. Their confirmation points are line-end waits. S and WA transitions have no independent confirmation. Do not transfer a wait on an empty final part to the preceding speech.
+
+| Edition | Spoken rows | Nonempty parts | Before S / WA | Nonempty confirmation candidates | Mapped / eligible | Empty parts (final) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Tsumugi zh-Hans | 96 | 102 | 10 / 3 | 89 | 89 / 89 | 17 (7) |
+| Tsumugi en | 96 | 100 | 7 / 3 | 90 | 89 / 89 | 19 (6) |
+| Honda zh-Hans | 131 | 142 | 7 / 4 | 131 | 131 / 131 | 19 (0) |
+| Honda en | 131 | 139 | 5 / 3 | 131 | 130 / 130 | 22 (0) |
+
+Tsumugi English 277 contains internal double quotes around `Hagoromo`. Honda English 8 includes a quotation beginning with `Revive the Honda family`. The legacy parser stops at the first internal closing delimiter. Each truncated fragment reaches a line-end wait and counts as a candidate. Preserve both texts and leave them unknown until a separate authoring review. Their Chinese counterparts have independent local keys. Command-only rows never get units.
+
+### Reproduction and compatibility
+
+- Run `pwsh -NoProfile -NonInteractive -File Tests/SegmentIdentity.ps1` in a fresh PowerShell 7.4+ process. [ChapterCoverage](../../Tests/ChapterCoverage.cs) calls the production parser and resolver on all six pinned editions. It challenges both an insertion and a split at the first eligible speech in each source. The old map must fail validation and a previously opened resolver must reject the changed origin.
+- Add `-ChapterInventory` for deterministic CSV by chapter and locale. Each part includes its incoming signal, wait, reason and resolved unit. Part zero denotes a blank or command. Add `-ProposeChapters` alone to replay the one-time allocation on the exact 335-entry seed or its approved expansion. The tool prints to stdout only. Preserve the manifest as the identity authority. Do not regenerate IDs on edits. The previous Yuri-only inventory and replay switches remain supported.
+- In the [disposable Editor setup](#reproduce-in-a-disposable-editor), put [OriginContracts](../../Tests/Editor/OriginContracts.cs) in the copy's Editor folder. Start a fresh profile and run `-executeMethod OriginContracts.Begin -chapterRead` for Chinese. Keep the same profile, add `-originEnglish` and use a fresh process and log for English. The switch exercises manual confirmation and requires unused entry units for that locale. Omit it to run the route checks without crediting chapter entries.
+
+The six-edition inventory reproduced 2,646 records plus the CSV header twice (SHA-256 `3F3CA2656C703232BC258942C71584F579F6B0FF7CE9DF69354092003D295639`, UTF-8 and LF). The two proposals from the seed and replay on the expanded file matched SHA-256 `37467E852B5587D85849221B9F1FB1E466B93D2D03B0B4DBACAC37D7804F2B0A`. The previously recorded Yuri CSV digest also matched. Any changed source, seed or unreviewed assignment requires explicit review.
+
+The probes entered through Main Menu and used the previous chapter's authored Load command. Each entry finished typing at row 3 without credit. A manual confirm advanced through the intervening command to row 5, leaving row 5 unread. The shared disposable ledger contained only the four distinct entry keys after both processes. The English checks reproduced both truncated lines with no binding. On Tsumugi 24 the Chinese closing punctuation remains a mapped final part, while the empty English speed reset is unbound. On Honda 72 and 334 identical pauses resolved to distinct units in each language. In Chinese, the two Load2 outcomes at rows 20 and 24 returned to row 28. The nested fixture returned through depths 4, 2 and 1. Uninterrupted chapter playthroughs remain unverified.
+
+Isolated Unity 6000.3.8f1 batch Play Mode passed 156/156 Chinese control checks, 189/189 expanded Chinese checks and 122/122 expanded English checks. All 29 original Chinese route checkpoints matched, including the cursor and depth. All processes exited 0. The same Unity SearchDatabase ArgumentOutOfRangeException appeared before Play in the control and both expanded runs. Offline identity and map checks passed 37/37 and 30/30. No standalone or foreground test ran.
+
+### Remaining coverage
+
+Inventory both Natasha resources independently. Preserve the four reviewed room keys, challenge the 27 versus 27–28 split, timed differences around 64, and the 360–361 versus 356–357 displacement. Report unsupported quotes and commands without repairing them. For Chinese Load2 retain both existing outcomes, exercise both choice arms and the condition returns, and validate any new unit against its actual ancestry. Never assign a root key to a nested line or invent an English resource. Preserve the separate [Skip acceptance case](#required-later-skip-acceptance-case-unverified).
