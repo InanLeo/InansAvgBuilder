@@ -48,3 +48,22 @@ Record each run separately. Include machine wait in total time and log time to c
 - **G5 and legacy data.** Preserve legacy originals. Test imports in separate slots on copies. Require a verified first action for exact resume. Flag ambiguous or insufficient data and never guess a continuation. Before Apply, interrupt staging and activation separately, restart and verify a complete old or new edition, rollback, both locales, the full segment map, old saves and another chapter's read credit. Follow the [migration plan](ArchitectureMigration.md) for P7/P8.
 
 Record engineering checks, author outcome and production authorization separately, each with revision, scope and untested cases. Invalidate affected results when their inputs change. Defer the full bilingual audit and evidence registry. This trial adds no alternate parser, asset database, arbitrary jump, automatic source rewrite or default runtime switch.
+
+## Verified delivery status and remaining gates
+
+**2026-12-26 UTC · Develop `b32d639`.** This snapshot updates the earlier checkpoint decisions. Keep legacy play and saves as the default. Prioritize progress integrity, reliable scene transitions and repeatable rehearsal. Each result applies only to its tested build.
+
+| Scope | Verified evidence and limit |
+| --- | --- |
+| P0–P1 | Windows baseline `23f4d1f` reproduced legacy slot progression after cold and in-game loads. Editor recovery checks passed at `d546087`. Preview replacement and cold binding remain separate candidate evidence (`4a9ea3e`, `b76c922`). |
+| P2–P4 | Integrated Editor teardown `19b904f` passed 28 Home transitions. QA `05ede22` compared focus, Skip, Auto and read credit on `0f5045a`. The [shared command contract](LegacyContracts.md) projected 1,419 of 1,423 command rows. Preserve the four legacy exceptions. |
+| P5–P7 | P5 chapter traversal and P6 stage recovery were tested separately. QA `df5eb5f` verified the visibility fix on `270b6f1`. Private P7 cold entry and in-game replacement cover selected waits (`6a19eef`, `e0e26f7`). They do not certify player slots or full route history. |
+| P8 | Hidden, muted Windows D3D11 diagnostics verified video decoding and release on `ba8879d` (evidence `42684d1`). Four journeys on `0f5045a` (`b32d639`, `Tests/P8FullDemo.md`) matched 2,093 Chinese and 2,092 English ordered observations across both schedulers and verified Home followed by a fresh Chinese opening. Neither build includes the later teardown fix. These runs do not certify a release build or human input. |
+
+**G4 · Ready for an unaided trial.** Preserve V2 (Director `0ffcb3d`, runtime `0f5045a`, Unity 6000.3.8f1). Two distinct drafts reached 91.1 at X = 0.67 and 0.50 in matching test copies. Undo restored the matching receipt and external changes invalidated it. QA `b9c8980` separately verified rehearsal storage isolation. Keep both copies pinned for the four unaided cards above. Author acceptance is pending.
+
+**G5–G6.** Private import, rollback and review export were verified for the line 76 move alone (`ddb691a`, `797c907`). Production Apply remains closed. Keep normal replay for authors. Isolated P7 checks covered Yuri 217.1 in Chinese and 215.1 in English with limited reconstructed history, plus branch divergence in `Load2` (`8cc233e`, `cb7731f`).
+
+**Next gate · Route saves.** QA `a41beba` on `19b904f` observed P7 refusing all three live Y7.1 Route cases. Legacy writer isolation remains unproven. Use separate candidate storage and validate the entire save before replacing a session. Compare continuous play, in-game load and cold load under Route ownership through the first fresh confirmation. Preserve history and read credit, including the current line’s Skip state (`0b17c1a`). Retain live progress and original slots on failure. Never guess legacy identity.
+
+**Pending author decisions.** Confirm the intended audio cue in each locale at Natasha 63 (Chinese `stop()`, English `stopsong()`). Clarify the repeated Shot74 layer argument at Chinese 292 (`-l 1`, `-l true`). Preserve both scripts pending review.
