@@ -1,0 +1,178 @@
+#if UNITY_EDITOR
+using System.Collections;
+using System.Linq;
+using COMMANDS;
+using UnityEngine;
+using VISUALNOVEL;
+using Signal = DIALOGUE.DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal;
+using Wait = DIALOGUE.StoryRunner.Wait;
+
+namespace DIALOGUE
+{
+    // Editor-only bridge. The legacy queue, coroutine and reader stay idle for this entire session.
+    public partial class ConversationManager
+    {
+        private static StoryRunner Trial => VNManager.Session.Trial;
+        private StoryRunner.Step presented;
+        private Coroutine trialProcess;
+
+        // P5a accepts exactly the reviewed eight-row opening. Pin the editions independently of
+        // future read-map additions. No other source can reach a command handler from this bridge.
+        internal static void PrepareOpening(StoryRunner runner, Conversation source, CommandCatalog catalog)
+        {
+            const string key = "Dialogue Files/Yuri event DEMO";
+            var origin = source?.Origin;
+            bool verified = origin != null && origin.Parent == null && source.Count >= 8 && source.GetProgress() == 0 &&
+                ((origin.Locale == "zh-Hans" && origin.ResourceKey == key &&
+                  origin.Version == "3F202B63E5EE925248CFC8DEE42E7A4EDA77305B427E0EB662407A0B8FE6189B") ||
+                 (origin.Locale == "en" && origin.ResourceKey == key + "_eng" &&
+                  origin.Version == "BD9E24617D0C9ACF596167336F37402C0330AC67C86DC2E62BFF8DF50ECDBB13"));
+            if (!verified)
+            {
+                runner.Reject(origin?.ResourceKey ?? "未知来源", (source?.GetProgress() ?? 0) + 1,
+                    "仅支持已核实版本的 Yuri 开场，请返回主菜单重新开始。");
+                return;
+            }
+
+            var lines = new DialogueLine[8];
+            for (int i = 0; i < lines.Length; i++)
+            {
+                string raw = source.GetLines()[i];
+                var calls = catalog.Project(origin.ResourceKey, i + 1, raw);
+                foreach (var call in calls)
+                {
+                    // The two approved shots retain the legacy default speed. Never reinterpret -s.
+                    bool shot = (i == 1 || i == 4) && call.Name == "SetLayerMedia" &&
+                        call.Issues == CommandIssue.UnusedFlag && call.UnusedFlags.Count == 1 &&
+                        call.UnusedFlags[0].Text == "-s" &&
+                        call.Values.Any(v => v.Field.Name == "speed" && !v.Supplied && Equals(v.Value, 1f));
+                    if (!shot && !(call.Issues == CommandIssue.None &&
+                        (call.Name == "wait" || call.Name == "autohighlight")))
+                    {
+                        runner.Reject(origin.ResourceKey, i + 1, $"无法执行第 {call.Column} 列的指令 {call.Name}。");
+                        return;
+                    }
+                }
+                var line = lines[i] = DialogueParser.Parse(raw);
+                if (line.hasDialogue == line.hasComands || (line.hasComands && calls.Count != line.commandData.commands.Count) ||
+                    (i == 7 && (!line.hasDialogue || line.dialoguesData.segments.Count != 2 ||
+                     line.dialoguesData.segments[1].startSignal != Signal.WA ||
+                     line.dialoguesData.segments[1].signalDelay != 0.5f)))
+                {
+                    runner.Reject(origin.ResourceKey, i + 1, "对白解析结果与已核实的开场不符。");
+                    return;
+                }
+            }
+            runner.Begin(lines, origin);
+        }
+
+        private Coroutine StartTrial(StoryRunner runner, Conversation source)
+        {
+            if (runner.Started)
+            {
+                Debug.LogWarning("开场试验不允许替换对白，请返回主菜单重新开始。");
+                return null;
+            }
+            PrepareOpening(runner, source, CommandManager.instance.Contracts);
+            if (runner.Diagnostic == null)
+            {
+                // Both image calls use the Cinematic panel. Check the actual dependencies before row one.
+                if (GraphicPanelManager.instance?.GetPanel("Cinematic") == null ||
+                    Resources.Load<Texture>(FilePaths.resources_backgroundImages + "Shot19") == null)
+                    runner.Reject(runner.Origin.ResourceKey, 2, "找不到 Cinematic 图层面板或 Shot19 图片。");
+                else if (Resources.Load<Texture>(FilePaths.resources_backgroundImages + "Shot20") == null)
+                    runner.Reject(runner.Origin.ResourceKey, 5, "找不到 Shot20 图片。");
+            }
+            if (runner.Diagnostic != null)
+            {
+                Debug.LogWarning(runner.Diagnostic);
+                return null;
+            }
+            trialProcess = dialogueSystem.StartCoroutine(PresentOpening(runner));
+            return trialProcess;
+        }
+
+        internal void ConfirmTrial(StoryRunner runner)
+        {
+            if (!allowUserprompts ||
+                (presented?.Reason == Wait.Reveal && !architect.isBuilding)) return;
+
+            switch (runner.Confirm(presented, Time.frameCount))
+            {
+                case StoryRunner.Input.Hurry: architect.hurryUp = true; break;
+                case StoryRunner.Input.FinishText: architect.ForceComplete(); break;
+            }
+        }
+
+        private void StopTrial(StoryRunner runner)
+        {
+            runner.Cancel();
+            presented = null;
+            if (trialProcess == null) return;
+            dialogueSystem.StopCoroutine(trialProcess);
+            trialProcess = null;
+            architect.Stop();
+            architect.hurryUp = false;
+            dialogueSystem.prormpt.Hide();
+        }
+
+        private IEnumerator PresentOpening(StoryRunner runner)
+        {
+            while (!runner.Current.Terminal)
+            {
+                var step = runner.Current;
+                var line = runner.Line;
+                if (step.Reason == Wait.Commands)
+                {
+                    // Retain the verified legacy handlers and wait order. No command can change chapters.
+                    yield return Line_RunCommands(line);
+                    runner.Complete(step);
+                    continue;
+                }
+
+                var parts = line.dialoguesData.segments;
+                var part = parts[step.SegmentOffset];
+                bool more = step.NextInstruction == step.Instruction;
+                var next = more ? parts[step.NextSegmentOffset] : default;
+                if (step.Reason == Wait.Pause)
+                {
+                    architect.CharacterMod = next.speechSpeed;
+                    yield return new WaitForSeconds(next.signalDelay);
+                    if (runner.Complete(step) && next.startSignal == Signal.WA)
+                        dialogueSystem.OnSystemPrompt_Clear();
+                    continue;
+                }
+
+                presented = step;
+                PromptStartedAt = Time.realtimeSinceStartupAsDouble;
+                if (step.Reason == Wait.Reveal)
+                {
+                    if (step.SegmentOffset == 0)
+                    {
+                        if (line.hasSpeaker) HandleSpeakerLogic(line.speakerData);
+                        if (!dialogueSystem.dialogueContainer.isVisable) dialogueSystem.dialogueContainer.Show();
+                    }
+                    if (part.startSignal != Signal.NONE) architect.CharacterMod = part.speechSpeed;
+                    string text = TagManager.Inject(part.dialogues);
+                    if (part.appendText) architect.Append(text);
+                    else architect.Build(text);
+                    while (architect.isBuilding) yield return null;
+                    runner.Complete(step);
+                }
+                else
+                {
+                    if (more) architect.CharacterMod = next.speechSpeed;
+                    dialogueSystem.prormpt.Show();
+                    while (runner.Current == step) yield return null;
+                    dialogueSystem.prormpt.Hide();
+                    // These two shots have an authored wait before replacement. Let their existing fades
+                    // finish. Global command termination can destroy a renderer while it is still fading.
+                    if (!more || next.startSignal == Signal.C) dialogueSystem.OnSystemPrompt_Clear();
+                }
+                presented = null;
+            }
+            trialProcess = null;
+        }
+    }
+}
+#endif

@@ -8,6 +8,9 @@ namespace VISUALNOVEL
 {
     internal sealed class GameSession
     {
+#if UNITY_EDITOR
+        internal StoryRunner Trial;
+#endif
         internal VNGameSave File;
         internal List<Conversation> PendingQueue;
         internal readonly Dictionary<string, VariableStore.Database> Databases = VariableStore.CreateDatabases();
@@ -26,10 +29,25 @@ namespace VISUALNOVEL
 
         internal static void BeginSession(VNGameSave file, List<Conversation> queue = null)
         {
+#if UNITY_EDITOR
+            if (Session.Trial != null && DialogueSystem.instance != null)
+                DialogueSystem.instance.conversationManager.StopConversation();
+#endif
             Session = new GameSession { File = file, PendingQueue = queue };
             if (instance != null)
                 instance.GetComponent<VNDatabaseLinkSetup>().SetupExternalLinks();
         }
+
+#if UNITY_EDITOR
+        // Only a disposable batch session may select this route. Normal New Game and Load never opt in.
+        internal static StoryRunner BeginOpeningTrial()
+        {
+            if (!Application.isBatchMode || instance != null || Session.File != null || MainMenu.instance == null)
+                throw new System.InvalidOperationException("Start an isolated opening trial from Main Menu.");
+            Session = new GameSession { File = new VNGameSave(), Trial = new StoryRunner() };
+            return Session.Trial;
+        }
+#endif
 
         private void Awake()
         {
@@ -45,6 +63,9 @@ namespace VISUALNOVEL
             if (instance != this)
                 return;
 
+#if UNITY_EDITOR
+            Session.Trial?.Cancel();
+#endif
             instance = null;
             Session = new GameSession();
         }

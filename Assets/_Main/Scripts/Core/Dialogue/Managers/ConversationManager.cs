@@ -10,7 +10,7 @@ namespace DIALOGUE
 
 
 
-    public class ConversationManager
+    public partial class ConversationManager
     {
         private CharacterManager characterManager => CharacterManager.instance;
 
@@ -119,6 +119,9 @@ namespace DIALOGUE
 
         private void Onuserprompt_Next()
         {
+#if UNITY_EDITOR
+            if (Trial != null) return;
+#endif
             if (allowUserprompts)
             {
                 if (architect.isBuilding)
@@ -135,6 +138,9 @@ namespace DIALOGUE
 
         public Coroutine StartConversation(Conversation conversation)
         {
+#if UNITY_EDITOR
+            if (Trial != null) return StartTrial(Trial, conversation);
+#endif
             StopConversation();
             userPrompt = false;
             revealRequested = false;
@@ -160,6 +166,9 @@ namespace DIALOGUE
         public void StopConversation()
         {
             ClearSegmentSource();
+#if UNITY_EDITOR
+            if (Trial != null) StopTrial(Trial);
+#endif
             if (!isRunning)
             {
                 return;

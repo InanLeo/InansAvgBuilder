@@ -163,6 +163,14 @@ namespace DIALOGUE
             if (instance != this || time < conversationManager.PromptStartedAt || !Inputs.TryConfirm())
                 return;
 
+#if UNITY_EDITOR
+            // Only a fresh manual intent may drive the opening trial. Timers still use the legacy event.
+            if (VISUALNOVEL.VNManager.Session.Trial is StoryRunner trial)
+            {
+                conversationManager.ConfirmTrial(trial);
+                return;
+            }
+#endif
             DispatchPrompt(true);
 
             if (autoReader != null && autoReader.isOn)
