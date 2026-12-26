@@ -10,6 +10,7 @@ namespace VISUALNOVEL
     {
 #if UNITY_EDITOR
         internal StoryRunner Trial;
+        internal object Presentation = new object();
 #endif
         internal VNGameSave File;
         internal List<Conversation> PendingQueue;

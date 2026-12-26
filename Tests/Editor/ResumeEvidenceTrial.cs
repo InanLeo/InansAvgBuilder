@@ -269,24 +269,29 @@ public static partial class ResumeCandidateTrial
         pair[control ? "control" : "memory"] = sample;
         if (runner.Current.Reason == Wait.Confirm)
         {
-            var root = Read(runner.FlowerTrial ? StoryRunner.FlowerKey : Yuri);
-            int index = runner.Current.Instruction;
-            if (runner.Origin.Parent != null)
-            {
-                readView = new Conversation(root.GetLines().GetRange(index, 1));
-                index = 0;
-            }
-            else readView = root;
-            readView.SetOrigin(runner.Origin);
-            readView.SetProgress(index);
-            readUnit = readView.SegmentSource(index, runner.Current.SegmentOffset + 1);
-            var ledger = new ReadLedger(map, readRoot);
-            Check(!ledger.HasRead(readView, readUnit) && map.Resolve(readView, readUnit)?.Single() ==
-                candidate.Boundary.Current.Id, "history and restored waits confer no read credit");
-            runner.BindTrialReads(ledger);
+            BindCredit(runner, candidate);
         }
         ResetActions();
         return sample;
+    }
+
+    private static void BindCredit(StoryRunner runner, ResumeCandidate candidate)
+    {
+        var root = Read(runner.FlowerTrial ? StoryRunner.FlowerKey : Yuri);
+        int index = runner.Current.Instruction;
+        if (runner.Origin.Parent != null)
+        {
+            readView = new Conversation(root.GetLines().GetRange(index, 1));
+            index = 0;
+        }
+        else readView = root;
+        readView.SetOrigin(runner.Origin);
+        readView.SetProgress(index);
+        readUnit = readView.SegmentSource(index, runner.Current.SegmentOffset + 1);
+        var ledger = new ReadLedger(map, readRoot);
+        Check(!ledger.HasRead(readView, readUnit) && map.Resolve(readView, readUnit)?.Single() ==
+            candidate.Boundary.Current.Id, "history and restored waits confer no read credit");
+        runner.BindTrialReads(ledger);
     }
 
     private static void VerifyCredit(JObject sample)

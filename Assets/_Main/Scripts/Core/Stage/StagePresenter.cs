@@ -29,7 +29,7 @@ namespace VISUALNOVEL
             internal Sprite[] Sprites;
         }
 
-        private readonly GameSession session;
+        private readonly object session;
         private readonly DialogueSystem dialogue;
         private readonly CharacterManager cast;
         private readonly TextArchitect text;
@@ -37,15 +37,17 @@ namespace VISUALNOVEL
         private Operation pending;
         private long revision;
 
+        internal bool CanTransfer => Bound && pending == null && revision == text.BuildRevision;
+
         private bool Bound => dialogue != null && dialogue == DialogueSystem.instance &&
-            cast != null && cast == CharacterManager.instance && session == VNManager.PresentationSession &&
+            cast != null && cast == CharacterManager.instance && session == VNManager.PresentationSession.Presentation &&
             !dialogue.isRunningConversation && dialogue.conversationManager.conversation == null;
 
         internal StagePresenter(DialogueSystem dialogue, CharacterManager cast)
         {
             this.dialogue = dialogue;
             this.cast = cast;
-            session = VNManager.PresentationSession;
+            session = VNManager.PresentationSession.Presentation;
             if (!Application.isBatchMode || !Bound || cast.allCharacters.Length != 0 ||
                 dialogue.conversationManager.architect.isBuilding)
                 throw new InvalidOperationException("Stage trial requires an idle batch scene and empty cast.");

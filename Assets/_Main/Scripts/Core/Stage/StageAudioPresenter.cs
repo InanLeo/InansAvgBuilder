@@ -32,13 +32,15 @@ namespace VISUALNOVEL
         private readonly Dictionary<AudioChannel, AudioTrack> current = new Dictionary<AudioChannel, AudioTrack>();
         private readonly HashSet<AudioChannel> created = new HashSet<AudioChannel>();
         private AudioManager manager;
-        private GameSession session;
+        private object session;
         private Operation pending;
 
         private static bool Idle => DialogueSystem.instance != null && !DialogueSystem.instance.isRunningConversation &&
             DialogueSystem.instance.conversationManager.conversation == null;
 
-        private bool Bound => this != null && isActiveAndEnabled && session == VNManager.PresentationSession && Idle &&
+        internal bool CanTransfer => Bound && pending == null;
+
+        private bool Bound => this != null && isActiveAndEnabled && session == VNManager.PresentationSession.Presentation && Idle &&
             DialogueSystem.instance.gameObject == gameObject && manager != null &&
             manager == AudioManager.instance && manager.StageOwner == owner;
 
@@ -49,7 +51,7 @@ namespace VISUALNOVEL
                 throw new InvalidOperationException("Sustained audio requires an idle scene and empty channels.");
 
             var presenter = DialogueSystem.instance.gameObject.AddComponent<StageAudioPresenter>();
-            presenter.session = VNManager.PresentationSession;
+            presenter.session = VNManager.PresentationSession.Presentation;
             presenter.manager = service;
             service.StageOwner = presenter.owner;
             return presenter;

@@ -12,8 +12,8 @@ using UnityEngine.SceneManagement;
 
 namespace VISUALNOVEL
 {
-    // Disposable menu-to-scene trial only. History belongs to this in-memory capture, never to a slot.
-    internal sealed class ResumeCapture
+    // Disposable capture and scratch restoration only. The immutable log never enters a player slot.
+    internal sealed partial class ResumeCapture
     {
         internal readonly string Data;
         private readonly string[] log;
@@ -144,6 +144,56 @@ namespace VISUALNOVEL
                 issue = ex.Message;
                 return false;
             }
+        }
+
+        // Scope this in-game entry to a completed, identical presentation. Preparing a
+        // different picture or prompt in a live scene would mutate the previous owner.
+        internal static bool TrySwapVisible(ResumeCapture capture, ResumeCatalog catalog, GameSession expected,
+            StoryRunner.Step wait, out string issue)
+        {
+            issue = "unavailable";
+            var game = DialogueSystem.instance;
+            var owner = Session.Trial;
+            if (!Application.isBatchMode || Application.companyName != "P0Isolation" || instance == null ||
+                capture == null || catalog == null || expected != Session || StagingResume || game == null ||
+                owner == null || owner.Current != wait || wait?.Reason != StoryRunner.Wait.Confirm ||
+                !game.Inputs.CanRoute || game.autoReader?.isOn == true || !capture.SameLog()) return false;
+            if (!ResumeMemory.TryPrepare(capture.Data, catalog, out var candidate, out issue)) return false;
+            ResumeRequest request;
+            try
+            {
+                if (candidate.Stage == null || candidate.Boundary.Current.Locale != LocalizationSettings.SelectedLocale.Identifier.Code ||
+                    !ResumeReadback.Matches(candidate.Stage, out issue)) return false;
+                var observed = ResumeCapture.Take(catalog, owner, wait);
+                if (!observed.SameLog() || !ResumeMemory.TryPrepare(observed.Data, catalog, out var active, out issue))
+                    return false;
+                var values = candidate.Variables.ToDictionary(p => p.Key, p => p.Value);
+                if (ResumeMemory.Encode(new ResumeCandidate(active.Boundary, active.Stage, values)) != capture.Data)
+                    throw new InvalidDataException("different-presentation");
+                request = new ResumeRequest(capture, catalog, candidate);
+                var incoming = request.Detached.Trial;
+                if (!incoming.PrepareAdoption(owner, candidate) || !request.Rule.Matches(incoming, incoming.Current))
+                    throw new InvalidDataException("invalid-adoption");
+                request.Detached.Presentation = expected.Presentation;
+            }
+            catch (Exception ex)
+            {
+                issue = ex.Message;
+                return false;
+            }
+            if (Session != expected || owner.Current != wait || Session.Trial != owner ||
+                !game.conversationManager.DetachPublished(owner, wait))
+            {
+                issue = "changed-owner";
+                return false;
+            }
+            // No yields or external setters between the final ownership check and publication.
+            Session = request.Detached; // existing scene
+            owner.RetireAdopted();
+            game.Inputs.WaitForRelease();
+            game.conversationManager.ResumeTrial(Session.Trial);
+            issue = null;
+            return true;
         }
 
         private bool TakePendingResume()

@@ -50,7 +50,7 @@ public static partial class ResumeCandidateTrial
 
         EditorSceneManager.OpenScene("Assets/Scenes/Main Menu.unity");
         SessionState.SetFloat(Timer, (float)EditorApplication.timeSinceStartup +
-            (Environment.GetCommandLineArgs().Contains("-activateResume") ? 240 : 120));
+            (Environment.GetCommandLineArgs().Any(a => a == "-activateResume" || a == "-resumeFiles") ? 240 : 120));
         EditorApplication.EnterPlaymode();
     }
 
@@ -263,6 +263,12 @@ public static partial class ResumeCandidateTrial
         Application.logMessageReceived += Observe;
         Check(DialogueSegmentMap.TryCreate(Resources.Load<TextAsset>(DialogueSegmentMap.Resource).text,
             Resources.Load<TextAsset>, out map, out _), "verified map");
+        if (Environment.GetCommandLineArgs().Contains("-resumeFiles"))
+        {
+            var filing = FileSessions();
+            while (filing.MoveNext()) yield return null;
+            yield break;
+        }
         if (Environment.GetCommandLineArgs().Contains("-activateResume"))
         {
             var activation = Activation();

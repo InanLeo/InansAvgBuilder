@@ -157,6 +157,17 @@ namespace DIALOGUE
             dialogueSystem.prormpt.Hide();
         }
 
+        internal bool DetachPublished(StoryRunner owner, StoryRunner.Step wait)
+        {
+            if (Trial != owner || presented != wait || owner.Current != wait ||
+                wait?.Reason != Wait.Confirm || trialProcess == null || !allowUserprompts ||
+                pendingChoice != null || pendingText != null) return false;
+            dialogueSystem.StopCoroutine(trialProcess);
+            trialProcess = null;
+            presented = null;
+            return true;
+        }
+
         internal void ResumeTrial(StoryRunner runner)
         {
             PromptStartedAt = Time.realtimeSinceStartupAsDouble;

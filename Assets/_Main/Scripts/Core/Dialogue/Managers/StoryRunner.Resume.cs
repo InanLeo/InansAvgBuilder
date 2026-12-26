@@ -58,6 +58,36 @@ namespace DIALOGUE
             trialLedger.TryMark(view, view.SegmentSource(index, speech.Part));
         }
 
+        // A fresh scene is required to change the cast or media. For a provably identical
+        // published presentation, transfer the existing settled handles without replaying it.
+        internal bool PrepareAdoption(StoryRunner previous, ResumeCandidate candidate)
+        {
+            var current = previous.Current;
+            if (candidate.Stage == null || previous.ConfirmedStage == null || previous.SessionChanged ||
+                !SessionChanged || current?.Reason != Wait.Confirm || previous.PendingStage != null ||
+                previous.PendingMedia != null || previous.presenting != null ||
+                previous.presenter?.CanTransfer != true || previous.visuals == null || !previous.visuals.CanTransfer ||
+                previous.audio == null || !previous.audio.CanTransfer || Current?.Reason != Wait.Reveal ||
+                replay != candidate.Stage || Current.Instruction != current.Instruction ||
+                Current.SegmentOffset != current.SegmentOffset || Current.NextInstruction != current.NextInstruction)
+                return false;
+            ConfirmedStage = candidate.Stage;
+            replay = null;
+            if (!CompleteCore(Current) || Current.Reason != Wait.Confirm) return false;
+            presenter = previous.presenter;
+            visuals = previous.visuals;
+            audio = previous.audio;
+            return true;
+        }
+
+        internal void RetireAdopted()
+        {
+            presenter = null;
+            visuals = null;
+            audio = null;
+            Cancel();
+        }
+
         // Recompute the executable continuation from the edition, never from a serialized row alone.
         // No assignments, input or command handlers run while preparing the detached runner.
         internal static StoryRunner Rebuild(ResumeCandidate candidate)

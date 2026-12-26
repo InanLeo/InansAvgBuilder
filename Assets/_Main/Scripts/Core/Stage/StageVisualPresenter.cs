@@ -121,14 +121,16 @@ namespace VISUALNOVEL
         private MemoryController memory;
         private FullScreenPassRendererFeature crt;
         private bool priorCrt;
-        private GameSession session;
+        private object session;
         private Operation pending;
         private Dictionary<GraphicLayer, Surface> current = new Dictionary<GraphicLayer, Surface>();
 
         private static bool Idle => DialogueSystem.instance != null && !DialogueSystem.instance.isRunningConversation &&
             DialogueSystem.instance.conversationManager.conversation == null;
 
-        private bool Bound => this != null && isActiveAndEnabled && session == VNManager.PresentationSession && Idle &&
+        internal bool CanTransfer => Bound && pending == null;
+
+        private bool Bound => this != null && isActiveAndEnabled && session == VNManager.PresentationSession.Presentation && Idle &&
             manager != null && manager == GraphicPanelManager.instance && memory != null &&
             memory == MemoryController.instance && memory.StageReady && crt != null;
 
@@ -142,7 +144,7 @@ namespace VISUALNOVEL
                 throw new InvalidOperationException("Visual stage requires idle, empty batch scene bindings.");
 
             var presenter = panels.gameObject.AddComponent<StageVisualPresenter>();
-            presenter.session = VNManager.PresentationSession;
+            presenter.session = VNManager.PresentationSession.Presentation;
             presenter.manager = panels;
             presenter.memory = overlay;
             presenter.crt = filters.StageCrt;

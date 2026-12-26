@@ -14,6 +14,7 @@ namespace VISUALNOVEL
     {
         internal enum Checkpoint { BeforeFlush, TempClosed, Verified }
         private const string Magic = "Goldfish-P7-scratch/1";
+        private const string WithHistory = "Goldfish-P7-history/1";
         private const int Limit = 4 * 1024 * 1024;
         private static readonly UTF8Encoding Utf8 = new UTF8Encoding(false, true);
         private readonly string root, marker;
@@ -112,21 +113,25 @@ namespace VISUALNOVEL
             return result;
         }
 
-        private byte[] Encode(int slot, ResumeCandidate candidate)
+        private byte[] Encode(int slot, ResumeCandidate candidate, string history)
         {
             if (candidate == null) throw new InvalidDataException("missing-candidate");
             if (candidate.Stage != null && (candidate.Stage.Visuals == null || candidate.Stage.Audio == null))
                 throw new InvalidDataException("missing-stage");
             string memory = ResumeMemory.Encode(candidate);
             var checkedValue = Prepare(memory);
-            string body = Magic + "|" + Slot(slot) + "|" + Stamp(checkedValue) + "\n" + memory;
+            string body = (history == null ? Magic : WithHistory) + "|" + Slot(slot) + "|" +
+                Stamp(checkedValue) + "\n" + (history == null ? "" : history + "\n") + memory;
             byte[] bytes = Utf8.GetBytes(Digest(Utf8.GetBytes(body)) + "\n" + body);
             if (bytes.Length > Limit) throw new InvalidDataException("oversized");
             return bytes;
         }
 
-        private ResumeCandidate Decode(int slot, byte[] bytes)
+        private ResumeCandidate Decode(int slot, byte[] bytes) => Decode(slot, bytes, out _);
+
+        private ResumeCandidate Decode(int slot, byte[] bytes, out ResumeCapture capture)
         {
+            capture = null;
             if (bytes == null) throw new InvalidDataException("missing-file");
             string text = Utf8.GetString(bytes);
             if (text.Length < 66 || text[64] != '\n') throw new InvalidDataException("bad-header");
@@ -135,23 +140,43 @@ namespace VISUALNOVEL
             int end = body.IndexOf('\n');
             if (end < 0 || end > 128) throw new InvalidDataException("bad-header");
             var header = body.Substring(0, end).Split('|');
-            if (header.Length != 3 || header[0] != Magic) throw new InvalidDataException("unsupported-container");
+            if (header.Length != 3 || header[0] != Magic && header[0] != WithHistory) throw new InvalidDataException("unsupported-container");
             if (header[1] != Slot(slot)) throw new InvalidDataException("wrong-slot");
+            string log = null;
+            if (header[0] == WithHistory)
+            {
+                int split = body.IndexOf('\n', end + 1);
+                if (split < 0) throw new InvalidDataException("truncated-history");
+                log = body.Substring(end + 1, split - end - 1);
+                end = split;
+            }
             var result = Prepare(body.Substring(end + 1));
+            if (log != null) capture = ResumeCapture.FromScratch(result, log);
             if (header[2] != Stamp(result)) throw new InvalidDataException("stale-dependencies");
             return result;
         }
 
-        internal bool TryPrepare(int slot, bool previous, out ResumeCandidate prepared, out string revision, out string issue)
+        internal bool TryPrepare(int slot, bool previous, out ResumeCandidate prepared, out string revision, out string issue) =>
+            ReadSlot(slot, previous, false, out prepared, out _, out revision, out issue);
+
+        internal bool TryOpenSession(int slot, bool previous, out ResumeCapture capture, out string revision, out string issue) =>
+            ReadSlot(slot, previous, true, out _, out capture, out revision, out issue);
+
+        private bool ReadSlot(int slot, bool previous, bool requireHistory, out ResumeCandidate prepared,
+            out ResumeCapture capture, out string revision, out string issue)
         {
+            capture = null;
             prepared = null;
             revision = issue = null;
             try
             {
                 using var lease = Lease(false);
                 var bytes = Read(PathFor(slot, previous));
-                var candidate = Decode(slot, bytes);
+                var candidate = Decode(slot, bytes, out var complete);
+                if (requireHistory != (complete != null))
+                    throw new InvalidDataException(requireHistory ? "missing-history" : "history-required");
                 string id = Digest(bytes);
+                capture = complete;
                 prepared = candidate;
                 revision = id;
                 return true;
@@ -167,6 +192,18 @@ namespace VISUALNOVEL
         // Null expectedRevision creates a new slot only. A stale or damaged revision is never
         // silently replaced. A recovery read must request the previous revision explicitly.
         internal bool TryWrite(int slot, ResumeCandidate candidate, string expectedRevision,
+            out string revision, out string issue) =>
+            WriteSlot(slot, candidate, null, expectedRevision, out revision, out issue);
+
+        internal bool TrySaveSession(int slot, ResumeCapture snapshot, string expectedRevision,
+            out string revision, out string issue)
+        {
+            revision = null;
+            if (!ResumeMemory.TryPrepare(snapshot?.Data, catalog, out var candidate, out issue)) return false;
+            return WriteSlot(slot, candidate, snapshot.HistoryPayload, expectedRevision, out revision, out issue);
+        }
+
+        private bool WriteSlot(int slot, ResumeCandidate candidate, string history, string expectedRevision,
             out string revision, out string issue)
         {
             revision = issue = null;
@@ -181,9 +218,15 @@ namespace VISUALNOVEL
                 var backup = Read(previous);
                 if (original == null ? expectedRevision != null || backup != null : Digest(original) != expectedRevision)
                     throw new InvalidDataException("stale-revision");
-                if (original != null) Decode(slot, original);
-                if (backup != null) Decode(slot, backup);
-                byte[] bytes = Encode(slot, candidate);
+                void CheckContainer(byte[] input)
+                {
+                    if (input == null) return;
+                    Decode(slot, input, out var old);
+                    if ((old == null) != (history == null)) throw new InvalidDataException("wrong-container");
+                }
+                CheckContainer(original);
+                CheckContainer(backup);
+                byte[] bytes = Encode(slot, candidate, history);
                 string id = Digest(bytes);
                 temporary = current + "." + Guid.NewGuid().ToString("N") + ".tmp";
                 using (var stream = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
