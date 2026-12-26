@@ -43,6 +43,22 @@ namespace DIALOGUE
         private bool skipped;
         internal int Presentation { get; private set; }
 
+        // A legacy queue can be displaying speech even when its source is unknown.
+        internal bool Presenting { get; private set; }
+        internal bool CanAdvance => awaitingAdvance && !userPrompt && allowUserprompts;
+        private CoroutineWrapper waitingCommand;
+        internal bool WaitingForCommand => waitingCommand != null && !waitingCommand.isDone;
+
+        internal void SkipCommand()
+        {
+            // A generic prompt could leak into new speech if the command finished this frame.
+            if (WaitingForCommand)
+                CommandManager.instance.StopCurrentProcess();
+        }
+
+        internal bool CanSkip => VN_Configuration.activeConfig?.skipUnreadText == true ||
+            (CurrentSegment.HasValue && Ledger().HasRead(conversation, CurrentSegment));
+
         internal void SkipPresentation() => skipped = true;
 
         private void ResetPresentation()
@@ -60,6 +76,12 @@ namespace DIALOGUE
                 architect.tmpro.textInfo.characterCount == 0 ||
                 architect.tmpro.maxVisibleCharacters < architect.tmpro.textInfo.characterCount) return;
 
+            // Storage failure leaves the segment unread. It must never block the existing advance.
+            Ledger().TryMark(conversation, CurrentSegment);
+        }
+
+        private ReadLedger Ledger()
+        {
             if (ledger == null)
             {
                 var manifest = Resources.Load<TextAsset>(DialogueSegmentMap.Resource);
@@ -67,13 +89,14 @@ namespace DIALOGUE
                 ledger = new ReadLedger(map);
             }
 
-            // Storage failure leaves the segment unread. It must never block the existing advance.
-            ledger.TryMark(conversation, CurrentSegment);
+            return ledger;
         }
 
         private void ClearSegmentSource()
         {
             ResetPresentation();
+            Presenting = false;
+            waitingCommand = null;
             CurrentSegment = null;
             PendingSegment = null;
         }
@@ -280,6 +303,7 @@ namespace DIALOGUE
                 {
                     CoroutineWrapper cw = CommandManager.instance.Execute(command.name, command.arguments);
 
+                    waitingCommand = cw;
                     while (!cw.isDone)
                     {
                         if (userPrompt)
@@ -289,7 +313,7 @@ namespace DIALOGUE
                         }
                         yield return null;
                     }
-                    
+                    waitingCommand = null;
                 }
                 else
                 {
@@ -310,6 +334,7 @@ namespace DIALOGUE
                 PendingSegment = owner.SegmentSource(localIndex, i + 1);
                 yield return WaitForDialogueSegmentSignalToBeTriggered(segment);
                 ResetPresentation();
+                Presenting = true;
                 CurrentSegment = PendingSegment;
                 PendingSegment = null;
 

@@ -401,6 +401,8 @@ Use the [disposable setup](#reproduce-in-a-disposable-editor) with a new `P0Isol
 
 ### Required later Skip acceptance case (unverified)
 
+Historical plan. See the [implemented Skip checks](#skip-unread-at-b92cea0-2026-12-26-utc) for results.
+
 The live marking route uses Yuri 8 with a timed `{wa 0.5}` append and only its second part mapped. OriginContracts resolves two `{a}` parts via generic signals without marking them. Neither verifies mixed read status within a line. The manual A signal waits for confirmation without clearing history. C waits and clears. WA delays and clears. WC delays without clearing. Do not use a history clear or the line cursor as evidence of a completed part.
 
 1. Use a disposable resource containing `narrator "A{a}B"` with separately versioned, verified units for parts 1 and 2. Follow it with a manual choice and a text input, exercising both panels. Run separately per locale. Start empty, fully present A and deliberately confirm it. At the unchanged physical row, verify only A persisted, then interrupt B and reopen the profile.
@@ -541,6 +543,73 @@ Isolated Unity 6000.3.8f1 batch Play Mode passed 177/177 Chinese control, 468/46
 
 ### Next bounded Skip check
 
+Historical plan. See the [implemented Skip checks](#skip-unread-at-b92cea0-2026-12-26-utc) for results.
+
 - Inspect both scenes' actual toggle bindings and localized wording, especially `StopSkipBeforeChoice`. Restore both existing preferences without emitting change events. Set each from its own verified control value once. Exercise missing config and all four saved combinations in both scenes and across restart. Preserve both false defaults and existing true values.
 - Preflight the active presentation before `AutoReader.AutoRead` dispatches its initial prompt or forces reveal. Recheck on each new part, before fast completion and again after any delay. Tie pending advancement to the same presentation. With Skip Unread off, stop on unknown or unread speech and leave normal reveal and manual confirmation intact. Test stopping at the second part of the real Natasha append and the [mixed-read fixture](#required-later-skip-acceptance-case-unverified). Keep ordinary Auto and scripted quick reading independent.
 - With Skip Unread on, fast passage still grants no credit. Both modes must yield to manual choice and text submission. Respect the separate continuation flag only after a deliberate answer, then recheck the branch entry before any fast prompt. Test read, unread and unknown entries, repeated input, reload and both locales. Keep P3 and P4 open.
+
+## Skip Unread at `b92cea0` (2026-12-26 UTC)
+
+### Runtime and settings
+
+[ConversationManager](../../Assets/_Main/Scripts/Core/Dialogue/Managers/ConversationManager.cs) distinguishes speech in progress from a gap between presentations. Legacy or unmapped speech can be visible without a verified source. A missing map, unsupported edition, unknown branch or unavailable ledger supplies no credit. Skip and recording share the same lazily opened profile ledger. No save migration or preference reset occurs.
+
+[AutoReader](../../Assets/_Main/Scripts/Core/Dialogue/AutoReader.cs) checks the active presentation before the initial prompt or force-completion. Each subsequent fast pass captures the presentation number. It rechecks the number and preference after the 0.05 second delay, discards expired work and dispatches a non-crediting prompt only at a live advance wait. A command can be hurried only while its operation is pending, so a delayed command prompt cannot spill into speech. Changing modes cancels the old coroutine. Only a successfully prepared replacement slot cancels pending Skip. Menu, history, focus and panel ownership remain with the existing input routes.
+
+With Skip Unread off, only verified read speech may be accelerated. An unknown automatic prefix or empty speed reset cannot borrow the next or previous unit. Normal authored progression can still run. On permits fast passage without credit. A choice or text request always waits for a manual submission. The existing choice handler cancels active Skip after a selection when continuation is false. True keeps it active subject to the next presentation check. It never starts Skip. Normal Auto retains its own curve. Scripted `next()` keeps its one-shot schedule when unread skipping is off, including when reached from read speech. Fast one-shot completion remains uncredited.
+
+The two localized entries in the UI string table use keys 1531639840768 (skip unread) and 1646337277952 (stop before an option). The latter label also mentions Auto. The existing preference and choice handler control Skip continuation only. Ordinary Auto behavior is unchanged. [ConfigMenu](../../Assets/_Main/Scripts/Core/Menus/Pages/ConfigMenu.cs) subscribes once to the two runtime value events and unsubscribes on destruction. [VN_Configuration.Load](<../../Assets/_Main/Scripts/Core/VN System/Data Containers/VN_Configuration.cs>) restores via `SetIsOnWithoutNotify`. Existing public button callbacks and field names remain available.
+
+| Stored skip unread / continue | Skip unread checked | Stop before option checked | After manual choice while skipping |
+| --- | --- | --- | --- |
+| 00 (also missing config) | No | Yes | Manual |
+| 01 | No | No | Continue only through verified read speech |
+| 10 | Yes | Yes | Manual |
+| 11 | Yes | No | May continue through unread speech |
+
+### Isolated reproduction
+
+Use the [disposable Editor procedure](#reproduce-in-a-disposable-editor) with a unique product beginning with `P4Mark`. Exclude real Appdata, gameData and their sidecars. Copy [SkipPolicy.cs](../../Tests/Editor/SkipPolicy.cs) into the copy's Assets/Editor. Use a new empty test profile. Run a separate hidden 6000.3.8f1 batch process for each row with `-executeMethod SkipPolicy.Begin`, keeping test data between rows. The probe changes only isolated settings and progress.
+
+| Arguments | Startup | Saved | Checks |
+| --- | --- | --- | ---: |
+| `-prefsMissing -exerciseSkip` | Missing | 01 | 131 |
+| `-prefs01 -originEnglish -exerciseSkip` | 01 | 10 | 147 |
+| `-prefs10 -replaySkip` | 10 | 11 | 179 |
+| `-prefs11 -originEnglish -replaySkip` | 11 | 00 | 177 |
+| `-prefs00` | 00 | 00 | 91 |
+
+The baseline used the original SkipOwnership timing route with a temporary observer. Both scenes initially showed both checks on with both defaults false. Changing either toggle did not update the corresponding stored value. An unversioned reveal could be skipped with the default off. The new probe checks flag values, rendered checkmark alpha and pointer clicks on both live scene controls. It restores all four combinations without callbacks and verifies one event per click. Each process reads the previous process's saved flags. The selection event and text accept button are driven through their actual callbacks. No physical input or desktop capture is involved.
+
+### Observations
+
+- Natasha 35 (zh-Hans) and 36 (en) each presented three parts on one line. Manual completion marked the first and third. A system prompt advanced the second without credit. With Skip Unread off, starting at the fully displayed first part issued one prompt. The second part typed normally, retained the prefix, stayed visible with the continue prompt and left part three pending. The complete prefix plus second part measured 11 and 40 characters respectively. Turning Skip Unread on to pass part two and replaying with it off left that part unread. The same traces repeated after cold start. The four Natasha keys remained unchanged through both replays. The initial pair of processes left nine keys. The two cold replays added only B for each panel and the first answer for each locale, bringing the total to 15.
+- First activation at a fresh opening, during typing, at a timed prefix and at its tail stayed manual. Replacing speech during a fast delay sent no stale prompt. Changing the preference during the delay prevented advancement. English Yuri 257, Tsumugi 277, Honda 8 and Natasha 27 and 28 refused Skip both while typing and at the wait. A changed in-memory edition of previously read speech stayed unknown. An old inline slot could not reuse the read identity of its visible text.
+- Each locale also used in-memory `A{a}B` fixtures before a choice and a text request. After marking only A and interrupting B, each new process saw only A for that fixture. With the setting off, AB stayed intact at B without opening the panel. With it on, the panel opened and waited without changing the ledger bytes. Another replay with the setting off still stopped on B. A manual advance recorded B exactly once. After deliberate completion of both parts, all four combinations reached each panel without making a selection or entering text. The test submitted the actual panel buttons. With continuation enabled and unread skipping off, a previously read answer advanced to the unknown return while the identical-looking unread answer stayed manual. With continuation disabled both settings stopped after the selection. History review cancelled active Skip and returning did not restart it.
+- Chinese Yuri 28 ends on verified speech. English 28 ends on an empty, uncredited speed reset. With unread skipping off, Chinese Skip reached `next()` and English required manual confirmation. Both then used the normal authored timer. With unread skipping on, the fast one-shot took 0.053 seconds in both languages. The following line returned to manual reading. The timing probe measured ordinary Auto delays of 3.000, 2.250, 1.501, 1.001 and 0.501 seconds. Both regular scripted quick-read schedules were 0.5 seconds at multiplier 1. The Skip control remained 0.050 seconds before and after.
+
+### Regression record
+
+The 12 regression runs passed 381/381 checks. The offline identity and map checks passed 37/37 and 30/30.
+
+| Editor entry | Checks passed |
+| --- | ---: |
+| SkipOwnership | 11 |
+| ReadCompletion | 55 |
+| ReadCompletion cold | 9 |
+| ReadingSources | 65 |
+| AutoOwnership | 32 |
+| PanelOwnership | 29 |
+| HistoryOwnership | 21 |
+| PromptInput | 18 |
+| MenuInput | 17 |
+| SessionReplacement | 22 |
+| ProfileLifetime | 93 |
+| ProfileLifetime cold | 9 |
+
+The original SceneConfirm run stopped before Play because its hash-pinned P0 Yuri slot at cursor 218 was unavailable. The real slot did not match and was never copied. A separate temporary OpeningConfirm variant captured an inline slot at the first New Game wait, verified its bytes on each load and passed 30/30 checks. It exercised held Enter, overlapping Space, neutral release and a fresh press across New Game, in-game load and Home to load. All three routes used the opening transition from cursor 2 to 6. This leaves the historical cursor 218 fixture unverified in this batch.
+
+Use the existing Editor test entry points in the same isolated setup. SkipOwnership explicitly enables fast unread passage for its unversioned timing control. Run ReadCompletion with a fresh ledger and empty fixture slot 74, then `-ledgerCold` on the same data. Use fresh test data for the configuration chain and the remaining profile fixtures. SessionReplacement used `-fixturePage8`. ProfileLifetime used `-fixturePage7`, then the same flag with `-verifyProfile`.
+
+Two stale test expectations were corrected in isolation. The earlier completion fixture omitted the now-mapped Load2 row 5, and the first English quick probe assumed Yuri 28 ended on eligible speech. The corrected probes assert the actual source boundaries. The known Unity SearchDatabase exception and TestDialogueFile warning appeared outside the probes. No standalone build, physical input, uninterrupted full playthrough or human review ran. Verify the visible bilingual labels, pacing, focus recovery and held input on desktop before closing manual acceptance.

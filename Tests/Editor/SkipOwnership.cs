@@ -24,6 +24,7 @@ public static class SkipOwnership
     private static InputSettings previous;
     private static InputAction action;
     private static AutoReader reader;
+    private static bool savedUnread;
     private static System.Collections.Generic.List<string> lines;
     private static float start, due;
     private static Button skipButton;
@@ -63,6 +64,7 @@ public static class SkipOwnership
     private static void Finish(int code)
     {
         SessionState.EraseFloat(Timer);
+        if (reader != null) VN_Configuration.activeConfig.skipUnreadText = savedUnread;
         Application.logMessageReceived -= OnLog;
         if (action != null)
             action.performed -= Observe;
@@ -111,6 +113,9 @@ public static class SkipOwnership
                         return;
                     Bind();
                     Focus(true);
+                    // These timing tests intentionally fast-forward an unversioned queue.
+                    savedUnread = VN_Configuration.activeConfig.skipUnreadText;
+                    VN_Configuration.activeConfig.skipUnreadText = true;
                     reader = game.autoReader;
                     lines = game.conversationManager.conversation.GetLines();
                     game.onUserPrompt_Next += () => prompts++;

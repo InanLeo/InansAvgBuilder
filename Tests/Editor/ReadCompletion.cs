@@ -102,12 +102,13 @@ public static class ReadCompletion
     private const string Late = "zh-Hans:yuri/opening/late@1";
     private const string Greeting = "zh-Hans:yuri/opening/greeting@1";
     private const string Salesman = "zh-Hans:yuri/opening/salesman@1";
+    private const string Flowers = "zh-Hans:flowers/speech/ufc27a275faaebb41@1";
     private const string Reward = "zh-Hans:flowers/higher-raelin/result@1";
     private const string Name = "zh-Hans:yuri/speech/u8b213670e12a4da5@1";
     private const string Warning = "zh-Hans:yuri/speech/u1b6f6e7676f705ec@1";
     private const string Split = "P4ManualAppend";
     private const string A = "zh-Hans:test/append/a@1";
-    private static readonly string[] BeforeSplit = { Late, Greeting, Salesman, Name, Warning, Reward };
+    private static readonly string[] BeforeSplit = { Late, Greeting, Salesman, Name, Warning, Flowers, Reward };
     private static readonly string[] Final = BeforeSplit.Concat(new[] { A }).ToArray();
 
     private static void Expect(params string[] expected)
@@ -183,6 +184,11 @@ public static class ReadCompletion
             LoadSlot();
             while ((game = DialogueSystem.instance) == null || !Waiting) yield return null;
             Check(VNGameSave.activeFile.slotNumber == Slot && Manager.conversation.Origin == null, "cold legacy slot");
+            game.SendMessage("OnApplicationFocus", true);
+            yield return null;
+            VN_Configuration.activeConfig.skipUnreadText = false;
+            game.autoReader.Toggle_Skip();
+            Check(!game.autoReader.isOn && !game.autoReader.skip && Waiting, "cold legacy Skip blocked");
             Trace("cold");
             Check(DialogueSegmentMap.TryCreate(Resources.Load<TextAsset>(DialogueSegmentMap.Resource).text,
                 Resources.Load<TextAsset>, out var shipped, out _), "production manifest");
@@ -226,10 +232,13 @@ public static class ReadCompletion
             Replay(yuri, 2);
             while (!Printing) yield return null;
             Check(Manager.CurrentSegment?.Line == 3, "mapped reveal");
+            bool savedUnread = VN_Configuration.activeConfig.skipUnreadText;
+            VN_Configuration.activeConfig.skipUnreadText = true;
             reader.Toggle_Skip();
             Check(reader.isOn && reader.skip, "fast Skip");
             while (Cursor == 2) yield return null;
             reader.Disable();
+            VN_Configuration.activeConfig.skipUnreadText = savedUnread;
             while (Cursor != 6 || !Waiting) yield return null;
             Trace("after-skip");
             Expect();
@@ -260,6 +269,16 @@ public static class ReadCompletion
             Expect();
 
             stage = "replace";
+            Replay(yuri, 6);
+            while (!Printing) yield return null;
+            VN_Configuration.activeConfig.skipUnreadText = true;
+            reader.Toggle_Skip();
+            Check(reader.isOn && reader.skip, "Skip pending before slot selection");
+            LoadSlot();
+            while (Cursor != 2 || !Waiting) yield return null;
+            Check(!reader.isOn && !reader.skip && Manager.conversation.Origin == null, "accepted load cancels Skip");
+            VN_Configuration.activeConfig.skipUnreadText = savedUnread;
+            Expect();
             Replay(yuri, 6);
             while (!Waiting) yield return null;
             game.OnUserPrompt_next();
@@ -332,11 +351,11 @@ public static class ReadCompletion
             reader.Toggle_Auto();
             game.OnUserPrompt_next();
             Check(!reader.isOn && ChoicePanel.instance.isWaitingOnUserChoice, "choice remains manual");
-            Expect(Late, Greeting, Salesman, Name, Warning);
+            Expect(Late, Greeting, Salesman, Name, Warning, Flowers);
             Answer(0);
             while (!Waiting || Manager.GetConversationQueue().Length != 2) yield return null;
             Trace("branch");
-            Expect(Late, Greeting, Salesman, Name, Warning);
+            Expect(Late, Greeting, Salesman, Name, Warning, Flowers);
             game.OnUserPrompt_next();
             while (!Waiting || Manager.GetConversationQueue().Length != 1) yield return null;
             Trace("return");

@@ -87,7 +87,16 @@ namespace DIALOGUE
                 return;
             }
 
-            co_running = StartCoroutine(AutoRead());
+            // StartCoroutine runs immediately, before it returns the handle used by Disable.
+            if (!conversationManager.isRunning ||
+                (skip && conversationManager.Presenting && !conversationManager.CanSkip))
+            {
+                skip = false;
+                if (conversationManager.CanAdvance && !dialoguePrompt.isShowing)
+                    dialoguePrompt.Show();
+                return;
+            }
+            co_running = StartCoroutine(skip ? FastRead(false) : AutoRead());
         }
 
         public void Disable()
@@ -148,112 +157,110 @@ namespace DIALOGUE
 #endif
         }
 
-        private IEnumerator WaitForSkip()
+        // A fast prompt belongs to one presentation, never the next append, branch or loaded queue.
+        private IEnumerator FastRead(bool once)
         {
-            while (ReadingPaused)
-                yield return null;
-
-            conversationManager.SkipPresentation();
-            architect.ForceComplete();
-            float remaining = 0.05f;
-            do
+            bool initial = !once;
+            while (conversationManager.isRunning)
             {
+                if (ReadingPaused || (!conversationManager.Presenting &&
+                    (once || !conversationManager.WaitingForCommand)))
+                {
+                    yield return null;
+                    continue;
+                }
+
+                int presentation = conversationManager.Presentation;
+                bool speech = conversationManager.Presenting;
+                if (speech)
+                {
+                    if (!conversationManager.CanSkip)
+                        break;
+
+                    conversationManager.SkipPresentation();
+                    if (initial && conversationManager.CanAdvance)
+                    {
+                        // Preserve immediate activation on an already completed line.
+                        initial = false;
+                        DialogueSystem.instance.OnSystemPrompt_next();
+                        yield return null;
+                        continue;
+                    }
+                    if (architect.isBuilding)
+                        architect.ForceComplete();
+                }
+
+                initial = false;
+                float remaining = 0.05f;
+                do
+                {
+                    yield return null;
+                    if (!ReadingPaused)
+                        remaining -= Time.deltaTime;
+                }
+                while (conversationManager.Presentation == presentation && (remaining > 0f || ReadingPaused));
+
+                if (presentation != conversationManager.Presentation)
+                    continue;
+                if (!speech)
+                {
+                    conversationManager.SkipCommand();
+                    continue;
+                }
+                if (!conversationManager.CanSkip)
+                    break;
+                if (!conversationManager.CanAdvance)
+                    continue;
+
+                DialogueSystem.instance.OnSystemPrompt_next();
+                if (once)
+                    break;
                 yield return null;
-                if (!ReadingPaused)
-                    remaining -= Time.deltaTime;
             }
-            while (remaining > 0f || ReadingPaused);
+            Disable();
         }
 
         private IEnumerator AutoRead()
         {
-
-            //do noting if there is no conersation to monitor
-            if (!conversationManager.isRunning)
-            {
-                Disable();
-                yield break;
-            }
-
-            if(!architect.isBuilding && architect.currentText != string.Empty)
-            {
+            if (!architect.isBuilding && architect.currentText != string.Empty)
                 DialogueSystem.instance.AutoPrompt(conversationManager.Presentation);
-            }
 
             while (conversationManager.isRunning)
             {
-                bool fast = skip;
-                if (!fast)
-                {
-                    yield return WaitForReadingTime(false);
-                }
-
-                //skip
-                else
-                {
-                    yield return WaitForSkip();
-                }
-
-                if (fast)
-                    DialogueSystem.instance.OnSystemPrompt_next();
-                else
-                    DialogueSystem.instance.AutoPrompt(timedPresentation);
-
+                yield return WaitForReadingTime(false);
+                DialogueSystem.instance.AutoPrompt(timedPresentation);
             }
-
             Disable();
         }
 
         public void Toggle_Auto()
         {
             if (!allowToggle || ReadingPaused)
-            {
-                // update needed on ui
                 return;
-            }
-            
-            if (skip)
-            {
-                Enable();
-            }
-            else
-            {
-                if (!isOn)
-                    Enable();
-                else
-                    Disable();
-            }
 
+            bool turnOn = !isOn || skip;
+            Disable();
+            if (turnOn)
+                Enable();
             if (isOn)
-            {
                 StatusText.text = STATUS_TEXT_AUTO;
-            }
-            skip = false;
         }
 
         public void Toggle_Skip()
         {
             if (!allowToggle || ReadingPaused)
-            {
-                // update needed on ui
                 return;
-            }
-            
-            if (!isOn || (isOn && !skip))
-            {
-                skip = true;
-                Enable();
-            }
-              
-            else
-                Disable();
 
-            if (isOn && skip)
-            {
+            bool turnOn = !isOn || !skip;
+            Disable();
+            if (!turnOn)
+                return;
+
+            skip = true;
+            Enable();
+            if (isOn)
                 StatusText.text = STATUS_TEXT_SKIP;
-            }
-            
-  }
+        }
 
         public void ButtonTester()
         {
@@ -269,6 +276,17 @@ namespace DIALOGUE
                 ScheduledDelay = null;
 #endif
             }
+            // An authored next() still owns its normal timer when unread skipping is off.
+            if (skip && VN_Configuration.activeConfig?.skipUnreadText == true)
+            {
+                co_running = StartCoroutine(FastRead(true));
+                return;
+            }
+            if (skip)
+            {
+                skip = false;
+                StatusText.text = string.Empty;
+            }
             co_running = StartCoroutine(QuickAutoRead());
         }
 
@@ -282,14 +300,7 @@ namespace DIALOGUE
 
             dialoguePrompt.CanShowPrormpt = false;
 
-            if (!skip)
-            {
-                yield return WaitForReadingTime(true);
-            }
-            else
-            {
-                yield return WaitForSkip();
-            }
+            yield return WaitForReadingTime(true);
 
             DialogueSystem.instance.OnSystemPrompt_next();
             dialoguePrompt.CanShowPrormpt = true;

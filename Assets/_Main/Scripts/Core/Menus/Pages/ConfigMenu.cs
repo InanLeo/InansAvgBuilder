@@ -41,10 +41,16 @@ public class ConfigMenu : MenuPage
         // Restoring the authored slider minimum does not fire onValueChanged.
         SetTextSpeed();
         ui.autoreadSpeed.onValueChanged.AddListener(StoreAutoReadPreference);
+        ui.skipUnreadText.onValueChanged.AddListener(StoreSkipUnread);
+        ui.StopSkipBeforeChoice.onValueChanged.AddListener(StoreStopAtChoice);
     }
 
     private void OnDestroy()
     {
+        if (ui.skipUnreadText != null)
+            ui.skipUnreadText.onValueChanged.RemoveListener(StoreSkipUnread);
+        if (ui.StopSkipBeforeChoice != null)
+            ui.StopSkipBeforeChoice.onValueChanged.RemoveListener(StoreStopAtChoice);
         if (ui.autoreadSpeed != null)
             ui.autoreadSpeed.onValueChanged.RemoveListener(StoreAutoReadPreference);
     }
@@ -181,21 +187,12 @@ public class ConfigMenu : MenuPage
         }
     }
 
-    public void SetSkipUnread()
-    {
-      
-        config.skipUnreadText = !config.skipUnreadText;
-        
-        
-    }
+    private void StoreSkipUnread(bool value) => config.skipUnreadText = value;
+    private void StoreStopAtChoice(bool value) => config.continueSkippingAfterChoice = !value;
 
-    public void SetContinueSkippingAfterChoice()
-    {
-        config.continueSkippingAfterChoice = !config.continueSkippingAfterChoice;
-
-
-        
-    }
+    // Retain the public button callbacks for callers that request a toggle.
+    public void SetSkipUnread() => ui.skipUnreadText.isOn = !ui.skipUnreadText.isOn;
+    public void SetContinueSkippingAfterChoice() => ui.StopSkipBeforeChoice.isOn = !ui.StopSkipBeforeChoice.isOn;
 
     public void SetTextSpeed()
     {

@@ -187,6 +187,10 @@ namespace VISUALNOVEL
                 return false;
             }
 
+            // Only an accepted load may cancel an in-flight Skip from the previous session.
+            var reader = DialogueSystem.instance?.autoReader;
+            if (reader != null && reader.skip)
+                reader.Disable();
             VNManager.BeginSession(this, queue);
             return true;
         }
