@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+#if UNITY_EDITOR || (UNITY_STANDALONE_WIN && GOLDFISH_ROUTE_TRIAL)
 // Run from a source-checked P0Isolation copy with the temporary -YuriRoute probes.
 using System;
 using System.Collections;
@@ -10,13 +10,17 @@ using System.Text;
 using CHARACTERS;
 using DIALOGUE;
 using History;
+#if UNITY_EDITOR
 using UnityEditor;
 using UnityEditor.SceneManagement;
+#endif
 using UnityEngine;
 using UnityEngine.Localization.Settings;
 using VISUALNOVEL;
 
+#if UNITY_EDITOR
 [InitializeOnLoad]
+#endif
 public static class YuriJourney
 {
     private const string Timer = "Goldfish.YuriJourney.Deadline";
@@ -36,7 +40,15 @@ public static class YuriJourney
     private static string stage;
     private static StoryRunner owner;
 
+#if UNITY_EDITOR
     static YuriJourney() => EditorApplication.update += Tick;
+    private static double Now => EditorApplication.timeSinceStartup;
+    private const string Product = "GoldfishP6a";
+#else
+    private static double Now => Time.realtimeSinceStartupAsDouble;
+    private const string Product = "GoldfishP8Route";
+    private static double playerDeadline;
+#endif
 
     public static string Profile
     {
@@ -55,14 +67,18 @@ public static class YuriJourney
         string root = Directory.GetParent(Application.dataPath).FullName;
         if (!Application.isBatchMode || Directory.Exists(Path.Combine(root, ".git")) ||
             File.Exists(Path.Combine(root, ".git")) || Application.companyName != "P0Isolation" ||
-            !Application.productName.StartsWith("GoldfishP6a", StringComparison.Ordinal) ||
+            !Application.productName.StartsWith(Product, StringComparison.Ordinal) ||
             FilePaths.root != Profile + "gameData/" || FilePaths.runtimePath != Profile + "Appdata/" ||
             Directory.Exists(Profile)) throw new InvalidOperationException("Unsafe or reused test profile");
         Directory.CreateDirectory(FilePaths.root);
         Directory.CreateDirectory(FilePaths.gameSaves);
+#if UNITY_EDITOR
         EditorSceneManager.OpenScene("Assets/Scenes/Main Menu.unity");
-        SessionState.SetFloat(Timer, (float)EditorApplication.timeSinceStartup + 420);
+        SessionState.SetFloat(Timer, (float)Now + 420);
         EditorApplication.EnterPlaymode();
+#else
+        playerDeadline = Now + 420;
+#endif
     }
 
     private static void Check(bool valid, string message)
@@ -186,8 +202,11 @@ public static class YuriJourney
         .Where(p => p.Value.activeTrack != null).Select(p =>
         {
             var track = p.Value.activeTrack;
-            return $"{p.Key}/{track.StageSource.clip.name}/{track.loop}/{track.volume:F3}/{track.volumeCap:F3}";
+            return $"{p.Key}/{track.root.GetComponent<AudioSource>().clip.name}/{track.loop}/{track.volume:F3}/{track.volumeCap:F3}";
         }));
+
+    private static bool MemoryEnabled => (bool)typeof(MemoryController)
+        .GetField("isOn", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(MemoryController.instance);
 
     private static void Stage(int row)
     {
@@ -204,7 +223,7 @@ public static class YuriJourney
         if (row == (English ? 443 : 441) && OptIn)
             Check(CharacterManager.instance.GetCharacter("Yuri").highlighted &&
                 !CharacterManager.instance.GetCharacter("Asako").highlighted, "Shot25 speaker");
-        Debug.Log($"P8 stage {row} segment={Story.CurrentSegment.Value.Segment} memory={MemoryController.instance.StageEnabled} " +
+        Debug.Log($"P8 stage {row} segment={Story.CurrentSegment.Value.Segment} memory={MemoryEnabled} " +
             $"actors={string.Join("|", actors)} panels={string.Join("|", panels)} audio={Music()}");
     }
 
@@ -248,9 +267,9 @@ public static class YuriJourney
     private static RenderTexture retainedVideo;
     private static GraphicObject retainedImage;
 
-    private static void ObserveCue(AudioSource source)
+    public static void ObserveCue(AudioSource source)
     {
-        if (Story.conversation?.Origin?.ResourceKey != Chapter("Natasha Dream DEMO")) return;
+        if (!active || Game == null || Story.conversation?.Origin?.ResourceKey != Chapter("Natasha Dream DEMO")) return;
         int row = Story.conversationProgress + 1;
         Debug.Log($"P8 cue {row} {source.clip.name}");
         if (row == 62 && source.clip.name == "DemoNatashaVib3t") n62++;
@@ -268,7 +287,7 @@ public static class YuriJourney
         if (row == 64 || row == 73)
         {
             string track = AudioManager.instance.channels.TryGetValue(1, out var channel) &&
-                channel.activeTrack != null ? channel.activeTrack.StageSource.clip.name : "-";
+                channel.activeTrack != null ? channel.activeTrack.root.GetComponent<AudioSource>().clip.name : "-";
             if (row == 64)
                 Check((track == "-") == English && segment == (English ? 7 : 6) && n62 == 1, "Natasha song stop");
             else Check(track.Contains("Memory_of_Chiemi"), "Natasha next song");
@@ -314,15 +333,20 @@ public static class YuriJourney
         if (type == LogType.Warning) warnings++;
     }
 
-    private static void Tick()
+    internal static void Tick()
     {
+#if UNITY_EDITOR
         float deadline = SessionState.GetFloat(Timer, 0);
+        if (!EditorApplication.isPlaying && Now < deadline) return;
+#else
+        double deadline = playerDeadline;
+#endif
         if (deadline == 0) return;
         int exit = 0;
         try
         {
-            if (EditorApplication.timeSinceStartup > deadline) throw new TimeoutException(stage);
-            if (!EditorApplication.isPlaying || Time.frameCount < 10 || frame == Time.frameCount) return;
+            if (Now > deadline) throw new TimeoutException(stage);
+            if (Time.frameCount < 10 || frame == Time.frameCount) return;
             frame = Time.frameCount;
             steps ??= Run();
             if (steps.MoveNext()) return;
@@ -330,13 +354,22 @@ public static class YuriJourney
         catch (Exception ex) { Debug.LogException(ex); exit = 2; }
         active = false;
         Application.logMessageReceived -= Observe;
-        if (EditorApplication.isPlaying) Time.timeScale = 1;
+        if (Application.isPlaying) Time.timeScale = 1;
+#if UNITY_EDITOR
         SessionState.EraseFloat(Timer);
+#else
+        playerDeadline = 0;
+#endif
         Debug.Log($"P8 exit={exit} locale={Locale} opt={OptIn} checks={checks} commands={commands} " +
             $"segments={segments} prompts={prompts} errors={errors} warnings={warnings} frame={frame} stage={stage}");
+#if UNITY_EDITOR
         EditorApplication.Exit(exit);
+#else
+        Application.Quit(exit);
+#endif
     }
 
+#if UNITY_EDITOR
     // Capture via the live legacy writer and reload the identical inline queue twice.
     // Only the menu locale changes. Never infer a source identity for a restored line.
     private static IEnumerator LegacyLocale()
@@ -404,6 +437,7 @@ public static class YuriJourney
         stage = "legacy locale complete";
     }
 
+#endif
     private static IEnumerator Run()
     {
         stage = "menu";
@@ -430,21 +464,28 @@ public static class YuriJourney
         Time.timeScale = 8;
         owner = (StoryRunner)typeof(GameSession).GetField("Route", BindingFlags.NonPublic | BindingFlags.Instance)
             ?.GetValue(VNManager.Session);
-        Check((owner != null) == OptIn && VNManager.Session.Trial == null, "entry");
+        Check((owner != null) == OptIn, "entry");
+#if UNITY_EDITOR
+        Check(VNManager.Session.Trial == null, "no Editor candidate session");
+#else
+        Debug.Log($"P8 player owner={(owner != null ? "runner" : "legacy")} locale={Locale} profile={Path.GetFileName(Profile.TrimEnd('/'))}");
+#endif
         string first = Chapter("Yuri event DEMO");
         string key = first;
         string next = Chapter("Tsumugi Dream DEMO");
         string honda = Chapter("Honda event DEMO");
         string natasha = Chapter("Natasha Dream DEMO");
         string end = FullDemo ? natasha : ThroughTsumugi ? honda : next;
+#if UNITY_EDITOR
         if (FullDemo) AudioManager.instance.StageCueStarted += ObserveCue;
+#endif
         int last = -1, lastTime = -1, exits = 0;
         bool auto = false, skip = false, history = false, fast = false, quick = false;
-        double changed = EditorApplication.timeSinceStartup;
+        double changed = Now;
         while (Game != null)
         {
             if (owner?.Diagnostic != null) throw new InvalidDataException(owner.Diagnostic);
-            if (EditorApplication.timeSinceStartup - changed > 32) throw new TimeoutException(stage);
+            if (Now - changed > 32) throw new TimeoutException(stage);
             if (FullDemo && UIConfirmationMenu.instance != null && UIConfirmationMenu.instance.IsOpen)
             {
                 if (owner != null && owner.Current.Reason != StoryRunner.Wait.Finished)
@@ -464,7 +505,7 @@ public static class YuriJourney
             int row = Story.conversationProgress + 1;
             if (last != row || id != key)
             {
-                changed = EditorApplication.timeSinceStartup;
+                changed = Now;
                 stage = id + ":" + row;
                 if (id == next && key != next && exits < RequiredExits)
                 {
@@ -497,12 +538,14 @@ public static class YuriJourney
                   (owner == null || owner.Current.Reason == StoryRunner.Wait.Confirm &&
                    owner.Current.SegmentOffset + 1 == visible.Segment), "current prompt");
             lastTime = Story.Presentation;
+#if UNITY_EDITOR
             if (id == honda && row == 351 && Args.Contains("-p8LegacyLocale"))
             {
                 var test = LegacyLocale();
                 while (test.MoveNext()) yield return null;
                 yield break;
             }
+#endif
             if (priorRecords != null)
             {
                 var records = HistoryManager.instance.history;
@@ -632,7 +675,9 @@ public static class YuriJourney
         if (FullDemo)
         {
             if (Args.Contains("-p8ReviewGaps")) Check(reviews == 1, "sparse review not reached");
+#if UNITY_EDITOR
             AudioManager.instance.StageCueStarted -= ObserveCue;
+#endif
             var modal = UIConfirmationMenu.instance;
             var yes = (UnityEngine.UI.Button)typeof(UIConfirmationMenu)
                 .GetField("yesButton", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(modal);
@@ -643,6 +688,35 @@ public static class YuriJourney
             Check(owner == null || (!owner.Complete(retired) && !owner.Reject(retired, "late") &&
                 owner.Confirm(retired, Time.frameCount) == StoryRunner.Input.Rejected), "end retirement");
             Debug.Log("P8 end home");
+            if (Args.Contains("-p8Restart"))
+            {
+                // End the original trace before checking another game. Menu selection can
+                // reset on scene load, so report the new locale from the actual resource.
+                active = false;
+                stage = "restart";
+                Check(VNManager.Session.Route == null, "retired menu session");
+                MainMenu.instance.ClickStartNewGame();
+                while (Game == null) yield return null;
+                Game.SendMessage("OnApplicationFocus", true);
+                Time.timeScale = 8;
+                while (!Story.CanAdvance || Story.architect.isBuilding || !Game.Inputs.CanRoute) yield return null;
+                var fresh = VNManager.Session.Route;
+                var site = Story.CurrentSegment.Value;
+                string actual = LocalizationSettings.SelectedLocale.Identifier.Code;
+                Check((fresh != null) == OptIn && (fresh == null || fresh != owner) &&
+                    COMMANDS.CommandManager.instance.OwnsOperations == OptIn &&
+                    site.Origin.Locale == actual && site.Origin.ResourceKey ==
+                        "Dialogue Files/Yuri event DEMO" + (actual == "en" ? "_eng" : "") &&
+                    site.Line == 3 && site.Segment == 1 && HistoryManager.instance.history.Count == 0 &&
+                    TextureName(GraphicPanelManager.instance.GetPanel("Cinematic").GetLayer(0).currentGraphic) == "Shot19",
+                    "fresh opening");
+                Game.OnUserPrompt_next();
+                while (Story.conversationProgress == 2 || !Story.CanAdvance || Story.architect.isBuilding) yield return null;
+                Check(Story.CurrentSegment.Value.Line == 7 && HistoryManager.instance.history.Count == 1 &&
+                    TextureName(GraphicPanelManager.instance.GetPanel("Cinematic").GetLayer(0).currentGraphic) == "Shot20",
+                    "first fresh confirmation");
+                Debug.Log($"P8 restart locale={actual} owner={(fresh == null ? "legacy" : "runner")} row=3>7 history=0>1");
+            }
         }
         else if (owner != null)
         {

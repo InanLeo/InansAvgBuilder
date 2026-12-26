@@ -1,13 +1,19 @@
 #requires -Version 7.4
 # Install or remove passive observation calls only in an exact disposable source copy.
 # The optional Yuri traversal also redirects both data roots to a fresh, private test directory.
-param([Parameter(Mandatory)][string]$Project, [switch]$Remove, [switch]$YuriRoute)
+param([Parameter(Mandatory)][string]$Project, [switch]$Remove, [switch]$YuriRoute, [switch]$PlayerRoute)
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath $Project).Path
 $source = (Resolve-Path -LiteralPath "$PSScriptRoot/..").Path
 $settings = [IO.File]::ReadAllText((Join-Path $root 'ProjectSettings/ProjectSettings.asset'))
 if ($root -eq $source -or (Test-Path -LiteralPath "$root/.git") -or
-    !$settings.Contains('companyName: P0Isolation') -or !$settings.Contains('productName: GoldfishP6a') -or
+    !$settings.Contains('companyName: P0Isolation')) { throw 'Expected a disposable project.' }
+if ($PlayerRoute) {
+    if (!$YuriRoute -or !$settings.Contains('productName: GoldfishP8Route') -or
+        !(Test-Path -LiteralPath "$root/Assets/RoutePlayerProbe.cs") -or
+        !(Test-Path -LiteralPath "$root/Assets/Editor/BuildRoutePlayer.cs")) { throw 'Expected private Windows route export.' }
+}
+elseif (!$settings.Contains('productName: GoldfishP6a') -or
     !(Test-Path -LiteralPath "$root/Assets/ResumeEvidenceTrial.cs")) { throw 'Expected the disposable P7 trial project.' }
 if (Test-Path -LiteralPath "$root/Temp/UnityLockfile") {
     $lease = [IO.File]::Open("$root/Temp/UnityLockfile", 'Open', 'Read', 'None')
@@ -46,6 +52,10 @@ if ($YuriRoute) {
         @('IO/FilePaths.cs','public static readonly string root = $"{Application.dataPath}/gameData/";','','','public static readonly string root = global::YuriJourney.Profile + "gameData/";'),
         @('IO/FilePaths.cs','return "Assets/Appdata/";','','','return global::YuriJourney.Profile + "Appdata/";')
     )
+    if ($PlayerRoute) {
+        $sites += ,@('IO/FilePaths.cs','return Application.persistentDataPath + "/appdata/";','','','return global::YuriJourney.Profile + "Appdata/";')
+        $sites += ,@('Audio/AudioManager.cs','effectSource.Play();','','ObserveCue(effectSource);')
+    }
 }
 $updates = @{}
 foreach ($site in $sites) {
@@ -69,6 +79,12 @@ foreach ($site in $sites) {
     if ($site.Count -gt 4) { $line = $hits[0].Groups[1].Value + $site[4] + $newline }
     if ($site[2]) { $line = $before + $site[2] + $newline + $line }
     if ($site[3]) { $line += $before + $site[3] + $newline }
+    if ($PlayerRoute) {
+        # Addressables compiles player scripts separately without BuildPlayerOptions.extraScriptingDefines.
+        # In that pass the diagnostic harness is absent, so keep the exact production statement.
+        $line = "#if UNITY_EDITOR || (UNITY_STANDALONE_WIN && GOLDFISH_ROUTE_TRIAL)" + $newline +
+            $line + "#else" + $newline + $hits[0].Value + "#endif" + $newline
+    }
     $updates[$path].modified = $content.Replace($hits[0].Value, $line)
 }
 foreach ($file in $updates.Keys) {
