@@ -87,7 +87,7 @@ public class MainMenu : MonoBehaviour
     {
 
 
-        mainPanel.DOFade(0, 2f); 
+        mainPanel.DOFade(0, 2f).SetLink(mainPanel.gameObject);
         mainCG.SetInteractabelState(false);
 
         while (mainCG.isVisable)

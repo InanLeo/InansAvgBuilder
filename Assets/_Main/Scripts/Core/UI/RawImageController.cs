@@ -60,10 +60,7 @@ public class RawImageController : MonoBehaviour
     /// </summary>
     void FadeIn(RawImage image)
     {
-        var fade = image.DOFade(1f, fadeDuration);
-#if UNITY_EDITOR
-        if (VISUALNOVEL.VNManager.PresentationSession.Trial?.StageTrial == true) fade.SetLink(image.gameObject);
-#endif
+        image.DOFade(1f, fadeDuration).SetLink(image.gameObject);
     }
 
     /// <summary>
@@ -71,10 +68,7 @@ public class RawImageController : MonoBehaviour
     /// </summary>
     void FadeOut(RawImage image)
     {
-        var fade = image.DOFade(0f, fadeDuration);
-#if UNITY_EDITOR
-        if (VISUALNOVEL.VNManager.PresentationSession.Trial?.StageTrial == true) fade.SetLink(image.gameObject);
-#endif
+        image.DOFade(0f, fadeDuration).SetLink(image.gameObject);
     }
 }
 

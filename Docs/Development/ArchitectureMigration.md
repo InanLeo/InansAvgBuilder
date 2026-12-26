@@ -1076,6 +1076,12 @@ The activation trial with temporary observation probes in a disposable Editor co
 
 **Pending.** The default remains the legacy route. The trial is not a full chapter save adapter. Keep later chapters, their unresolved dispatches, actual standalone opt-in execution and human review open.
 
+### Keep scene fades with their owning GameObjects (2026-12-26 UTC)
+
+[Four menu round trips](../../Tests/TweenOwnership.md) previously reproduced three destroyed MainMenu.mainPanel setters and 800 RawImageController.Character setters. The two runtime files match `945e4d9` and the diagnostic and notes match `77459ff`. All three UI fades now link to their actual GameObject. This leaves the duration and per-frame scheduling unchanged.
+
+On top of `6617d99`, the unassisted four-trip trial passed 44/44 at normal speed with two departing panel and 318 image tweens still active at unload (`tween6617.log`). No missing targets. Only the private identity and fresh profile guards changed in the disposable test copy. No test-only links. The separate five-case real media replay passed 91/91 on the combined runtime (`fadeTween6617.log`, SHA-256 prefix 5C09A66D5FB2). All six replacement samples retained Shot48 and neither run logged a missing tween target. Both Editor launches still logged an unrelated SearchDatabase indexing exception before Play. No player UI or audio judgement.
+
 ### Retire replaced graphics on the active scheduler (2026-12-26 UTC)
 
 **Defect.** Legacy QA `b326841` and `29e26cf` found two separate failures. A panel coroutine could continue writing the previous material after the associated RawImage was gone. A delayed command finalizer could also apply a previous texture to a replacement layer. In the stress case an injected H366 Load at Natasha 38 created a new conversation. The visible Shot48 at N12 became a fully opaque Shot00 at N13 and N15 despite exactly one history addition. This injected ordering is a lifetime test, outside the natural story sequence.
