@@ -136,6 +136,16 @@ public class ChoicePanel : MonoBehaviour
         cg.SetInteractabelState(false);
     }
 
+#if UNITY_EDITOR
+    internal void CancelTrialChoice(ChoicePanelDecision request)
+    {
+        if (!isWaitingOnUserChoice || request != lastDecision) return;
+        isWaitingOnUserChoice = false;
+        DialogueSystem.instance.Inputs.WaitForRelease();
+        Hide();
+    }
+#endif
+
     private void AcceptAnswer(int index)
     {
         if (!isWaitingOnUserChoice || !DialogueSystem.instance.Inputs.CanSubmitPanel ||

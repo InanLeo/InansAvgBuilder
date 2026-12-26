@@ -5,9 +5,9 @@ using Signal = DIALOGUE.DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal;
 namespace DIALOGUE
 {
     // One session, one private window of parsed lines. No Unity clock or presentation dependencies.
-    internal sealed class StoryRunner
+    internal sealed partial class StoryRunner
     {
-        public enum Wait { Commands, Reveal, Pause, Confirm, Finished, Unsupported, Cancelled }
+        public enum Wait { Commands, Choice, Assignment, Reveal, Pause, Confirm, Finished, Unsupported, Cancelled }
         internal enum Input { Rejected, Hurry, FinishText, Advance }
 
         // Capture the object when starting work. Even the same coordinates in another wait are stale.
@@ -20,13 +20,13 @@ namespace DIALOGUE
             public int NextSegmentOffset { get; }
             public bool Terminal => Reason == Wait.Finished || Reason == Wait.Unsupported || Reason == Wait.Cancelled;
 
-            internal Step(int instruction, int offset, Wait reason, bool anotherPart)
+            internal Step(int instruction, int offset, Wait reason, bool anotherPart, int? nextInstruction = null)
             {
                 Instruction = instruction;
                 SegmentOffset = offset;
                 Reason = reason;
-                NextInstruction = anotherPart || reason == Wait.Unsupported || reason == Wait.Cancelled
-                    ? instruction : instruction + 1;
+                NextInstruction = nextInstruction ?? (anotherPart || reason == Wait.Unsupported || reason == Wait.Cancelled
+                    ? instruction : instruction + 1);
                 NextSegmentOffset = anotherPart ? offset + 1 : 0;
             }
         }
@@ -73,6 +73,8 @@ namespace DIALOGUE
 
         private void Advance(Step step)
         {
+            if (FlowerTrial && step.NextInstruction == parentIndex)
+                Origin = Origin.Parent;
             if (step.NextInstruction < lines.Length)
                 Enter(step.NextInstruction, step.NextSegmentOffset);
             else
@@ -121,7 +123,7 @@ namespace DIALOGUE
                 }
             }
 
-            Current = new Step(step.Instruction, step.SegmentOffset, Wait.Confirm, another);
+            Current = new Step(step.Instruction, step.SegmentOffset, Wait.Confirm, another, step.NextInstruction);
             return true;
         }
     }

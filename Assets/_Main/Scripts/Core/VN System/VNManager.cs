@@ -40,11 +40,14 @@ namespace VISUALNOVEL
 
 #if UNITY_EDITOR
         // Only a disposable batch session may select this route. Normal New Game and Load never opt in.
-        internal static StoryRunner BeginOpeningTrial()
+        internal static StoryRunner BeginOpeningTrial() => BeginTrial(false);
+        internal static StoryRunner BeginFlowerTrial() => BeginTrial(true);
+
+        private static StoryRunner BeginTrial(bool flowers)
         {
             if (!Application.isBatchMode || instance != null || Session.File != null || MainMenu.instance == null)
-                throw new System.InvalidOperationException("Start an isolated opening trial from Main Menu.");
-            Session = new GameSession { File = new VNGameSave(), Trial = new StoryRunner() };
+                throw new System.InvalidOperationException("Start an isolated trial from Main Menu.");
+            Session = new GameSession { File = new VNGameSave(), Trial = new StoryRunner(flowers) };
             return Session.Trial;
         }
 #endif
@@ -79,6 +82,21 @@ namespace VISUALNOVEL
         {
             if (VNGameSave.activeFile.newGame )//&& !MainMenu.instance.FlowChartNewgame
             {
+#if UNITY_EDITOR
+                if (Session.Trial?.FlowerTrial == true)
+                {
+                    const string key = StoryRunner.FlowerKey;
+                    var asset = Resources.Load<TextAsset>(key);
+                    if (asset == null || UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale.Identifier.Code != "zh-Hans")
+                    {
+                        Session.Trial.Reject(key, 1, "请确认送花样例资源存在，并使用简体中文。");
+                        Debug.LogWarning(Session.Trial.Diagnostic);
+                        return;
+                    }
+                    DialogueSystem.instance.Say(FileManager.ReadConversation(asset, key));
+                    return;
+                }
+#endif
                 Conversation start = FileManager.ReadConversation(config.StartingFile);
                 DialogueSystem.instance.Say(start);
                // MainMenu.instance.pureNewGame = false;

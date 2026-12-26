@@ -64,7 +64,7 @@ namespace DIALOGUE.LogicalLines
             yield return null;
         }
 
-        private string ExtractConditon(string line)
+        internal string ExtractConditon(string line)
         {
             int startIndex = line.IndexOf(CONTAINERS[0]) + 1;
             int endIndex = line.IndexOf(CONTAINERS[1]);

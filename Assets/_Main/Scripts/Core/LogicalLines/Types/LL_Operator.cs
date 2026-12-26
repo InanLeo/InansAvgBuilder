@@ -81,7 +81,7 @@ namespace DIALOGUE.LogicalLines
             }
         }
 
-        private object ConcatenateOrAdd(object value, object currentValue)
+        internal object ConcatenateOrAdd(object value, object currentValue)
         {
             if (value is string)
                 return currentValue.ToString() + value;

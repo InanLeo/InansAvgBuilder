@@ -15,6 +15,7 @@ namespace DIALOGUE
         private static StoryRunner Trial => VNManager.Session.Trial;
         private StoryRunner.Step presented;
         private Coroutine trialProcess;
+        private ChoicePanel.ChoicePanelDecision pendingChoice;
 
         // P5a accepts exactly the reviewed eight-row opening. Pin the editions independently of
         // future read-map additions. No other source can reach a command handler from this bridge.
@@ -70,11 +71,14 @@ namespace DIALOGUE
         {
             if (runner.Started)
             {
-                Debug.LogWarning("开场试验不允许替换对白，请返回主菜单重新开始。");
+                Debug.LogWarning("试验会话不允许替换对白，请返回主菜单重新开始。");
                 return null;
             }
-            PrepareOpening(runner, source, CommandManager.instance.Contracts);
-            if (runner.Diagnostic == null)
+            if (runner.FlowerTrial)
+                runner.BeginFlowers(source);
+            else
+                PrepareOpening(runner, source, CommandManager.instance.Contracts);
+            if (!runner.FlowerTrial && runner.Diagnostic == null)
             {
                 // Both image calls use the Cinematic panel. Check the actual dependencies before row one.
                 if (GraphicPanelManager.instance?.GetPanel("Cinematic") == null ||
@@ -88,7 +92,7 @@ namespace DIALOGUE
                 Debug.LogWarning(runner.Diagnostic);
                 return null;
             }
-            trialProcess = dialogueSystem.StartCoroutine(PresentOpening(runner));
+            trialProcess = dialogueSystem.StartCoroutine(PresentTrial(runner));
             return trialProcess;
         }
 
@@ -110,18 +114,45 @@ namespace DIALOGUE
             presented = null;
             if (trialProcess == null) return;
             dialogueSystem.StopCoroutine(trialProcess);
+            if (pendingChoice != null && ChoicePanel.instance != null)
+                ChoicePanel.instance.CancelTrialChoice(pendingChoice);
+            pendingChoice = null;
             trialProcess = null;
             architect.Stop();
             architect.hurryUp = false;
             dialogueSystem.prormpt.Hide();
         }
 
-        private IEnumerator PresentOpening(StoryRunner runner)
+        private IEnumerator PresentTrial(StoryRunner runner)
         {
             while (!runner.Current.Terminal)
             {
                 var step = runner.Current;
                 var line = runner.Line;
+                if (step.Reason == Wait.Choice)
+                {
+                    // Scene components initialize in Start. Bind this exact panel request after that frame.
+                    yield return null;
+                    var panel = ChoicePanel.instance;
+                    if (panel == null || panel.isWaitingOnUserChoice)
+                    {
+                        runner.Reject(StoryRunner.FlowerKey, step.Instruction + 1, "找不到可用的选项面板。");
+                        Debug.LogWarning(runner.Diagnostic);
+                        continue;
+                    }
+                    panel.Show(line.dialoguesData.rawData, runner.ChoiceTitles);
+                    var request = pendingChoice = panel.lastDecision;
+                    while (panel != null && panel.isWaitingOnUserChoice && panel.lastDecision == request)
+                        yield return null;
+                    pendingChoice = null;
+                    if (panel == null || panel.lastDecision != request || !runner.Choose(step, request.answerIndex))
+                    {
+                        if (!runner.Current.Terminal)
+                            runner.Reject(StoryRunner.FlowerKey, step.Instruction + 1, "选项已过期，无法继续。");
+                        if (runner.Diagnostic != null) Debug.LogWarning(runner.Diagnostic);
+                    }
+                    continue;
+                }
                 if (step.Reason == Wait.Commands)
                 {
                     // Retain the verified legacy handlers and wait order. No command can change chapters.

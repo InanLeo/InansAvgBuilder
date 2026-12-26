@@ -62,7 +62,7 @@ namespace DIALOGUE.LogicalLines
 
         
 
-        private List<Choice> GetChoiceFromData(EncapsulatedData data)
+        internal List<Choice> GetChoiceFromData(EncapsulatedData data)
         {
             List<Choice> choices = new List<Choice>();
             int encapsulationDepth = 0;
@@ -149,7 +149,7 @@ namespace DIALOGUE.LogicalLines
         private bool IsChoiceStart(string line) => line.Trim().StartsWith(CHOICE_IDENTIFIER);
         
 
-        private struct Choice
+        internal struct Choice
         {
             public string title;
             public List<string> resultLines;
