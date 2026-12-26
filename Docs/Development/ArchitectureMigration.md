@@ -1076,6 +1076,12 @@ The activation trial with temporary observation probes in a disposable Editor co
 
 **Pending.** The default remains the legacy route. The trial is not a full chapter save adapter. Keep later chapters, their unresolved dispatches, actual standalone opt-in execution and human review open.
 
+### Retire legacy layer video surfaces (2026-12-26 UTC)
+
+In the two control journeys from Main Menu (`demoLegacyZh2.log`, `demoLegacyEn2.log`), the correct Shot77 was visible while the 3840×2160 render target of ShotVedio01 remained allocated at Chinese N307 and English N304. The existing stage presenter manages its own render targets. GraphicLayer now separately tracks the exact target and material allocated for each of its own videos. Replacement, direct clear and panel scene unload release that pair. No content, duration, loop or audio policy changed.
+
+The isolated [VideoContracts](../../Tests/Editor/VideoContracts.cs) test accepts `-p8OwnedVideo` to require release and no stale renderer exceptions. Omit it only when reproducing the historical expectations. In a hidden D3D11 Editor with `-noaudio` and a fresh redirected profile, `videoLayerFull1.log` (SHA-256 prefix 8D0F65011EDF) passed 101 checks, 13 playback confirmations, zero decoder errors, zero stale exceptions and zero unexpected errors. The legacy Chinese duplicate layer argument remained the one expected exception. Natural fade, early interruption and interruption after playback left only the current target. Across 13 distinct tracked targets, one remained while the last video was active. Three menu transitions left none, including the direct active-video and explicit-clear controls, before and after explicit asset unload. These measurements cover the tracked targets, not total process memory. Historical mute differences on reissue or history recreation remain separate. The disposable probe's path guard checked a fresh per-run private profile.
+
 ### Two complete chapters from Main Menu (2026-12-26 UTC)
 
 [Through Tsumugi](../../Tests/YuriJourney.md#opt-in-through-tsumugi) adds an explicit second switch inside the isolated route. A single StoryRunner carries Yuri and Tsumugi through both authored Load calls to Honda 5. At Tsumugi 5 it points at index 7 (row 8) after the two blank lines. The old short trial still stops at its previous endpoint. Two separate source-bound rejected calls at Tsumugi 331 and 333 now consume one step each, without launching an effect. Any unexplained completion count mismatch rejects the step.

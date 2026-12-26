@@ -28,6 +28,9 @@ public class GraphicObject
     public string graphicPath = ""; // 图形路径
     public string graphicName { get; private set; } // 图形名称
 
+    // The independent stage presenter owns its own surfaces. Only GraphicLayer opts in here.
+    private RenderTexture ownedVideo;
+    private Material ownedVideoMaterial;
     private bool retired;
     internal bool CanFinishFadeIn => !retired && renderer != null && co_fadingOut == null &&
         ReferenceEquals(layer.currentGraphic, this);
@@ -236,7 +239,37 @@ public class GraphicObject
             layer.oldGraphics.Remove(this);
         }
 
+        ReleaseVideoSurface();
         if (renderer != null) Object.Destroy(renderer.gameObject);
+    }
+
+    internal void TrackVideoSurface()
+    {
+        ownedVideo = video.targetTexture;
+        ownedVideoMaterial = renderer.material;
+    }
+
+    internal void ReleaseVideoSurface()
+    {
+        var surface = ownedVideo;
+        if (surface == null) return;
+        ownedVideo = null;
+        if (video != null && video.targetTexture == surface)
+        {
+            if (audio != null) audio.Stop();
+            video.Stop();
+            video.targetTexture = null;
+            video.clip = null;
+        }
+        if (renderer != null)
+        {
+            if (renderer.texture == surface) renderer.texture = null;
+            if (renderer.material == ownedVideoMaterial) renderer.material = null;
+        }
+        surface.Release();
+        Object.Destroy(surface);
+        if (ownedVideoMaterial != null) Object.Destroy(ownedVideoMaterial);
+        ownedVideoMaterial = null;
     }
 
     // 销毁图层上的旧图形对象

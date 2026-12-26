@@ -18,6 +18,7 @@ public static class VideoContracts
 {
     private const string Timer = "Goldfish.VideoContracts.Deadline";
     private static bool started;
+    private static bool Owned => Environment.GetCommandLineArgs().Contains("-p8OwnedVideo");
     private static int checks, failures;
     private static IEnumerator steps;
     private static int frame = -1;
@@ -289,7 +290,8 @@ public static class VideoContracts
                 label + " reissued target is sole survivor");
             var ready = Ready(label, true);
             while (ready.MoveNext()) yield return null;
-            Check(stale - previousErrors == (label == "natural" ? 0 : 1), label + " stale renderer exception baseline");
+            Check(stale - previousErrors == (Owned || label == "natural" ? 0 : 1), label + " stale renderer exceptions");
+            if (Owned) Check(Count<RenderTexture>(targets) == 1, label + " only current target remains");
             Inventory(label);
             Debug.Log($"P4e observed {label} stale={stale} prepared={Current.video.isPrepared} playing={Current.video.isPlaying}");
         }
@@ -306,9 +308,9 @@ public static class VideoContracts
         step = Interruptions();
         while (step.MoveNext()) yield return null;
         step = null;
-        Check(Count<RenderTexture>(targets) == 13 && targets.Count == 13, "all tracked targets still resident before menu");
+        Check(Count<RenderTexture>(targets) == (Owned ? 1 : 13) && targets.Count == 13, "tracked targets before menu");
         Check(DialogueSystem.instance.conversationManager.conversationProgress == 2, "cursor unchanged");
-        step = Menu("playing stop settled");
+        step = Menu(Owned ? null : "playing stop settled");
         while (step.MoveNext()) yield return null;
         Debug.Log($"P4e observed menu manager destroyed={GraphicPanelManager.instance == null} staticReference={!ReferenceEquals(GraphicPanelManager.instance, null)} clipCached={HistoryCache.loadedAssets.ContainsKey(FilePaths.resources_backgroundVideos + Clip)}");
 
@@ -328,11 +330,11 @@ public static class VideoContracts
             Inventory(label);
             int live = clear ? 0 : 1;
             Check(Count<VideoPlayer>(players) == live && Count<AudioSource>(sources) == live &&
-                Count<RenderTexture>(targets) == 1, label + " before menu");
-            step = Menu(clear ? null : label);
+                Count<RenderTexture>(targets) == (Owned ? live : 1), label + " before menu");
+            step = Menu(Owned || clear ? null : label);
             while (step.MoveNext()) yield return null;
         }
-        Check(duplicates == 1 && stale == 2 && unexpected == 0 && decodeErrors == 0 && confirmed == 13,
+        Check(duplicates == 1 && stale == (Owned ? 0 : 2) && unexpected == 0 && decodeErrors == 0 && confirmed == 13,
             $"confirmed={confirmed} decoderErrors={decodeErrors} duplicates={duplicates} stale={stale} unexpected={unexpected}");
     }
 

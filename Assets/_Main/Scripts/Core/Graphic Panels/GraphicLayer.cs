@@ -69,6 +69,9 @@ public class GraphicLayer
         else if (graphicData is VideoClip) // 如果图形数据是视频剪辑
             newGraphic = new GraphicObject(this, filePath, graphicData as VideoClip, useAudioForVideo, immediate);
 
+        if (newGraphic != null && newGraphic.isVideo)
+            newGraphic.TrackVideoSurface();
+
         if (currentGraphic != null && !oldGraphics.Contains(currentGraphic)) // 如果当前图形对象不为空且不在旧图形列表中
         {
             oldGraphics.Add(currentGraphic); // 将当前图形添加到旧图形列表

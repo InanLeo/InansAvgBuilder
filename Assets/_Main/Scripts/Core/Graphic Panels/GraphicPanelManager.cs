@@ -34,6 +34,22 @@ public class GraphicPanelManager : MonoBehaviour
         }
     }
 
+    private void OnDestroy()
+    {
+        // Unloading a scene can bypass a layer clear, including while a video fades out.
+        if (allPanels == null) return;
+        foreach (var panel in allPanels)
+        {
+            if (panel?.layers == null) continue;
+            foreach (var layer in panel.layers)
+            {
+                layer.currentGraphic?.ReleaseVideoSurface();
+                foreach (var outgoing in layer.oldGraphics)
+                    outgoing.ReleaseVideoSurface();
+            }
+        }
+    }
+
     // Get the specified graphic panel by name
     // 通过名字获取指定的图形面板
     public GraphicPanel GetPanel(string name)
