@@ -1,0 +1,18 @@
+# Goldfish presentation integration contract
+
+Proposed review boundary for the existing prototypes. No runtime registration, command change, duration change or Workbench dependency. Each cue is opt-in. Validate a stable localized segment key in the final script. Row numbers below identify the reviewed excerpts only.
+
+| Candidate | Scope and controls | Clock and settlement |
+| --- | --- | --- |
+| Window | First Yuri 5 switch, Cinematic 0. Bind Shot19 to _MainTex, Shot20 to _LitTex and WindowField to _Field. _Intensity 0.18, _Width 0.45, _Temperature 0.65. | Replace the existing fade over approximately 1/3 s. Disable only the duplicated previous plate during composition. Commit Shot20. Later immediate cuts stay immediate. |
+| Arch, conditional | Honda 262, Cinematic 1 above the existing actors. Shot47 plus ArchField, _Feather 0.55 and _Reverse 0. | Retain the ~1/3 s transition. Feed lerp(t, smoothstep(0,1,t), 0.45) to _Progress. Reject longer double exposure. Do not assume 279 has the same safe framing. |
+| Soft ReadingEdge | Bright body text only. Private TextMeshPro/Distance Field material with UNDERLAY_ON. Color (0.035, 0.055, 0.09), opacity 0.69, softness 0.34, dilate 0.28, offsets (0, −0.10). | Static. Resolve once on a compatible single-material line, refresh padding and restore the original binding on release. Keep for reduced motion. No command labels, dynamic adaptation or occupied underlay. |
+| Impression | Three localized Yuri 38 denial groups, each with its punctuation. TMP mesh adapter plus sibling Canvas print. Warmth 0.53, dip ≤0.037 em, _Strength 0.12 and _Spread 0.18. | When the entire group becomes visible, play once over 0.20 s within existing reading time. No added wait. On skip, relayout, locale change or completed history, remove the sibling and restore canonical TMP geometry. |
+| Glass, optional | Shot03 only. GlassField, _Intensity 0.25, _Width 0.35, _Bubbles 0.23, _Rise 0. | One interruptible 3.93 s preview during reading. Do not delay advance. Omit under reduced motion or when artistic or GPU value is insufficient. |
+
+## Interface and gates
+
+- Supply cue identity, generation, target view, expected source and destination, localized span if applicable, absolute phase, cancellation reason and motion policy. Authoring controls are local to a preset. Phase belongs to the stage. Effects never set input, advance, history, audio, focus, locale or saves.
+- Validate full 16:9 UV registration for the three plate fields. Bind the dedicated uncompressed linear field with clamp, bilinear filtering and no mipmaps. Enforce private material ownership per view. Reject dynamic stencil, incompatible atlases and unverified masks. Both text adapters currently decline Mask and RectMask2D.
+- Grant exclusive ownership only after releasing the prior transition. Repeated seeks are idempotent. For a cancelled proposal restore the source, for a committed transition or skip show the authored destination. Release private bindings only if still current. Ignore callbacks from retired generations. Recreate a preview from absolute state, never from accumulated elapsed effects. Cold restore uses the canonical plate and text.
+- Before promotion, compare uninterrupted CJK and English routes with ordinary UI, keyboard and controller, cancellation, skip, locale switches, real restore, reduced motion, aspect ratios and target Player variants. Verify GPU and draw costs on target hardware. The current evidence is from isolated Editor fixtures. See [stage](GoldfishShaderStageReview.md), [text](GoldfishTypeStudies.md) and [reading](GoldfishReadingLight.md) for observations and limits.

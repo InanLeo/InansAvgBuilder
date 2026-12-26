@@ -1062,6 +1062,8 @@ Use the same two processes as above. Also supply `-MemoryEvidence <evidence.json
 
 The [production systems roadmap](ProductionSystemsRoadmap.md) records the required Director Workbench play-from-line workflow and proposed safeguards for typed authoring, asset identity and content publication. Deliver these capabilities alongside P4–P8 as their dependencies become available. The migration phases below retain their existing acceptance gates.
 
+The [presentation integration contract](GoldfishPresentationContract.md) describes proposed opt-in effects and their review requirements. It does not enable effects or change story timing.
+
 | Earliest phase | Useful tool | Deferred scope |
 | --- | --- | --- |
 | P2–P3 | Read-only Inspector fields for session identity, current input owner, wait reason, effective parameters and sources | A unified debug console |
