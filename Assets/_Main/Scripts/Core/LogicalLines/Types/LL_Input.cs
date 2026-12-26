@@ -10,9 +10,11 @@ namespace DIALOGUE.LogicalLines
         public string keyword => "input";
 
 
+        internal static string Prompt(DialogueLine line) => line.dialoguesData.rawData;
+
         public IEnumerator Execute(DialogueLine line)
         {
-            string title = line.dialoguesData.rawData;
+            string title = Prompt(line);
             InputPanel panel = InputPanel.instance;
             panel.Show(title);
 

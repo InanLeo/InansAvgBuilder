@@ -16,6 +16,7 @@ namespace DIALOGUE
         private StoryRunner.Step presented;
         private Coroutine trialProcess;
         private ChoicePanel.ChoicePanelDecision pendingChoice;
+        private InputPanel.TrialRequest pendingText;
 
         // P5a accepts exactly the reviewed eight-row opening. Pin the editions independently of
         // future read-map additions. No other source can reach a command handler from this bridge.
@@ -74,11 +75,13 @@ namespace DIALOGUE
                 Debug.LogWarning("试验会话不允许替换对白，请返回主菜单重新开始。");
                 return null;
             }
-            if (runner.FlowerTrial)
+            if (runner.InputSource != null)
+                runner.BeginTextInput(source);
+            else if (runner.FlowerTrial)
                 runner.BeginFlowers(source);
             else
                 PrepareOpening(runner, source, CommandManager.instance.Contracts);
-            if (!runner.FlowerTrial && runner.Diagnostic == null)
+            if (runner.InputSource == null && !runner.FlowerTrial && runner.Diagnostic == null)
             {
                 // Both image calls use the Cinematic panel. Check the actual dependencies before row one.
                 if (GraphicPanelManager.instance?.GetPanel("Cinematic") == null ||
@@ -117,6 +120,9 @@ namespace DIALOGUE
             if (pendingChoice != null && ChoicePanel.instance != null)
                 ChoicePanel.instance.CancelTrialChoice(pendingChoice);
             pendingChoice = null;
+            if (pendingText != null && InputPanel.instance != null && InputPanel.instance.ActiveTrial == pendingText)
+                InputPanel.instance.Hide();
+            pendingText = null;
             trialProcess = null;
             architect.Stop();
             architect.hurryUp = false;
@@ -129,6 +135,25 @@ namespace DIALOGUE
             {
                 var step = runner.Current;
                 var line = runner.Line;
+                if (step.Reason == Wait.TextInput)
+                {
+                    yield return null;
+                    var panel = InputPanel.instance;
+                    if (panel == null || panel.isWaitingOnUserInput)
+                    {
+                        runner.Reject(StoryRunner.InputKey, step.Instruction + 1, "找不到可用的输入面板。");
+                        Debug.LogWarning(runner.Diagnostic);
+                        continue;
+                    }
+                    var request = pendingText = panel.ShowTrial(runner.InputTitle);
+                    while (panel != null && panel.ActiveTrial == request) yield return null;
+                    pendingText = null;
+                    if (panel == null || panel.isWaitingOnUserInput || request.Accepted == null)
+                        runner.CancelText(step);
+                    else if (!runner.SubmitText(step, request.Accepted) && runner.Diagnostic != null)
+                        Debug.LogWarning(runner.Diagnostic);
+                    continue;
+                }
                 if (step.Reason == Wait.Choice)
                 {
                     // Scene components initialize in Start. Bind this exact panel request after that frame.

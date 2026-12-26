@@ -40,14 +40,15 @@ namespace VISUALNOVEL
 
 #if UNITY_EDITOR
         // Only a disposable batch session may select this route. Normal New Game and Load never opt in.
-        internal static StoryRunner BeginOpeningTrial() => BeginTrial(false);
-        internal static StoryRunner BeginFlowerTrial() => BeginTrial(true);
+        internal static StoryRunner BeginOpeningTrial() => BeginTrial(new StoryRunner());
+        internal static StoryRunner BeginFlowerTrial() => BeginTrial(new StoryRunner(true));
+        internal static StoryRunner BeginInputTrial(Conversation source) => BeginTrial(new StoryRunner(source));
 
-        private static StoryRunner BeginTrial(bool flowers)
+        private static StoryRunner BeginTrial(StoryRunner runner)
         {
             if (!Application.isBatchMode || instance != null || Session.File != null || MainMenu.instance == null)
                 throw new System.InvalidOperationException("Start an isolated trial from Main Menu.");
-            Session = new GameSession { File = new VNGameSave(), Trial = new StoryRunner(flowers) };
+            Session = new GameSession { File = new VNGameSave(), Trial = runner };
             return Session.Trial;
         }
 #endif
@@ -83,6 +84,11 @@ namespace VISUALNOVEL
             if (VNGameSave.activeFile.newGame )//&& !MainMenu.instance.FlowChartNewgame
             {
 #if UNITY_EDITOR
+                if (Session.Trial?.InputSource != null)
+                {
+                    DialogueSystem.instance.Say(Session.Trial.InputSource);
+                    return;
+                }
                 if (Session.Trial?.FlowerTrial == true)
                 {
                     const string key = StoryRunner.FlowerKey;

@@ -25,6 +25,22 @@ public class InputPanel : MonoBehaviour
     public string lastInput { get; private set; } = string.Empty;
 
     
+#if UNITY_EDITOR
+    // A hide without an accepted click must never reuse lastInput from a previous request.
+    internal sealed class TrialRequest
+    {
+        internal string Accepted;
+    }
+
+    internal TrialRequest ActiveTrial { get; private set; }
+
+    internal TrialRequest ShowTrial(string title)
+    {
+        Show(title);
+        return ActiveTrial = new TrialRequest();
+    }
+#endif
+
     private void Awake()
     {
         if (instance == null)
@@ -73,6 +89,9 @@ public class InputPanel : MonoBehaviour
     // 用标题显示输入面板的方法
     public void Show(string title)
     {
+#if UNITY_EDITOR
+        ActiveTrial = null;
+#endif
         DialogueSystem.instance.HideDL();
         titleText.text = title;
 
@@ -97,6 +116,9 @@ public class InputPanel : MonoBehaviour
     // 隐藏输入面板的方法
     public void Hide()
     {
+#if UNITY_EDITOR
+        ActiveTrial = null;
+#endif
         DialogueSystem.instance.ShowDL();
         cg.Hide();
 
@@ -122,6 +144,9 @@ public class InputPanel : MonoBehaviour
         // Store the user's input
         // 存储用户的输入
         lastInput = inputField.text;
+#if UNITY_EDITOR
+        if (ActiveTrial != null) ActiveTrial.Accepted = lastInput;
+#endif
 
         // Hide the input panel
         // 隐藏输入面板

@@ -7,7 +7,7 @@ namespace DIALOGUE
     // One session, one private window of parsed lines. No Unity clock or presentation dependencies.
     internal sealed partial class StoryRunner
     {
-        public enum Wait { Commands, Choice, Assignment, Reveal, Pause, Confirm, Finished, Unsupported, Cancelled }
+        public enum Wait { Commands, Choice, TextInput, Assignment, Reveal, Pause, Confirm, Finished, Unsupported, Cancelled }
         internal enum Input { Rejected, Hurry, FinishText, Advance }
 
         // Capture the object when starting work. Even the same coordinates in another wait are stale.
@@ -65,7 +65,10 @@ namespace DIALOGUE
         private void Enter(int index, int part)
         {
             revealRequests = 0;
-            if (lines[index].hasComands)
+            // Each nested trial arm ends in one narration. Its source owns the physical return.
+            if (InputSource != null && Origin?.ReturnLine is int resume)
+                Current = new Step(index, part, Wait.Reveal, false, resume - 1);
+            else if (lines[index].hasComands)
                 Current = new Step(index, -1, Wait.Commands, false);
             else
                 Current = new Step(index, part, Wait.Reveal, part + 1 < lines[index].dialoguesData.segments.Count);
@@ -73,7 +76,8 @@ namespace DIALOGUE
 
         private void Advance(Step step)
         {
-            if (FlowerTrial && step.NextInstruction == parentIndex)
+            if ((FlowerTrial && step.NextInstruction == parentIndex) ||
+                (InputSource != null && Origin?.ReturnLine == step.NextInstruction + 1))
                 Origin = Origin.Parent;
             if (step.NextInstruction < lines.Length)
                 Enter(step.NextInstruction, step.NextSegmentOffset);
