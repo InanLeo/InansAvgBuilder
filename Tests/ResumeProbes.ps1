@@ -1,7 +1,7 @@
 #requires -Version 7.4
 # Install or remove passive observation calls only in an exact disposable source copy.
 # The optional Yuri traversal also redirects both data roots to a fresh, private test directory.
-param([Parameter(Mandatory)][string]$Project, [switch]$Remove, [switch]$YuriRoute, [switch]$PlayerRoute)
+param([Parameter(Mandatory)][string]$Project, [switch]$Remove, [switch]$YuriRoute, [switch]$PlayerRoute, [switch]$ProfileOnly)
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath $Project).Path
 $source = (Resolve-Path -LiteralPath "$PSScriptRoot/..").Path
@@ -56,6 +56,13 @@ if ($YuriRoute) {
         $sites += ,@('IO/FilePaths.cs','return Application.persistentDataPath + "/appdata/";','','','return global::YuriJourney.Profile + "Appdata/";')
         $sites += ,@('Audio/AudioManager.cs','effectSource.Play();','','ObserveCue(effectSource);')
     }
+}
+if ($ProfileOnly) {
+    if (!$YuriRoute -or $PlayerRoute -or !(Test-Path -LiteralPath "$root/Assets/OpeningResumeTrial.cs")) {
+        throw 'Expected the private Editor chapter checkpoint test.'
+    }
+    $sites = @($sites | Where-Object { $_[0] -eq 'IO/FilePaths.cs' })
+    if ($sites.Count -ne 2) { throw 'Expected only two root redirects.' }
 }
 $updates = @{}
 foreach ($site in $sites) {

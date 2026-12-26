@@ -171,7 +171,7 @@ namespace DIALOGUE
             }
         }
 
-        private IEnumerator RunYuriRoute(StoryRunner runner)
+        private IEnumerator RunYuriRoute(StoryRunner runner, StoryRunner.Step restoredPrompt = null)
         {
             while (Route == runner && !runner.Current.Terminal)
             {
@@ -195,7 +195,10 @@ namespace DIALOGUE
                 }
                 else
                 {
-                    yield return Line_RunDialogue(runner.Chapter, line);
+                    if (restoredPrompt == step)
+                        restoredPrompt = null; // The verified scene already displays this exact wait.
+                    else
+                        yield return Line_RunDialogue(runner.Chapter, line);
                     if (Route != runner || runner.Current.Terminal) break;
                     var prompt = runner.Current;
                     if (prompt.Reason != Wait.Confirm || prompt.Instruction != step.Instruction)

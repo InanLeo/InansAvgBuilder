@@ -43,6 +43,10 @@ namespace COMMANDS
             interruptions.Add(executing.ID, finish);
         }
 
+#if UNITY_EDITOR
+        internal bool CanAdoptOpening => !ownsOperations && activeProcess.Count == 0 && interruptions.Count == 0;
+#endif
+
         internal void EnableOperationOwnership()
         {
             if (ownsOperations) return;

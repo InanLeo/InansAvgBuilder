@@ -21,7 +21,11 @@ namespace VISUALNOVEL
         private readonly ResumeCatalog catalog;
         private StoryRunner.Step observed;
 
-        internal ResumeSaveRequest(ResumeCatalog catalog, StoryRunner runner)
+        private readonly OpeningResume opening;
+        private readonly InputRouter inputs;
+        private readonly int inputEpoch;
+
+        internal ResumeSaveRequest(ResumeCatalog catalog, StoryRunner runner, OpeningResume opening = null)
         {
             this.catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
             this.runner = runner ?? throw new ArgumentNullException(nameof(runner));
@@ -29,6 +33,17 @@ namespace VISUALNOVEL
             initial = runner.Current;
             reviewGeneration = runner.ReviewGeneration;
             origin = runner.Origin;
+            this.opening = opening;
+            if (opening != null)
+            {
+                inputs = DialogueSystem.instance?.Inputs;
+                if (inputs == null || !inputs.CanRoute || catalog != opening.Catalog || runner != owner.Route ||
+                    initial == null || initial.Instruction != 6 || initial.SegmentOffset != 0 ||
+                    (initial.Reason != StoryRunner.Wait.Reveal && initial.Reason != StoryRunner.Wait.Confirm))
+                    throw new InvalidOperationException("当前章节不能在此处保存。");
+                inputEpoch = inputs.ResumeInputEpoch;
+                return;
+            }
             if (!Application.isBatchMode || Application.companyName != "P0Isolation" ||
                 owner.Trial != runner || !runner.MediaTrial || runner.Reviewing || initial == null || origin == null ||
                 (initial.Reason != StoryRunner.Wait.Reveal && initial.Reason != StoryRunner.Wait.Confirm &&
@@ -44,7 +59,9 @@ namespace VISUALNOVEL
         }
 
         private bool Owns(StoryRunner.Step step) =>
-            owner == VNManager.Session && runner == owner.Trial && runner.Origin == origin &&
+            owner == VNManager.Session && runner.Origin == origin &&
+            (opening == null ? runner == owner.Trial : runner == owner.Route &&
+                DialogueSystem.instance?.Inputs == inputs && inputs.ResumeInputEpoch == inputEpoch && inputs.CanRoute) &&
             !runner.Reviewing && runner.ReviewGeneration == reviewGeneration &&
             runner.Current == step && (observed != null ? step == observed :
                 step == initial || initial.Reason == StoryRunner.Wait.Reveal &&
@@ -63,7 +80,7 @@ namespace VISUALNOVEL
                 return State;
             observed = step;
             ResumeCapture capture;
-            try { capture = ResumeCapture.Take(catalog, runner, step); }
+            try { capture = opening == null ? ResumeCapture.Take(catalog, runner, step) : opening.Take(owner, step); }
             catch (InvalidDataException ex)
             {
                 Issue = ex.Message;

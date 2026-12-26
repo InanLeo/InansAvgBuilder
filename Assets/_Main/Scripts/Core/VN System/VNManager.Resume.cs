@@ -94,13 +94,21 @@ namespace VISUALNOVEL
                 !Input.AllowsResume(Candidate.Boundary.Reason == StoryRunner.Wait.Choice));
             internal string Error;
 
-            internal ResumeRequest(ResumeCapture capture, ResumeCatalog catalog, ResumeCandidate candidate)
+            internal readonly OpeningResume Opening;
+            internal StoryRunner Owner => Detached.Route ?? Detached.Trial;
+
+            internal ResumeRequest(ResumeCapture capture, ResumeCatalog catalog, ResumeCandidate candidate,
+                OpeningResume opening = null)
             {
                 Capture = capture;
                 Candidate = candidate;
                 var site = candidate.Boundary.Current;
                 Rule = catalog.Resolve(site.Resource, site.Version, site.Locale, site.Id);
-                var session = Detached = new GameSession { File = new VNGameSave(), Trial = StoryRunner.Rebuild(candidate) };
+                Opening = opening;
+                opening?.Check(capture);
+                var session = Detached = new GameSession { File = new VNGameSave() };
+                if (opening == null) session.Trial = StoryRunner.Rebuild(candidate);
+                else session.Route = StoryRunner.ForChapters();
                 foreach (var pair in candidate.Variables)
                 {
                     var name = pair.Key.Split('.');
@@ -125,13 +133,15 @@ namespace VISUALNOVEL
         internal static GameSession PresentationSession =>
             instance != null && instance.staging != null ? instance.staging.Detached : Session;
 
-        internal static bool TryResume(ResumeCapture capture, ResumeCatalog catalog, out ResumeRequest request, out string issue)
+        internal static bool TryResume(ResumeCapture capture, ResumeCatalog catalog, out ResumeRequest request,
+            out string issue, OpeningResume opening = null)
         {
             request = null;
             issue = "unavailable";
             if (!Application.isBatchMode || Application.companyName != "P0Isolation" || StagingResume ||
                 capture == null || catalog == null || instance != null || MainMenu.instance == null ||
-                Session.File != null || Session.Trial != null || Session.PendingQueue != null) return false;
+                Session.File != null || Session.Trial != null || Session.Route != null || Session.PendingQueue != null ||
+                (opening != null && opening.Catalog != catalog)) return false;
             if (!ResumeMemory.TryPrepare(capture.Data, catalog, out var candidate, out issue)) return false;
             if (candidate.Boundary.Current.Locale != LocalizationSettings.SelectedLocale.Identifier.Code)
             {
@@ -140,13 +150,13 @@ namespace VISUALNOVEL
             }
             try
             {
-                request = reserved = new ResumeRequest(capture, catalog, candidate);
+                request = reserved = new ResumeRequest(capture, catalog, candidate, opening);
                 MainMenu.instance.ContinueGame();
                 return true;
             }
             catch (Exception ex)
             {
-                reserved?.Detached.Trial.Cancel();
+                reserved?.Owner.Cancel();
                 reserved = request = null;
                 issue = ex.Message;
                 return false;
@@ -230,7 +240,7 @@ namespace VISUALNOVEL
             if (staging == null) return false;
             var outgoing = staging;
             outgoing.Error ??= "scene-retired";
-            try { outgoing.Detached.Trial.Cancel(); }
+            try { outgoing.Owner.Cancel(); }
             finally
             {
                 if (staging == outgoing) staging = null;
@@ -265,7 +275,7 @@ namespace VISUALNOVEL
                     // change. Keep the cancelled scene fenced until explicitly retired.
                     bool interrupted = request.Interrupted || InputRouter.MenuOwnsInput;
                     request.Error = interrupted ? "input-owner" : ex.Message;
-                    request.Detached.Trial.Cancel();
+                    request.Owner.Cancel();
                     Debug.LogWarning("恢复试验已中止，原会话未被替换。 " + ex.Message);
                     if (!interrupted && instance == this && Session == request.Previous)
                         SceneManager.LoadScene(MainMenu.MAIN_MENU_SCENE);
@@ -278,7 +288,9 @@ namespace VISUALNOVEL
             Session = request.Detached;
             staging = null;
             request.Published = true;
-            DialogueSystem.instance.conversationManager.ResumeTrial(Session.Trial);
+            var manager = DialogueSystem.instance.conversationManager;
+            if (request.Opening != null) manager.ResumeOpening(Session.Route);
+            else manager.ResumeTrial(Session.Trial);
         }
 
         private IEnumerator StageResume(ResumeRequest request)
@@ -288,7 +300,7 @@ namespace VISUALNOVEL
                    AudioManager.instance == null || AudioManager.instance.channels.Values.Any(c => !c.StageIdle))
                 yield return null;
 
-            var runner = request.Detached.Trial;
+            var runner = request.Owner;
             var game = DialogueSystem.instance;
             if (game == null || game.isRunningConversation || game.conversationManager.GetConversationQueue().Length != 0 ||
                 ChoicePanel.instance == null || ChoicePanel.instance.isWaitingOnUserChoice)
@@ -297,10 +309,18 @@ namespace VISUALNOVEL
             if (request.Candidate.Stage != null)
             {
                 if (!game.dialogueContainer.isVisable) game.dialogueContainer.Show();
-                var step = runner.Current;
-                var op = runner.PresentStage(step, game);
-                if (op == null) throw new InvalidDataException(runner.Diagnostic ?? "missing-operation");
-                while (runner.Current == step && !runner.TryConfirmStage(step, op)) yield return null;
+                if (request.Opening != null)
+                {
+                    request.Opening.Prepare(runner);
+                    request.Opening.Present();
+                }
+                else
+                {
+                    var step = runner.Current;
+                    var op = runner.PresentStage(step, game);
+                    if (op == null) throw new InvalidDataException(runner.Diagnostic ?? "missing-operation");
+                    while (runner.Current == step && !runner.TryConfirmStage(step, op)) yield return null;
+                }
                 if (runner.Current.Reason != StoryRunner.Wait.Confirm)
                     throw new InvalidDataException(runner.Diagnostic ?? "retired-operation");
                 while (!game.PresentsDialogue) yield return null;
@@ -324,13 +344,20 @@ namespace VISUALNOVEL
                 throw new InvalidDataException("changed-boundary");
             if (request.Candidate.Stage != null)
             {
-                if (!ResumeReadback.Matches(request.Candidate.Stage, out var reason)) throw new InvalidDataException(reason);
+                string reason;
+                bool matches = request.Opening == null
+                    ? ResumeReadback.Matches(request.Candidate.Stage, out reason)
+                    : ResumeReadback.MatchesOpening(request.Candidate.Stage, out reason);
+                if (!matches) throw new InvalidDataException(reason);
             }
             else if (!panel.MatchesTrialChoice(runner.Line.dialoguesData.rawData, request.Candidate.Boundary.Options))
                 throw new InvalidDataException("changed-choice");
             var session = request.Detached;
             var values = ResumeCapture.ReadValues(session);
-            if (session.Trial != runner || session.File?.newGame != true || session.File.playerName != null ||
+            if (request.Opening != null && (!runner.SettledOpening || session.Route != runner ||
+                !CharacterHighlighter.Instance.isHighlightingEnabled || !COMMANDS.CommandManager.instance.CanAdoptOpening))
+                throw new InvalidDataException("changed-route");
+            if (request.Owner != runner || session.File?.newGame != true || session.File.playerName != null ||
                 session.PendingQueue != null || values.Count != request.Candidate.Variables.Count ||
                 values.Any(pair => !request.Candidate.Variables.TryGetValue(pair.Key, out var expected) ||
                     !Equals(pair.Value, expected)) || game.autoReader?.isOn == true || game.prormpt.isShowing)

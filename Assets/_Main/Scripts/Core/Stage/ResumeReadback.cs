@@ -11,7 +11,11 @@ namespace VISUALNOVEL
     // after operation confirmation and deferred destruction, before any ready signal.
     internal static class ResumeReadback
     {
-        internal static bool Matches(StageState target, out string issue)
+        internal static bool Matches(StageState target, out string issue) => Inspect(target, false, out issue);
+
+        internal static bool MatchesOpening(StageState target, out string issue) => Inspect(target, true, out issue);
+
+        private static bool Inspect(StageState target, bool opening, out string issue)
         {
             issue = "unbound-stage";
             if (target?.Visuals == null || target.Audio == null || DialogueSystem.instance == null ||
@@ -76,7 +80,7 @@ namespace VISUALNOVEL
                     var layer = panel.layers[j];
                     if (layer.layerDepth != spec.Depth || layer.panel == null || layer.panel.GetSiblingIndex() <= order ||
                         layer.oldGraphics.Count != 0 || layer.panel.childCount != (spec.Empty ? 0 : 1) ||
-                        !Bound(spec, layer.currentGraphic)) return false;
+                        !Bound(spec, layer.currentGraphic, opening)) return false;
                     order = layer.panel.GetSiblingIndex();
                 }
             }
@@ -147,7 +151,7 @@ namespace VISUALNOVEL
             return Mathf.Approximately(opacity, spec.Visible ? 1f : 0f);
         }
 
-        private static bool Bound(StageLayer spec, GraphicObject graphic)
+        private static bool Bound(StageLayer spec, GraphicObject graphic, bool opening)
         {
             if (spec.Empty) return graphic == null;
             if (graphic?.renderer == null || !graphic.renderer.isActiveAndEnabled ||
@@ -165,7 +169,15 @@ namespace VISUALNOVEL
             }
             else expected = Resources.Load<Texture>(spec.Asset);
 
-            var material = graphic.renderer.material;
+            var view = graphic.renderer;
+            var material = view.material;
+            // The chapter renderer drops its transition material at fade completion. The
+            // ordinary stage presenter retains a material and still requires both bindings.
+            if (opening)
+                return !spec.Video && expected != null && graphic.CanFinishFadeIn &&
+                    material == view.defaultMaterial && view.texture == expected && view.mainTexture == expected &&
+                    view.canvas != null && view.canvas.isActiveAndEnabled && view.color.a == 1 &&
+                    view.canvasRenderer.GetAlpha() == 1 && view.canvasRenderer.GetInheritedAlpha() == 1;
             return expected != null && graphic.renderer.texture == expected && material != null &&
                 material.HasProperty("_MainTex") && material.GetTexture("_MainTex") == expected &&
                 material.GetFloat("_Blend") == 1 && material.GetFloat("_Alpha") == 1;
