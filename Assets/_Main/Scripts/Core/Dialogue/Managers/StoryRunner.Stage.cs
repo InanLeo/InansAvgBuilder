@@ -10,7 +10,7 @@ namespace DIALOGUE
 {
     internal sealed partial class StoryRunner
     {
-        internal enum StageSample { Opening, Flowers, Actors }
+        internal enum StageSample { Opening, Flowers, Actors, FullOpening, FullActors, Video, WaitVideo }
         internal bool StageTrial { get; }
         internal bool ActorTrial { get; }
         internal StageState ConfirmedStage { get; private set; }
@@ -22,7 +22,10 @@ namespace DIALOGUE
         {
             if (!Enum.IsDefined(typeof(StageSample), sample)) throw new ArgumentOutOfRangeException(nameof(sample));
             StageTrial = true;
-            ActorTrial = sample == StageSample.Actors;
+            ActorTrial = sample == StageSample.Actors || sample == StageSample.FullActors;
+            VideoTrial = sample == StageSample.Video || sample == StageSample.WaitVideo;
+            MediaTrial = sample == StageSample.FullOpening || sample == StageSample.FullActors || VideoTrial;
+            waitProbe = sample == StageSample.WaitVideo;
         }
 
         private StageState StageTarget(Step step)
@@ -50,11 +53,12 @@ namespace DIALOGUE
             try
             {
                 presenter ??= new StagePresenter(system, CharacterManager.instance);
-                var target = StageTarget(step);
+                var target = replay ?? StageTarget(step);
+                if (MediaTrial) JoinMedia(step);
                 var fades = target.Actors.Where(a => a.Visible !=
                     (ConfirmedStage?.Actors.FirstOrDefault(old => old.Id == a.Id)?.Visible ?? false))
                     .Select(a => a.Id).ToArray();
-                var operation = presenter.Present(target, fades);
+                var operation = replay == null ? presenter.Present(target, fades) : presenter.BeginRestore(target);
                 if (step != Current || SessionChanged || presenting != step)
                 {
                     presenter.Cancel(operation);
@@ -75,22 +79,36 @@ namespace DIALOGUE
 
         internal bool AccelerateStage(Step step, Operation operation, int frame)
         {
-            if (!OwnsStage(step, operation) || !presenter.IsAnimating(operation)) return false;
+            if (!OwnsStage(step, operation) || !presenter.Current(operation) ||
+                (MediaTrial && !OwnsMedia(step)) || (!presenter.IsAnimating(operation) && MediaReady)) return false;
             switch (Confirm(step, frame))
             {
-                case Input.Hurry: return presenter.Hurry(operation) || presenter.FastForward(operation);
-                case Input.FinishText: return presenter.FastForward(operation);
+                case Input.Hurry when presenter.Hurry(operation): return true;
+                case Input.Hurry:
+                case Input.FinishText:
+                    return presenter.FastForward(operation) && (!MediaTrial || FastForwardMedia(step, PendingMedia));
                 default: return false;
             }
         }
 
         internal bool TryConfirmStage(Step step, Operation operation)
         {
-            if (!OwnsStage(step, operation) || presenter.IsAnimating(operation)) return false;
+            if (!OwnsStage(step, operation)) return false;
+            if (MediaTrial && !CheckMedia(step)) return false;
+            if (presenter.Current(operation) && (presenter.IsAnimating(operation) || !MediaReady)) return false;
             if (!presenter.TryConfirm(operation, out var result))
             {
                 Reject(step, "舞台呈现已被替换或未完整结束，请返回主菜单重新开始。");
                 return false;
+            }
+            if (MediaTrial)
+            {
+                if (!CommitMedia(step, ref result))
+                {
+                    Reject(step, "舞台图像或音轨已经失效。");
+                    return false;
+                }
+                replay = null;
             }
             if (!OwnsStage(step, operation)) return false;
             presenting = null;
@@ -103,7 +121,11 @@ namespace DIALOGUE
         {
             if (SessionChanged || step != Current || step?.Reason != Wait.Confirm ||
                 ConfirmedStage == null || presenting != null) return false;
-            try { presenter.Restore(ConfirmedStage); }
+            try
+            {
+                if (MediaTrial) return RedrawMedia(step);
+                presenter.Restore(ConfirmedStage);
+            }
             catch (InvalidOperationException) { return false; }
             catch (ArgumentException) { return false; }
             return true;
@@ -111,6 +133,7 @@ namespace DIALOGUE
 
         private void RetireStage()
         {
+            CancelMedia();
             var operation = PendingStage;
             presenting = null;
             PendingStage = null;

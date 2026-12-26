@@ -54,6 +54,13 @@ namespace VISUALNOVEL
             return BeginTrial(new StoryRunner(sample));
         }
 
+        internal static StoryRunner BeginStageReplay(StoryRunner prepared)
+        {
+            if (Application.companyName != "P0Isolation" || prepared?.CanStartReplay != true)
+                throw new System.InvalidOperationException("仅允许在隔离副本中复现已确认的舞台。");
+            return BeginTrial(prepared);
+        }
+
         internal static StoryRunner BeginOpeningTrial() => BeginTrial(new StoryRunner());
         internal static StoryRunner BeginFlowerTrial() => BeginTrial(new StoryRunner(true));
         internal static StoryRunner BeginInputTrial(Conversation source) => BeginTrial(new StoryRunner(source));
@@ -101,6 +108,19 @@ namespace VISUALNOVEL
                 if (Session.Trial?.InputSource != null)
                 {
                     DialogueSystem.instance.Say(Session.Trial.InputSource);
+                    return;
+                }
+                if (Session.Trial?.VideoTrial == true)
+                {
+                    const string key = StoryRunner.VideoKey;
+                    var asset = Resources.Load<TextAsset>(key);
+                    if (asset == null)
+                    {
+                        Session.Trial.Reject(key, 1, "找不到视频试验章节。");
+                        Debug.LogWarning(Session.Trial.Diagnostic);
+                        return;
+                    }
+                    DialogueSystem.instance.Say(FileManager.ReadConversation(asset, key));
                     return;
                 }
                 if (Session.Trial?.FlowerTrial == true)

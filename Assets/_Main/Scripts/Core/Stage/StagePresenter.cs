@@ -112,6 +112,12 @@ namespace VISUALNOVEL
 
         internal void Restore(StageState confirmed) => Apply(confirmed, false, Array.Empty<string>());
 
+        internal Operation BeginRestore(StageState confirmed)
+        {
+            Restore(confirmed);
+            return pending = new Operation(confirmed);
+        }
+
         private Operation Apply(StageState target, bool animate, string[] fadeActors)
         {
             var poses = Prepare(target);

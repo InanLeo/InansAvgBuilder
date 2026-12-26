@@ -43,8 +43,10 @@ public static class OpeningTrial
     private static InputSettings previous;
 
     private static readonly bool Staged = Environment.GetCommandLineArgs().Contains("-runnerStage");
+    private static readonly bool Media = Environment.GetCommandLineArgs().Contains("-runnerMedia");
     private static StoryRunner StartSample() => Staged
-        ? VNManager.BeginStageTrial(StoryRunner.StageSample.Opening) : VNManager.BeginOpeningTrial();
+        ? VNManager.BeginStageTrial(Media ? StoryRunner.StageSample.FullOpening : StoryRunner.StageSample.Opening)
+        : VNManager.BeginOpeningTrial();
 
     static OpeningTrial() => EditorApplication.update += Tick;
 
@@ -199,6 +201,12 @@ public static class OpeningTrial
             if (Staged)
             {
                 var state = Trial.ConfirmedStage;
+                if (Media)
+                    Check(Trial.PendingMedia == null && state.Audio.Tracks.Count == 0 &&
+                        state.Visuals.Panels.Single(p => p.Name == "Cinematic").Layers.Single().Asset ==
+                        FilePaths.resources_backgroundImages + texture.name &&
+                        GraphicPanelManager.instance.GetPanel("Cinematic").GetLayer(0).oldGraphics.Count == 0,
+                        "settled media and silence");
                 Check(Trial.PendingStage == null && state.Actors.Count == 0 && state.Speech.Line == row &&
                     state.Speech.Part == part && state.Speech.Locale == Locale && state.Speech.Label == name &&
                     state.Speech.Prefix == Text.preText && state.Speech.Prefix + state.Speech.Text == expected,
@@ -306,6 +314,9 @@ public static class OpeningTrial
             if (trial)
             {
                 stale = Trial.Current;
+                if (Media)
+                    Check(Trial.PendingMedia?.Owner == stale && Trial.ConfirmedStage == null &&
+                        Trial.PendingMedia.Join == stale.Instruction, "non-waiting shot joins the first reveal");
                 Check(stale.Instruction == 2 && stale.Reason == Wait.Reveal, "Say reached opening");
                 Check(!interrupted.Complete(interruptedStep) && !Trial.Complete(interruptedStep) &&
                     Trial.Confirm(interruptedStep, frame) == Result.Rejected && Trial.Current == stale,

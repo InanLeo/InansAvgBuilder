@@ -42,10 +42,34 @@ namespace VISUALNOVEL
             internal RenderTexture Target;
             internal VideoPlayer.ErrorEventHandler OnError;
 
-            internal bool Ready => Graphic.renderer != null && Graphic.renderer.material == Material && Material != null &&
-                (ReferenceEquals(Target, null) || (Target != null && Target.IsCreated() &&
-                    Graphic.video != null && Graphic.audio != null && Graphic.video.targetTexture == Target &&
-                    Graphic.video.GetTargetAudioSource(0) == Graphic.audio && Graphic.video.isPrepared && Graphic.video.isPlaying && Graphic.video.frame >= 0));
+            internal string Key;
+            internal UnityEngine.UI.RawImage Renderer;
+            internal Texture Expected;
+            internal VideoClip Clip;
+            internal VideoPlayer Player;
+            internal AudioSource Output;
+
+            // The resource path alone cannot identify what RawImage actually displays.
+            internal bool Owned => Renderer != null && Graphic.renderer == Renderer &&
+                Material != null && Renderer.material == Material && Graphic.graphicPath == Key && Expected != null &&
+                (ReferenceEquals(Target, null) ? !Graphic.isVideo :
+                    Target != null && Player != null && Player == Graphic.video && Output != null &&
+                    Output == Graphic.audio && Clip != null && Player.clip == Clip &&
+                    Player.targetTexture == Target && Player.GetTargetAudioSource(0) == Output);
+
+            internal bool BoundTexture => Owned && Renderer.texture == Expected &&
+                Material.GetTexture("_MainTex") == Expected;
+
+            internal bool Ready => BoundTexture && Renderer.isActiveAndEnabled &&
+                (ReferenceEquals(Target, null) || (Target.IsCreated() &&
+                    Player.isPrepared && Player.isPlaying && Player.frame >= 0));
+
+            internal void Rebind()
+            {
+                if (!Owned) throw new InvalidOperationException("Replaced stage surface.");
+                if (Renderer.texture != Expected) Renderer.texture = Expected;
+                if (Material.GetTexture("_MainTex") != Expected) Material.SetTexture("_MainTex", Expected);
+            }
 
             internal void Opacity(float amount, Texture mask)
             {
@@ -57,31 +81,32 @@ namespace VISUALNOVEL
 
             internal void Detach()
             {
-                if (Graphic.video != null && OnError != null)
-                    Graphic.video.errorReceived -= OnError;
+                if (Player != null && OnError != null)
+                    Player.errorReceived -= OnError;
                 OnError = null;
             }
 
             internal void Release()
             {
                 Detach();
-                if (Graphic.audio != null)
+                if (Output != null)
                 {
-                    Graphic.audio.mute = true;
-                    Graphic.audio.Stop();
+                    Output.mute = true;
+                    Output.Stop();
                 }
-                if (Graphic.video != null)
+                if (Player != null)
                 {
-                    Graphic.video.Stop();
-                    Graphic.video.targetTexture = null;
-                    Graphic.video.clip = null;
+                    Player.Stop();
+                    Player.targetTexture = null;
+                    Player.clip = null;
                 }
-                if (Graphic.renderer != null)
+                if (Renderer != null)
                 {
-                    Graphic.renderer.enabled = false;
-                    Graphic.renderer.texture = null;
-                    Graphic.renderer.material = null;
-                    Graphic.Destory();
+                    Renderer.enabled = false;
+                    Renderer.texture = null;
+                    Renderer.material = null;
+                    if (Graphic.renderer == Renderer) Graphic.Destory();
+                    else Destroy(Renderer.gameObject);
                 }
                 if (Target != null)
                 {
@@ -165,7 +190,7 @@ namespace VISUALNOVEL
                 if (!current.TryGetValue(layer, out var surface) && (op == null || !op.Added.Contains(layer)))
                     return false;
                 if (layer.currentGraphic != surface?.Graphic || layer.oldGraphics.Count != 0 ||
-                    layer.panel == null || (surface != null && surface.Graphic.renderer == null)) return false;
+                    layer.panel == null || (surface != null && !surface.Owned)) return false;
                 expected--;
             }
             return expected == 0;
@@ -196,8 +221,12 @@ namespace VISUALNOVEL
                     var layer = binding.Panel.GetLayer(spec.Depth, true);
                     if (!current.TryGetValue(layer, out var prior)) op.Added.Add(layer);
                     if (spec.Empty) op.Next.Add(layer, null);
-                    else if (prior != null && prior.Graphic.graphicPath == spec.Asset && prior.Graphic.isVideo == spec.Video)
+                    else if (prior != null && prior.Key == spec.Asset &&
+                        (spec.Video ? prior.Clip == binding.Clip : prior.Expected == binding.Image))
+                    {
+                        if (immediate) prior.Rebind();
                         op.Next.Add(layer, prior);
+                    }
                     else op.Next.Add(layer, Create(op, layer, binding));
                 }
                 foreach (var item in current)
@@ -223,12 +252,14 @@ namespace VISUALNOVEL
                 : new GraphicObject(layer, key, binding.Image, false);
             var item = new Surface
             {
-                Graphic = graphic,
+                Graphic = graphic, Key = key, Renderer = graphic.renderer,
+                Clip = binding.Clip, Player = graphic.video, Output = graphic.audio,
+                Expected = graphic.isVideo ? graphic.video.targetTexture : binding.Image,
                 Material = graphic.renderer.material,
                 Target = graphic.isVideo ? graphic.video.targetTexture : null
             };
             op.Created.Add(item);
-            graphic.renderer.texture = item.Material.GetTexture("_MainTex");
+            item.Rebind();
             item.Opacity(0, op.Mask);
             if (graphic.isVideo)
             {
@@ -266,19 +297,23 @@ namespace VISUALNOVEL
 
         internal bool FastForward(Operation op)
         {
-            if (op == null || op != pending || !Bound || op.Error != null) return false;
+            if (!Current(op)) return false;
             op.Immediate = true;
             Advance(op, 0);
             return op.Error == null;
         }
 
+        internal bool Current(Operation op) => op != null && op == pending && Bound &&
+            op.Error == null && OwnsLayers(op) && op.Next.Values.All(item => item == null || item.BoundTexture);
+
+        internal bool Ready(Operation op) => Current(op) && op.Progress >= 1 &&
+            memory.StageAlpha == (op.Target.Memory ? 1 : 0) &&
+            op.Next.Values.All(item => item == null || item.Ready);
+
         internal bool TryConfirm(Operation op, out StageVisuals confirmed)
         {
             confirmed = null;
-            if (op == null || op != pending || !Bound || op.Error != null || op.Progress < 1 || !OwnsLayers(op) ||
-                memory.StageAlpha != (op.Target.Memory ? 1 : 0) ||
-                op.Next.Values.Any(item => item != null && !item.Ready))
-                return false;
+            if (!Ready(op)) return false;
             pending = null;
             foreach (var item in current)
                 if (!op.Next.TryGetValue(item.Key, out var next) || item.Value != next)

@@ -81,7 +81,9 @@ namespace DIALOGUE
                 Debug.LogWarning("试验会话不允许替换对白，请返回主菜单重新开始。");
                 return null;
             }
-            if (runner.ActorTrial)
+            if (runner.VideoTrial)
+                runner.BeginVideo(source);
+            else if (runner.ActorTrial)
                 runner.BeginActors(source, CommandManager.instance.Contracts);
             else if (runner.InputSource != null)
                 runner.BeginTextInput(source);
@@ -89,7 +91,9 @@ namespace DIALOGUE
                 runner.BeginFlowers(source);
             else
                 PrepareOpening(runner, source, CommandManager.instance.Contracts);
-            if (!runner.ActorTrial && runner.InputSource == null && !runner.FlowerTrial && runner.Diagnostic == null)
+            if (runner.MediaTrial && runner.Diagnostic == null)
+                runner.PrepareMedia(source, CommandManager.instance.Contracts);
+            if (!runner.VideoTrial && !runner.ActorTrial && runner.InputSource == null && !runner.FlowerTrial && runner.Diagnostic == null)
             {
                 // Both image calls use the Cinematic panel. Check the actual dependencies before row one.
                 if (GraphicPanelManager.instance?.GetPanel("Cinematic") == null ||
@@ -155,6 +159,26 @@ namespace DIALOGUE
 
         private IEnumerator PresentTrial(StoryRunner runner)
         {
+            if (runner.MediaTrial)
+            {
+                // Main Menu releases its persistent music channel on scene change.
+                var first = runner.Current;
+                double deadline = Time.realtimeSinceStartupAsDouble + 20;
+                yield return null;
+                while (Trial == runner && runner.Current == first &&
+                    (MemoryController.instance == null || !MemoryController.instance.StageReady ||
+                     AudioManager.instance == null || AudioManager.instance.channels.Values.Any(c => !c.StageIdle)))
+                {
+                    if (Time.realtimeSinceStartupAsDouble >= deadline)
+                    {
+                        runner.Reject(first, "舞台或菜单音轨尚未释放，请返回主菜单。");
+                        Debug.LogWarning(runner.Diagnostic);
+                        break;
+                    }
+                    yield return null;
+                }
+                if (Trial != runner) yield break;
+            }
             while (!runner.Current.Terminal)
             {
                 var step = runner.Current;
@@ -213,6 +237,20 @@ namespace DIALOGUE
                     if (runner.ChapterTrial)
                     {
                         yield return RunChapterCommands(runner, step, line);
+                        continue;
+                    }
+                    if (runner.HasMediaCommand(step))
+                    {
+                        var group = runner.LaunchMediaCommand(step);
+                        // The sole parallel command in the pinned opening enables speaker highlighting.
+                        if (group != null && line.commandData.commands.Count == 2)
+                        {
+                            var other = line.commandData.commands[1];
+                            CommandManager.instance.Execute(other.name, other.arguments);
+                        }
+                        while (runner.Current == step && !runner.FinishMediaCommand(step, group))
+                            yield return null;
+                        if (runner.Diagnostic != null) Debug.LogWarning(runner.Diagnostic);
                         continue;
                     }
                     // Retain the verified legacy handlers and wait order. No command can change chapters.

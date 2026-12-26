@@ -116,7 +116,7 @@ namespace VISUALNOVEL
 
         private void Update()
         {
-            if (pending != null && Bound) Advance(pending, AudioManager.TRACK_TRANSITION_SPEED * Time.deltaTime);
+            if (Current(pending)) Advance(pending, AudioManager.TRACK_TRANSITION_SPEED * Time.deltaTime);
         }
 
         private static void Advance(Operation op, float step)
@@ -132,16 +132,23 @@ namespace VISUALNOVEL
 
         internal bool FastForward(Operation op)
         {
-            if (op == null || op != pending || !Bound) return false;
+            if (!Current(op)) return false;
             Advance(op, 1);
             return true;
         }
 
+        internal bool Current(Operation op) => op != null && op == pending && Bound &&
+            op.Changes.All(item => manager.TryGetChannel(item.Channel.channelIndex) == item.Channel &&
+                item.Channel.activeTrack == item.Before &&
+                (item.After == null || item.After.StageSource != null) &&
+                (item.Before == null || item.Before.StageSource != null));
+
+        internal bool Ready(Operation op) => Current(op) && op.Changes.All(item => item.Ready);
+
         internal bool TryConfirm(Operation op, out StageAudio confirmed)
         {
             confirmed = null;
-            if (op == null || op != pending || !Bound || op.Changes.Any(item =>
-                item.Channel.activeTrack != item.Before || !item.Ready)) return false;
+            if (!Ready(op)) return false;
 
             pending = null;
             foreach (var item in op.Changes)

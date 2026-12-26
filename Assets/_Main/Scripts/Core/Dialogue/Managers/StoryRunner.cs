@@ -161,7 +161,7 @@ namespace DIALOGUE
 
         internal bool Complete(Step step)
         {
-            if (StageTrial && (SessionChanged || step?.Reason == Wait.Reveal)) return false;
+            if (StageTrial && (SessionChanged || step?.Reason == Wait.Reveal || HasMediaCommand(step))) return false;
             return CompleteCore(step);
         }
 

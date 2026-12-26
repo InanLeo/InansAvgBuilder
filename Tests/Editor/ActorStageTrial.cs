@@ -389,6 +389,8 @@ public static partial class ActorStageTrial
         while (work.MoveNext()) yield return null;
     }
 
+    static partial void IntegratedRoute(string[] traces, ref IEnumerator work);
+
     private static IEnumerator Run()
     {
         while (MainMenu.instance == null || !LocalizationSettings.InitializationOperation.IsDone) yield return null;
@@ -399,6 +401,14 @@ public static partial class ActorStageTrial
         StagePresenter.Operation late = null;
         for (int pass = 0; pass < 3; pass++)
         {
+            if (pass == 1 && Environment.GetCommandLineArgs().Contains("-runnerMedia"))
+            {
+                IEnumerator work = null;
+                IntegratedRoute(traces, ref work);
+                if (work == null) throw new InvalidOperationException("Missing RunnerMediaTrial.");
+                while (work.MoveNext()) yield return null;
+                yield break;
+            }
             if (pass == 1 && Environment.GetCommandLineArgs().Contains("-runnerStage"))
             {
                 var cases = RunnerCases(traces);
