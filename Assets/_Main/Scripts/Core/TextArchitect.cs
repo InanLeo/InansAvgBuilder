@@ -153,11 +153,15 @@ public class TextArchitect
 
     public void Stop()
     {
-        if (!isBuilding)
+        var handle = buildProcess;
+        if (handle == null)
             return;
 
-        tmpro.StopCoroutine(buildProcess);
+        // The TMP host can be destroyed before its session during scene unload.
         buildProcess = null;
+        var host = tmpro;
+        if (host != null)
+            host.StopCoroutine(handle);
     }
 
     IEnumerator Building()
