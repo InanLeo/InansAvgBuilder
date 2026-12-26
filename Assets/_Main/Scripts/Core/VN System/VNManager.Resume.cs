@@ -34,7 +34,8 @@ namespace VISUALNOVEL
                 game.conversationManager.GetConversationQueue().Length != 0 || history == null ||
                 history.isViewHistory || history.history.Count > HistoryManager.HISTORY_CACHE_LIMIT ||
                 session.File.playerName != null ||
-                (wait.Reason == StoryRunner.Wait.Choice ? ChoicePanel.instance?.isWaitingOnUserChoice != true :
+                (wait.Reason == StoryRunner.Wait.Choice ? ChoicePanel.instance?.MatchesTrialChoice(
+                    owner.Line.dialoguesData.rawData, owner.ChoiceTitles) != true :
                  wait.Reason != StoryRunner.Wait.Confirm || !game.prormpt.isShowing))
                 throw new InvalidDataException("not-capturable");
 
@@ -154,16 +155,22 @@ namespace VISUALNOVEL
             issue = "unavailable";
             var game = DialogueSystem.instance;
             var owner = Session.Trial;
+            bool choosing = wait?.Reason == StoryRunner.Wait.Choice;
             if (!Application.isBatchMode || Application.companyName != "P0Isolation" || instance == null ||
                 capture == null || catalog == null || expected != Session || StagingResume || game == null ||
-                owner == null || owner.Current != wait || wait?.Reason != StoryRunner.Wait.Confirm ||
-                !game.Inputs.CanRoute || game.autoReader?.isOn == true || !capture.SameLog()) return false;
+                owner == null || owner.Current != wait || (!choosing && wait?.Reason != StoryRunner.Wait.Confirm) ||
+                !(choosing ? game.Inputs.CanSubmitPanel : game.Inputs.CanRoute) ||
+                game.autoReader?.isOn == true || !capture.SameLog()) return false;
             if (!ResumeMemory.TryPrepare(capture.Data, catalog, out var candidate, out issue)) return false;
             ResumeRequest request;
+            Action renew = null;
             try
             {
-                if (candidate.Stage == null || candidate.Boundary.Current.Locale != LocalizationSettings.SelectedLocale.Identifier.Code ||
-                    !ResumeReadback.Matches(candidate.Stage, out issue)) return false;
+                if (candidate.Boundary.Current.Locale != LocalizationSettings.SelectedLocale.Identifier.Code)
+                    throw new InvalidDataException("locale-mismatch");
+                if (candidate.Boundary.Reason != wait.Reason || (candidate.Stage == null) != choosing)
+                    throw new InvalidDataException("different-wait");
+                if (!choosing && !ResumeReadback.Matches(candidate.Stage, out issue)) return false;
                 var observed = ResumeCapture.Take(catalog, owner, wait);
                 if (!observed.SameLog() || !ResumeMemory.TryPrepare(observed.Data, catalog, out var active, out issue))
                     return false;
@@ -172,7 +179,14 @@ namespace VISUALNOVEL
                     throw new InvalidDataException("different-presentation");
                 request = new ResumeRequest(capture, catalog, candidate);
                 var incoming = request.Detached.Trial;
-                if (!incoming.PrepareAdoption(owner, candidate) || !request.Rule.Matches(incoming, incoming.Current))
+                if (choosing)
+                {
+                    renew = ChoicePanel.instance.PrepareTrialRenewal(incoming.Line.dialoguesData.rawData, incoming.ChoiceTitles);
+                    if (renew == null) throw new InvalidDataException("changed-choice");
+                }
+                else if (!incoming.PrepareAdoption(owner, candidate))
+                    throw new InvalidDataException("invalid-adoption");
+                if (!request.Rule.Matches(incoming, incoming.Current))
                     throw new InvalidDataException("invalid-adoption");
                 request.Detached.Presentation = expected.Presentation;
             }
@@ -188,7 +202,8 @@ namespace VISUALNOVEL
                 return false;
             }
             // No yields or external setters between the final ownership check and publication.
-            Session = request.Detached; // existing scene
+            renew?.Invoke();
+            Session = request.Detached; // Retain the settled scene and issue a new input owner.
             owner.RetireAdopted();
             game.Inputs.WaitForRelease();
             game.conversationManager.ResumeTrial(Session.Trial);
@@ -289,8 +304,7 @@ namespace VISUALNOVEL
             {
                 if (!ResumeReadback.Matches(request.Candidate.Stage, out var reason)) throw new InvalidDataException(reason);
             }
-            else if (decision == null || decision.question != runner.Line.dialoguesData.rawData ||
-                     !decision.choices.SequenceEqual(request.Candidate.Boundary.Options))
+            else if (!panel.MatchesTrialChoice(runner.Line.dialoguesData.rawData, request.Candidate.Boundary.Options))
                 throw new InvalidDataException("changed-choice");
             var session = request.Detached;
             var values = ResumeCapture.ReadValues(session);

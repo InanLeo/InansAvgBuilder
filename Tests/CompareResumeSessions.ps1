@@ -2,7 +2,8 @@
 # Verify real session observations from a writer that exited and a fresh isolated Editor.
 param(
     [Parameter(Mandatory)][string]$Writer,
-    [Parameter(Mandatory)][string]$Reader
+    [Parameter(Mandatory)][string]$Reader,
+    [Parameter(Mandatory)][string]$MemoryEvidence
 )
 $ErrorActionPreference = 'Stop'
 function Read-SessionReport([string]$file,[bool]$cold) {
@@ -21,7 +22,36 @@ function Read-SessionReport([string]$file,[bool]$cold) {
             throw "Unexpected output $file slot $i"
         }
     }
+    $swaps = @($lines | Where-Object { $_ -match '^P7 replacement slot=' } |
+        ForEach-Object { $_ -creplace '^P7 replacement ', 'P7 session ' })
+    if (($cold -and $swaps.Count) -or (!$cold -and
+        ($swaps.Count -ne 5 -or (Compare-Object $rows $swaps -SyncWindow 0 -CaseSensitive)))) {
+        throw "In-game replacement mismatch $file"
+    }
     return $report
+}
+# Supply the actual memory evidence.json after the independent memory comparator passes.
+# Compare measured fields directly. Never relabel a memory recovery as an in-game load.
+$reference = [System.Text.Json.Nodes.JsonNode]::Parse([IO.File]::ReadAllText((Resolve-Path $MemoryEvidence)))
+if ($reference['format'].GetValue[string]() -cne 'P7-observations-1' -or
+    $reference['kind'].GetValue[string]() -cne 'adapter') { throw 'Expected measured memory data' }
+$names = @('yuri','choose-raelin','choose-stella','return-raelin','return-stella')
+foreach ($route in 'control','load','restart') {
+    $source = if ($route -eq 'restart') { $Reader } else { $Writer }
+    $points = @(Get-Content -LiteralPath $source | Where-Object { $_.StartsWith("P7 file-point $route ") })
+    if ($points.Count -ne 5) { throw "Missing $route observations" }
+    foreach ($index in 0..4) {
+        $prefix = "P7 file-point $route $($index+1) "
+        if (!$points[$index].StartsWith($prefix)) { throw "Missing $prefix" }
+        $point = [System.Text.Json.Nodes.JsonNode]::Parse($points[$index].Substring($prefix.Length))
+        $expected = $reference['cases'][$names[$index]]['memory']
+        foreach ($key in 'decoded','current','history','historyCount') {
+            if ($null -eq $point[$key] -or
+                ![System.Text.Json.Nodes.JsonNode]::DeepEquals($point[$key],$expected[$key])) {
+                throw "Observation mismatch $route $($names[$index]) $key"
+            }
+        }
+    }
 }
 $write = Read-SessionReport $Writer $false
 $read = Read-SessionReport $Reader $true
@@ -29,4 +59,4 @@ if ($write.process -eq $read.process -or $write.token -cne $read.token -or
     (Compare-Object $write.rows $read.rows -SyncWindow 0 -CaseSensitive)) {
     throw 'Process, token or route mismatch'
 }
-"P7 session PASS cases=5 writer=$($write.process) reader=$($read.process) checks=$($write.checks)+$($read.checks)"
+"P7 session PASS cases=5 replacements=5 writer=$($write.process) reader=$($read.process) checks=$($write.checks)+$($read.checks)"

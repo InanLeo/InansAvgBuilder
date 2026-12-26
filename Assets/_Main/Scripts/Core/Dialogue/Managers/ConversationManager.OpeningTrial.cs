@@ -159,10 +159,17 @@ namespace DIALOGUE
 
         internal bool DetachPublished(StoryRunner owner, StoryRunner.Step wait)
         {
-            if (Trial != owner || presented != wait || owner.Current != wait ||
-                wait?.Reason != Wait.Confirm || trialProcess == null || !allowUserprompts ||
-                pendingChoice != null || pendingText != null) return false;
+            if (Trial != owner || owner.Current != wait || wait == null || trialProcess == null ||
+                pendingText != null) return false;
+            if (wait.Reason == Wait.Choice)
+            {
+                if (pendingChoice == null || pendingChoice != ChoicePanel.instance.lastDecision ||
+                    !ChoicePanel.instance.isWaitingOnUserChoice || presented != null) return false;
+            }
+            else if (wait.Reason != Wait.Confirm || presented != wait || !allowUserprompts ||
+                     pendingChoice != null) return false;
             dialogueSystem.StopCoroutine(trialProcess);
+            pendingChoice = null;
             trialProcess = null;
             presented = null;
             return true;

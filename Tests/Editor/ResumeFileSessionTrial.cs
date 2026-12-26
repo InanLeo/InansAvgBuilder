@@ -19,7 +19,7 @@ public static partial class ResumeCandidateTrial
 {
     private static Guid scratchToken;
     private static string scratchRoot;
-    private static bool cold;
+    private static bool cold, replacing;
     private static int cues;
 
     private static string Dependencies(ResumeCandidate candidate)
@@ -121,7 +121,8 @@ public static partial class ResumeCandidateTrial
         Check(store.TryOpenSession(slot, false, out var complete, out string revision, out var error),
             "recheck " + error);
         Check(ResumeMemory.TryPrepare(complete.Data, book, out var frozen, out _), "complete data");
-        Debug.Log($"P7 session slot={slot} revision={revision} row={frozen.Boundary.Current.Row} " +
+        string kind = replacing ? "replacement" : "session";
+        Debug.Log($"P7 {kind} slot={slot} revision={revision} row={frozen.Boundary.Current.Row} " +
             $"next={frozen.Boundary.Next?.Row} at={owner.Current.Instruction + 1} part={owner.Current.SegmentOffset + 1} " +
             $"subsequent={Hash(next)} history={HistoryDigest()}");
     }
@@ -162,6 +163,61 @@ public static partial class ResumeCandidateTrial
         return active;
     }
 
+    private static IEnumerator SwapFlower(ResumeCatalog catalog, ResumeCapture file, StoryRunner live, int slot)
+    {
+        var old = VNManager.Session;
+        var wait = live.Current;
+        bool choosing = slot <= 3;
+        var panel = ChoicePanel.instance;
+        var previous = panel.lastDecision;
+        var stale = choosing ? Buttons()[0].onClick : null;
+        Check(VariableStore.TrySetValue("code", "not-from-file"), "different in-game value");
+        int wrong = choosing ? 4 : (slot == 4 ? 5 : 4);
+        Check(Store(catalog).TryOpenSession(wrong, false, out var other, out _, out _) &&
+            !VNManager.TrySwapVisible(other, catalog, old, wait, out _) && old == VNManager.Session &&
+            panel.lastDecision == previous && wait == live.Current, "refuse different decision or branch");
+        if (choosing)
+        {
+            var title = Buttons()[0].GetComponentInChildren<TMPro.TextMeshProUGUI>();
+            string expected = title.text;
+            title.text = "other";
+            try
+            {
+                Check(!VNManager.TrySwapVisible(file, catalog, old, wait, out _) && old == VNManager.Session &&
+                    panel.lastDecision == previous && wait == live.Current, "wrong visible option rejected");
+                InvalidCapture(() => ResumeCapture.Take(catalog, live, wait));
+            }
+            finally { title.text = expected; }
+        }
+
+        Value("code", "not-from-file");
+        Check(VNManager.TrySwapVisible(file, catalog, old, wait, out var why), "rebind option or branch " + why);
+        var owner = VNManager.Session.Trial;
+        var current = owner.Current;
+        Check(old != VNManager.Session && owner != live && live.Current.Reason == Wait.Cancelled &&
+            current != wait && current.Reason == wait.Reason && !live.Choose(wait, 1) && !owner.Choose(wait, 0) &&
+            !owner.Cancel(wait) && !owner.Reject(wait, "retired") &&
+            !VNManager.TrySwapVisible(file, catalog, old, wait, out _), "stale owner retired");
+        Value("code", "007");
+        if (choosing)
+        {
+            Check(panel.lastDecision != previous && Buttons()[0].onClick != stale, "new callback generation");
+            Buttons()[0].onClick.Invoke();
+            Check(panel.isWaitingOnUserChoice, "replacement frame fenced");
+        }
+        yield return null;
+        if (choosing)
+        {
+            while (!Game.Inputs.CanSubmitPanel) yield return null;
+            stale.Invoke();
+            Check(panel.isWaitingOnUserChoice && previous.answerIndex == -1 && panel.lastDecision.answerIndex == -1 &&
+                current == owner.Current && owner.RewardOrigin == null, "retired button ignored after release");
+            Value("Raelin.love", 32);
+            Value("Stella.love", 27);
+        }
+        else Check(owner.RewardOrigin == null, "adoption did not repeat reward");
+    }
+
     private static void ConfirmWithCredit(ResumeCatalog book, StoryRunner runner)
     {
         var snapshot = ResumeCapture.Take(book, runner, runner.Current);
@@ -193,9 +249,11 @@ public static partial class ResumeCandidateTrial
         AudioManager.instance.StageCueStarted += ObserveCue;
         var book = ActorBook();
         var flowers = FlowerBook();
-        for (int slot = 1; slot <= 5; slot++)
+        for (int route = 0; route < (cold ? 5 : 10); route++)
         {
-            stage = (cold ? "cold-" : "writer-") + slot;
+            int slot = 1 + route % 5;
+            replacing = route >= 5;
+            stage = (cold ? "cold-" : replacing ? "swap-" : "writer-") + slot;
             var currentBook = slot == 1 ? book : flowers;
             if (cold)
             {
@@ -213,9 +271,16 @@ public static partial class ResumeCandidateTrial
                 {
                     while (Awaiting(live, 3)) yield return null;
                     AdvanceOnce(live);
+                    if (replacing)
+                    {
+                        var previous = VNManager.Session;
+                        Check(Store(book).TryOpenSession(slot, false, out var frozen, out _, out _) &&
+                            !VNManager.TrySwapVisible(frozen, book, previous, live.Current, out _) &&
+                            VNManager.Session == previous, "no activation during a transition");
+                    }
                     var pending = new ResumeSaveRequest(book, live);
                     Check(pending.Poll(_ => throw new InvalidOperationException()) == ResumeSaveRequest.Status.Pending &&
-                        pending.Cancel() && !Directory.EnumerateFiles(scratchRoot, "*.p7").Any(),
+                        pending.Cancel() && (replacing || !Directory.EnumerateFiles(scratchRoot, "*.p7").Any()),
                         "transition never wrote or paused playback");
                     while (Awaiting(live, 217)) yield return null;
                     Check(pending.Poll(_ => throw new InvalidOperationException()) == ResumeSaveRequest.Status.Cancelled,
@@ -231,13 +296,36 @@ public static partial class ResumeCandidateTrial
                         while (Awaiting(live, slot == 4 ? 20 : 24)) yield return null;
                     }
                 }
-                WriteAt(slot, currentBook, live);
+                if (!replacing) WriteAt(slot, currentBook, live);
+                else
+                {
+                    yield return null;
+                    Check(Store(currentBook).TryOpenSession(slot, false, out var prior, out _, out _), "reopen previous run");
+                    if (slot == 1)
+                    {
+                        SwapAt(book, prior, live);
+                        yield return null;
+                    }
+                    else
+                    {
+                        var swap = SwapFlower(flowers, prior, live, slot);
+                        while (swap.MoveNext()) yield return null;
+                    }
+                }
             }
 
             var runner = VNManager.Session.Trial;
             var sample = ResumeCapture.Take(currentBook, runner, runner.Current);
             Check(Store(currentBook).TryOpenSession(slot, false, out var onDisk, out _, out _) &&
                 sample.Data == onDisk.Data && onDisk.SameLog(), "real presentation matches reopened bytes");
+            Check(ResumeMemory.TryPrepare(onDisk.Data, currentBook, out var decoded, out var issue), "file point " + issue);
+            string routeName = cold ? "restart" : replacing ? "load" : "control";
+            var observation = new JObject
+            {
+                ["decoded"] = Point(decoded), ["current"] = Point(decoded, runner),
+                ["history"] = HistoryDigest(), ["historyCount"] = HistoryManager.instance.history.Count
+            };
+            Debug.Log($"P7 file-point {routeName} {slot} " + observation.ToString(Newtonsoft.Json.Formatting.None));
             Value("code", "007");
             Value("flag", false);
             if (slot == 1)
@@ -290,31 +378,6 @@ public static partial class ResumeCandidateTrial
                 AdvanceOnce(runner);
                 Check(runner.Current.Reason == Wait.Finished && runner.Current.NextInstruction == 28, "leave 29");
             }
-            var home = Home();
-            while (home.MoveNext()) yield return null;
-        }
-        if (!cold)
-        {
-            stage = "same-wait";
-            var live = StartLive(StoryRunner.StageSample.ActorsWithPrelude);
-            while (Game == null || live.Current == null) yield return null;
-            Game.SendMessage("OnApplicationFocus", true);
-            Time.timeScale = 4;
-            while (Awaiting(live, 3)) yield return null;
-            AdvanceOnce(live);
-            Check(Store(book).TryOpenSession(1, false, out var prior, out _, out _), "open previous session");
-            var previous = VNManager.Session;
-            Check(!VNManager.TrySwapVisible(prior, book, previous, live.Current, out _) &&
-                VNManager.Session == previous, "no activation during a transition");
-            while (Awaiting(live, 217)) yield return null;
-            yield return null;
-            var successor = SwapAt(book, prior, live);
-            yield return null;
-            ConfirmWithCredit(book, successor);
-            while (Awaiting(successor, 219)) yield return null;
-            WaitAt(successor, 219);
-            Check(successor.Current.NextInstruction == 220 && successor.Current.SegmentOffset == 1,
-                "fresh confirmation after live swap");
             var home = Home();
             while (home.MoveNext()) yield return null;
         }

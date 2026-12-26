@@ -991,6 +991,14 @@ Run [ResumeMemoryContracts.ps1](../../Tests/ResumeMemoryContracts.ps1) as in P7a
 
 **Other evidence.** Strict QA `996148d` on `270b6f1` passed 2,668 checks and its unchanged visibility comparator with no accepted faults. Only the disposable product guard was narrowed. The merged contracts passed 2,061 codec checks, 136 checks across four file processes, 82 runner checks and a 144-source non-Editor compilation. The legacy preflight does not convert player saves. The full QA disk gate, arbitrary historical scenes, a general live scene change, production save UI and player activation remain open.
 
+#### P7b in-game replacement at matching waits after `e0e26f7`
+
+The same five Chinese files now exercise the uninterrupted route, a new in-game session with a different string value and a separate cold menu process. The incoming story must still match the entire observed presentation, history, current wait and continuation. A different branch, actor display, prompt type or pending transition refuses replacement. This does not authorize a switch to another visible scene. Matching unanswered choices require the displayed question, actual button titles, active controls and original unconsumed panel decision. Renewal prepares a new decision and event objects before detaching the previous coroutine. An old UnityEvent cannot answer on behalf of its successor, even when invoked after the release fence. Only the isolated media trial installs these listeners.
+
+Use the same two processes as above. Also supply `-MemoryEvidence <evidence.json>` to the comparison script after validating that file with the pinned `bafb326` memory comparator. For each route the script now compares decoded and observed point objects, history digests and counts against the measured memory recovery. It separately compares subsequent text and history between control, replacement and restart. This does not pass off these comparisons as the full QA disk suite, which additionally expects successful legacy conversions and preview data.
+
+**Evidence.** `sessionsW2.log` and `sessionsR2.log` passed 331 and 220 checks (PIDs 69040 and 68784). All 15 observed waits matched the QA-approved `observe2` recovery fields. An altered visible option refused capture and replacement. The retained event, a duplicate, an opposing answer and the old runner all failed to change rewards twice. Both branch returns retained a single parent visit. The non-Editor pass compiled 144 sources. The baseline Editor search indexing exception still precedes gameplay.
+
 ### P7c — Import legacy saves and write versioned slots
 
 1. Keep the legacy decoder read-only. Support inline conversation text with progress and file references with ranges and progress. Check the language and available content version before mapping chapter, node, segment and return positions. If cross-language alignment is uncertain, prefer the original story language and explain the limitation.

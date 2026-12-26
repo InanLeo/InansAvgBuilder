@@ -99,7 +99,12 @@ public class ChoicePanel : MonoBehaviour
 
             choiceButton.button.onClick.RemoveAllListeners();
             int buttonIndex = i;
-            choiceButton.button.onClick.AddListener(() => AcceptAnswer(buttonIndex));
+#if UNITY_EDITOR
+            if (VISUALNOVEL.VNManager.PresentationSession.Trial?.MediaTrial == true)
+                choiceButton.button.onClick = TrialClick(lastDecision, buttonIndex);
+            else
+#endif
+                choiceButton.button.onClick.AddListener(() => AcceptAnswer(buttonIndex));
             choiceButton.title.text = choices[i];
 
             float buttonWidth = Mathf.Clamp(BUTTON_WIDTH_PADDING + choiceButton.title.preferredWidth,BUTTON_MIN_WIDTH,BUTTON_MAX_WIDTH);
@@ -137,6 +142,47 @@ public class ChoicePanel : MonoBehaviour
     }
 
 #if UNITY_EDITOR
+    private Button.ButtonClickedEvent TrialClick(ChoicePanelDecision request, int index)
+    {
+        var click = new Button.ButtonClickedEvent();
+        click.AddListener(() =>
+        {
+            if (lastDecision == request) AcceptAnswer(index);
+        });
+        return click;
+    }
+
+    internal bool MatchesTrialChoice(string question, IReadOnlyList<string> titles)
+    {
+        if (!isWaitingOnUserChoice || lastDecision == null || lastDecision.answerIndex != -1 ||
+            lastDecision.question != question || !isActiveAndEnabled || titleText == null ||
+            !titleText.isActiveAndEnabled || titleText.text != question || titles == null ||
+            lastDecision.choices?.Length != titles.Count || buttons.Count != titles.Count) return false;
+        for (int i = 0; i < titles.Count; i++)
+        {
+            var item = buttons[i];
+            if (item.title == null || !item.title.isActiveAndEnabled || item.title.text != titles[i] ||
+                lastDecision.choices[i] != titles[i] || item.button == null ||
+                !item.button.isActiveAndEnabled || !item.button.IsInteractable()) return false;
+        }
+        return true;
+    }
+
+    // Allocate before detaching the old coroutine. Replacing the event object also
+    // isolates any queued delegate that was captured from the previous panel.
+    internal System.Action PrepareTrialRenewal(string question, string[] titles)
+    {
+        if (!MatchesTrialChoice(question, titles)) return null;
+        var next = new ChoicePanelDecision(question, (string[])titles.Clone());
+        var callbacks = new Button.ButtonClickedEvent[titles.Length];
+        for (int i = 0; i < titles.Length; i++) callbacks[i] = TrialClick(next, i);
+        return () =>
+        {
+            lastDecision = next;
+            for (int i = 0; i < callbacks.Length; i++) buttons[i].button.onClick = callbacks[i];
+        };
+    }
+
     internal void CancelTrialChoice(ChoicePanelDecision request)
     {
         if (!isWaitingOnUserChoice || request != lastDecision) return;
