@@ -137,11 +137,14 @@ namespace DIALOGUE
 
         private void RetireStage()
         {
-            CancelMedia();
             var operation = PendingStage;
             presenting = null;
             PendingStage = null;
-            if (operation != null) presenter.Cancel(operation);
+            try { CancelMedia(); }
+            finally
+            {
+                if (operation != null) presenter.Cancel(operation);
+            }
         }
     }
 }

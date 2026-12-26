@@ -75,20 +75,18 @@ namespace DIALOGUE
 
         private void Fail(string resource, int row, string reason)
         {
-#if UNITY_EDITOR
-            RetireStage();
-#endif
             if (ChapterTrial) ClearOperations();
             Diagnostic = $"{resource}:{row}: {reason}";
             Current = new Step(row - 1, -1, Wait.Unsupported, false);
+#if UNITY_EDITOR
+            RetireStage();
+#endif
         }
 
         // Session teardown owns the whole runner, including work that has no pending step yet.
         internal void Cancel()
         {
-#if UNITY_EDITOR
-            RetireStage();
-#endif
+            // Retire the wait and its callbacks before touching any Unity objects.
             if (ChapterTrial)
             {
                 ClearOperations();
@@ -97,6 +95,9 @@ namespace DIALOGUE
             }
             if (Current == null || !Current.Terminal)
                 Current = new Step(Current?.Instruction ?? -1, Current?.SegmentOffset ?? -1, Wait.Cancelled, false);
+#if UNITY_EDITOR
+            RetireStage();
+#endif
         }
 
         private void Enter(int index, int part)

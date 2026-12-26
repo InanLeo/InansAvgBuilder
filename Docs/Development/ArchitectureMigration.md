@@ -1076,6 +1076,12 @@ The activation trial with temporary observation probes in a disposable Editor co
 
 **Pending.** The default remains the legacy route. The trial is not a full chapter save adapter. Keep later chapters, their unresolved dispatches, actual standalone opt-in execution and human review open.
 
+### Retiring a pending reveal on return to Home (2026-12-26 UTC)
+
+Applied the exact [owned TMP handle fix and probes](../../Tests/TextStop/README.md) at `791e9f0` and `17ccdf6`. The combined session path retires the step before reaching any presenter. Media and text cancellation use their own handles. A lost dialogue object does not prevent revocation of an owned text handle. Final cleanup releases the pending fades, and only the departing manager may reset its own session. A detached resume cancels its preparation and retains the previous live session. Exceptions remain visible.
+
+Repeated the documented procedure on the integrated sources with the private product guard changed only to `GoldfishP6aCore0444`. In four D3D11 Editor processes, 24 early Home requests during actual video preparation and four after normal confirmation all reached a new empty menu session with cancelled progress, no pending media or presentation, and no owned or building text. The additional English-first run caught the original dead-TMP, live-dialogue order at en2. The same-host replacement and unrelated coroutine checks, 87 FlowerTrial checks and 82 independent runner ownership checks passed. All six Play runs reported zero errors. The existing Editor SearchDatabase exception occurs outside the observed Play window. This covers the isolated video sample and programmatic Home. It does not establish manual timing in the player.
+
 ### Opt-in full demo and live history through Home (2026-12-26 UTC)
 
 The [full journey](../../Tests/YuriJourney.md#four-chapter-ending-and-sparse-history) requires an isolated batch profile and both route switches for StoryRunner. Both paths resolve a layer image before trying a video, with explicit missing-resource refusal during runner preflight. All three chapter transitions and ending actions use the original commands and scene bindings. The pilot has three chapter exits and one localized ending dialog. Version-bound compatibility handles the exact nine failed calls across both languages without dispatching invented actions. New unknown commands are still refused.

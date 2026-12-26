@@ -228,10 +228,14 @@ namespace VISUALNOVEL
         private bool RetirePendingResume()
         {
             if (staging == null) return false;
-            staging.Error ??= "scene-retired";
-            staging.Detached.Trial.Cancel();
-            staging = null;
-            instance = null;
+            var outgoing = staging;
+            outgoing.Error ??= "scene-retired";
+            try { outgoing.Detached.Trial.Cancel(); }
+            finally
+            {
+                if (staging == outgoing) staging = null;
+                if (ReferenceEquals(instance, this)) instance = null;
+            }
             return true;
         }
 

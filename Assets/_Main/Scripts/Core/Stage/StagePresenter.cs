@@ -225,12 +225,19 @@ namespace VISUALNOVEL
         {
             if (op == null || op != pending) return false;
             pending = null;
-            if (dialogue != null && text.OwnsBuild(op.Reveal))
+            try
             {
-                text.Stop();
-                text.hurryUp = false;
+                // The dialogue and the TMP host can disappear in either order.
+                if (text.OwnsBuild(op.Reveal))
+                {
+                    text.hurryUp = false;
+                    text.Stop();
+                }
             }
-            foreach (var fade in op.Fades) fade.Kill();
+            finally
+            {
+                foreach (var fade in op.Fades) fade.Kill();
+            }
             return true;
         }
     }

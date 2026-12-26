@@ -167,8 +167,8 @@ namespace DIALOGUE
             var group = PendingMedia;
             PendingMedia = null;
             if (group == null) return;
-            if (visuals != null) visuals.Cancel(group.Visual);
-            if (audio != null) audio.Cancel(group.Sound);
+            try { if (visuals != null) visuals.Cancel(group.Visual); }
+            finally { if (audio != null) audio.Cancel(group.Sound); }
         }
     }
 }

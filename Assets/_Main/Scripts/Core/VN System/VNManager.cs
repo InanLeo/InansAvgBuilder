@@ -114,18 +114,32 @@ namespace VISUALNOVEL
 
         private void OnDestroy()
         {
-            if (instance != this)
-                return;
-
+            if (!ReferenceEquals(instance, this)) return;
 #if UNITY_EDITOR
+            // Detached preparation has not replaced the previous live session.
             if (RetirePendingResume()) return;
-            Session.Trial?.Cancel();
 #endif
 #if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
-            Session.Route?.Cancel();
+            var outgoing = Session;
+            try
+            {
+#if UNITY_EDITOR
+                outgoing.Trial?.Cancel();
 #endif
+                outgoing.Route?.Cancel();
+            }
+            finally
+            {
+                if (ReferenceEquals(instance, this))
+                {
+                    instance = null;
+                    if (Session == outgoing) Session = new GameSession();
+                }
+            }
+#else
             instance = null;
             Session = new GameSession();
+#endif
         }
 
         private void Start()
