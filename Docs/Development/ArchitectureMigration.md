@@ -1,8 +1,8 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership, manual reveal and advance, Auto pause, manual takeover, history, choice, text entry and held confirmation across scenes are verified in isolated Editor Play Mode. Text speed restoration and Inspector diagnostics passed automated checks. P3 remains open. P4 read-only comparison is in progress. P5 through P8 have not started.
+**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership, manual reveal and advance, Auto pause, manual takeover, history, choice, text entry and held confirmation across scenes are verified in isolated Editor Play Mode. Text speed restoration and Inspector diagnostics passed automated checks. P3 remains open. P4 comparison, identity and profile persistence checks are in progress. P5 through P8 have not started.
 
-**Next proposed work** — Test a versioned profile ledger using the [partial segment map](LegacyContracts.md#versioned-segment-map-at-484088b-2026-12-25-utc) and synthetic completion events for the approved Skip policy in the [P3 handoff](#p3-handoff-for-the-next-thread-2026-12-25-utc). Auto and scripted quick-read timing are verified. Run the retained Milestone A player check when the desktop is available. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Trace segment completion and accepted advance events without recording live progress. See the [profile ledger evidence](#independent-profile-ledger-at-878660a-2026-12-26-utc) and the approved Skip policy in the [P3 handoff](#p3-handoff-for-the-next-thread-2026-12-25-utc). Auto and scripted quick-read timing are verified. Run the retained Milestone A player check when the desktop is available. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -570,7 +570,14 @@ The Chinese and English probes passed 79/79 and 29/29 with the same 17 and 6 ord
 
 Isolated Play Mode passed 123/123 Chinese and 54/54 English, including the Editor validation entry. Prior route digests and the 0.500 second append matched. Branch and slot regressions passed 78/78 and 22/22. Offline checks passed 37/37 and 30/30. About nine minutes including import. No foreground or standalone run. P3 and P4 remain open.
 
-**Next.** Exercise a versioned profile ledger on isolated synthetic completion events. Verify migration, recovery, slot independence and cold restart before wiring gameplay or Skip.
+### Independent profile ledger at `878660a` (2026-12-26 UTC)
+
+[Storage contract, isolated reproduction and evidence](LegacyContracts.md#profile-read-ledger-at-878660a-2026-12-26-utc). The opt-in v1 ledger persists verified locale-specific units separately from slots, history and settings. No live recording, old save inference, translation credit or Skip change. Only twelve speech spans are mapped. Full story coverage and Skip-unread acceptance remain open.
+
+Isolated Unity Editor Play Mode passed 45/45 write and rollback checks and 11/11 in a new process, including primary hash and profile controls. ProfileLifetime cold passed 9/9, SessionReplacement 22/22 and SessionIsolation 51/51. Offline identity and map checks passed 37/37 and 30/30. The baseline SearchDatabase exception recurred before Play. No foreground or standalone run.
+
+**Next.** Compare completion and advance points on the real segment path in isolated diagnostics. Keep recording, additional reviewed mappings and the Skip gate separate. P3 and P4 remain open.
+
 ### Compatibility cases from the initial review
 
 | Case | Required handling |
