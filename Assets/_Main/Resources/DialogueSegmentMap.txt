@@ -1,0 +1,21 @@
+goldfish-segments|1|dialogue-1
+# Partial coverage. Each locale has its own read units. Do not infer missing rows.
+# resource|locale|imported SHA-256
+# physical line|segment|route from root|reviewed units
+Dialogue Files/Yuri event DEMO|zh-Hans|3F202B63E5EE925248CFC8DEE42E7A4EDA77305B427E0EB662407A0B8FE6189B
+3|1|root|yuri/opening/late@1
+7|1|root|yuri/opening/greeting@1
+8|2|root|yuri/opening/salesman@1
+Dialogue Files/Yuri event DEMO_eng|en|BD9E24617D0C9ACF596167336F37402C0330AC67C86DC2E62BFF8DF50ECDBB13
+3|1|root|yuri/opening/late@1
+7|1|root|yuri/opening/greeting@1
+8|2|root|yuri/opening/salesman@1
+Dialogue Files/Natasha Dream DEMO|zh-Hans|3D40C88511DBAB50FEBEA24A519C326121BFCFB8148F2F9BABD6FC5459227111
+360|1|root|natasha/room/seat@1
+361|1|root|natasha/room/draft@1
+Dialogue Files/Natasha Dream DEMO_eng|en|96FE5D454C269D8834BEA1154EB58DC58FA1164A44858323679689A2B65C3B98
+356|1|root|natasha/room/seat@1
+357|1|root|natasha/room/draft@1
+Dialogue Files/testing/Load2|zh-Hans|A777E4319527473D7804C3452336F155C3CCBB113850F99BEC004177ACCA87BE
+20|1|If@18>26|flowers/higher-raelin/result@1
+24|1|Else@18>26|flowers/higher-stella/result@1

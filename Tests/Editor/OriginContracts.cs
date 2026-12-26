@@ -31,6 +31,7 @@ public static class OriginContracts
     private static ConversationManager Manager => game.conversationManager;
     private static bool Waiting => game.prormpt.isShowing && !Manager.architect.isBuilding;
     private static TextAsset synthetic;
+    private static DialogueSegmentMap map;
 
     static OriginContracts() => EditorApplication.update += Tick;
 
@@ -81,7 +82,7 @@ public static class OriginContracts
         Debug.Log($"P4g PASS {stage} {message}");
     }
 
-    private static void Observe(string chapter, int row, int part, string path = "")
+    private static void Observe(string chapter, int row, int part, string path = "", string unit = null)
     {
         var asset = Resources.Load<TextAsset>(Key(chapter));
         string raw = asset.text.Replace("\r\n", "\n").Split('\n')[row - 1];
@@ -102,6 +103,9 @@ public static class OriginContracts
         for (var p = origin; p.Parent != null; p = p.Parent)
             route.Add($"{p.Branch}{p.ChoiceIndex}@{p.BranchLine}>{p.ReturnLine}");
         Check(string.Join("/", route) == path, "branch and return " + string.Join("/", route));
+        var resolved = map.Resolve(Manager.conversation, current);
+        Check(unit == null ? resolved == null : resolved?.Single() == Locale + ":" + unit,
+            $"binding {chapter} {row}.{part} {unit ?? "unknown"}");
     }
 
     private static void Answer(int option)
@@ -142,11 +146,17 @@ public static class OriginContracts
 
     private static IEnumerator Run()
     {
+        stage = "mapping";
+        var manifest = Resources.Load<TextAsset>(DialogueSegmentMap.Resource);
+        Check(DialogueSegmentMap.TryCreate(manifest.text, Resources.Load<TextAsset>, out map, out int row)
+            && map.Count == 12, "partial manifest, error row " + row);
+        Check(EditorApplication.ExecuteMenuItem("金鱼综合征/校验对白片段映射"), "validator entry");
         stage = "opening";
         LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales.Single(l => l.Identifier.Code == Locale);
         MainMenu.instance.ClickStartNewGame();
         while ((game = DialogueSystem.instance) == null || !Waiting) yield return null;
-        Observe(Chapters[0], 3, 1);
+        Observe(Chapters[0], 3, 1, unit: "yuri/opening/late@1");
+        var opening = Manager.CurrentSegment;
         var first = Manager.conversation;
         var encode = typeof(VNGameSave).GetMethod("GetConversationData", BindingFlags.NonPublic | BindingFlags.Instance);
         var decode = typeof(VNGameSave).GetMethod("ReadConversation", BindingFlags.NonPublic | BindingFlags.Static);
@@ -164,7 +174,7 @@ public static class OriginContracts
         game.OnSystemPrompt_next();
         yield return null;
         while (!Waiting || Manager.conversationProgress != 6) yield return null;
-        Observe(Chapters[0], 7, 1);
+        Observe(Chapters[0], 7, 1, unit: "yuri/opening/greeting@1");
         game.OnSystemPrompt_next();
         while (!Manager.isWaitingOnAutuTimer) yield return null;
         float start = Time.time;
@@ -175,7 +185,7 @@ public static class OriginContracts
         Debug.Log($"P4time {Locale} append={delay:F3}");
         Check(Mathf.Abs(delay - 0.5f) < 0.12f, "authored append timing");
         while (!Waiting) yield return null;
-        Observe(Chapters[0], 8, 2);
+        Observe(Chapters[0], 8, 2, unit: "yuri/opening/salesman@1");
 
         for (int i = 1; i < Chapters.Length; i++)
         {
@@ -192,6 +202,20 @@ public static class OriginContracts
             Observe(Chapters[i], i == 3 ? 12 : 3, 1);
         }
 
+        stage = "offset";
+        var natasha = Manager.conversation;
+        int seat = English ? 356 : 360;
+        foreach (int sourceRow in new[] { 27, seat, seat + 1, English ? 360 : 364 })
+        {
+            game.prormpt.Hide();
+            Manager.StopConversation();
+            natasha.SetProgress(sourceRow - 1);
+            game.Say(natasha);
+            while (!Waiting) yield return null;
+            Observe(Chapters[3], sourceRow, 1, unit: sourceRow == seat ? "natasha/room/seat@1" :
+                sourceRow == seat + 1 ? "natasha/room/draft@1" : null);
+        }
+
         stage = "reload";
         game.prormpt.Hide();
         game.Say(restored);
@@ -199,6 +223,8 @@ public static class OriginContracts
         Check(Manager.architect.currentText == DialogueParser.Parse(first.GetLines()[2]).dialoguesData.rawData,
             "restored visible opening");
         Check(!Manager.CurrentSegment.HasValue && !Manager.PendingSegment.HasValue, "no stale origin on restore");
+        Check(map.Resolve(restored, Manager.CurrentSegment) == null && map.Resolve(restored, opening) == null,
+            "legacy and stale observations unresolved");
         first.GetLines().Insert(0, "inserted");
         Check(first.Origin == null, "mutated source rejected");
         if (English) yield break;
@@ -226,7 +252,8 @@ public static class OriginContracts
             Check(arm.Branch == DialogueOrigin.Route.Choice && arm.ChoiceIndex == option &&
                 arm.BranchLine == 10 && arm.SourceLine(0) == (option == 0 ? 13 : 15) &&
                 arm.ReturnLine == 17 && arm.Parent == Manager.conversation.Origin.Parent, "choice assignment source");
-            Observe(flowers, option == 0 ? 20 : 24, 1, option == 0 ? "If@18>26" : "Else@18>26");
+            Observe(flowers, option == 0 ? 20 : 24, 1, option == 0 ? "If@18>26" : "Else@18>26",
+                option == 0 ? "flowers/higher-raelin/result@1" : "flowers/higher-stella/result@1");
             Check(VariableStore.TryGetValue("Raelin.love", out var r) && Convert.ToInt32(r) == (option == 0 ? 42 : 32) &&
                 VariableStore.TryGetValue("Stella.love", out var s) && Convert.ToInt32(s) == (option == 0 ? 27 : 37),
                 "single reward");
@@ -268,6 +295,43 @@ public static class OriginContracts
                 game.OnSystemPrompt_next();
                 while (!Waiting || Manager.GetConversationQueue().Length != 1) yield return null;
                 Observe(Nested, 23, 1);
+            }
+            stage = "edits";
+            const string header = "goldfish-segments|1|dialogue-1\n" + Folder + Nested + "|zh-Hans|";
+            const string a = "demo/main/a@1", b = "demo/main/b@1";
+            const string echo = "narrator \"echo\"";
+            UnityEngine.Object.Destroy(synthetic);
+            synthetic = new TextAsset(echo + "\n" + echo) { name = Nested };
+            var original = header + DialogueSegmentMap.Version(synthetic) + "\n1|1|root|" + a + "," + b;
+            Check(DialogueSegmentMap.TryCreate(original, Resources.Load<TextAsset>, out var before, out _),
+                "explicit combined unit binding");
+            Load(Nested);
+            while (!Waiting) yield return null;
+            Check(before.Resolve(Manager.conversation, Manager.CurrentSegment)
+                .SequenceEqual(new[] { Locale + ":" + a, Locale + ":" + b }), "combined coverage");
+            game.OnSystemPrompt_next();
+            while (!Waiting || Manager.conversationProgress != 1) yield return null;
+            Check(before.Resolve(Manager.conversation, Manager.CurrentSegment) == null, "same text stays separate");
+
+            UnityEngine.Object.Destroy(synthetic);
+            synthetic = new TextAsset(echo + "\nnarrator \"ec{a}ho\"\n" + echo) { name = Nested };
+            Check(!DialogueSegmentMap.TryCreate(original, Resources.Load<TextAsset>, out _, out _),
+                "old manifest rejected on changed source");
+            string reviewed = header + DialogueSegmentMap.Version(synthetic) + "\n2|1|root|" + a + "\n2|2|root|" + b;
+            Check(DialogueSegmentMap.TryCreate(reviewed, Resources.Load<TextAsset>, out var after, out _),
+                "explicit rebind after insertion and split");
+            Load(Nested);
+            while (!Waiting) yield return null;
+            Check(before.Resolve(Manager.conversation, Manager.CurrentSegment) == null &&
+                after.Resolve(Manager.conversation, Manager.CurrentSegment) == null, "unmapped insertion at former span");
+            foreach (string unit in new[] { a, b })
+            {
+                game.OnSystemPrompt_next();
+                yield return null;
+                while (!Waiting || Manager.conversationProgress != 1 ||
+                    Manager.CurrentSegment?.Segment != (unit == a ? 1 : 2)) yield return null;
+                Check(after.Resolve(Manager.conversation, Manager.CurrentSegment)?.Single() == Locale + ":" + unit,
+                    "split coverage " + unit);
             }
         }
         finally

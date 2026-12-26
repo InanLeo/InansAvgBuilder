@@ -4,6 +4,7 @@ $ErrorActionPreference = 'Stop'
 $core = Join-Path $PSScriptRoot '../Assets/_Main/Scripts/Core'
 $files = @(
     "$PSScriptRoot/SegmentIdentity.cs"
+    "$PSScriptRoot/SegmentMapContracts.cs"
     "$core/Dialogue/DialogueParser.cs"
     "$core/Dialogue/Data Container/DialogueLine.cs"
     "$core/Dialogue/Data Container/DL_DIALOGUE_DATA.cs"
@@ -11,8 +12,10 @@ $files = @(
     "$core/Dialogue/Data Container/DL_SPEAKER_DATA.cs"
     "$core/Dialogue/Managers/Conversation.cs"
     "$core/Dialogue/Managers/DialogueOrigin.cs"
+    "$core/Dialogue/Managers/DialogueSegmentMap.cs"
     "$core/VN System/Data Containers/VN_ConversationData.cs"
     "$core/VN System/Data Containers/VN_ConversationdataCompressed.cs"
 )
 Add-Type -Path $files
 [SegmentIdentity]::Run((Join-Path $PSScriptRoot '../Assets/_Main/Resources/Dialogue Files'))
+[SegmentMapContracts]::Run((Join-Path $PSScriptRoot '../Assets/_Main/Resources'))

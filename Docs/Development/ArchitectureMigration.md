@@ -2,7 +2,7 @@
 
 **Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership, manual reveal and advance, Auto pause, manual takeover, history, choice, text entry and held confirmation across scenes are verified in isolated Editor Play Mode. Text speed restoration and Inspector diagnostics passed automated checks. P3 remains open. P4 read-only comparison is in progress. P5 through P8 have not started.
 
-**Next proposed work** — Validate a reviewed mapping against [observed segment origins](LegacyContracts.md#live-conversation-provenance-at-b211033-2026-12-25-utc), then test read persistence for the approved Skip policy in the [P3 handoff](#p3-handoff-for-the-next-thread-2026-12-25-utc). Auto and scripted quick-read timing are verified. Run the retained Milestone A player check when the desktop is available. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Test a versioned profile ledger using the [partial segment map](LegacyContracts.md#versioned-segment-map-at-484088b-2026-12-25-utc) and synthetic completion events for the approved Skip policy in the [P3 handoff](#p3-handoff-for-the-next-thread-2026-12-25-utc). Auto and scripted quick-read timing are verified. Run the retained Milestone A player check when the desktop is available. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -564,6 +564,13 @@ New Game and Load currently lose source identity when constructing conversations
 The Chinese and English probes passed 79/79 and 29/29 with the same 17 and 6 ordered route rows as before. Both timed appends measured 0.500 seconds before and after. The earlier nested execution defect remains visible. Two direct-start controls missed the expected Tsumugi entry before the change. The paired runs used the same short wait before Load. Regression checks passed for nested contracts (78), choices and text input (29), session replacement (22), reading sources (65) and the offline fixture (37). About 14 minutes including fresh import and serial Editor runs. No standalone launch, physical input, full traversal or human acceptance.
 
 **Next.** Validate a small, explicit mapping against the actual imported version and parser contract in isolation. Check branch and return evidence and reject unknown or stale entries before assigning any semantic key. Then prove durable, independent read storage. P3 and P4 remain open.
+### Versioned segment mapping at `484088b` (2026-12-25 UTC)
+
+[Resolver, partial manifest and verification](LegacyContracts.md#versioned-segment-map-at-484088b-2026-12-25-utc). Twelve explicit speech spans cover selected Yuri and Natasha passages in both languages and the two Chinese Load2 outcomes. Lookup requires verified source, locale, imported version, parser contract, segment and complete branch evidence. Unlisted or ambiguous observations stay unknown. No cross-language credit or change to advancement.
+
+Isolated Play Mode passed 123/123 Chinese and 54/54 English, including the Editor validation entry. Prior route digests and the 0.500 second append matched. Branch and slot regressions passed 78/78 and 22/22. Offline checks passed 37/37 and 30/30. About nine minutes including import. No foreground or standalone run. P3 and P4 remain open.
+
+**Next.** Exercise a versioned profile ledger on isolated synthetic completion events. Verify migration, recovery, slot independence and cold restart before wiring gameplay or Skip.
 ### Compatibility cases from the initial review
 
 | Case | Required handling |
