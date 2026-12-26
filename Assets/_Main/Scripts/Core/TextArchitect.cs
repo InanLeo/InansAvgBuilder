@@ -180,6 +180,18 @@ public class TextArchitect
 
     }
 
+#if UNITY_EDITOR
+    internal bool OwnsBuild(Coroutine handle) => handle != null && buildProcess == handle;
+
+    internal void RestoreSegment(string prefix, string text)
+    {
+        preText = prefix;
+        targetText = text;
+        Prepare_Instant();
+        OnComplete();
+    }
+#endif
+
     public void ForceComplete()
     {
         switch (buildmethod)

@@ -243,6 +243,22 @@ namespace CHARACTERS
         }
 
 
+#if UNITY_EDITOR
+        // Called only on a dedicated stage actor with no legacy motion or highlights in flight.
+        internal void ApplyStagePose(bool left, bool lit, Vector2? position, RectTransform prefab)
+        {
+            facingLeft = left;
+            highlighted = lit;
+            SetColor(color);
+            root.anchorMin = prefab.anchorMin;
+            root.anchorMax = prefab.anchorMax;
+            if (position.HasValue)
+                SetPosition(position.Value);
+            else
+                targetPosition = default;
+        }
+#endif
+
         public virtual void SetColor(Color color)
         {
             this.color = color;
