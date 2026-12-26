@@ -23,7 +23,12 @@ namespace DIALOGUE
         {
             var dialogue = DialogueSystem.instance;
             if (dialogue != null)
+            {
+#if UNITY_EDITOR
+                dialogue.Inputs.ResumeInputEpoch++;
+#endif
                 dialogue.Inputs.WaitForRelease();
+            }
         }
 
         internal void Bind(InputAction confirm)
@@ -60,6 +65,11 @@ namespace DIALOGUE
         private bool focused = true;
 
 #if UNITY_EDITOR
+        internal int ResumeInputEpoch { get; private set; }
+        // Staging intentionally disables CanRoute. Check competing owners separately.
+        internal bool AllowsResume(bool choice) => focused && !MenuOwnsInput && !LogOpen &&
+            (InputPanel.instance == null || !InputPanel.instance.isWaitingOnUserInput) &&
+            (ChoicePanel.instance != null && ChoicePanel.instance.isWaitingOnUserChoice == choice);
         internal bool HasFocus => focused;
         internal bool WaitingForRelease => waitingForRelease;
 #endif
@@ -77,6 +87,9 @@ namespace DIALOGUE
             if (focused == value)
                 return;
 
+#if UNITY_EDITOR
+            if (!value) ResumeInputEpoch++;
+#endif
             focused = value;
             if (focused)
                 WaitForRelease();

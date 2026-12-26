@@ -125,6 +125,36 @@ public static partial class ResumeCandidateTrial
         while (locale.MoveNext()) yield return null;
     }
 
+    private static IEnumerator InterruptRestore(ResumeCapture snapshot, ResumeCatalog book, bool menu)
+    {
+        var previous = VNManager.Session;
+        Check(VariableStore.CreateVariable("menu", "retained"), "interruption sentinel");
+        Check(VNManager.TryResume(snapshot, book, out var request, out var issue), "interrupt reserve " + issue);
+        while (!request.Validating && request.Error == null) yield return null;
+        Check(request.Error == null && !request.Published && VNManager.Session == previous, "interrupt validation");
+        Game.SendMessage("OnApplicationFocus", true);
+        Game.OnUserPrompt_next();
+        if (menu) VNMenuManager.instance.OpenLoadPage();
+        else Game.SendMessage("OnApplicationFocus", false);
+        while (!request.Published && request.Error == null) yield return null;
+        yield return null;
+        Check(!request.Published && request.Error == "input-owner" && VNManager.Session == previous &&
+            request.Detached.Trial.Current.Reason == Wait.Cancelled && VNManager.StagingResume &&
+            (menu ? VNMenuManager.instance.IsOpen : !Game.Inputs.HasFocus), "retain competing owner " + request.Error);
+        Value("menu", "retained");
+        if (menu) VNMenuManager.instance.CloseRoot();
+        else Game.SendMessage("OnApplicationFocus", true);
+        yield return null;
+        Game.OnUserPrompt_next();
+        Check(!request.Published && !Game.Inputs.CanRoute && VNManager.Session == previous &&
+            !VNManager.TryResume(snapshot, book, out _, out _), "release cannot revive stale request");
+        var home = Home();
+        while (home.MoveNext()) yield return null;
+        Check(VNManager.Session == previous && !request.Published, "explicit return");
+        VariableStore.RemoveVariable("menu");
+        Debug.Log("P7 retained previous session during " + (menu ? "Load menu" : "focus loss"));
+    }
+
     private static IEnumerator Restore(ResumeCapture snapshot, ResumeCatalog book, StoryRunner.Step stale, bool damage = false, bool disableBody = false)
     {
         var previous = VNManager.Session;
@@ -287,6 +317,12 @@ public static partial class ResumeCandidateTrial
                 while (fail.MoveNext()) yield return null;
                 var body = Restore(snapshot, actors, original, true, true);
                 while (body.MoveNext()) yield return null;
+                stage = "actor-interrupt";
+                foreach (bool menu in new[] { true, false })
+                {
+                    var interrupted = InterruptRestore(snapshot, actors, menu);
+                    while (interrupted.MoveNext()) yield return null;
+                }
                 stage = "actor-restore";
                 var restore = Restore(snapshot, actors, original);
                 while (restore.MoveNext()) yield return null;

@@ -1011,6 +1011,12 @@ Use the same two processes as above. Also supply `-MemoryEvidence <evidence.json
 
 **Edition boundary.** All nine source files in the actual disposable Editor project and Develop matched the imported hashes in the map. The map itself was `BBED03461D303B480A5B6A48C504ABD5332A369A9484AFA77B09F8C7E1041D6E` in both. The Git integration worktree's CRLF map was `A0E0E9D59AA89264189188EEF4415672AD5B12744643810759B16E8F1AC95970`. Do not transfer version-sensitive evidence to that alternate export. P8 must preflight the actual export and map before launching Unity. No text normalization or identity change was made.
 
+### Interrupted cold handoff (2026-12-26 UTC)
+
+QA `37e5662` showed that opening Load during the last staging frame allowed a background publication at `c94b5ac`. The batch candidate now checks the input router, focus, log, menu, text entry and expected choice ownership again at the publication boundary. A closed modal or lost focus invalidates the prior input epoch. A competing owner cancels the detached runner and leaves the scene fenced, with the old session and modal intact. Releasing input cannot revive the cancelled request. The test explicitly retires the scene before requesting a fresh restore. This is an isolated main-menu entry, with no automatic scene replacement over the modal and no interactive recovery UI.
+
+The activation trial with temporary observation probes in a disposable Editor copy passed 311 checks (`interrupt2.log`). It opens the actual Load page at validation and separately sends focus loss. Each retains the menu sentinel and old owner, refuses staged callbacks, and requires explicit release and exit. The fresh retry reached Honda 217.1, Asako 219.2 and 365 with the uninterrupted digest `36E5716C3B71FA44`. QA `bafb326` accepted all five memory cases and eleven refusals. Wrong anchors and disabled Asako body still reject publication. The normal player and old save reader are outside this gate.
+
 ### P7c — Import legacy saves and write versioned slots
 
 1. Keep the legacy decoder read-only. Support inline conversation text with progress and file references with ranges and progress. Check the language and available content version before mapping chapter, node, segment and return positions. If cross-language alignment is uncertain, prefer the original story language and explain the limitation.

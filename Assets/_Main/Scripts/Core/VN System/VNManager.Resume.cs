@@ -86,6 +86,12 @@ namespace VISUALNOVEL
             internal readonly ResumeRule Rule;
             internal readonly ResumeCandidate Candidate;
             internal bool Validating, Published;
+            internal InputRouter Input;
+            internal int InputEpoch;
+
+            internal bool Interrupted => Input != null && (DialogueSystem.instance == null ||
+                DialogueSystem.instance.Inputs != Input || InputEpoch != Input.ResumeInputEpoch ||
+                !Input.AllowsResume(Candidate.Boundary.Reason == StoryRunner.Wait.Choice));
             internal string Error;
 
             internal ResumeRequest(ResumeCapture capture, ResumeCatalog catalog, ResumeCandidate candidate)
@@ -196,6 +202,7 @@ namespace VISUALNOVEL
                 return false;
             }
             if (Session != expected || owner.Current != wait || Session.Trial != owner ||
+                game != DialogueSystem.instance || !(choosing ? game.Inputs.CanSubmitPanel : game.Inputs.CanRoute) ||
                 !game.conversationManager.DetachPublished(owner, wait))
             {
                 issue = "changed-owner";
@@ -241,14 +248,23 @@ namespace VISUALNOVEL
                         request.Candidate.Boundary.Current.Locale != LocalizationSettings.SelectedLocale.Identifier.Code)
                         throw new InvalidDataException("stale-owner");
                     if (Time.realtimeSinceStartupAsDouble >= deadline) throw new TimeoutException("stage-timeout");
-                    if (!prepare.MoveNext()) break;
+                    if (request.Interrupted) throw new InvalidDataException("input-owner");
+                    if (!prepare.MoveNext())
+                    {
+                        if (request.Interrupted) throw new InvalidDataException("input-owner");
+                        break;
+                    }
                 }
                 catch (Exception ex)
                 {
-                    request.Error = ex.Message;
+                    // Do not navigate over a user's modal or silently resume after a focus
+                    // change. Keep the cancelled scene fenced until explicitly retired.
+                    bool interrupted = request.Interrupted || InputRouter.MenuOwnsInput;
+                    request.Error = interrupted ? "input-owner" : ex.Message;
                     request.Detached.Trial.Cancel();
                     Debug.LogWarning("恢复试验已中止，原会话未被替换。 " + ex.Message);
-                    if (instance == this && Session == request.Previous) SceneManager.LoadScene(MainMenu.MAIN_MENU_SCENE);
+                    if (!interrupted && instance == this && Session == request.Previous)
+                        SceneManager.LoadScene(MainMenu.MAIN_MENU_SCENE);
                     yield break;
                 }
                 yield return null;
@@ -293,6 +309,8 @@ namespace VISUALNOVEL
             var current = runner.Current;
             var panel = ChoicePanel.instance;
             var decision = panel.lastDecision;
+            request.Input = game.Inputs;
+            request.InputEpoch = request.Input.ResumeInputEpoch;
             request.Validating = true;
             yield return null; // Allow deferred destruction and layout work before the final readback.
             if (game != DialogueSystem.instance || game.isRunningConversation || game.conversationManager.GetConversationQueue().Length != 0 ||
