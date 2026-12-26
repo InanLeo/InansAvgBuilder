@@ -47,9 +47,24 @@ public class AudioTrack
         return source;
     }
 
+#if UNITY_EDITOR
+    internal AudioSource StageSource => source;
+    internal int StageStarts { get; private set; }
+
+    internal void SetStageParameters(bool repeat, float gain, float speed)
+    {
+        source.loop = repeat;
+        volumeCap = gain;
+        source.pitch = speed;
+    }
+#endif
+
     public void play()
     {
         source.Play();
+#if UNITY_EDITOR
+        StageStarts++;
+#endif
     }
 
     public void Stop()

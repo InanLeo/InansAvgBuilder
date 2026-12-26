@@ -241,6 +241,12 @@ public static partial class ActorStageTrial
 
     // The P6a trial remains standalone. Extra media trials use the same menu and scene lifetimes.
     static partial void VisualBoundary(int pass, int index, StageState saved, ref IEnumerator work);
+    static partial void AudioBoundary(int pass, int index, StageState saved, ref IEnumerator work);
+    static partial void StartCueWatch();
+    static partial void RecordMedia(int pass, int index, StageState applied, Character yuri, ref StageState saved);
+    static partial void BeforeHome(int pass);
+    static partial void AfterHome(int pass);
+    static partial void EmitEvidence();
     private static StageVisuals confirmedVisuals;
     private static IEnumerator CheckVisuals(int pass, int index, StageState saved)
     {
@@ -248,6 +254,11 @@ public static partial class ActorStageTrial
         IEnumerator work = null;
         VisualBoundary(pass, index, saved, ref work);
         if (work == null) throw new InvalidOperationException("Missing VisualStageTrial.");
+        while (work.MoveNext()) yield return null;
+        if (!Environment.GetCommandLineArgs().Contains("-stageAudio")) yield break;
+        work = null;
+        AudioBoundary(pass, index, saved, ref work);
+        if (work == null) throw new InvalidOperationException("Missing AudioStageTrial.");
         while (work.MoveNext()) yield return null;
     }
 
@@ -297,6 +308,7 @@ public static partial class ActorStageTrial
             {
                 stage = new[] { "control", "continuous", "recreated" }[pass] + Rows[i];
                 var target = Target(i);
+                StageState applied = null;
                 if (pass == 0)
                 {
                     var control = Control(i);
@@ -320,6 +332,8 @@ public static partial class ActorStageTrial
                         UnityEngine.Object.Destroy(positive);
                         yield return null;
                         watcher.Additions = 0;
+                        StartCueWatch();
+                        applied = saved;
                         presenter.Restore(saved);
                         Check(!Text.isBuilding && !Game.prormpt.isShowing, "silent immediate restore");
                         var restoring = CheckVisuals(pass, i, saved);
@@ -341,6 +355,7 @@ public static partial class ActorStageTrial
                         while (!presenter.TryConfirm(op, out confirmed)) yield return null;
                         Check(confirmed == target && !presenter.TryConfirm(op, out _) &&
                             !presenter.FastForward(op) && !presenter.Cancel(op), "consume once");
+                        applied = confirmed;
                         if (pass == 1 && i == 0) saved = confirmed;
                     }
                     Check(Story.conversation == null && !Story.isRunning && Story.CurrentSegment == null &&
@@ -355,6 +370,11 @@ public static partial class ActorStageTrial
                 if (i == 0) yuri = Cast.GetCharacter("Yuri");
                 Check(yuri == Cast.GetCharacter("Yuri") && yuri.isVisable == (i == 2), "same hidden Yuri reappears");
                 var observed = ObserveStage(target);
+                RecordMedia(pass, i, applied, yuri, ref saved);
+                if (pass != 0 && Environment.GetCommandLineArgs().Contains("-stageAudio"))
+                    Check(Story.conversation == null && !Story.isRunning && Story.CurrentSegment == null &&
+                        HistoryManager.instance.history.Count == history && session == VNManager.Session,
+                        "stage confirmation leaves cursor, history and session alone");
                 if (pass == 0)
                 {
                     if (!English) Check(Hash(Text.currentText) == ChineseText[i], "independent QA text hash");
@@ -412,13 +432,16 @@ public static partial class ActorStageTrial
                 break;
             }
             Time.timeScale = 1;
+            BeforeHome(pass);
             VNMenuManager.instance.Home();
             while (MainMenu.instance == null || Game != null) yield return null;
             yield return null;
+            AfterHome(pass);
             Check(manager == null && system == null && initial.tmpro == null && yuri.root == null && session != VNManager.Session,
                 "scene and session retired");
         }
         Check(errors == 0, "no runtime errors");
+        EmitEvidence();
         stage = "complete";
     }
 }

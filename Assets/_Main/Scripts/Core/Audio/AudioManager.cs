@@ -27,6 +27,11 @@ public class AudioManager : MonoBehaviour
 
     public Dictionary<int, AudioChannel> channels = new Dictionary<int, AudioChannel>();
 
+#if UNITY_EDITOR
+    internal object StageOwner { get; set; }
+    internal event System.Action<AudioSource> StageCueStarted;
+#endif
+
     private void Awake()
     {
         if (instance == null)
@@ -79,6 +84,9 @@ public class AudioManager : MonoBehaviour
         effectSource.loop = loop;
 
         effectSource.Play();
+#if UNITY_EDITOR
+        StageCueStarted?.Invoke(effectSource);
+#endif
 
         if (!loop)
             Destroy(effectSource.gameObject, (clip.length/pitch) + 1);

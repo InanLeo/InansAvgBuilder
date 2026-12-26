@@ -16,10 +16,16 @@ namespace VISUALNOVEL
 
         internal StageVisuals Visuals { get; }
 
-        internal StageState WithVisuals(StageVisuals confirmed) =>
-            new StageState(Actors, Speech, confirmed ?? throw new ArgumentNullException(nameof(confirmed)));
+        internal StageAudio Audio { get; }
 
-        internal StageState(IEnumerable<StageActor> actors, StageSpeech speech, StageVisuals visuals = null)
+        internal StageState WithAudio(StageAudio confirmed) =>
+            new StageState(Actors, Speech, Visuals, confirmed ?? throw new ArgumentNullException(nameof(confirmed)));
+
+        internal StageState WithVisuals(StageVisuals confirmed) =>
+            new StageState(Actors, Speech, confirmed ?? throw new ArgumentNullException(nameof(confirmed)), Audio);
+
+        internal StageState(IEnumerable<StageActor> actors, StageSpeech speech,
+            StageVisuals visuals = null, StageAudio audio = null)
         {
             var ordered = actors.ToArray();
             var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -31,6 +37,7 @@ namespace VISUALNOVEL
             Actors = Array.AsReadOnly(ordered);
             Speech = speech;
             Visuals = visuals;
+            Audio = audio;
         }
     }
 

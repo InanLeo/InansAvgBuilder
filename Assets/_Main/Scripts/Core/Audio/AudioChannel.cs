@@ -17,6 +17,26 @@ public class AudioChannel
     bool isLevelingVolume => co_volumeLeveling != null;
     Coroutine co_volumeLeveling = null;
 
+#if UNITY_EDITOR
+    internal bool StageIdle => !isLevelingVolume && tracks.Count == 0 && activeTrack == null &&
+        trackContainer != null && trackContainer.childCount == 0;
+
+    internal void SetStageTrack(object owner, AudioTrack track)
+    {
+        if (owner == null || AudioManager.instance.StageOwner != owner || isLevelingVolume)
+            throw new System.InvalidOperationException("Stage does not own this channel.");
+        tracks.Clear();
+        activeTrack = track;
+        if (track != null) tracks.Add(track);
+    }
+
+    private static void CheckLegacyOwner()
+    {
+        if (AudioManager.instance.StageOwner != null)
+            throw new System.InvalidOperationException("Stage owns sustained playback.");
+    }
+#endif
+
     public AudioChannel(int channel)
     {
         channelIndex = channel;
@@ -27,6 +47,9 @@ public class AudioChannel
 
     public AudioTrack PlayTrack(AudioClip clip, bool loop, float startingVolume, float volumeCap,float pitch, string filePath)
     {
+#if UNITY_EDITOR
+        CheckLegacyOwner();
+#endif
         if(TryGetTrack(clip.name, out AudioTrack existingTrack))
         {
             if (!existingTrack.isPlaying)
@@ -122,6 +145,9 @@ public class AudioChannel
 
     public void StopTrack(bool immediate = false)
     {
+#if UNITY_EDITOR
+        CheckLegacyOwner();
+#endif
         if (activeTrack == null)
             return;
 
