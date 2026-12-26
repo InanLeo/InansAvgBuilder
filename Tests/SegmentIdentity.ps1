@@ -6,6 +6,7 @@ $core = Join-Path $PSScriptRoot '../Assets/_Main/Scripts/Core'
 $files = @(
     "$PSScriptRoot/YuriCoverage.cs"
     "$PSScriptRoot/ChapterCoverage.cs"
+    "$PSScriptRoot/RouteCoverage.cs"
     "$PSScriptRoot/SegmentIdentity.cs"
     "$PSScriptRoot/SegmentMapContracts.cs"
     "$core/Dialogue/DialogueParser.cs"

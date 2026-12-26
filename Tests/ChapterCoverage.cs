@@ -13,6 +13,7 @@ public static partial class ChapterCoverage
 {
     private const string BaseHash = "841A7C3EBAF90EB20674DB89399473687F57FD74B16EFFF142107FA0EAFCA2C4";
     private const string Approved = "37467E852B5587D85849221B9F1FB1E466B93D2D03B0B4DBACAC37D7804F2B0A";
+    private const string Complete = "BBED03461D303B480A5B6A48C504ABD5332A369A9484AFA77B09F8C7E1041D6E";
     private const string Tsumugi = "Dialogue Files/Tsumugi Dream DEMO";
     private const string Honda = "Dialogue Files/Honda event DEMO";
     private record Edition(string Chapter, string Resource, string Locale, string Version, int Speech, int Eligible);
@@ -49,8 +50,14 @@ public static partial class ChapterCoverage
                 continue;
             }
 
+            if (edition.Resource == Flowers && Control(text) is string control)
+            {
+                result.Add(new(row, 0, "-", "-", control));
+                continue;
+            }
+
             var line = DialogueParser.Parse(raw);
-            // Only these pinned, linear documents are supported. Never flatten a new branch into root.
+            // Reject unreviewed control flow. Never flatten a new branch into root.
             string speaker = line.speakerData?.charName.ToLowerInvariant();
             Require(speaker != "choice" && speaker != "input" && !text.StartsWith("if", StringComparison.Ordinal) &&
                 !text.StartsWith("$") && text != "{" && text != "}", "Logical line requires route review " + row);
@@ -74,6 +81,8 @@ public static partial class ChapterCoverage
                 if (string.IsNullOrWhiteSpace(parts[i].dialogues)) status = "empty";
                 else if (quick) status = "authored-quick";
                 else if (line.hasComands) status = "mixed-command";
+                else if (edition.Resource == Flowers && text.StartsWith("#")) status = "raw-heading";
+                else if (edition.Resource == Flowers && row == 71) status = "unverified-self-comparison";
                 else if (text.Count(c => c == '"') != 2 || !text.EndsWith("\"")) status = "unsupported-quotes";
                 else if (wait == "-") status = "before-" + following;
                 else status = "eligible";
@@ -95,9 +104,12 @@ public static partial class ChapterCoverage
         int serial = 0;
         foreach (var p in parts.Where(p => p.Status == "eligible" && p.Row > through))
         {
+            if (edition.Chapter == "natasha" && (edition.Locale == "en" ? p.Row is 356 or 357 : p.Row is 360 or 361))
+                continue; // Reviewed room units.
+            if (edition.Resource == Flowers && p.Row is 20 or 24) continue; // Reviewed outcomes.
             string token = Hash(FormattableString.Invariant($"allocation-1|{edition.Resource}|{edition.Locale}|{++serial}"))
                 .Substring(0, 16).ToLowerInvariant();
-            additions.Append(FormattableString.Invariant($"\n{p.Row}|{p.Number}|root|{edition.Chapter}/speech/u{token}@1"));
+            additions.Append(FormattableString.Invariant($"\n{p.Row}|{p.Number}|{Route(edition, p.Row)}|{edition.Chapter}/speech/u{token}@1"));
         }
         return additions.ToString();
     }
@@ -135,14 +147,16 @@ public static partial class ChapterCoverage
         }
 
         string manifest = File.ReadAllText(ReadFile("DialogueSegmentMap")).Replace("\r\n", "\n");
-        if (propose) manifest = Replay(manifest, Load, yuriOnly);
+        if (propose) manifest = Expand(manifest, Load, yuriOnly);
         bool original = yuriOnly && Hash(manifest) == BaseHash;
-        Require(original || Hash(manifest) == Approved, "Review changed assignments, SHA-256 " + Hash(manifest));
+        bool prior = yuriOnly && Hash(manifest) == Approved;
+        Require(original || prior || Hash(manifest) == Complete, "Review changed assignments, SHA-256 " + Hash(manifest));
         Require(DialogueSegmentMap.TryCreate(manifest, Load, out var map, out int error) &&
-            map.Count == (original ? 335 : 774), "Invalid coverage manifest at row " + error);
+            map.Count == (original ? 335 : prior ? 774 : 1117), "Invalid coverage manifest at row " + error);
 
-        if (inventory) Console.WriteLine((yuriOnly ? "" : "chapter,") + "locale,row,part,start,wait,status,unit");
-        foreach (var edition in yuriOnly ? Yuri : Yuri.Concat(Pair))
+        if (!inventory && !propose) CheckReplay(manifest, Load);
+        if (inventory) Console.WriteLine((yuriOnly ? "" : "chapter,route,") + "locale,row,part,start,wait,status,unit");
+        foreach (var edition in yuriOnly ? Yuri : Yuri.Concat(Pair).Concat(Remaining))
         {
             var asset = Load(edition.Resource);
             var inspected = Inspect(edition, asset);
@@ -152,8 +166,7 @@ public static partial class ChapterCoverage
             var ids = new HashSet<string>(StringComparer.Ordinal);
             foreach (var p in inspected)
             {
-                current.SetProgress(p.Row - 1);
-                var resolved = map.Resolve(current, current.SegmentSource(current.GetProgress(), p.Number));
+                var resolved = Resolve(map, current, edition, p);
                 string id = resolved?.Single();
                 if (p.Status == "eligible")
                     Require(id != null && id.StartsWith(edition.Locale + ":", StringComparison.Ordinal) &&
@@ -161,7 +174,7 @@ public static partial class ChapterCoverage
                 else
                     Require(id == null, $"Unexpected credit at {edition.Locale} {p.Row}.{p.Number}");
                 if (inventory)
-                    Console.WriteLine((yuriOnly ? "" : edition.Chapter + ",") +
+                    Console.WriteLine((yuriOnly ? "" : edition.Chapter + "," + (p.Number == 0 ? "-" : Route(edition, p.Row)) + ",") +
                         $"{edition.Locale},{p.Row},{p.Number},{p.Start},{p.Wait},{p.Status},{id}");
             }
 

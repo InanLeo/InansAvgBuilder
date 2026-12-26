@@ -23,6 +23,8 @@ public static class OriginContracts
     private static readonly string[] Chapters = { "Yuri event DEMO", "Tsumugi Dream DEMO", "Honda event DEMO", "Natasha Dream DEMO" };
     private static readonly bool English = Environment.GetCommandLineArgs().Contains("-originEnglish");
     private static readonly bool RecordEntries = Environment.GetCommandLineArgs().Contains("-chapterRead");
+    private static readonly bool Replay = Environment.GetCommandLineArgs().Contains("-routeReplay");
+    private static readonly bool RouteRead = Replay || Environment.GetCommandLineArgs().Contains("-routeRead");
     private static string Locale => English ? "en" : "zh-Hans";
     private static string Key(string name) => Folder + name + (English ? "_eng" : "");
     private static IEnumerator steps;
@@ -145,12 +147,68 @@ public static class OriginContracts
         }
     }
 
+    // Load2 does not initialize the operands of its comparison exercises. Seed this disposable session only.
+    private static IEnumerator Comparisons(bool alternate)
+    {
+        stage = "comparisons " + alternate;
+        var created = new List<string>();
+        void Bind<T>(string name, T value)
+        {
+            Check(VariableStore.CreateVariable(name, value), "seed " + name);
+            created.Add(name);
+        }
+        try
+        {
+            Bind("boolTrue", true);
+            Bind("boolFalse", alternate);
+            Bind("numberOne", alternate ? 2d : 1d);
+            Bind("numberTwo", 2d);
+            Bind("numberThree", alternate ? 1d : 3d);
+            Bind("numberFive", alternate ? 0d : 5d);
+            Bind("stringOne", "Hello");
+            Bind("stringHello", alternate ? "Other" : "Hello");
+            Bind("stringTwo", alternate ? "Hello" : "Other");
+
+            const string chapter = "testing/Load2";
+            var rows = alternate ? new[] { 31,44,53,62,67,80,83,86,99,102,104,107,110,113,115,122,125,132,141,146 } :
+                new[] { 35,40,49,58,67,76,83,90,95,102,104,107,110,113,115,118,125,128,137,146 };
+            int[] headers = { 29,38,47,56,65,74,84,93,116,126,135 };
+            var expected = Resources.Load<TextAsset>(DialogueSegmentMap.Resource).text.Split('\n')
+                .Where(line => line.Contains("|flowers/speech/")).Select(line => line.TrimEnd().Split('|'))
+                .ToDictionary(fields => int.Parse(fields[0]), fields => fields[3]);
+            foreach (int row in rows)
+            {
+                game.OnSystemPrompt_next();
+                yield return null;
+                while (!Waiting)
+                {
+                    if (Manager.architect.isBuilding) game.OnSystemPrompt_next();
+                    yield return null;
+                }
+                int header = headers.SingleOrDefault(h => row == h + 2 || row == h + 6);
+                string path = header == 0 ? "" : (row == header + 2 ? "If" : "Else") + "@" + header + ">" + (header + 8);
+                string id = row is 83 or 102 or 115 or 125 or 146 ? null : expected[row];
+                Observe(chapter, row, 1, path, id);
+                Check(Manager.GetConversationQueue().Length == (header == 0 ? 1 : 2), "expected queue depth");
+                if (alternate && row == 86)
+                    Check(VariableStore.TrySetValue("boolTrue", false) && VariableStore.TrySetValue("boolFalse", false),
+                        "exercise false OR");
+                if (alternate && row == 115)
+                    Check(VariableStore.TrySetValue("boolFalse", true), "exercise false negation");
+            }
+        }
+        finally
+        {
+            foreach (string name in created) VariableStore.RemoveVariable(name);
+        }
+    }
+
     private static IEnumerator Run()
     {
         stage = "mapping";
         var manifest = Resources.Load<TextAsset>(DialogueSegmentMap.Resource);
-        Check(DialogueSegmentMap.TryCreate(manifest.text, Resources.Load<TextAsset>, out map, out int row)
-            && map.Count >= 774, "partial manifest, error row " + row);
+        Check(DialogueSegmentMap.TryCreate(manifest.text, Resources.Load<TextAsset>, out map, out int errorRow)
+            && map.Count >= 1117, "partial manifest, error row " + errorRow);
         Check(EditorApplication.ExecuteMenuItem("金鱼综合征/校验对白片段映射"), "validator entry");
         stage = "opening";
         LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales.Single(l => l.Identifier.Code == Locale);
@@ -227,7 +285,8 @@ public static class OriginContracts
             while (Manager.conversation == previous || Manager.conversation == null || Manager.conversationProgress < 2 || !Waiting) yield return null;
             if (i == 3)
             {
-                Observe(Chapters[i], 12, 1);
+                Observe(Chapters[i], 12, 1, unit: English ? "natasha/speech/u02b0cc5a5d4488ac@1" :
+                    "natasha/speech/u7b8a721a11fc7497@1");
                 continue;
             }
 
@@ -283,18 +342,64 @@ public static class OriginContracts
             }
         }
 
-        stage = "offset";
         var natasha = Manager.conversation;
+        if (RouteRead)
+        {
+            stage = "append replay";
+            game.SendMessage("OnApplicationFocus", true);
+            yield return null;
+            int row = English ? 36 : 35;
+            string[] ids = English ? new[] { "u8b2ecae9aee137e4", "u121e383425acaddc", "ube58a2b10b47051d" } :
+                new[] { "u3407da30b3c66026", "uabe8a1d6da6d90a8", "ud7db904381b69a12" };
+            for (int pass = 0; pass < 2; pass++)
+            {
+                game.prormpt.Hide();
+                Manager.StopConversation();
+                natasha.SetProgress(row - 1);
+                game.Say(natasha);
+                for (int part = 1; part <= 3; part++)
+                {
+                    while (!Waiting || Manager.CurrentSegment?.Segment != part) yield return null;
+                    Observe(Chapters[3], row, part, unit: "natasha/speech/" + ids[part - 1] + "@1");
+                    bool seen = part == 1 && (pass == 1 || Replay);
+                    Check(new ReadLedger(map).HasRead(natasha, Manager.CurrentSegment) == seen,
+                        "disk read state at pass " + pass + " part " + part);
+                    if (part == 3) break;
+                    Check(Manager.PendingSegment?.Segment == part + 1, "next part pending");
+                    if (part == 1 && pass == 0 && !Replay) game.OnUserPrompt_next();
+                    else game.OnSystemPrompt_next();
+                    yield return null;
+                }
+            }
+        }
+
+        stage = "offset";
         int seat = English ? 356 : 360;
-        foreach (int sourceRow in new[] { 27, seat, seat + 1, English ? 360 : 364 })
+        foreach (int sourceRow in English ? new[] { 27, 28, 64, seat, seat + 1, 360 } :
+            new[] { 27, 64, seat, seat + 1, 364 })
         {
             game.prormpt.Hide();
             Manager.StopConversation();
             natasha.SetProgress(sourceRow - 1);
             game.Say(natasha);
+            int part = sourceRow == 64 ? (English ? 7 : 6) : 1;
+            for (int next = 2; next <= part; next++)
+            {
+                while (!Manager.isWaitingOnAutuTimer || Manager.PendingSegment?.Segment != next) yield return null;
+                Check(Manager.CurrentSegment?.Segment == next - 1 &&
+                    map.Resolve(natasha, Manager.CurrentSegment) == null, "timed part has no credit");
+                float began = Time.time;
+                while (Manager.isWaitingOnAutuTimer) yield return null;
+                Check(Mathf.Abs(Time.time - began - 0.8f) < 0.12f, "authored 0.8 second wait");
+            }
             while (!Waiting) yield return null;
-            Observe(Chapters[3], sourceRow, 1, unit: sourceRow == seat ? "natasha/room/seat@1" :
-                sourceRow == seat + 1 ? "natasha/room/draft@1" : null);
+            string unit = sourceRow == seat ? "natasha/room/seat@1" :
+                sourceRow == seat + 1 ? "natasha/room/draft@1" :
+                sourceRow == 27 ? (English ? null : "natasha/speech/uecf08ab577e7a4f6@1") :
+                sourceRow == 28 ? null :
+                sourceRow == 64 ? (English ? "natasha/speech/u28ae86d08027002d@1" : "natasha/speech/u615bcbe7e40a250f@1") :
+                English ? "natasha/speech/u4ce0c2f853277089@1" : "natasha/speech/ufdbbc64211c22093@1";
+            Observe(Chapters[3], sourceRow, part, unit: unit);
         }
 
         stage = "reload";
@@ -316,7 +421,7 @@ public static class OriginContracts
             const string flowers = "testing/Load2";
             Load(flowers);
             while (!Waiting) yield return null;
-            Observe(flowers, 5, 1);
+            Observe(flowers, 5, 1, unit: "flowers/speech/ufc27a275faaebb41@1");
             game.OnSystemPrompt_next();
             while (!ChoicePanel.instance.isWaitingOnUserChoice) yield return null;
             for (int t = 0; t < 4; t++) yield return null;
@@ -338,9 +443,27 @@ public static class OriginContracts
             Check(VariableStore.TryGetValue("Raelin.love", out var r) && Convert.ToInt32(r) == (option == 0 ? 42 : 32) &&
                 VariableStore.TryGetValue("Stella.love", out var s) && Convert.ToInt32(s) == (option == 0 ? 27 : 37),
                 "single reward");
-            game.OnSystemPrompt_next();
+            var outcome = Manager.conversation;
+            var observed = Manager.CurrentSegment;
+            if (RouteRead)
+            {
+                game.SendMessage("OnApplicationFocus", true);
+                yield return null;
+                Check(new ReadLedger(map).HasRead(outcome, observed) == Replay, "independent outcome before confirm");
+            }
+            if (RouteRead && !Replay) game.OnUserPrompt_next();
+            else game.OnSystemPrompt_next();
             while (!Waiting || Manager.GetConversationQueue().Length != 1) yield return null;
             Observe(flowers, 28, 1);
+            if (RouteRead)
+            {
+                string unit = option == 0 ? "flowers/higher-raelin/result@1" : "flowers/higher-stella/result@1";
+                string path = Path.Combine(FilePaths.runtimePath, "Profile", "read-ledger.dat");
+                Check(File.ReadAllLines(path).Contains(Locale + ":" + unit), "persisted after branch return");
+                var comparisons = Comparisons(option == 1);
+                try { while (comparisons.MoveNext()) yield return comparisons.Current; }
+                finally { (comparisons as IDisposable)?.Dispose(); }
+            }
         }
 
         stage = "nested";
@@ -413,6 +536,25 @@ public static class OriginContracts
                     Manager.CurrentSegment?.Segment != (unit == a ? 1 : 2)) yield return null;
                 Check(after.Resolve(Manager.conversation, Manager.CurrentSegment)?.Single() == Locale + ":" + unit,
                     "split coverage " + unit);
+            }
+            UnityEngine.Object.Destroy(synthetic);
+            synthetic = new TextAsset(string.Join("\n", new[] {
+                "if ($p4Number > 0)", "{", echo, "}", "else", "{", echo, "}", "rootReturn"
+            })) { name = Nested };
+            string twins = header + DialogueSegmentMap.Version(synthetic) + "\n3|1|If@1>9|" + a + "\n7|1|Else@1>9|" + b;
+            Check(DialogueSegmentMap.TryCreate(twins, Resources.Load<TextAsset>, out var branches, out _),
+                "identical speech on opposite arms");
+            foreach (bool positive in new[] { true, false })
+            {
+                VariableStore.TrySetValue("p4Number", positive ? 1 : 0);
+                Load(Nested);
+                while (!Waiting) yield return null;
+                Observe(Nested, positive ? 3 : 7, 1, positive ? "If@1>9" : "Else@1>9");
+                Check(branches.Resolve(Manager.conversation, Manager.CurrentSegment)?.Single() ==
+                    Locale + ":" + (positive ? a : b), "same text has a distinct arm key");
+                game.OnSystemPrompt_next();
+                while (!Waiting || Manager.GetConversationQueue().Length != 1) yield return null;
+                Observe(Nested, 9, 1);
             }
         }
         finally

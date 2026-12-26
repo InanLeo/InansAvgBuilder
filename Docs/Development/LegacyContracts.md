@@ -495,3 +495,52 @@ Isolated Unity 6000.3.8f1 batch Play Mode passed 156/156 Chinese control checks,
 ### Remaining coverage
 
 Inventory both Natasha resources independently. Preserve the four reviewed room keys, challenge the 27 versus 27–28 split, timed differences around 64, and the 360–361 versus 356–357 displacement. Report unsupported quotes and commands without repairing them. For Chinese Load2 retain both existing outcomes, exercise both choice arms and the condition returns, and validate any new unit against its actual ancestry. Never assign a root key to a nested line or invent an English resource. Preserve the separate [Skip acceptance case](#required-later-skip-acceptance-case-unverified).
+
+## Natasha and Load2 coverage at `589eb25` (2026-12-26 UTC)
+
+The [manifest](../../Assets/_Main/Resources/DialogueSegmentMap.txt) adds 317 main-route and 26 sample bindings. Removing those two allocation pools reproduces all 774 prior entries exactly, including four locale-qualified room keys and both flower results. The new total is 1,117. No authored text, preference, ledger rule or advancement code changed.
+
+### Coverage boundary
+
+Main Menu and Game Scene are the enabled scenes. The [visual novel configuration](<../../Assets/_Main/Configuration/Visual Novel Configuration.asset>) selects Yuri through its StartingFile GUID. VNManager, FileManager and the registered Load handler select the localized text. Both authored chains go from Yuri to Tsumugi to Honda to Natasha, then Mainsecene(). The 36 text resources under Dialogue Files include these eight, the Chinese testing/Load2 sample, and 27 other files outside this route. A GUID scan of tracked scenes, prefabs and assets also found FlowChartChoice pointing at Yuri and the disabled Game Scene TestDialogueFile component pointing at Natasha. Neither supplies an additional production entry. Legacy slot references and dynamically supplied conversations may still lack verified origins.
+
+| Resource | Nonempty parts | Independent nonempty waits | Mapped / eligible | Before S / WA / WC | Empty |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Yuri zh-Hans | 267 | 168 | 168 / 168 | 49 / 49 / 0 | 12 |
+| Yuri en | 223 | 162 | 161 / 161 | 24 / 36 / 0 | 56 |
+| Tsumugi zh-Hans | 102 | 89 | 89 / 89 | 10 / 3 / 0 | 17 |
+| Tsumugi en | 100 | 90 | 89 / 89 | 7 / 3 / 0 | 19 |
+| Honda zh-Hans | 142 | 131 | 131 / 131 | 7 / 4 / 0 | 19 |
+| Honda en | 139 | 131 | 130 / 130 | 5 / 3 / 0 | 22 |
+| Natasha zh-Hans | 194 | 161 | 161 / 161 | 3 / 29 / 1 | 37 |
+| Natasha en | 194 | 162 | 160 / 160 | 3 / 28 / 1 | 39 |
+| Main route | 1,361 | 1,094 | 1,089 / 1,089 | 108 / 155 / 2 | 221 |
+| Load2 zh-Hans, separate | 35 | 35 | 28 / 28 | 0 / 0 / 0 | 0 |
+
+The parser produces 1,086 nonempty line ends plus ten manual append waits. Two line ends at Yuri 30 are targets of scripted quick reading, leaving 1,094 independent waits. Five English waits stay unknown. Internal quotes truncate Yuri 257, Tsumugi 277 and Honda 8. Natasha 27 and 28 each lack a matching delimiter, so the parser displays two raw fragments. Chinese 27 is one verified unit. All 265 nonempty automatic transitions, 221 empty parts and two quick targets have no binding. No cross-language credit.
+
+Natasha has five manual append waits per language. At row 64 only part 6 in Chinese and part 7 in English are eligible. Timed prefixes have no independent confirmation. The room pair stays at 360 and 361 in Chinese and 356 and 357 in English. The later mapped English 360 is a different utterance.
+
+### Branch sample
+
+The [offline route checks](../../Tests/RouteCoverage.cs) apply only to this pinned sample. Exclude 26 blanks, ten assignments, one choice, two options, twelve conditions and 62 structural lines. Of 35 displayed candidates, the five unquoted headings (28, 83, 102, 115, 125) and the escaped quotation at 146 fall outside the resolver's standalone quote contract. The false arm at 71 has no verified execution with finite stable operands for `numberThree <= numberThree`. It stays unknown. The remaining five root and 23 conditional units require the verified resource, edition, locale, row, part and route. Conditional rows fail at root, under the wrong arm or with the wrong return.
+
+The Editor probe exercises both actual choice buttons and verifies the assignments at 13 and 15, the return at 17 and the independent condition at 18. Its results at 20 and 24 return to 26, then the heading at 28. The sample omits initial values for later comparison exercises. Two explicitly seeded states cover both reachable paths, including changing the boolean inputs between AND, OR and negation. These inputs exist only in the probe. The existing nested fixture still misses the inner return and false arm. No production mapping is inferred from that synthetic case. Its observed positive path returns through depths 4, 2 and 1. A separate two-arm fixture resolves identical speech to distinct local keys and checks both returns without extending the shipped map.
+
+### Reproduce and verify
+
+Run `pwsh -NoProfile -NonInteractive -File Tests/SegmentIdentity.ps1` in a fresh PowerShell 7.4+ process. Use one switch at a time for stdout. `-ChapterInventory` now reports route evidence for all nine resources. Two runs produced 3,921 records plus the header, SHA-256 `DEDE5D8624ED3F8180FDD14C9C611FBB030B1141179D7C4F792F53B173513E7E` with UTF-8 and LF. The Yuri-only CSV digest still matches.
+
+Two `-ProposeChapters` runs from the 774-entry seed and a replay on the expanded manifest matched SHA-256 `BBED03461D303B480A5B6A48C504ABD5332A369A9484AFA77B09F8C7E1041D6E`. The tool only prints the approved allocation. The default suite rejects changed or missing keys, changed room IDs and altered editions. Inserting a line or splitting speech in each of the nine sources invalidates both map creation and lookup against the changed origin. Review edits explicitly. Preserve old IDs only on verified continuity.
+
+Use the [disposable Editor setup](#reproduce-in-a-disposable-editor) and [OriginContracts](../../Tests/Editor/OriginContracts.cs). With fresh chapter keys, start separate batch processes using `-executeMethod OriginContracts.Begin -routeRead`, then add `-originEnglish` for English. Keep this isolated profile. Replace both flags with `-routeReplay` for Chinese cold replay. An initial test compilation exposed a local name collision. Renaming the test variable fixed it before Play.
+
+The probe starts at Main Menu, uses authored chapter exits and seeks to selected lines. It checks the independent room keys and the five Chinese versus six English 0.8 second waits. At Chinese 35 and English 36, the first of three parts finishes naturally. A manual confirm advances to the second part, and a system prompt advances to the third. Replaying the same line finds only the first part read. Both Load2 choices recorded their own outcomes after manual confirmation. The remaining comparison exercises used system prompts. All 28 mapped sample keys resolved in Play. Cold replay matched all 85 Chinese route rows and left the four-key ledger byte-identical (file SHA-256 `28AE8835FC78713AD6D74F835EDBE2B3C8AB84BC2E750A2640305EBA3DFE433E`). This verifies recording and replay only. Mixed-read Skip is still unimplemented.
+
+Isolated Unity 6000.3.8f1 batch Play Mode passed 177/177 Chinese control, 468/468 Chinese, 164/164 English and 468/468 Chinese cold replay. Offline identity and map checks passed 37/37 and 30/30. All 34 original Chinese route rows matched. The baseline SearchDatabase exception recurred before Play. No foreground, standalone or full playthrough check ran.
+
+### Next bounded Skip check
+
+- Inspect both scenes' actual toggle bindings and localized wording, especially `StopSkipBeforeChoice`. Restore both existing preferences without emitting change events. Set each from its own verified control value once. Exercise missing config and all four saved combinations in both scenes and across restart. Preserve both false defaults and existing true values.
+- Preflight the active presentation before `AutoReader.AutoRead` dispatches its initial prompt or forces reveal. Recheck on each new part, before fast completion and again after any delay. Tie pending advancement to the same presentation. With Skip Unread off, stop on unknown or unread speech and leave normal reveal and manual confirmation intact. Test stopping at the second part of the real Natasha append and the [mixed-read fixture](#required-later-skip-acceptance-case-unverified). Keep ordinary Auto and scripted quick reading independent.
+- With Skip Unread on, fast passage still grants no credit. Both modes must yield to manual choice and text submission. Respect the separate continuation flag only after a deliberate answer, then recheck the branch entry before any fast prompt. Test read, unread and unknown entries, repeated input, reload and both locales. Keep P3 and P4 open.
