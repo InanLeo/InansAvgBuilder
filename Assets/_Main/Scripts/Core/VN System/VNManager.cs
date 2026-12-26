@@ -34,12 +34,26 @@ namespace VISUALNOVEL
                 DialogueSystem.instance.conversationManager.StopConversation();
 #endif
             Session = new GameSession { File = file, PendingQueue = queue };
+#if UNITY_EDITOR
+            if (Application.isBatchMode && Application.companyName == "P0Isolation" &&
+                Application.productName.StartsWith("GoldfishP5QA", System.StringComparison.Ordinal) &&
+                file?.newGame == true && queue == null && instance == null && MainMenu.instance != null &&
+                System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-goldfishChapterTrial") >= 0)
+                Session.Trial = StoryRunner.ForChapters();
+#endif
             if (instance != null)
                 instance.GetComponent<VNDatabaseLinkSetup>().SetupExternalLinks();
         }
 
 #if UNITY_EDITOR
         // Only a disposable batch session may select this route. Normal New Game and Load never opt in.
+        internal static StoryRunner BeginStageTrial(StoryRunner.StageSample sample)
+        {
+            if (Application.companyName != "P0Isolation")
+                throw new System.InvalidOperationException("仅允许在隔离测试副本中启动舞台试验。");
+            return BeginTrial(new StoryRunner(sample));
+        }
+
         internal static StoryRunner BeginOpeningTrial() => BeginTrial(new StoryRunner());
         internal static StoryRunner BeginFlowerTrial() => BeginTrial(new StoryRunner(true));
         internal static StoryRunner BeginInputTrial(Conversation source) => BeginTrial(new StoryRunner(source));

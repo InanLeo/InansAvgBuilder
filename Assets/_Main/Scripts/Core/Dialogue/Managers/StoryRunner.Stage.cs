@@ -1,0 +1,121 @@
+#if UNITY_EDITOR
+using System;
+using System.Linq;
+using CHARACTERS;
+using VISUALNOVEL;
+using Signal = DIALOGUE.DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal;
+using Operation = VISUALNOVEL.StagePresenter.Operation;
+
+namespace DIALOGUE
+{
+    internal sealed partial class StoryRunner
+    {
+        internal enum StageSample { Opening, Flowers, Actors }
+        internal bool StageTrial { get; }
+        internal bool ActorTrial { get; }
+        internal StageState ConfirmedStage { get; private set; }
+        internal Operation PendingStage { get; private set; }
+        private Step presenting;
+        private StagePresenter presenter;
+
+        internal StoryRunner(StageSample sample) : this(sample == StageSample.Flowers)
+        {
+            if (!Enum.IsDefined(typeof(StageSample), sample)) throw new ArgumentOutOfRangeException(nameof(sample));
+            StageTrial = true;
+            ActorTrial = sample == StageSample.Actors;
+        }
+
+        private StageState StageTarget(Step step)
+        {
+            var part = Line.dialoguesData.segments[step.SegmentOffset];
+            var prior = ConfirmedStage?.Speech;
+            string prefix = part.appendText && prior != null ? prior.Prefix + prior.Text : "";
+            float speed = part.startSignal == Signal.NONE ? prior?.Speed ?? 1f : part.speechSpeed;
+            var speaker = Line.hasSpeaker ? Line.speakerData : null;
+            string id = speaker?.charName ?? "narrator";
+            string label = TagManager.Inject(speaker?.displayName ?? "");
+            if (string.Equals(label, "narrator", StringComparison.OrdinalIgnoreCase)) label = "";
+            var source = new DialogueSegmentSource(Origin, step.Instruction + 1, step.SegmentOffset + 1);
+            var speech = new StageSpeech(source, ActorTrial ? id : null, id, label,
+                prefix, TagManager.Inject(part.dialogues), speed);
+            return new StageState(ActorTrial ? actorWindow[step.Instruction].Actors : Array.Empty<StageActor>(), speech);
+        }
+
+        internal Operation PresentStage(Step step, DialogueSystem system)
+        {
+            if (!StageTrial || SessionChanged || step != Current || step?.Reason != Wait.Reveal ||
+                presenting != null) return null;
+
+            presenting = step;
+            try
+            {
+                presenter ??= new StagePresenter(system, CharacterManager.instance);
+                var target = StageTarget(step);
+                var fades = target.Actors.Where(a => a.Visible !=
+                    (ConfirmedStage?.Actors.FirstOrDefault(old => old.Id == a.Id)?.Visible ?? false))
+                    .Select(a => a.Id).ToArray();
+                var operation = presenter.Present(target, fades);
+                if (step != Current || SessionChanged || presenting != step)
+                {
+                    presenter.Cancel(operation);
+                    return null;
+                }
+                return PendingStage = operation;
+            }
+            catch (Exception ex) when (ex is ArgumentException || ex is InvalidOperationException)
+            {
+                Reject(step, "舞台资源或呈现状态无效，请返回主菜单重新开始。 " + ex.Message);
+                return null;
+            }
+        }
+
+        private bool OwnsStage(Step step, Operation operation) =>
+            !SessionChanged && step != null && step == Current && step == presenting &&
+            operation != null && operation == PendingStage;
+
+        internal bool AccelerateStage(Step step, Operation operation, int frame)
+        {
+            if (!OwnsStage(step, operation) || !presenter.IsAnimating(operation)) return false;
+            switch (Confirm(step, frame))
+            {
+                case Input.Hurry: return presenter.Hurry(operation) || presenter.FastForward(operation);
+                case Input.FinishText: return presenter.FastForward(operation);
+                default: return false;
+            }
+        }
+
+        internal bool TryConfirmStage(Step step, Operation operation)
+        {
+            if (!OwnsStage(step, operation) || presenter.IsAnimating(operation)) return false;
+            if (!presenter.TryConfirm(operation, out var result))
+            {
+                Reject(step, "舞台呈现已被替换或未完整结束，请返回主菜单重新开始。");
+                return false;
+            }
+            if (!OwnsStage(step, operation)) return false;
+            presenting = null;
+            PendingStage = null;
+            ConfirmedStage = result;
+            return CompleteCore(step);
+        }
+
+        internal bool RestoreStage(Step step)
+        {
+            if (SessionChanged || step != Current || step?.Reason != Wait.Confirm ||
+                ConfirmedStage == null || presenting != null) return false;
+            try { presenter.Restore(ConfirmedStage); }
+            catch (InvalidOperationException) { return false; }
+            catch (ArgumentException) { return false; }
+            return true;
+        }
+
+        private void RetireStage()
+        {
+            var operation = PendingStage;
+            presenting = null;
+            PendingStage = null;
+            if (operation != null) presenter.Cancel(operation);
+        }
+    }
+}
+#endif

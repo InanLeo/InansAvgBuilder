@@ -9,6 +9,12 @@ public class CoroutineWrapper
 
     public bool isDone;
 
+    internal enum Ending { Pending, Completed, FastForward, Cancelled, Failed }
+    internal System.Guid OperationId { get; set; }
+    internal Ending Result { get; set; }
+    internal string Failure { get; set; }
+    internal void Attach(Coroutine value) => coroutine = value;
+
 
     public CoroutineWrapper(MonoBehaviour owner, Coroutine coroutine)
     {
@@ -18,7 +24,7 @@ public class CoroutineWrapper
 
     public void Stop()
     {
-        owner.StopCoroutine(coroutine);
+        if (coroutine != null) owner.StopCoroutine(coroutine);
         isDone = true;
     }
 }

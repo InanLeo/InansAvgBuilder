@@ -4,7 +4,7 @@
 
 Goldfish Syndrome is a single-player 2D visual novel with a custom dialogue system. The Git and Unity roots coincide. Release platforms, total branches, playtime, minimum specifications and frame budget remain open.
 
-[Project instructions](../../AGENTS.md) · [Authoring and data](Authoring.md) · [Design and playtesting](Design.md) · [Acceptance routes](Checks.md) · [Unity CLI](UnityCLI.md) · [Version control](VersionControl.md)
+[Project instructions](../../AGENTS.md) · [Production systems roadmap](ProductionSystemsRoadmap.md) · [Authoring and data](Authoring.md) · [Design and playtesting](Design.md) · [Acceptance routes](Checks.md) · [Unity CLI](UnityCLI.md) · [Version control](VersionControl.md)
 
 ## Language conventions
 

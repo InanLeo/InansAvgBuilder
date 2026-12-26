@@ -20,16 +20,21 @@ namespace DIALOGUE
 
         // P5a accepts exactly the reviewed eight-row opening. Pin the editions independently of
         // future read-map additions. No other source can reach a command handler from this bridge.
-        internal static void PrepareOpening(StoryRunner runner, Conversation source, CommandCatalog catalog)
+        internal static bool VerifiedYuri(Conversation source)
         {
             const string key = "Dialogue Files/Yuri event DEMO";
             var origin = source?.Origin;
-            bool verified = origin != null && origin.Parent == null && source.Count >= 8 && source.GetProgress() == 0 &&
+            return origin != null && origin.Parent == null && source.Count >= 8 && source.GetProgress() == 0 &&
                 ((origin.Locale == "zh-Hans" && origin.ResourceKey == key &&
                   origin.Version == "3F202B63E5EE925248CFC8DEE42E7A4EDA77305B427E0EB662407A0B8FE6189B") ||
                  (origin.Locale == "en" && origin.ResourceKey == key + "_eng" &&
                   origin.Version == "BD9E24617D0C9ACF596167336F37402C0330AC67C86DC2E62BFF8DF50ECDBB13"));
-            if (!verified)
+        }
+
+        internal static void PrepareOpening(StoryRunner runner, Conversation source, CommandCatalog catalog)
+        {
+            var origin = source?.Origin;
+            if (!VerifiedYuri(source))
             {
                 runner.Reject(origin?.ResourceKey ?? "未知来源", (source?.GetProgress() ?? 0) + 1,
                     "仅支持已核实版本的 Yuri 开场，请返回主菜单重新开始。");
@@ -70,18 +75,21 @@ namespace DIALOGUE
 
         private Coroutine StartTrial(StoryRunner runner, Conversation source)
         {
+            if (runner.ChapterTrial) return StartChapterTrial(runner, source);
             if (runner.Started)
             {
                 Debug.LogWarning("试验会话不允许替换对白，请返回主菜单重新开始。");
                 return null;
             }
-            if (runner.InputSource != null)
+            if (runner.ActorTrial)
+                runner.BeginActors(source, CommandManager.instance.Contracts);
+            else if (runner.InputSource != null)
                 runner.BeginTextInput(source);
             else if (runner.FlowerTrial)
                 runner.BeginFlowers(source);
             else
                 PrepareOpening(runner, source, CommandManager.instance.Contracts);
-            if (runner.InputSource == null && !runner.FlowerTrial && runner.Diagnostic == null)
+            if (!runner.ActorTrial && runner.InputSource == null && !runner.FlowerTrial && runner.Diagnostic == null)
             {
                 // Both image calls use the Cinematic panel. Check the actual dependencies before row one.
                 if (GraphicPanelManager.instance?.GetPanel("Cinematic") == null ||
@@ -101,11 +109,23 @@ namespace DIALOGUE
 
         internal void ConfirmTrial(StoryRunner runner)
         {
-            if (!allowUserprompts ||
-                (presented?.Reason == Wait.Reveal && !architect.isBuilding)) return;
+            if (!allowUserprompts || runner != Trial) return;
+            if (runner.StageTrial && presented?.Reason == Wait.Reveal)
+            {
+                runner.AccelerateStage(presented, runner.PendingStage, Time.frameCount);
+                return;
+            }
+            if (presented?.Reason == Wait.Reveal && !architect.isBuilding) return;
 
+            if (runner.ChapterTrial && runner.WaitingOperation != System.Guid.Empty)
+            {
+                CommandManager.instance.EndOperation(runner.WaitingOperation, true);
+                return;
+            }
             switch (runner.Confirm(presented, Time.frameCount))
             {
+                // Do not expose the next cursor with the previous row's active prompt.
+                case StoryRunner.Input.Advance when runner.ChapterTrial: dialogueSystem.prormpt.Hide(); break;
                 case StoryRunner.Input.Hurry: architect.hurryUp = true; break;
                 case StoryRunner.Input.FinishText: architect.ForceComplete(); break;
             }
@@ -114,6 +134,7 @@ namespace DIALOGUE
         private void StopTrial(StoryRunner runner)
         {
             runner.Cancel();
+            if (runner.ChapterTrial) CancelChapterOperations();
             presented = null;
             if (trialProcess == null) return;
             dialogueSystem.StopCoroutine(trialProcess);
@@ -124,8 +145,11 @@ namespace DIALOGUE
                 InputPanel.instance.Hide();
             pendingText = null;
             trialProcess = null;
-            architect.Stop();
-            architect.hurryUp = false;
+            if (!runner.StageTrial)
+            {
+                architect.Stop();
+                architect.hurryUp = false;
+            }
             dialogueSystem.prormpt.Hide();
         }
 
@@ -134,6 +158,12 @@ namespace DIALOGUE
             while (!runner.Current.Terminal)
             {
                 var step = runner.Current;
+                if (step.Reason == Wait.Transition)
+                {
+                    CancelChapterOperations();
+                    PrepareChapter(runner, runner.Incoming);
+                    continue;
+                }
                 var line = runner.Line;
                 if (step.Reason == Wait.TextInput)
                 {
@@ -141,7 +171,7 @@ namespace DIALOGUE
                     var panel = InputPanel.instance;
                     if (panel == null || panel.isWaitingOnUserInput)
                     {
-                        runner.Reject(StoryRunner.InputKey, step.Instruction + 1, "找不到可用的输入面板。");
+                        runner.Reject(step, "找不到可用的输入面板。");
                         Debug.LogWarning(runner.Diagnostic);
                         continue;
                     }
@@ -161,7 +191,7 @@ namespace DIALOGUE
                     var panel = ChoicePanel.instance;
                     if (panel == null || panel.isWaitingOnUserChoice)
                     {
-                        runner.Reject(StoryRunner.FlowerKey, step.Instruction + 1, "找不到可用的选项面板。");
+                        runner.Reject(step, "找不到可用的选项面板。");
                         Debug.LogWarning(runner.Diagnostic);
                         continue;
                     }
@@ -173,13 +203,18 @@ namespace DIALOGUE
                     if (panel == null || panel.lastDecision != request || !runner.Choose(step, request.answerIndex))
                     {
                         if (!runner.Current.Terminal)
-                            runner.Reject(StoryRunner.FlowerKey, step.Instruction + 1, "选项已过期，无法继续。");
+                            runner.Reject(step, "选项已过期，无法继续。");
                         if (runner.Diagnostic != null) Debug.LogWarning(runner.Diagnostic);
                     }
                     continue;
                 }
                 if (step.Reason == Wait.Commands)
                 {
+                    if (runner.ChapterTrial)
+                    {
+                        yield return RunChapterCommands(runner, step, line);
+                        continue;
+                    }
                     // Retain the verified legacy handlers and wait order. No command can change chapters.
                     yield return Line_RunCommands(line);
                     runner.Complete(step);
@@ -192,7 +227,7 @@ namespace DIALOGUE
                 var next = more ? parts[step.NextSegmentOffset] : default;
                 if (step.Reason == Wait.Pause)
                 {
-                    architect.CharacterMod = next.speechSpeed;
+                    if (!runner.StageTrial) architect.CharacterMod = next.speechSpeed;
                     yield return new WaitForSeconds(next.signalDelay);
                     if (runner.Complete(step) && next.startSignal == Signal.WA)
                         dialogueSystem.OnSystemPrompt_Clear();
@@ -203,6 +238,18 @@ namespace DIALOGUE
                 PromptStartedAt = Time.realtimeSinceStartupAsDouble;
                 if (step.Reason == Wait.Reveal)
                 {
+                    if (runner.StageTrial)
+                    {
+                        if (!dialogueSystem.dialogueContainer.isVisable) dialogueSystem.dialogueContainer.Show();
+                        var operation = runner.PresentStage(step, dialogueSystem);
+                        while (runner.Current == step && !runner.TryConfirmStage(step, operation))
+                            yield return null;
+                        if (runner.Diagnostic != null) Debug.LogWarning(runner.Diagnostic);
+                        presented = null;
+                        continue;
+                    }
+                    if (runner.ChapterTrial)
+                        CurrentSegment = runner.Chapter.SegmentSource(step.Instruction, step.SegmentOffset + 1);
                     if (step.SegmentOffset == 0)
                     {
                         if (line.hasSpeaker) HandleSpeakerLogic(line.speakerData);
@@ -217,15 +264,26 @@ namespace DIALOGUE
                 }
                 else
                 {
-                    if (more) architect.CharacterMod = next.speechSpeed;
+                    if (more && !runner.StageTrial) architect.CharacterMod = next.speechSpeed;
                     dialogueSystem.prormpt.Show();
-                    while (runner.Current == step) yield return null;
+                    while (runner.Current == step)
+                    {
+                        if (runner.ChapterTrial) PollOperations(runner);
+                        yield return null;
+                    }
                     dialogueSystem.prormpt.Hide();
+                    if (runner.ChapterTrial && runner.Current.Reason != Wait.Transition)
+                        FinishBackground(runner);
                     // These two shots have an authored wait before replacement. Let their existing fades
                     // finish. Global command termination can destroy a renderer while it is still fading.
                     if (!more || next.startSignal == Signal.C) dialogueSystem.OnSystemPrompt_Clear();
                 }
                 presented = null;
+            }
+            if (runner.ChapterTrial)
+            {
+                CancelChapterOperations();
+                if (runner.Diagnostic != null) Debug.LogWarning(runner.Diagnostic);
             }
             trialProcess = null;
         }

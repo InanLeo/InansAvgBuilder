@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using COMMANDS;
@@ -28,8 +28,12 @@ namespace DIALOGUE
         internal double PromptStartedAt { get; private set; }
         private LogicalLineManager logicalLineManager;
 
-        public Conversation conversation => (conversationQueue.isEmpty() ? null : conversationQueue.top);
-        public int conversationProgress => (conversationQueue.isEmpty() ? -1 : conversationQueue.top.GetProgress());
+        public Conversation conversation =>
+#if UNITY_EDITOR
+            Trial?.ChapterTrial == true ? Trial.Chapter :
+#endif
+            (conversationQueue.isEmpty() ? null : conversationQueue.top);
+        public int conversationProgress => conversation?.GetProgress() ?? -1;
 
         private ConversationQueue conversationQueue;
 
@@ -112,7 +116,11 @@ namespace DIALOGUE
             conversationQueue = new ConversationQueue();
         }
 
-        public Conversation[] GetConversationQueue() => conversationQueue.GetReadonly();
+        public Conversation[] GetConversationQueue() =>
+#if UNITY_EDITOR
+            Trial?.ChapterTrial == true ? Trial.Chapters :
+#endif
+            conversationQueue.GetReadonly();
 
         public void Enqueue(Conversation conversation) => conversationQueue.Enqueue(conversation);
         public void EnqueuePriority(Conversation conversation) => conversationQueue.EnqueuePriority(conversation);
@@ -120,7 +128,11 @@ namespace DIALOGUE
         private void Onuserprompt_Next()
         {
 #if UNITY_EDITOR
-            if (Trial != null) return;
+            if (Trial != null)
+            {
+                if (Trial.ChapterTrial) ConfirmTrial(Trial);
+                return;
+            }
 #endif
             if (allowUserprompts)
             {

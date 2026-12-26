@@ -7,7 +7,7 @@ namespace DIALOGUE
     // One session, one private window of parsed lines. No Unity clock or presentation dependencies.
     internal sealed partial class StoryRunner
     {
-        public enum Wait { Commands, Choice, TextInput, Assignment, Reveal, Pause, Confirm, Finished, Unsupported, Cancelled }
+        public enum Wait { Commands, Transition, Choice, TextInput, Assignment, Reveal, Pause, Confirm, Finished, Unsupported, Cancelled }
         internal enum Input { Rejected, Hurry, FinishText, Advance }
 
         // Capture the object when starting work. Even the same coordinates in another wait are stale.
@@ -50,14 +50,47 @@ namespace DIALOGUE
             Enter(0, 0);
         }
 
+        // Asynchronous signals must carry the exact wait object even when two windows have the same site.
+        internal bool Reject(Step owner, string reason)
+        {
+            if (owner == null || owner != Current || owner.Terminal) return false;
+            Fail(Origin?.ResourceKey ?? "Say", owner.Instruction + 1, reason);
+            return true;
+        }
+
+        internal bool Cancel(Step owner)
+        {
+            if (owner == null || owner != Current || owner.Terminal) return false;
+            Cancel();
+            return true;
+        }
+
+        // Synchronous source validation only. This overload is not a callback entry.
         internal void Reject(string resource, int row, string reason)
         {
+            // Setup errors have no operation ID. A retired session or foreign source cannot claim this step.
+            if (Current?.Terminal == true || (Started && Origin != null && Origin.ResourceKey != resource)) return;
+            Fail(resource, row, reason);
+        }
+
+        private void Fail(string resource, int row, string reason)
+        {
+            RetireStage();
+            if (ChapterTrial) ClearOperations();
             Diagnostic = $"{resource}:{row}: {reason}";
             Current = new Step(row - 1, -1, Wait.Unsupported, false);
         }
 
+        // Session teardown owns the whole runner, including work that has no pending step yet.
         internal void Cancel()
         {
+            RetireStage();
+            if (ChapterTrial)
+            {
+                ClearOperations();
+                Incoming = null;
+                dequeue = false;
+            }
             if (Current == null || !Current.Terminal)
                 Current = new Step(Current?.Instruction ?? -1, Current?.SegmentOffset ?? -1, Wait.Cancelled, false);
         }
@@ -65,9 +98,21 @@ namespace DIALOGUE
         private void Enter(int index, int part)
         {
             revealRequests = 0;
-            // Each nested trial arm ends in one narration. Its source owns the physical return.
-            if (InputSource != null && Origin?.ReturnLine is int resume)
-                Current = new Step(index, part, Wait.Reveal, false, resume - 1);
+            if (ChapterTrial)
+            {
+                launched = 0;
+                Chapter.SetProgress(index);
+            }
+            if (actorWindow != null)
+            {
+                bool more = part + 1 < lines[index].dialoguesData.segments.Count;
+                Current = new Step(index, part, Wait.Reveal, more, more ? index : actorWindow[index].Next);
+            }
+            else if (branches != null)
+            {
+                bool more = part + 1 < lines[index].dialoguesData.segments.Count;
+                Current = new Step(index, part, Wait.Reveal, more, more ? index : branches[index].Next);
+            }
             else if (lines[index].hasComands)
                 Current = new Step(index, -1, Wait.Commands, false);
             else
@@ -76,8 +121,22 @@ namespace DIALOGUE
 
         private void Advance(Step step)
         {
-            if ((FlowerTrial && step.NextInstruction == parentIndex) ||
-                (InputSource != null && Origin?.ReturnLine == step.NextInstruction + 1))
+            if (ChapterTrial)
+            {
+                AdvanceChapter(step);
+                return;
+            }
+            if (branches != null && step.NextInstruction != step.Instruction)
+            {
+                if (SourceIntact(step.Instruction)) EnterBranch(step.NextInstruction);
+                return;
+            }
+            if (actorWindow != null && step.NextInstruction != step.Instruction && step.NextInstruction < lines.Length)
+            {
+                Enter(actorWindow[step.Instruction].NextSpeech, 0);
+                return;
+            }
+            if (FlowerTrial && step.NextInstruction == parentIndex)
                 Origin = Origin.Parent;
             if (step.NextInstruction < lines.Length)
                 Enter(step.NextInstruction, step.NextSegmentOffset);
@@ -87,7 +146,7 @@ namespace DIALOGUE
 
         internal Input Confirm(Step step, int frame)
         {
-            if (step == null || step != Current || frame <= lastFrame ||
+            if (step == null || step != Current || (StageTrial && SessionChanged) || frame <= lastFrame ||
                 (step.Reason != Wait.Reveal && step.Reason != Wait.Confirm)) return Input.Rejected;
 
             lastFrame = frame;
@@ -102,7 +161,14 @@ namespace DIALOGUE
 
         internal bool Complete(Step step)
         {
+            if (StageTrial && (SessionChanged || step?.Reason == Wait.Reveal)) return false;
+            return CompleteCore(step);
+        }
+
+        private bool CompleteCore(Step step)
+        {
             if (step == null || step != Current) return false;
+            if (ChapterTrial && step.Reason == Wait.Commands) return false;
             if (step.Reason == Wait.Commands || step.Reason == Wait.Pause)
             {
                 Advance(step);

@@ -130,6 +130,20 @@ namespace COMMANDS
             
             TextAsset file = Resources.Load<TextAsset>(filePath);
 
+#if UNITY_EDITOR
+            if (VISUALNOVEL.VNManager.Session.Trial is StoryRunner runner && runner.ChapterTrial)
+            {
+                var id = CommandManager.instance.ExecutingId;
+                if (file == null) throw new InvalidOperationException($"找不到章节资源 {filePath}。");
+                if (LocalizationSettings.SelectedLocale.Identifier.Code == "en" &&
+                    Resources.Load<TextAsset>(filePath + "_eng") == null)
+                    throw new InvalidOperationException($"找不到章节资源 {filePath}_eng。");
+                var target = FileManager.ReadConversation(file, filePath);
+                if (target.Origin == null || !runner.RequestLoad(id, target, enqueue))
+                    throw new InvalidOperationException($"章节请求已失效或来源不明 {filePath}。");
+                return;
+            }
+#endif
             if (file == null)
             {
                 Debug.LogWarning($"counld not find file '{filePath}'");

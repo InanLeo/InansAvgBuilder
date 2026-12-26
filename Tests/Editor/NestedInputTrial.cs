@@ -172,11 +172,175 @@ public static class NestedInputTrial
         ExecuteEvents.Execute(target, data, ExecuteEvents.pointerClickHandler);
     }
 
+    private static Conversation MixedFixture()
+    {
+        var rows = new System.Collections.Generic.List<string>
+        {
+            "if (1 == 1)", "{", "choice \"Route?\"", "{",
+            "- Early", "input \"Name?\"", "$VN.mainCharName = \"<input>\"", "narrator \"Early\"",
+            "- Late", "if (2 > 1)", "{", "input \"Name?\"", "$VN.mainCharName = \"<input>\"",
+            "narrator \"Late\"", "}", "narrator \"After inner\"", "}",
+            "narrator \"After choice\"", "}", "narrator \"Root\""
+        };
+        var source = new Conversation(rows);
+        source.SetOrigin(new DialogueOrigin(StoryRunner.MixedKey, "zh-Hans", "1", rows));
+        return source;
+    }
+
+    private static void MixedSimulation()
+    {
+        stage = "mixed simulation";
+        for (int option = 0; option < 2; option++)
+        {
+            var source = MixedFixture();
+            var runner = VNManager.BeginInputTrial(source);
+            VariableStore.CreateVariable(Variable, "before");
+            runner.BeginTextInput(source);
+            var choice = runner.Current;
+            Check(choice.Reason == Wait.Choice && runner.Origin.BranchLine == 1 &&
+                runner.ChoiceTitles.SequenceEqual(new[] { " Early", " Late" }) && !runner.Choose(choice, 2),
+                "choice within condition " + runner.Diagnostic);
+            Check(runner.Choose(choice, option) && !runner.Choose(choice, 1 - option), "answer once");
+            var input = runner.Current;
+            Check(input.Reason == Wait.TextInput && input.Instruction == (option == 0 ? 5 : 11) &&
+                VariableStore.TryGetValue(Variable, out object before) && Equals(before, "before"), "waiting before commit");
+            Check(runner.SubmitText(input, Answer) && !runner.SubmitText(input, "late") &&
+                runner.NameCommits == 1 && VariableStore.TryGetValue(Variable, out object after) && Equals(after, Answer),
+                "one name per selected arm");
+
+            int[] rows = option == 0 ? new[] { 8, 18, 20 } : new[] { 14, 16, 18, 20 };
+            foreach (int row in rows)
+            {
+                var step = runner.Current;
+                Check(step.Reason == Wait.Reveal && step.Instruction == row - 1 &&
+                    runner.Origin.ReturnLine == (row == 14 ? 16 : row == 18 ? 20 : row == 20 ? (int?)null : 18),
+                    "physical return " + row);
+                Check(runner.Complete(step) && !runner.Complete(step), "single completion");
+                var confirm = runner.Current;
+                Check(runner.Confirm(confirm, row) == Result.Advance && runner.Confirm(confirm, row + 1) == Result.Rejected,
+                    "single return");
+            }
+            Check(runner.Current.Reason == Wait.Finished && source.GetProgress() == 0 && runner.Origin == source.Origin,
+                "parent ended once");
+            VNManager.BeginSession(null);
+        }
+        var invalid = MixedFixture();
+        var bad = VNManager.BeginInputTrial(invalid);
+        invalid.GetLines()[4] = "- Changed";
+        bad.BeginTextInput(invalid);
+        Check(bad.Current.Reason == Wait.Unsupported && bad.Diagnostic.StartsWith(StoryRunner.MixedKey), "edited fixture");
+        VNManager.BeginSession(null);
+        Debug.Log($"P5b mixed simulated checks={checks}");
+    }
+
+    private static IEnumerator Authored(int route)
+    {
+        stage = "authored input " + route;
+        var asset = Resources.Load<TextAsset>(StoryRunner.AuthoredKey);
+        var source = FileManager.ReadConversation(asset, StoryRunner.AuthoredKey);
+        var runner = VNManager.BeginInputTrial(source);
+        MainMenu.instance.ContinueGame();
+        while (Game == null || InputPanel.instance == null || InputPanel.instance.ActiveTrial == null) yield return null;
+        Game.SendMessage("OnApplicationFocus", true);
+        yield return null;
+        var ui = new SerializedObject(InputPanel.instance);
+        var field = (TMPro.TMP_InputField)ui.FindProperty("inputField").objectReferenceValue;
+        var button = (Button)ui.FindProperty("accpectButton").objectReferenceValue;
+        var screen = GameObject.Find("ScreenClick");
+        var input = runner.Current;
+        string value = route == 0 ? "Spiderman" : route == 1 ? "Ada Lin" : "A, B == C";
+        Check(input.Instruction == 14 && input.NextInstruction == 17 && runner.InputTitle == "What is your name" &&
+            runner.Origin.ResourceKey == StoryRunner.AuthoredKey && runner.NameCommits == 0, "authored input and name command");
+        var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+        var registry = typeof(COMMANDS.CommandManager).GetField("database", flags).GetValue(COMMANDS.CommandManager.instance);
+        var table = (System.Collections.Generic.Dictionary<string, Delegate>)registry.GetType().GetField("database", flags).GetValue(registry);
+        var setName = (Action<string>)table["setplayername"];
+        int calls = 0;
+        table["setplayername"] = new Action<string>(argument =>
+        {
+            calls++;
+            Check(argument == value && runner.Current.Reason == Wait.Assignment && runner.Current.Instruction == 17 &&
+                !runner.SubmitText(input, "reentrant"), "registry received exactly one literal");
+            setName(argument);
+        });
+        try
+        {
+            field.text = value;
+            Click(button.gameObject);
+            button.onClick.Invoke();
+            while (runner.Current == input) yield return null;
+        }
+        finally { table["setplayername"] = setName; }
+        Check(calls == 1 && runner.NameCommits == 1 && VNGameSave.activeFile.playerName == value &&
+            !runner.SubmitText(input, "duplicate"), "single registry write through player name link");
+
+        int[] expected = route == 0 ? new[] { 22, 23, 24, 24, 33, 37, 38, 39, 42, 43, 44, 56, 57 } :
+            route == 1 ? new[] { 28, 29, 29, 30, 33, 37, 38, 39, 46, 47, 48, 56, 57 } :
+            new[] { 28, 29, 29, 30, 33, 51, 52, 53, 56, 57 };
+        StoryRunner.Step retired = null;
+        foreach (int row in expected)
+        {
+            stage = "route " + route + " row " + row;
+            if (row == 33 || row == 39)
+            {
+                while (!ChoicePanel.instance.isWaitingOnUserChoice) yield return null;
+                var request = runner.Current;
+                var layout = (VerticalLayoutGroup)new SerializedObject(ChoicePanel.instance).FindProperty("buttonLayoutGroup").objectReferenceValue;
+                var buttons = layout.GetComponentsInChildren<Button>().Where(b => b.gameObject.activeInHierarchy).ToArray();
+                int answer = row == 33 ? (route == 2 ? 1 : 0) : route;
+                Check(buttons.Length == 2 && request.Reason == Wait.Choice && request.Instruction == row - 1 &&
+                    !runner.Choose(retired, 0), "current authored choice only");
+                Click(buttons[answer].gameObject);
+                buttons[1 - answer].onClick.Invoke();
+                while (runner.Current == request) yield return null;
+                Check(!runner.Choose(request, answer) && runner.Origin.ChoiceIndex == answer, "selected arm");
+                retired = request;
+                continue;
+            }
+            while (!Game.prormpt.isShowing || Text.isBuilding || runner.Current.Reason != Wait.Confirm) yield return null;
+            var step = runner.Current;
+            Check(step.Instruction == row - 1 && runner.Line.rawData == source.GetLines()[row - 1] &&
+                !Manager.isRunning && Manager.GetConversationQueue().Length == 0, "authored row " + row + " got " + (step.Instruction + 1));
+            if (row == 22 || row == 28)
+                Check(Text.currentText.Contains(value) && runner.Origin.BranchLine == 20, "actual name substitution");
+            if (row >= 56) Check(runner.Origin == source.Origin, "back to physical root");
+            Click(screen);
+            Click(screen);
+            while (runner.Current == step) yield return null;
+        }
+        while (Game.prormpt.isShowing) yield return null;
+        yield return null;
+        var history = HistoryManager.instance.history;
+        Check(runner.Current.Reason == Wait.Finished && runner.Current.NextInstruction == 57 &&
+            source.GetProgress() == 0 && runner.NameCommits == 1 &&
+            history.Count(h => h.dialogue.currentDialogue == DialogueParser.Parse(source.GetLines()[55]).dialoguesData.rawData) == 1 &&
+            history.Count(h => h.dialogue.currentDialogue == DialogueParser.Parse(source.GetLines()[56]).dialoguesData.rawData) == 1,
+            "parent history exactly once");
+        Debug.Log($"P5b mixed route={route} rows={string.Join(",", expected)} calls={calls} history={history.Count}");
+        VNMenuManager.instance.Home();
+        while (Game != null || MainMenu.instance == null) yield return null;
+        yield return null;
+        Check(Trial == null && VNGameSave.activeFile == null, "no residue");
+    }
+
     private static IEnumerator Run()
     {
         while (MainMenu.instance == null || !LocalizationSettings.InitializationOperation.IsDone) yield return null;
         LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales.Single(l => l.Identifier.Code == "zh-Hans");
         Application.logMessageReceived += ObserveLog;
+        if (Environment.GetCommandLineArgs().Contains("-p5Mixed"))
+        {
+            MixedSimulation();
+            for (int route = 0; route < 3; route++)
+            {
+                var steps = Authored(route);
+                try { while (steps.MoveNext()) yield return null; }
+                finally { (steps as IDisposable)?.Dispose(); }
+            }
+            Check(errors == 0, "no runtime errors");
+            stage = "mixed complete";
+            yield break;
+        }
         Simulate();
 
         StoryRunner.Step previous = null;

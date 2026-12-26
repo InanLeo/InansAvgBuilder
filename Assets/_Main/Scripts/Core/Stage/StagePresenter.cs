@@ -35,6 +35,7 @@ namespace VISUALNOVEL
         private readonly TextArchitect text;
         private readonly Dictionary<string, Character_Sprite> owned = new Dictionary<string, Character_Sprite>();
         private Operation pending;
+        private long revision;
 
         private bool Bound => dialogue != null && dialogue == DialogueSystem.instance &&
             cast != null && cast == CharacterManager.instance && session == VNManager.Session &&
@@ -49,12 +50,14 @@ namespace VISUALNOVEL
                 dialogue.conversationManager.architect.isBuilding)
                 throw new InvalidOperationException("Stage trial requires an idle batch scene and empty cast.");
             text = dialogue.conversationManager.architect;
+            revision = text.BuildRevision;
         }
 
         // Resolve every binding before touching any renderer. This slice preserves a growing roster.
         private List<Pose> Prepare(StageState state)
         {
-            if (state == null || !Bound || pending != null || text.isBuilding || cast.allCharacters.Length != owned.Count ||
+            if (state == null || !Bound || pending != null || text.isBuilding ||
+                revision != text.BuildRevision || cast.allCharacters.Length != owned.Count ||
                 owned.Keys.Any(id => !state.Actors.Any(a => a.Id == id)))
                 throw new InvalidOperationException("Incompatible scene, presentation or roster.");
 
@@ -157,6 +160,7 @@ namespace VISUALNOVEL
             if (!animate)
             {
                 text.RestoreSegment(speech.Prefix, speech.Text);
+                revision = text.BuildRevision;
                 return null;
             }
 
@@ -167,11 +171,24 @@ namespace VISUALNOVEL
                 text.RestoreSegment("", speech.Prefix);
                 operation.Reveal = text.Append(speech.Text);
             }
+            revision = text.BuildRevision;
             return operation;
         }
 
-        private bool Current(Operation op) => op != null && op == pending && Bound &&
-            (!text.isBuilding || text.OwnsBuild(op.Reveal)) && op.Fades.All(t => t.IsActive());
+        internal bool Current(Operation op) => op != null && op == pending && Bound &&
+            revision == text.BuildRevision && (!text.isBuilding || text.OwnsBuild(op.Reveal)) &&
+            op.Fades.All(t => t.IsActive()) && cast.allCharacters.Length == owned.Count &&
+            owned.All(pair => pair.Value.root != null && cast.GetCharacter(pair.Key) == pair.Value);
+
+        internal bool IsAnimating(Operation op) => Current(op) &&
+            (text.isBuilding || op.Fades.Any(t => !t.IsComplete()));
+
+        internal bool Hurry(Operation op)
+        {
+            if (!Current(op) || !text.OwnsBuild(op.Reveal)) return false;
+            text.hurryUp = true;
+            return true;
+        }
 
         internal bool FastForward(Operation op)
         {
@@ -186,7 +203,6 @@ namespace VISUALNOVEL
         {
             result = null;
             if (!Current(op) || text.isBuilding || op.Fades.Any(t => !t.IsComplete()) ||
-                owned.Any(pair => pair.Value.root == null || cast.GetCharacter(pair.Key) != pair.Value) ||
                 text.currentText != op.Target.Speech.Prefix + op.Target.Speech.Text ||
                 text.tmpro.maxVisibleCharacters < text.tmpro.textInfo.characterCount)
                 return false;

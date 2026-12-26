@@ -1,8 +1,8 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership, manual reveal and advance, Auto pause, manual takeover, history, choice, text entry and held confirmation across scenes are verified in isolated Editor Play Mode. Text speed, Skip Unread, preference restoration and Inspector diagnostics passed automated checks. P3 remains open. P4 now has a shared read-only command catalog, source projections and verified identity and profile persistence checks. Content decisions and execution gates remain open. P5a has a bilingual, Editor-only opening trial. Production remains on the legacy path. P5b covers the isolated Load2 flower choice and a synthetic two-level input and return path. General branching and input remain open. P5c through P8 have not started on Develop.
+**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership, manual reveal and advance, Auto pause, manual takeover, history, choice, text entry and held confirmation across scenes are verified in isolated Editor Play Mode. Text speed, Skip Unread, preference restoration and Inspector diagnostics passed automated checks. P3 remains open. P4 now has a shared read-only command catalog, source projections and verified identity and profile persistence checks. Content decisions and execution gates remain open. P5a has a bilingual, Editor-only opening trial. Production remains on the legacy path. P5a–P5c sample gates passed in isolated Editor sessions. The supported windows are bounded. P6a actor and dialogue operations now run in isolated P5 samples. Full-stage integration and P7–P8 remain open.
 
-**Next proposed work** — Complete the desktop acceptance checks in the [Skip handoff](#skip-unread-and-preference-restoration-at-b92cea0-2026-12-26-utc) when authorized. Use the [P4 command contract](#shared-command-contract-at-06df63e-2026-12-26-utc) for read-only authoring diagnostics and separate unresolved calls from any runner trial. Keep the [P5a opening](#p5a-isolated-opening-at-b748b4f-2026-12-26-utc) and [P5b branch sample](#p5b-flower-choice-at-0b21365-2026-12-26-utc) isolated. Use the [nested input check](#p5b-nested-input-at-8d46b40-2026-12-26-utc) as a control for mixed branch returns. Run the retained Milestone A player check when the desktop is available. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Complete the desktop acceptance checks in the [Skip handoff](#skip-unread-and-preference-restoration-at-b92cea0-2026-12-26-utc) when authorized. Use the [P4 command contract](#shared-command-contract-at-06df63e-2026-12-26-utc) for read-only authoring diagnostics and separate unresolved calls from any runner trial. Keep the [P5a opening](#p5a-isolated-opening-at-b748b4f-2026-12-26-utc) and [P5b branch sample](#p5b-flower-choice-at-0b21365-2026-12-26-utc) isolated. Keep the [P5b mixed sample](#p5b-mixed-branches-and-authored-input-at-608d004-2026-12-26-utc) and [P5c command harness](#p5c-operation-ownership-and-chapters-at-5199ffe-2026-12-26-utc) as controls. Extend the [P6a runner integration](#p5-runner-with-p6a-actor-and-dialogue-operations-2026-12-26-utc) to graphics and sustained audio before full-stage restoration. Run the retained Milestone A player check when the desktop is available. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -692,6 +692,51 @@ About 18 minutes through verification, including about 11 minutes of serial Edit
 
 **Limits.** This covers one synthetic two-level path and an explicit typed assignment. Arbitrary branch depth, mixed choice and input, general operator evaluation, edited return recovery, other locales, physical keyboard and player checks remain open. Next test a choice inside a condition with two different return targets before widening the runner. P5c and production activation remain deferred.
 
+### P5b mixed branches and authored input at `608d004` (2026-12-26 UTC)
+
+**Scope.** The isolated input trial now compiles checked child views with physical continuations. Choices and both sides of a condition retain their own parent origin. Reaching the end of a nested choice can exhaust two bodies before the next parent instruction. The runner owns these jumps, segment offsets and the single commit. The legacy conversation cursor stays at zero. A changed source is rejected using the original resource key.
+
+**Actual script.** The pinned zh-Hans `Dialogue Files/testing/testFile` window runs rows 15–57 from Main Menu through the actual Say presenter, input and choice panels. Row 18 binds the literal accepted string to the existing registry's SetPlayerName action once. No raw input is split into commands. The name comparison treats the linked value as a string. The two synthetic conditions still use the existing expression evaluator. This trial does not generalize other tag, operator or command semantics.
+
+| Submitted name | Condition rows | Choice results | Parent history |
+| --- | --- | --- | --- |
+| Spiderman | 22–24 | 37–38 and 42–44 | 56 and 57 once each |
+| Ada Lin | 28–30 | 37–38 and 46–48 | 56 and 57 once each |
+| A, B == C | 28–30 | 51–53 | 56 and 57 once each |
+
+**Evidence.** Use the [nested input procedure](#p5b-nested-input-at-8d46b40-2026-12-26-utc) with `-p5Mixed` and a new log. Each of two final runs passed 98/98, including 32 simulations of a choice inside a condition, input in either arm, differing return paths, repeated signals and changed source. In actual Play the command observer forwarded the literal value to the original registered action. The UI confirmed both parts of rows 24 and 29 and all three parent histories. The earlier nested control passed 40/40 and the Load2 control passed 83/83. The initial mixed run exposed a test assumption about spaces after the choice marker. The next exposed lost source attribution after an edit. The test now preserves the original titles and the runner retains the initial origin.
+
+**Boundary.** These P5b samples are Editor-only. No general script activation, arbitrary expression support, physical keyboard, standalone or subjective checks. The startup SearchDatabase exception and DOTween missing targets after Home (1,760 and 2,091 in the two runs) remain known issues.
+
+### P5c operation ownership and chapters at `5199ffe` (2026-12-26 UTC)
+
+**Entry and fallback.** Use a disposable P0Isolation project with a unique product beginning with `GoldfishP5QA`, no Git directory or file, original assets and empty data directories. The isolated batch Editor needs the explicit `-goldfishChapterTrial` argument at New Game. Omit that argument and start a fresh Editor process for the legacy path. The switch is absent from player builds. Never reuse a running session for fallback.
+
+**Scope.** The trial accepts the versioned Chinese and English Yuri opening through row 3 and Tsumugi opening through row 5, a restricted inline Say window and disposable QA resources. Only the reviewed Cinematic calls retain their legacy unused speed flag. Other unresolved calls stop before dispatch. The QA scopes exercise the same registry as wait, SetLayerMedia, autohighlight and Load. The story cursor, source, wait barrier, return queue and chapter exit belong to StoryRunner. The legacy reader stays idle. The presenter exposes the active conversation and segment to observers.
+
+**Command contract.** Each operation has its own ID. Each completion, failure or cancellation must match both its step and ID. A nonblocking call starts before the next call on its line. A waited call blocks later launches until its own successful completion or targeted fast-forward. A prompt can fast-forward the matching wait without consuming the following speech. Natural completion and fast-forward retire the handle before invoking its effect. Cancellation suppresses that effect. A command registering its effect after yielding still has its original owner. Interruption stops the owned panel fade. An exception or failed waited Load reports the original resource and row and leaves later instructions unexecuted. A queued Load preserves the incoming object at progress zero until exhaustion. Replacement clears the outgoing queue and cancels remaining operations before entering the target. Duplicate completions, stale errors, failed waits and redelivered exits cannot advance the new chapter.
+
+**Reproduction.** Use Unity 6000.3.8f1 with the [P5b batch options](#p5b-flower-choice-at-0b21365-2026-12-26-utc), a fresh log for each invocation, no `-quit` and the explicit argument above. Run one Editor at a time. Copy `Tests/Editor/ChapterCommandLifetime.cs` and `Tests/Editor/ChapterCommandSequence.cs` into `Assets/Editor` in the copy. These are the unmodified QA probes from `0c42ad2`. Copy `Tests/Editor/ChapterOperationChecks.cs` to `Assets/ChapterOperationChecks.cs` for runtime assembly access.
+
+| Probe | Options | Expected result |
+| --- | --- | --- |
+| `ChapterCommandLifetime.Begin` | Default or `-p5Natural`, each with and without `-p5English` | One outgoing effect in the control. No outgoing watch pending or firing in Tsumugi. One advance from row 3 to row 5. |
+| `ChapterCommandLifetime.Begin` | `-p5Sequence` with and without `-p5English` | Eight strict rows. Tail entered once. A and B each exit once. No late callback. C resumes once. Failure stops at row 2. |
+| `ChapterOperationChecks.Begin` | No extra flags | Simulation and live handler checks cover overlap, registration after yield, targeted interruption, duplicate and stale signals, handler exceptions and terminal state. |
+| `ChapterCommandLifetime.Begin` | Omit the trial argument and use `-p5Sequence -p5ExpectLegacy` | Reproduce the old callback exposure and continuation as a negative control. |
+
+Run `pwsh -NoProfile -File Tests/CommandRetirement.ps1` for the offline strict checks, with `-ExpectLegacy` for the baseline, or with `-ChapterTrace <log>` for a sequence replay. The offline host adds P4 compiler dependencies and selects ownership only for the strict run. It does not model timing, actor access or presentation.
+
+**Evidence.** The strict offline gate passed 6/6 and the legacy route matched 6/6 known outcomes. The independent `RunnerStepReview.cs` probe from QA `0ce3fbb` passed 82/82 against these sources with Unity's compiler and Mono. The earlier direct Reject misuse could change a different or cancelled session. It was a synthetic misuse, with no observed production misdelivery. Source checks now reject foreign or retired setup failures. Asynchronous panel failures and cancellation require the captured step. Operation notifications require the original step and ID even at identical coordinates. The new operation probe passed 27/27, including 20 simulations and a scenario where a newer, unrelated command remains pending after a targeted skip.
+
+All six strict configurations passed on the final candidate. Both the advance and natural controls reached Tsumugi row 3 without a pending or stale outgoing watch. One advance reached row 5. Both locales passed the chapter sequence repeatedly. The eight measured rows per locale replayed through the independent verifier. `Owner,Tail` became `Tail`. Replacement took `A,Drop` through B to C. Each exit ran once, stale deliveries produced no effects, and only C's release resumed the line once. The failed waited Load retained row 2 of `Dialogue Files/P5QA_Failure` or `Dialogue Files/P5QA_Failure_eng` and reported the missing target without running the next mark. The initial strict run caught a one-frame mismatch between the new cursor and the previous active prompt. Confirmation now closes that prompt synchronously.
+
+The zh-Hans negative control ran the same sequence without the trial switch. It reproduced the measured legacy outcomes of six late effects, two calls on C and a target-only warning followed by continuation. It showed no extra story advance. Compare this with zero late effects, one effect on C, a source location and zero continuation in both trial locales. The original QA Editor probes match `0c42ad2` line for line.
+
+**Integration checks.** All 123 game, button and localization sources compiled against the isolated Unity references with the Editor defines and Editor assembly references removed. This source check did not launch or build a standalone player. The final nested input regression passed 40/40. The known pre-Play SearchDatabase exception recurred. Some chapter runs reported one DOTween missing target at shutdown. The nested input control reported 811 after repeated Home transitions.
+
+**Next boundary.** These results cover the isolated P5 samples. The opening still has its separate P5a control. Full-script dispatch, unresolved syntax, automatic reading and read credit on the new path, persistent saves, stage restoration, standalone input, pacing, audio mix and visual acceptance remain open. P6 presentation handles must confirm only on the same current runner step. No independent stage state or second progress writer was added here.
+
 ## P6 — Move stage state one medium at a time
 
 `StoryRunner` commits logical results. `StageState` records confirmed targets. Presenters own interpolation, temporary materials and playback handles. After a medium moves over, use its confirmed state for history and restoration. Screenshots are previews only.
@@ -713,9 +758,29 @@ Every presenter must define four behaviors.
 
 **Fallback.** Revert a single medium at the next session boundary. Keep a single writer for every property.
 
+### P5 runner with P6a actor and dialogue operations (2026-12-26 UTC)
+
+**Scope.** Merge `4f9d4e9` combines `b177ae2` and the exact `4059f26` foundation below. [StoryRunner.Stage](../../Assets/_Main/Scripts/Core/Dialogue/Managers/StoryRunner.Stage.cs) is enabled only through an explicit Editor batch request from an idle Main Menu in `P0Isolation`. Normal New Game, Load and the separate P5c chapter sample do not select it. Start a fresh legacy session to leave the trial.
+
+**Ownership.** A reveal holds the exact step and presenter operation. Only the active runner can accept the result, publish immutable actor and text targets and complete that step. A bare reveal completion cannot bypass this check. A text revision distinguishes identical replacement builds even after completion. A failure retires the handle and records the resource and line. Stop leaves foreign text alone. Restore at the same confirmed prompt reapplies its state without advancing or adding history. This is a local redraw only.
+
+**Selected source.** [StoryRunner.Actors](../../Assets/_Main/Scripts/Core/Dialogue/Managers/StoryRunner.Actors.cs) preflights the two pinned editions and folds selected creation, visibility, facing, scale, position and sprite commands into three targets. The speaker determines the highlight. The legacy reader treats a flag followed by a negative number as empty. In these rows only, require that the immediately following token actually supplied the same typed negative axis. No shared parser exception was added. The next position is the first command of the next selected group, or the untouched media row after the third wait. The omitted story and intermediate transitions are outside this test.
+
+**Reproduction.** Use the disposable P6a setup below with one background worker. Place the three test scripts from `Tests/Editor` directly under the copy's `Assets`. Add `-runnerStage` and select each method below in a separate process. Use `-trialEnglish` only for the English runs. No script in this table belongs in live Assets.
+
+| Method | Passing logs in GoldfishP6aCore0444 | Observations |
+| --- | --- | --- |
+| `OpeningTrial.Begin` | `open6zh` 115, `open6en` 115 | Shot19, Shot20, real input actions, 0.500 s WA, append, history and fresh legacy control |
+| `FlowerTrial.Begin` | `flowers6fix` 87 | Both authored answers, typed reward once, child 20 or 24 and one parent at 28. The simulation still uses P5 without a renderer. |
+| `ActorStageTrial.Begin` | `actors6zh` 215, `actors6en` 212 | All six live view digests match the controls below before and after repeated restore. Hidden Yuri reappears on the same instance. HondaL keeps the Honda label. Cancellation, same-text replacement, failure, duplicate delivery and previous-session callbacks are covered. |
+
+All five processes exited 0 with zero errors during observation. The first flower simulation attempted to complete a staged reveal without a presenter and correctly failed. The live runs use the real presentation. Independent `RunnerStepReview` from `0ce3fbb` passed 82 checks. All 127 runtime sources compiled without Editor symbols. No slot or preview was created. The known pre-Play SearchDatabase exception and DOTween missing targets after scene changes recurred. These headless checks do not establish subjective visuals, timing or player compatibility.
+
+**Next.** Integrate P6b and P6c through their own handles. Publish combined targets only after all participating results belong to the same step. Keep command side effects, legacy history and the read ledger separate. Full-stage parity, hidden-actor recovery in production, new-save restoration and ordinary player activation remain open.
+
 ### P6a isolated actor and dialogue trial from `608d004` (2026-12-26 UTC)
 
-**Status.** Editor-only, opt-in foundation on `codex/goldfish-p6-stage-state`. The production entry, P5 runner, commands, history, slots and authored sources are unchanged. P6 remains open. The probe supplies explicit logical results for three selected waits and compares against production presenters in a separate scene. No live P5 session publishes these results yet.
+**Status.** Editor-only, opt-in foundation on `codex/goldfish-p6-stage-state`. The production entry, P5 runner, commands, history, slots and authored sources are unchanged. P6 remains open. The probe supplies explicit logical results for three selected waits and compares against production presenters in a separate scene. At this foundation checkpoint, P5 did not yet publish these results.
 
 **Runner contract.** [StageState](../../Assets/_Main/Scripts/Core/Stage/StageState.cs) freezes a back-to-front cast including hidden actors, their definition keys, display names, priority, pose, facing, per-layer sprite keys and absolute highlight. Unspecified pose and layer inputs use prefab defaults. [StagePresenter](../../Assets/_Main/Scripts/Core/Stage/StagePresenter.cs) binds one idle scene and session and refuses active legacy playback. Give it a fresh empty cast, a ready dialogue canvas and the existing typewriter. Keep it exclusive to this medium for that session.
 
@@ -837,6 +902,8 @@ History is read-only. Rewinding live choices and variables is a separate rollbac
 **Fallback.** Keep the last verified production path and the P1 safeguards if any critical route fails. Preserve both save generations and the supported route to read each.
 
 ## Tooling and scope
+
+The [production systems roadmap](ProductionSystemsRoadmap.md) records the required Director Workbench play-from-line workflow and proposed safeguards for typed authoring, asset identity and content publication. Deliver these capabilities alongside P4–P8 as their dependencies become available. The migration phases below retain their existing acceptance gates.
 
 | Earliest phase | Useful tool | Deferred scope |
 | --- | --- | --- |

@@ -29,7 +29,112 @@ namespace COMMANDS
 
         private List<CommandProcess> activeProcess = new List<CommandProcess>();
 
-        private CommandProcess topProcess => activeProcess.Last();
+        private CommandProcess topProcess => executing ?? activeProcess.LastOrDefault();
+
+        // Explicitly enabled for the isolated chapter session. Legacy sessions retain their scheduler.
+        private bool ownsOperations;
+        private CommandProcess executing = null;
+        private readonly Dictionary<Guid, Action<bool>> interruptions = new();
+
+        internal void OnInterruption(Action<bool> finish)
+        {
+            if (executing == null || !activeProcess.Contains(executing))
+                throw new InvalidOperationException("No active operation.");
+            interruptions.Add(executing.ID, finish);
+        }
+
+        internal void EnableOperationOwnership()
+        {
+            if (ownsOperations) return;
+            if (activeProcess.Count != 0) throw new InvalidOperationException("Cannot adopt a live command batch.");
+            ownsOperations = true;
+        }
+
+        internal bool EndOperation(Guid id, bool fastForward)
+        {
+            if (!ownsOperations) return false;
+            var process = activeProcess.Find(p => p.ID == id);
+            return Retire(process, fastForward ? CoroutineWrapper.Ending.FastForward : CoroutineWrapper.Ending.Cancelled);
+        }
+
+        internal void CancelOperations()
+        {
+            if (!ownsOperations) return;
+            foreach (var operation in activeProcess.ToArray())
+                Retire(operation, CoroutineWrapper.Ending.Cancelled);
+        }
+
+        private bool Retire(CommandProcess command, CoroutineWrapper.Ending reason, string failure = null)
+        {
+            if (command == null || !activeProcess.Remove(command)) return false;
+            // Unlink before stopping or running user code. Reentry cannot acquire the same record twice.
+            var handle = command.runningProcess;
+            var callback = command.onTerminateAction;
+            command.onTerminateAction = null;
+            handle.Result = reason;
+            handle.Failure = failure;
+            if (reason == CoroutineWrapper.Ending.FastForward || reason == CoroutineWrapper.Ending.Cancelled)
+                handle.Stop();
+            else
+                handle.isDone = true;
+            if (interruptions.TryGetValue(command.ID, out var interrupt))
+            {
+                interruptions.Remove(command.ID);
+                if (reason != CoroutineWrapper.Ending.Completed)
+                    interrupt(reason == CoroutineWrapper.Ending.FastForward);
+            }
+            if (reason == CoroutineWrapper.Ending.Completed || reason == CoroutineWrapper.Ending.FastForward)
+            {
+                try { callback?.Invoke(); }
+                catch (Exception error)
+                {
+                    handle.Result = CoroutineWrapper.Ending.Failed;
+                    handle.Failure = error.GetBaseException().Message;
+                }
+            }
+            return true;
+        }
+
+#if UNITY_EDITOR
+        internal Guid ExecutingId => executing?.ID ?? Guid.Empty;
+
+        // Drive nested iterators in the handler's scope, leaving engine waits to Unity. A parallel
+        // operation registering a callback after yielding must still bind to its own command.
+        private IEnumerator RunOwned(CommandProcess command)
+        {
+            var stack = new Stack<IEnumerator>();
+            stack.Push(WaitingProcessToCompelete(command.command, command.args));
+            while (stack.Count > 0 && !command.runningProcess.isDone)
+            {
+                var previous = executing;
+                object yielded = null;
+                bool moved = false;
+                string failure = null;
+                try
+                {
+                    executing = command;
+                    var cursor = stack.Peek();
+                    moved = cursor.MoveNext();
+                    if (moved) yielded = cursor.Current;
+                    else (stack.Pop() as IDisposable)?.Dispose();
+                }
+                catch (Exception error) { failure = error.GetBaseException().Message; }
+                finally { executing = previous; }
+
+                if (failure != null)
+                {
+                    Retire(command, CoroutineWrapper.Ending.Failed, failure);
+                    yield break;
+                }
+                if (!moved) continue;
+                if (yielded is IEnumerator nested && !(yielded is CustomYieldInstruction))
+                    stack.Push(nested);
+                else
+                    yield return yielded;
+            }
+            Retire(command, CoroutineWrapper.Ending.Completed);
+        }
+#endif
 
         private void Awake()
         {
@@ -48,6 +153,16 @@ namespace COMMANDS
         }
 
         public CommandCatalog Contracts => new CommandCatalog(database);
+
+#if UNITY_EDITOR
+        internal bool TrySetTrialName(string command, string literal)
+        {
+            if (command != "SetPlayerName" || !(database.GetCommand(command) is Action<string> setName))
+                return false;
+            setName(literal);
+            return true;
+        }
+#endif
 
         internal static CommandDatabase Register(CommandDatabase database)
         {
@@ -70,10 +185,16 @@ namespace COMMANDS
             // Unity stops these coroutines on unload. Skip handlers would apply final poses to a retiring scene.
             foreach (var process in activeProcess)
             {
-                if (process.runningProcess != null)
-                    process.runningProcess.isDone = true;
+                if (process.runningProcess == null) continue;
+                process.runningProcess.isDone = true;
+                if (ownsOperations)
+                {
+                    process.runningProcess.Result = CoroutineWrapper.Ending.Cancelled;
+                    process.onTerminateAction = null;
+                }
             }
             activeProcess.Clear();
+            interruptions.Clear();
             instance = null;
         }
 
@@ -178,6 +299,16 @@ namespace COMMANDS
             CommandProcess cmd = new CommandProcess(processID, commandName, command, null, args, null);
             activeProcess.Add(cmd);
 
+            if (ownsOperations)
+            {
+                var handle = cmd.runningProcess = new CoroutineWrapper(this, null) { OperationId = cmd.ID };
+#if UNITY_EDITOR
+                handle.Attach(StartCoroutine(RunOwned(cmd)));
+#else
+                handle.Attach(StartCoroutine(RunningProcess(cmd)));
+#endif
+                return handle;
+            }
             Coroutine co = StartCoroutine(RunningProcess(cmd));
 
             cmd.runningProcess = new CoroutineWrapper(this, co);
@@ -196,6 +327,12 @@ namespace COMMANDS
 
         public void StopAllprocess()
         {
+            if (ownsOperations)
+            {
+                foreach (var operation in activeProcess.ToArray())
+                    Retire(operation, CoroutineWrapper.Ending.FastForward);
+                return;
+            }
             foreach(var c in activeProcess)
             {
                 if(c.runningProcess != null && !c.runningProcess.isDone)
@@ -214,11 +351,17 @@ namespace COMMANDS
 
             yield return WaitingProcessToCompelete(process.command, process.args);
 
-            KillProcess(process);
+            if (ownsOperations) Retire(process, CoroutineWrapper.Ending.Completed);
+            else KillProcess(process);
         }
 
         public void KillProcess(CommandProcess cmd)
         {
+            if (ownsOperations)
+            {
+                Retire(cmd, CoroutineWrapper.Ending.FastForward);
+                return;
+            }
             activeProcess.Remove(cmd);
 
             if(cmd != null && !cmd.runningProcess.isDone)
@@ -270,7 +413,8 @@ namespace COMMANDS
                 return;
             }
 
-            process.onTerminateAction = new UnityEvent();
+            if (ownsOperations && !activeProcess.Contains(process)) return;
+            if (!ownsOperations || process.onTerminateAction == null) process.onTerminateAction = new UnityEvent();
             process.onTerminateAction.AddListener(action);
 
         }
