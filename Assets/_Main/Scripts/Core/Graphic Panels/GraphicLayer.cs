@@ -89,10 +89,9 @@ public class GraphicLayer
     // 销毁旧的图形对象
     public void DestoryOldGraphics()
     {
-        foreach (var g in oldGraphics)
-            Object.Destroy(g.renderer.gameObject); // 销毁每个旧图形对象的游戏对象
-
-        oldGraphics.Clear(); // 清空旧图形列表
+        // Each image unlinks itself and retires its own fade.
+        foreach (var g in oldGraphics.ToArray())
+            g.Destory();
     }
 
     // Clear the current and old graphic objects with an optional transition
@@ -111,7 +110,7 @@ public class GraphicLayer
             }
         }
 
-        foreach (var g in oldGraphics)
+        foreach (var g in oldGraphics.ToArray())
         {
             if (!immediate) // 如果不是立即生效
             {

@@ -28,6 +28,10 @@ public class GraphicObject
     public string graphicPath = ""; // 图形路径
     public string graphicName { get; private set; } // 图形名称
 
+    private bool retired;
+    internal bool CanFinishFadeIn => !retired && renderer != null && co_fadingOut == null &&
+        ReferenceEquals(layer.currentGraphic, this);
+
     private Coroutine co_fadingIn = null; // 淡入协程
     private Coroutine co_fadingOut = null; // 淡出协程
 
@@ -133,6 +137,7 @@ public class GraphicObject
         if (co_fadingOut != null)
         {
             panelManager.StopCoroutine(co_fadingOut); // 停止淡出协程
+            co_fadingOut = null;
         }
 
         if (co_fadingIn != null)
@@ -149,7 +154,8 @@ public class GraphicObject
     {
         if (co_fadingIn != null)
         {
-            panelManager.StopCoroutine(co_fadingOut); // 停止淡入协程
+            panelManager.StopCoroutine(co_fadingIn); // 停止淡入协程
+            co_fadingIn = null;
         }
 
         if (co_fadingOut != null)
@@ -200,7 +206,8 @@ public class GraphicObject
         }
         else
         {
-            DestoryBackGroundGraphicOnLayer(); // 销毁图层上的旧图形对象
+            // An outgoing image cannot retire the replacement's other graphics.
+            if (ReferenceEquals(layer.currentGraphic, this)) DestoryBackGroundGraphicOnLayer();
             renderer.texture = renderer.material.GetTexture(MATERIAL_FIELD_MAINTEX);
             renderer.material = null;
         }
@@ -209,7 +216,17 @@ public class GraphicObject
     // 销毁图形对象
     public void Destory()
     {
-        if (layer.currentGraphic != null && layer.currentGraphic.renderer == renderer)
+        if (retired) return;
+        retired = true;
+        // The manager runs the fade independently of both the command and the RawImage.
+        // Stop the exact source before Unity defers destruction to the end of the frame.
+        if (panelManager != null)
+        {
+            if (co_fadingIn != null) panelManager.StopCoroutine(co_fadingIn);
+            if (co_fadingOut != null) panelManager.StopCoroutine(co_fadingOut);
+        }
+        co_fadingIn = co_fadingOut = null;
+        if (ReferenceEquals(layer.currentGraphic, this))
         {
             layer.currentGraphic = null;
         }
@@ -219,7 +236,7 @@ public class GraphicObject
             layer.oldGraphics.Remove(this);
         }
 
-        Object.Destroy(renderer.gameObject);
+        if (renderer != null) Object.Destroy(renderer.gameObject);
     }
 
     // 销毁图层上的旧图形对象

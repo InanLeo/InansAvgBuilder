@@ -230,19 +230,33 @@ namespace COMMANDS
                     yield break;
                 }
 #endif
+                var transition = graphicLayer.SetTexture(graphic as Texture, transitionSpeed, blendTex, pathToGraphic, immediate);
                 if (!immediate)
                 {
-                    CommandManager.instance.AddTerminationActionToCurrentProcess(() => { graphicLayer?.SetTexture(graphic as Texture, filePath: pathToGraphic, immediate: true); });
+                    // A Load can leave the old command on the stack until a later prompt.
+                    // Only the image created by this call can be completed by its callback.
+                    var image = graphicLayer.currentGraphic;
+                    CommandManager.instance.AddTerminationActionToCurrentProcess(() =>
+                    {
+                        if (image != null && image.CanFinishFadeIn)
+                            graphicLayer.SetTexture(graphic as Texture, filePath: pathToGraphic, immediate: true);
+                    });
                 }
-                yield return graphicLayer.SetTexture(graphic as Texture, transitionSpeed, blendTex, pathToGraphic, immediate);
+                yield return transition;
             }
             else
             {
+                var transition = graphicLayer.SetVideo(graphic as VideoClip, transitionSpeed, useAudio, blendTex, pathToGraphic, immediate);
                 if (!immediate)
                 {
-                    CommandManager.instance.AddTerminationActionToCurrentProcess(() => { graphicLayer?.SetVideo(graphic as VideoClip, filePath: pathToGraphic, immediate: true); });
+                    var image = graphicLayer.currentGraphic;
+                    CommandManager.instance.AddTerminationActionToCurrentProcess(() =>
+                    {
+                        if (image != null && image.CanFinishFadeIn)
+                            graphicLayer.SetVideo(graphic as VideoClip, filePath: pathToGraphic, immediate: true);
+                    });
                 }
-                yield return graphicLayer.SetVideo(graphic as VideoClip, transitionSpeed, useAudio, blendTex, pathToGraphic,immediate);
+                yield return transition;
             }
         }
         //
