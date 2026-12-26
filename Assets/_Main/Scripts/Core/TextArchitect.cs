@@ -127,6 +127,9 @@ public class TextArchitect
 
         Stop();
 
+#if UNITY_EDITOR
+        BuildRevision++;
+#endif
         buildProcess = tmpro.StartCoroutine(Building());
         return buildProcess;
     }
@@ -138,6 +141,9 @@ public class TextArchitect
 
         Stop();
 
+#if UNITY_EDITOR
+        BuildRevision++;
+#endif
         buildProcess = tmpro.StartCoroutine(Building());
         return buildProcess;
     }
@@ -181,10 +187,12 @@ public class TextArchitect
     }
 
 #if UNITY_EDITOR
+    internal long BuildRevision { get; private set; }
     internal bool OwnsBuild(Coroutine handle) => handle != null && buildProcess == handle;
 
     internal void RestoreSegment(string prefix, string text)
     {
+        BuildRevision++;
         preText = prefix;
         targetText = text;
         Prepare_Instant();

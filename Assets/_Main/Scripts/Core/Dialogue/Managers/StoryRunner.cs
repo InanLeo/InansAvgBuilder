@@ -75,6 +75,7 @@ namespace DIALOGUE
 
         private void Fail(string resource, int row, string reason)
         {
+            RetireStage();
             if (ChapterTrial) ClearOperations();
             Diagnostic = $"{resource}:{row}: {reason}";
             Current = new Step(row - 1, -1, Wait.Unsupported, false);
@@ -83,6 +84,7 @@ namespace DIALOGUE
         // Session teardown owns the whole runner, including work that has no pending step yet.
         internal void Cancel()
         {
+            RetireStage();
             if (ChapterTrial)
             {
                 ClearOperations();
@@ -101,7 +103,12 @@ namespace DIALOGUE
                 launched = 0;
                 Chapter.SetProgress(index);
             }
-            if (branches != null)
+            if (actorWindow != null)
+            {
+                bool more = part + 1 < lines[index].dialoguesData.segments.Count;
+                Current = new Step(index, part, Wait.Reveal, more, more ? index : actorWindow[index].Next);
+            }
+            else if (branches != null)
             {
                 bool more = part + 1 < lines[index].dialoguesData.segments.Count;
                 Current = new Step(index, part, Wait.Reveal, more, more ? index : branches[index].Next);
@@ -124,6 +131,11 @@ namespace DIALOGUE
                 if (SourceIntact(step.Instruction)) EnterBranch(step.NextInstruction);
                 return;
             }
+            if (actorWindow != null && step.NextInstruction != step.Instruction && step.NextInstruction < lines.Length)
+            {
+                Enter(actorWindow[step.Instruction].NextSpeech, 0);
+                return;
+            }
             if (FlowerTrial && step.NextInstruction == parentIndex)
                 Origin = Origin.Parent;
             if (step.NextInstruction < lines.Length)
@@ -134,7 +146,7 @@ namespace DIALOGUE
 
         internal Input Confirm(Step step, int frame)
         {
-            if (step == null || step != Current || frame <= lastFrame ||
+            if (step == null || step != Current || (StageTrial && SessionChanged) || frame <= lastFrame ||
                 (step.Reason != Wait.Reveal && step.Reason != Wait.Confirm)) return Input.Rejected;
 
             lastFrame = frame;
@@ -148,6 +160,12 @@ namespace DIALOGUE
         }
 
         internal bool Complete(Step step)
+        {
+            if (StageTrial && (SessionChanged || step?.Reason == Wait.Reveal)) return false;
+            return CompleteCore(step);
+        }
+
+        private bool CompleteCore(Step step)
         {
             if (step == null || step != Current) return false;
             if (ChapterTrial && step.Reason == Wait.Commands) return false;

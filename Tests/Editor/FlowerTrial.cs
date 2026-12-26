@@ -32,6 +32,10 @@ public static class FlowerTrial
     private static ConversationManager Manager => Game.conversationManager;
     private static TextArchitect Text => Manager.architect;
     private static StoryRunner Trial => VNManager.Session.Trial;
+    private static readonly bool Staged = Environment.GetCommandLineArgs().Contains("-runnerStage");
+    private static StoryRunner StartSample() => Staged
+        ? VNManager.BeginStageTrial(StoryRunner.StageSample.Flowers) : VNManager.BeginFlowerTrial();
+
     static FlowerTrial() => EditorApplication.update += Tick;
 
     public static void Begin()
@@ -118,7 +122,7 @@ public static class FlowerTrial
     private static void Simulate()
     {
         stage = "simulation";
-        var invalid = VNManager.BeginFlowerTrial();
+        var invalid = StartSample();
         var edited = Read();
         edited.GetLines()[12] = "$Raelin.love += 999";
         invalid.BeginFlowers(edited);
@@ -126,7 +130,7 @@ public static class FlowerTrial
             !VariableStore.HasVariable("Raelin.love"), "mutated source rejected before setup");
         VNManager.BeginSession(null);
 
-        var badType = VNManager.BeginFlowerTrial();
+        var badType = StartSample();
         badType.BeginFlowers(Read());
         VariableStore.TrySetValue("Stella.love", "27");
         Check(!badType.Choose(badType.Current, 0) && badType.Current.Reason == Wait.Unsupported &&
@@ -135,7 +139,7 @@ public static class FlowerTrial
             "invalid operand rejected before reward");
         VNManager.BeginSession(null);
 
-        var cancelled = VNManager.BeginFlowerTrial();
+        var cancelled = StartSample();
         cancelled.BeginFlowers(Read());
         var old = cancelled.Current;
         cancelled.Cancel();
@@ -145,6 +149,7 @@ public static class FlowerTrial
 
         for (int answer = 0; answer < 2; answer++)
         {
+            // The simulation has no Unity renderer. The live cases below exercise the staged route.
             var runner = VNManager.BeginFlowerTrial();
             var root = Read();
             runner.BeginFlowers(root);
@@ -204,7 +209,7 @@ public static class FlowerTrial
         Simulate();
 
         stage = "cancel panel";
-        var cancelled = VNManager.BeginFlowerTrial();
+        var cancelled = StartSample();
         MainMenu.instance.ContinueGame();
         while (Game == null || ChoicePanel.instance == null || !ChoicePanel.instance.isWaitingOnUserChoice)
             yield return null;
@@ -223,7 +228,7 @@ public static class FlowerTrial
         for (int answer = 0; answer < 2; answer++)
         {
             stage = "live choice " + answer;
-            var runner = VNManager.BeginFlowerTrial();
+            var runner = StartSample();
             MainMenu.instance.ContinueGame();
             while (Game == null || ChoicePanel.instance == null || !ChoicePanel.instance.isWaitingOnUserChoice)
                 yield return null;
@@ -255,6 +260,11 @@ public static class FlowerTrial
             while (!Waiting) yield return null;
             VerifyResult(runner, answer);
             var branch = runner.Current;
+            var confirmed = runner.ConfirmedStage;
+            if (Staged)
+                Check(confirmed.Speech.Line == branch.Instruction + 1 && confirmed.Speech.Label == "" &&
+                    confirmed.Speech.ActorId == null && confirmed.Speech.Text == Text.currentText &&
+                    runner.PendingStage == null && Game.isnarrator, "settled branch narration");
             string result = runner.Line.dialoguesData.rawData;
             Check(Text.currentText == result && HistoryManager.instance.history.Count == 0,
                 "branch visible once before returning");
@@ -269,6 +279,10 @@ public static class FlowerTrial
             Check(runner.Current.Instruction == 27 && runner.Origin.Parent == null &&
                 Text.currentText == Read().GetLines()[27] && history.Count == 1 && history[0].dialogue.currentDialogue == result,
                 "parent header after one child");
+            if (Staged)
+                Check(confirmed != runner.ConfirmedStage && runner.ConfirmedStage.Speech.Line == 28 &&
+                    runner.ConfirmedStage.Speech.Text == Text.currentText && !runner.RestoreStage(branch),
+                    "parent replaces only the confirmed child");
             var heading = Read();
             heading.SetProgress(27);
             Check(map.Resolve(heading, heading.SegmentSource(27, 1)) == null, "unmapped parent has no read ID");

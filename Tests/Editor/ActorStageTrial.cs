@@ -239,6 +239,133 @@ public static class ActorStageTrial
         return result;
     }
 
+    private static IEnumerator RunnerCases(string[] traces)
+    {
+        StoryRunner retired = null;
+        StoryRunner.Step stale = null;
+        StagePresenter.Operation late = null;
+        for (int pass = 0; pass < 4; pass++)
+        {
+            stage = new[] { "cancel", "replace", "failure", "runner" }[pass];
+            while (!LocalizationSettings.InitializationOperation.IsDone) yield return null;
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales.Single(l => l.Identifier.Code == Locale);
+            while (!LocalizationSettings.InitializationOperation.IsDone) yield return null;
+            var runner = VNManager.BeginStageTrial(StoryRunner.StageSample.Actors);
+            MainMenu.instance.ContinueGame();
+            while (runner.PendingStage == null && runner.Diagnostic == null) yield return null;
+            Check(runner.Diagnostic == null, runner.Diagnostic);
+            Game.SendMessage("OnApplicationFocus", true);
+            var step = runner.Current;
+            var operation = runner.PendingStage;
+            Check(step.Reason == StoryRunner.Wait.Reveal && step.Instruction == Rows[0] - 1 &&
+                runner.ConfirmedStage == null && !runner.Complete(step) && !runner.TryConfirmStage(step, operation) &&
+                runner.PresentStage(step, Game) == null && !runner.RestoreStage(step), "pending is not a publication");
+            Check(VNManager.Session.Trial == runner && !Story.isRunning && Story.conversation == null &&
+                Story.GetConversationQueue().Length == 0 && Story.CurrentSegment == null, "single writer");
+            if (retired != null)
+                Check(!retired.TryConfirmStage(stale, late) && !runner.TryConfirmStage(stale, operation) &&
+                    !runner.TryConfirmStage(step, late) && !runner.AccelerateStage(step, late, frame) &&
+                    !runner.Cancel(stale) && !runner.Reject(stale, "late") && runner.PendingStage == operation,
+                    "stale step and foreign operation");
+            if (pass == 0)
+            {
+                Check(operation.Fades.Count > 0 && Text.isBuilding, "owned fade and reveal");
+                Story.StopConversation();
+                Check(runner.Current.Reason == StoryRunner.Wait.Cancelled && !Text.isBuilding &&
+                    operation.Fades.All(f => !DG.Tweening.TweenExtensions.IsActive(f)), "cancel pending only");
+            }
+            else if (pass == 1)
+            {
+                // A new owner may already have completed identical text when the old signal arrives.
+                Text.Build(operation.Target.Speech.Text);
+                Text.ForceComplete();
+                Check(!runner.TryConfirmStage(step, operation) && runner.Current.Reason == StoryRunner.Wait.Unsupported &&
+                    runner.Diagnostic.Contains(":" + Rows[0] + ":") && runner.ConfirmedStage == null, "replacement rejected");
+                var other = Text.Build("independent pending text");
+                Story.StopConversation();
+                Check(Text.OwnsBuild(other), "stop preserves a foreign reveal");
+                Text.Stop();
+            }
+            else if (pass == 2)
+            {
+                Check(runner.Reject(step, "试验中断") && runner.Diagnostic.Contains(":" + Rows[0] + ":") &&
+                    !runner.Reject(step, "late") && !runner.Cancel(step) && !Text.isBuilding, "failed exactly once");
+            }
+            else
+            {
+                Time.timeScale = 3;
+                StageState first = null;
+                Character yuri = null;
+                for (int i = 0; i < Rows.Length; i++)
+                {
+                    stage = "runner" + Rows[i];
+                    var expected = Target(i);
+                    while (runner.Current.Reason != StoryRunner.Wait.Confirm || !Game.prormpt.isShowing)
+                    {
+                        if (runner.Diagnostic != null) throw new InvalidDataException(runner.Diagnostic);
+                        yield return null;
+                    }
+                    var prompt = runner.Current;
+                    var result = runner.ConfirmedStage;
+                    var speech = result.Speech;
+                    int next = i == 1 ? (English ? 219 : 221) : Rows[i] + 1;
+                    Check(prompt.Instruction == Rows[i] - 1 && prompt.SegmentOffset == expected.Speech.Part - 1 &&
+                        prompt.NextInstruction == next - 1 && prompt.NextSegmentOffset == 0 &&
+                        runner.PendingStage == null && speech.Version == Edition && speech.Locale == Locale &&
+                        speech.Line == Rows[i] && speech.Part == expected.Speech.Part &&
+                        speech.ActorId == expected.Speech.ActorId && speech.Label == expected.Speech.Label &&
+                        speech.Prefix == expected.Speech.Prefix && speech.Text == expected.Speech.Text,
+                        "visible and next source");
+                    Check(!runner.TryConfirmStage(step, operation) && !runner.AccelerateStage(step, operation, frame) &&
+                        !runner.RestoreStage(step) && !runner.Complete(prompt), "duplicate signal");
+                    if (i == 0)
+                    {
+                        first = result;
+                        yuri = Cast.GetCharacter("Yuri");
+                    }
+                    Check(yuri == Cast.GetCharacter("Yuri") && yuri.isVisable == (i == 2) &&
+                        !first.Actors[0].Visible && first.Actors[2].Sprites[2] == "Honda30_face_03" &&
+                        result.Actors[2].Sprites[2] == expected.Actors[2].Sprites[2], "retained actor and immutable state");
+                    Check(ObserveStage(expected) == traces[i], "runner vs legacy");
+                    int history = HistoryManager.instance.history.Count;
+                    Check(runner.RestoreStage(prompt) && runner.RestoreStage(prompt) && runner.Current == prompt &&
+                        runner.ConfirmedStage == result && HistoryManager.instance.history.Count == history &&
+                        ObserveStage(expected) == traces[i], "restore without advance");
+                    Game.OnUserPrompt_next();
+                    Game.OnUserPrompt_next();
+                    Check(runner.Current != prompt && !runner.RestoreStage(prompt), "consume prompt once");
+                    if (i == 2) break;
+                    while (runner.PendingStage == null && runner.Diagnostic == null) yield return null;
+                    Check(runner.Diagnostic == null, runner.Diagnostic);
+                    if (i == 1)
+                    {
+                        var active = runner.PendingStage;
+                        var reveal = runner.Current;
+                        Check(active.Fades.Count > 0 && !runner.TryConfirmStage(reveal, operation) &&
+                            runner.AccelerateStage(reveal, active, frame) &&
+                            !runner.AccelerateStage(reveal, active, frame) && runner.ConfirmedStage == result,
+                            "finish request is not a commit");
+                    }
+                }
+                Check(runner.Current.Reason == StoryRunner.Wait.Finished && runner.Current.NextInstruction == Rows[2] &&
+                    !Story.isRunning && Story.conversation == null, "stop before next media");
+                break;
+            }
+            Check(runner.PendingStage == null && runner.ConfirmedStage == null &&
+                !runner.TryConfirmStage(step, operation) && !runner.AccelerateStage(step, operation, frame),
+                "no late publication");
+            retired = runner;
+            stale = step;
+            late = operation;
+            VNMenuManager.instance.Home();
+            while (MainMenu.instance == null || Game != null) yield return null;
+            yield return null;
+        }
+        Check(!Directory.EnumerateFileSystemEntries(FilePaths.gameSaves).Any() && errors == 0,
+            "no save or runtime errors");
+        stage = "complete";
+    }
+
     private static IEnumerator Run()
     {
         while (MainMenu.instance == null || !LocalizationSettings.InitializationOperation.IsDone) yield return null;
@@ -249,6 +376,12 @@ public static class ActorStageTrial
         StagePresenter.Operation late = null;
         for (int pass = 0; pass < 3; pass++)
         {
+            if (pass == 1 && Environment.GetCommandLineArgs().Contains("-runnerStage"))
+            {
+                var cases = RunnerCases(traces);
+                while (cases.MoveNext()) yield return null;
+                yield break;
+            }
             stage = "entry " + pass;
             // Home selects the default locale in Start. Let its asset table preload finish before switching.
             while (!LocalizationSettings.InitializationOperation.IsDone) yield return null;

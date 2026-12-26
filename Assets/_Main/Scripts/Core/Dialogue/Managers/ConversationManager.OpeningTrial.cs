@@ -20,16 +20,21 @@ namespace DIALOGUE
 
         // P5a accepts exactly the reviewed eight-row opening. Pin the editions independently of
         // future read-map additions. No other source can reach a command handler from this bridge.
-        internal static void PrepareOpening(StoryRunner runner, Conversation source, CommandCatalog catalog)
+        internal static bool VerifiedYuri(Conversation source)
         {
             const string key = "Dialogue Files/Yuri event DEMO";
             var origin = source?.Origin;
-            bool verified = origin != null && origin.Parent == null && source.Count >= 8 && source.GetProgress() == 0 &&
+            return origin != null && origin.Parent == null && source.Count >= 8 && source.GetProgress() == 0 &&
                 ((origin.Locale == "zh-Hans" && origin.ResourceKey == key &&
                   origin.Version == "3F202B63E5EE925248CFC8DEE42E7A4EDA77305B427E0EB662407A0B8FE6189B") ||
                  (origin.Locale == "en" && origin.ResourceKey == key + "_eng" &&
                   origin.Version == "BD9E24617D0C9ACF596167336F37402C0330AC67C86DC2E62BFF8DF50ECDBB13"));
-            if (!verified)
+        }
+
+        internal static void PrepareOpening(StoryRunner runner, Conversation source, CommandCatalog catalog)
+        {
+            var origin = source?.Origin;
+            if (!VerifiedYuri(source))
             {
                 runner.Reject(origin?.ResourceKey ?? "未知来源", (source?.GetProgress() ?? 0) + 1,
                     "仅支持已核实版本的 Yuri 开场，请返回主菜单重新开始。");
@@ -76,13 +81,15 @@ namespace DIALOGUE
                 Debug.LogWarning("试验会话不允许替换对白，请返回主菜单重新开始。");
                 return null;
             }
-            if (runner.InputSource != null)
+            if (runner.ActorTrial)
+                runner.BeginActors(source, CommandManager.instance.Contracts);
+            else if (runner.InputSource != null)
                 runner.BeginTextInput(source);
             else if (runner.FlowerTrial)
                 runner.BeginFlowers(source);
             else
                 PrepareOpening(runner, source, CommandManager.instance.Contracts);
-            if (runner.InputSource == null && !runner.FlowerTrial && runner.Diagnostic == null)
+            if (!runner.ActorTrial && runner.InputSource == null && !runner.FlowerTrial && runner.Diagnostic == null)
             {
                 // Both image calls use the Cinematic panel. Check the actual dependencies before row one.
                 if (GraphicPanelManager.instance?.GetPanel("Cinematic") == null ||
@@ -102,8 +109,13 @@ namespace DIALOGUE
 
         internal void ConfirmTrial(StoryRunner runner)
         {
-            if (!allowUserprompts ||
-                (presented?.Reason == Wait.Reveal && !architect.isBuilding)) return;
+            if (!allowUserprompts || runner != Trial) return;
+            if (runner.StageTrial && presented?.Reason == Wait.Reveal)
+            {
+                runner.AccelerateStage(presented, runner.PendingStage, Time.frameCount);
+                return;
+            }
+            if (presented?.Reason == Wait.Reveal && !architect.isBuilding) return;
 
             if (runner.ChapterTrial && runner.WaitingOperation != System.Guid.Empty)
             {
@@ -133,8 +145,11 @@ namespace DIALOGUE
                 InputPanel.instance.Hide();
             pendingText = null;
             trialProcess = null;
-            architect.Stop();
-            architect.hurryUp = false;
+            if (!runner.StageTrial)
+            {
+                architect.Stop();
+                architect.hurryUp = false;
+            }
             dialogueSystem.prormpt.Hide();
         }
 
@@ -212,7 +227,7 @@ namespace DIALOGUE
                 var next = more ? parts[step.NextSegmentOffset] : default;
                 if (step.Reason == Wait.Pause)
                 {
-                    architect.CharacterMod = next.speechSpeed;
+                    if (!runner.StageTrial) architect.CharacterMod = next.speechSpeed;
                     yield return new WaitForSeconds(next.signalDelay);
                     if (runner.Complete(step) && next.startSignal == Signal.WA)
                         dialogueSystem.OnSystemPrompt_Clear();
@@ -223,6 +238,16 @@ namespace DIALOGUE
                 PromptStartedAt = Time.realtimeSinceStartupAsDouble;
                 if (step.Reason == Wait.Reveal)
                 {
+                    if (runner.StageTrial)
+                    {
+                        if (!dialogueSystem.dialogueContainer.isVisable) dialogueSystem.dialogueContainer.Show();
+                        var operation = runner.PresentStage(step, dialogueSystem);
+                        while (runner.Current == step && !runner.TryConfirmStage(step, operation))
+                            yield return null;
+                        if (runner.Diagnostic != null) Debug.LogWarning(runner.Diagnostic);
+                        presented = null;
+                        continue;
+                    }
                     if (runner.ChapterTrial)
                         CurrentSegment = runner.Chapter.SegmentSource(step.Instruction, step.SegmentOffset + 1);
                     if (step.SegmentOffset == 0)
@@ -239,7 +264,7 @@ namespace DIALOGUE
                 }
                 else
                 {
-                    if (more) architect.CharacterMod = next.speechSpeed;
+                    if (more && !runner.StageTrial) architect.CharacterMod = next.speechSpeed;
                     dialogueSystem.prormpt.Show();
                     while (runner.Current == step)
                     {

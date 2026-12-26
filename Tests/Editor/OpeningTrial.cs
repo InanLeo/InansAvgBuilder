@@ -42,6 +42,10 @@ public static class OpeningTrial
     private static Keyboard keyboard;
     private static InputSettings previous;
 
+    private static readonly bool Staged = Environment.GetCommandLineArgs().Contains("-runnerStage");
+    private static StoryRunner StartSample() => Staged
+        ? VNManager.BeginStageTrial(StoryRunner.StageSample.Opening) : VNManager.BeginOpeningTrial();
+
     static OpeningTrial() => EditorApplication.update += Tick;
 
     public static void Begin()
@@ -192,6 +196,14 @@ public static class OpeningTrial
         {
             Check(!Manager.isRunning && Manager.GetConversationQueue().Length == 0 &&
                 Manager.conversationProgress == -1, "no legacy writer");
+            if (Staged)
+            {
+                var state = Trial.ConfirmedStage;
+                Check(Trial.PendingStage == null && state.Actors.Count == 0 && state.Speech.Line == row &&
+                    state.Speech.Part == part && state.Speech.Locale == Locale && state.Speech.Label == name &&
+                    state.Speech.Prefix == Text.preText && state.Speech.Prefix + state.Speech.Text == expected,
+                    "runner owns the settled opening");
+            }
             Check(Trial.Origin.Locale == Locale && Trial.Origin.ResourceKey == Yuri + (English ? "_eng" : "") &&
                 Trial.Origin.Version == DialogueSegmentMap.Version(asset), "pinned imported edition");
             Check(Trial.Current.Reason == Wait.Confirm && Trial.Current.Instruction == row - 1 &&
@@ -219,7 +231,7 @@ public static class OpeningTrial
     private static IEnumerator ExerciseRetirement()
     {
         stage = "unsupported";
-        var unsupported = VNManager.BeginOpeningTrial();
+        var unsupported = StartSample();
         UnityEngine.SceneManagement.SceneManager.sceneLoaded += RejectChapter;
         try
         {
@@ -238,7 +250,7 @@ public static class OpeningTrial
         yield return null;
         stage = "interrupt";
         LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales.Single(l => l.Identifier.Code == Locale);
-        interrupted = VNManager.BeginOpeningTrial();
+        interrupted = StartSample();
         MainMenu.instance.ContinueGame();
         while (Game == null || !Text.isBuilding) yield return null;
         interruptedStep = interrupted.Current;
@@ -275,7 +287,7 @@ public static class OpeningTrial
             LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales.Single(l => l.Identifier.Code == Locale);
             if (trial)
             {
-                retired = VNManager.BeginOpeningTrial();
+                retired = StartSample();
                 MainMenu.instance.ContinueGame();
             }
             else MainMenu.instance.ClickStartNewGame();
