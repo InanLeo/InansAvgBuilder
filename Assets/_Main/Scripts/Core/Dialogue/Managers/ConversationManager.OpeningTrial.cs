@@ -141,7 +141,7 @@ namespace DIALOGUE
                     var panel = InputPanel.instance;
                     if (panel == null || panel.isWaitingOnUserInput)
                     {
-                        runner.Reject(StoryRunner.InputKey, step.Instruction + 1, "找不到可用的输入面板。");
+                        runner.Reject(runner.Origin.ResourceKey, step.Instruction + 1, "找不到可用的输入面板。");
                         Debug.LogWarning(runner.Diagnostic);
                         continue;
                     }
@@ -161,7 +161,7 @@ namespace DIALOGUE
                     var panel = ChoicePanel.instance;
                     if (panel == null || panel.isWaitingOnUserChoice)
                     {
-                        runner.Reject(StoryRunner.FlowerKey, step.Instruction + 1, "找不到可用的选项面板。");
+                        runner.Reject(runner.Origin.ResourceKey, step.Instruction + 1, "找不到可用的选项面板。");
                         Debug.LogWarning(runner.Diagnostic);
                         continue;
                     }
@@ -173,7 +173,7 @@ namespace DIALOGUE
                     if (panel == null || panel.lastDecision != request || !runner.Choose(step, request.answerIndex))
                     {
                         if (!runner.Current.Terminal)
-                            runner.Reject(StoryRunner.FlowerKey, step.Instruction + 1, "选项已过期，无法继续。");
+                            runner.Reject(runner.Origin.ResourceKey, step.Instruction + 1, "选项已过期，无法继续。");
                         if (runner.Diagnostic != null) Debug.LogWarning(runner.Diagnostic);
                     }
                     continue;

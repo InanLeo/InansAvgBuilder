@@ -65,9 +65,11 @@ namespace DIALOGUE
         private void Enter(int index, int part)
         {
             revealRequests = 0;
-            // Each nested trial arm ends in one narration. Its source owns the physical return.
-            if (InputSource != null && Origin?.ReturnLine is int resume)
-                Current = new Step(index, part, Wait.Reveal, false, resume - 1);
+            if (branches != null)
+            {
+                bool more = part + 1 < lines[index].dialoguesData.segments.Count;
+                Current = new Step(index, part, Wait.Reveal, more, more ? index : branches[index].Next);
+            }
             else if (lines[index].hasComands)
                 Current = new Step(index, -1, Wait.Commands, false);
             else
@@ -76,8 +78,12 @@ namespace DIALOGUE
 
         private void Advance(Step step)
         {
-            if ((FlowerTrial && step.NextInstruction == parentIndex) ||
-                (InputSource != null && Origin?.ReturnLine == step.NextInstruction + 1))
+            if (branches != null && step.NextInstruction != step.Instruction)
+            {
+                if (SourceIntact(step.Instruction)) EnterBranch(step.NextInstruction);
+                return;
+            }
+            if (FlowerTrial && step.NextInstruction == parentIndex)
                 Origin = Origin.Parent;
             if (step.NextInstruction < lines.Length)
                 Enter(step.NextInstruction, step.NextSegmentOffset);

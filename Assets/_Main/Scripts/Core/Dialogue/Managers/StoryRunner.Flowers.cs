@@ -17,7 +17,8 @@ namespace DIALOGUE
         private const string FlowerVersion = "A777E4319527473D7804C3452336F155C3CCBB113850F99BEC004177ACCA87BE";
         internal bool FlowerTrial { get; }
         internal DialogueOrigin RewardOrigin { get; private set; }
-        internal string[] ChoiceTitles => options.Select(o => o.title).ToArray();
+        internal string[] ChoiceTitles => branches == null ? options.Select(o => o.title).ToArray() :
+            branches[Current.Instruction].Titles.ToArray();
 
         private (string title, string variable, object amount, DialogueOrigin origin)[] options;
         private DialogueOrigin ifArm, elseArm;
@@ -124,7 +125,15 @@ namespace DIALOGUE
         internal bool Choose(Step request, int answer)
         {
             if (SessionChanged || request == null || request != Current || request.Reason != Wait.Choice ||
-                answer < 0 || answer >= options.Length) return false;
+                answer < 0) return false;
+            if (branches != null)
+            {
+                var arms = branches[request.Instruction].Arms;
+                if (answer >= arms.Length || !SourceIntact(request.Instruction)) return false;
+                EnterBranch(arms[answer]);
+                return true;
+            }
+            if (answer >= options.Length) return false;
 
             var selected = options[answer];
             RewardOrigin = selected.origin;

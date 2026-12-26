@@ -49,6 +49,16 @@ namespace COMMANDS
 
         public CommandCatalog Contracts => new CommandCatalog(database);
 
+#if UNITY_EDITOR
+        internal bool TrySetTrialName(string command, string literal)
+        {
+            if (command != "SetPlayerName" || !(database.GetCommand(command) is Action<string> setName))
+                return false;
+            setName(literal);
+            return true;
+        }
+#endif
+
         internal static CommandDatabase Register(CommandDatabase database)
         {
             Assembly assembly = Assembly.GetExecutingAssembly();
