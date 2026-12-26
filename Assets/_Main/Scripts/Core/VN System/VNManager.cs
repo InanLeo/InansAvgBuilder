@@ -34,6 +34,13 @@ namespace VISUALNOVEL
                 DialogueSystem.instance.conversationManager.StopConversation();
 #endif
             Session = new GameSession { File = file, PendingQueue = queue };
+#if UNITY_EDITOR
+            if (Application.isBatchMode && Application.companyName == "P0Isolation" &&
+                Application.productName.StartsWith("GoldfishP5QA", System.StringComparison.Ordinal) &&
+                file?.newGame == true && queue == null && instance == null && MainMenu.instance != null &&
+                System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-goldfishChapterTrial") >= 0)
+                Session.Trial = StoryRunner.ForChapters();
+#endif
             if (instance != null)
                 instance.GetComponent<VNDatabaseLinkSetup>().SetupExternalLinks();
         }

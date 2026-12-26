@@ -12,6 +12,9 @@ namespace DIALOGUE
         public DialogueOrigin Origin => origin != null && origin.Matches(lines) ? origin : null;
 
         internal void SetOrigin(DialogueOrigin value) => origin = value;
+#if UNITY_EDITOR
+        internal bool HasOriginRecord => origin != null;
+#endif
 
         internal DialogueSegmentSource? SegmentSource(int localIndex, int segment)
         {

@@ -210,8 +210,7 @@ namespace DIALOGUE
         internal bool CancelText(Step request)
         {
             if (SessionChanged || request == null || request != Current || request.Reason != Wait.TextInput) return false;
-            Cancel();
-            return true;
+            return Cancel(request);
         }
 
         internal bool SubmitText(Step request, string value)

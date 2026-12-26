@@ -70,6 +70,7 @@ namespace DIALOGUE
 
         private Coroutine StartTrial(StoryRunner runner, Conversation source)
         {
+            if (runner.ChapterTrial) return StartChapterTrial(runner, source);
             if (runner.Started)
             {
                 Debug.LogWarning("试验会话不允许替换对白，请返回主菜单重新开始。");
@@ -104,8 +105,15 @@ namespace DIALOGUE
             if (!allowUserprompts ||
                 (presented?.Reason == Wait.Reveal && !architect.isBuilding)) return;
 
+            if (runner.ChapterTrial && runner.WaitingOperation != System.Guid.Empty)
+            {
+                CommandManager.instance.EndOperation(runner.WaitingOperation, true);
+                return;
+            }
             switch (runner.Confirm(presented, Time.frameCount))
             {
+                // Do not expose the next cursor with the previous row's active prompt.
+                case StoryRunner.Input.Advance when runner.ChapterTrial: dialogueSystem.prormpt.Hide(); break;
                 case StoryRunner.Input.Hurry: architect.hurryUp = true; break;
                 case StoryRunner.Input.FinishText: architect.ForceComplete(); break;
             }
@@ -114,6 +122,7 @@ namespace DIALOGUE
         private void StopTrial(StoryRunner runner)
         {
             runner.Cancel();
+            if (runner.ChapterTrial) CancelChapterOperations();
             presented = null;
             if (trialProcess == null) return;
             dialogueSystem.StopCoroutine(trialProcess);
@@ -134,6 +143,12 @@ namespace DIALOGUE
             while (!runner.Current.Terminal)
             {
                 var step = runner.Current;
+                if (step.Reason == Wait.Transition)
+                {
+                    CancelChapterOperations();
+                    PrepareChapter(runner, runner.Incoming);
+                    continue;
+                }
                 var line = runner.Line;
                 if (step.Reason == Wait.TextInput)
                 {
@@ -141,7 +156,7 @@ namespace DIALOGUE
                     var panel = InputPanel.instance;
                     if (panel == null || panel.isWaitingOnUserInput)
                     {
-                        runner.Reject(runner.Origin.ResourceKey, step.Instruction + 1, "找不到可用的输入面板。");
+                        runner.Reject(step, "找不到可用的输入面板。");
                         Debug.LogWarning(runner.Diagnostic);
                         continue;
                     }
@@ -161,7 +176,7 @@ namespace DIALOGUE
                     var panel = ChoicePanel.instance;
                     if (panel == null || panel.isWaitingOnUserChoice)
                     {
-                        runner.Reject(runner.Origin.ResourceKey, step.Instruction + 1, "找不到可用的选项面板。");
+                        runner.Reject(step, "找不到可用的选项面板。");
                         Debug.LogWarning(runner.Diagnostic);
                         continue;
                     }
@@ -173,13 +188,18 @@ namespace DIALOGUE
                     if (panel == null || panel.lastDecision != request || !runner.Choose(step, request.answerIndex))
                     {
                         if (!runner.Current.Terminal)
-                            runner.Reject(runner.Origin.ResourceKey, step.Instruction + 1, "选项已过期，无法继续。");
+                            runner.Reject(step, "选项已过期，无法继续。");
                         if (runner.Diagnostic != null) Debug.LogWarning(runner.Diagnostic);
                     }
                     continue;
                 }
                 if (step.Reason == Wait.Commands)
                 {
+                    if (runner.ChapterTrial)
+                    {
+                        yield return RunChapterCommands(runner, step, line);
+                        continue;
+                    }
                     // Retain the verified legacy handlers and wait order. No command can change chapters.
                     yield return Line_RunCommands(line);
                     runner.Complete(step);
@@ -203,6 +223,8 @@ namespace DIALOGUE
                 PromptStartedAt = Time.realtimeSinceStartupAsDouble;
                 if (step.Reason == Wait.Reveal)
                 {
+                    if (runner.ChapterTrial)
+                        CurrentSegment = runner.Chapter.SegmentSource(step.Instruction, step.SegmentOffset + 1);
                     if (step.SegmentOffset == 0)
                     {
                         if (line.hasSpeaker) HandleSpeakerLogic(line.speakerData);
@@ -219,13 +241,24 @@ namespace DIALOGUE
                 {
                     if (more) architect.CharacterMod = next.speechSpeed;
                     dialogueSystem.prormpt.Show();
-                    while (runner.Current == step) yield return null;
+                    while (runner.Current == step)
+                    {
+                        if (runner.ChapterTrial) PollOperations(runner);
+                        yield return null;
+                    }
                     dialogueSystem.prormpt.Hide();
+                    if (runner.ChapterTrial && runner.Current.Reason != Wait.Transition)
+                        FinishBackground(runner);
                     // These two shots have an authored wait before replacement. Let their existing fades
                     // finish. Global command termination can destroy a renderer while it is still fading.
                     if (!more || next.startSignal == Signal.C) dialogueSystem.OnSystemPrompt_Clear();
                 }
                 presented = null;
+            }
+            if (runner.ChapterTrial)
+            {
+                CancelChapterOperations();
+                if (runner.Diagnostic != null) Debug.LogWarning(runner.Diagnostic);
             }
             trialProcess = null;
         }

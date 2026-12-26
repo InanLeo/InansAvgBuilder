@@ -173,6 +173,26 @@ namespace COMMANDS
 
             if(graphic is Texture)
             {
+#if UNITY_EDITOR
+                if (CommandManager.instance.ExecutingId != System.Guid.Empty)
+                {
+                    // The fade belongs to the panel manager. Stopping the command alone leaves it alive.
+                    var fade = graphicLayer.SetTexture(graphic as Texture, transitionSpeed, blendTex, pathToGraphic, immediate);
+                    if (fade != null)
+                    {
+                        var owner = GraphicPanelManager.instance;
+                        var target = graphicLayer.currentGraphic;
+                        CommandManager.instance.OnInterruption(finish =>
+                        {
+                            if (owner != null) owner.StopCoroutine(fade);
+                            if (finish && graphicLayer.currentGraphic == target)
+                                graphicLayer.SetTexture(graphic as Texture, filePath: pathToGraphic, immediate: true);
+                        });
+                        yield return fade;
+                    }
+                    yield break;
+                }
+#endif
                 if (!immediate)
                 {
                     CommandManager.instance.AddTerminationActionToCurrentProcess(() => { graphicLayer?.SetTexture(graphic as Texture, filePath: pathToGraphic, immediate: true); });
