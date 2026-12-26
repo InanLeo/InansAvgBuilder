@@ -41,7 +41,7 @@ namespace VISUALNOVEL
                     actor.isFacingLeft != spec.FacingLeft || actor.priority != spec.Priority ||
                     actor.root.GetSiblingIndex() <= prior ||
                     actor.root.GetComponent<CanvasGroup>()?.alpha != (spec.Visible ? 1 : 0) ||
-                    !spec.Position.HasValue || actor.targetPosition != spec.Position.Value ||
+                    !SettledPose(actor, spec) ||
                     !spec.Scale.HasValue || actor.root.localScale != spec.Scale.Value ||
                     actor.layers.Count != spec.Sprites.Count) return false;
                 prior = actor.root.GetSiblingIndex();
@@ -99,6 +99,25 @@ namespace VISUALNOVEL
             }
             issue = null;
             return true;
+        }
+
+        private static bool SettledPose(Character_Sprite actor, StageActor spec)
+        {
+            if (!spec.Position.HasValue || actor.targetPosition != spec.Position.Value || actor.isMoving ||
+                actor.isRevealing || actor.isHiding || actor.isFlipping || actor.isChangingColor ||
+                actor.isHighlighting || actor.isUnHighlighting || DG.Tweening.DOTween.IsTweening(actor.root) ||
+                DG.Tweening.DOTween.IsTweening(actor.root.GetComponent<CanvasGroup>())) return false;
+
+            // ApplyStagePose starts with the prefab span. Deriving it from a drifting live rect
+            // could certify the wrong size. Use the same normalized coordinates as Character.SetPosition.
+            var cast = CharacterManager.instance;
+            string key = cast.FormatCharacterPath(cast.characterPrefabPathFormat, spec.Definition);
+            var prefab = Resources.Load<GameObject>(key);
+            var rect = prefab != null ? prefab.GetComponent<RectTransform>() : null;
+            if (rect == null) return false;
+            Vector2 span = rect.anchorMax - rect.anchorMin;
+            Vector2 min = Vector2.Scale(Vector2.one - span, spec.Position.Value);
+            return actor.root.anchorMin == min && actor.root.anchorMax == min + span;
         }
 
         private static bool Bound(StageLayer spec, GraphicObject graphic)
