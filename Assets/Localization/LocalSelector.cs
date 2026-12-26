@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Localization.Settings;
 using UnityEngine.Localization;
-using UnityEngine.EventSystems;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 public class LocalSelector : MonoBehaviour
 {
@@ -19,49 +19,92 @@ public class LocalSelector : MonoBehaviour
 
     [SerializeField] private Locale defaultLocale;
 
+    private string pendingLanguage;
+    private bool started;
+
     private void Start()
     {
-        // Set the default language
-        if (LocalizationSettings.SelectedLocale == null || LocalizationSettings.SelectedLocale.Identifier.Code != defaultLocale.Identifier.Code)
-        {
-            LocalizationSettings.SelectedLocale = defaultLocale;
-        }
+        started = true;
+        Bind();
+        RequestLanguage(defaultLocale.Identifier.Code);
+    }
 
-        // Get the current language
-        currentLanguage = LocalizationSettings.SelectedLocale.Identifier.Code;
+    private void OnEnable()
+    {
+        if (!started)
+            return;
 
-        // Bind button click events
-        englishButton.onClick.AddListener(() => ChangeLanguage("en"));
-        chineseButton.onClick.AddListener(() => ChangeLanguage("zh-Hans"));
-
-        // Listen to language change events, ensuring UI also updates accordingly
-        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
-
-        // Update button states
+        Bind();
+        currentLanguage = LocalizationSettings.SelectedLocale?.Identifier.Code;
         UpdateButtonSelection();
     }
 
-    private void ChangeLanguage(string languageCode)
+    private void Bind()
     {
-        Locale selectedLocale = LocalizationSettings.AvailableLocales.Locales.Find(locale => locale.Identifier.Code == languageCode);
-        if (selectedLocale != null)
+        englishButton.onClick.AddListener(SelectEnglish);
+        chineseButton.onClick.AddListener(SelectChinese);
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+    }
+
+    private void SelectEnglish() => RequestLanguage("en");
+    private void SelectChinese() => RequestLanguage("zh-Hans");
+
+    private void RequestLanguage(string code)
+    {
+        if (!isActiveAndEnabled)
+            return;
+
+        // Keep the latest button selection visible while initialization finishes.
+        pendingLanguage = code;
+        currentLanguage = code;
+        ApplyPendingLanguage();
+        UpdateButtonSelection();
+    }
+
+    private void ApplyPendingLanguage()
+    {
+        if (pendingLanguage == null)
+            return;
+
+        // Changing locale releases the current preload. Recheck the active operation each
+        // frame so rapid clicks never switch mid-load or restore an older request.
+        var operation = LocalizationSettings.InitializationOperation;
+        if (!operation.IsDone)
+            return;
+
+        string code = pendingLanguage;
+        pendingLanguage = null;
+        if (operation.Status != AsyncOperationStatus.Succeeded)
         {
-            LocalizationSettings.SelectedLocale = selectedLocale;
+            currentLanguage = LocalizationSettings.SelectedLocale?.Identifier.Code;
+            Debug.LogWarning("Locale initialization failed. The menu kept the current language.");
+            return;
         }
+
+        var selected = LocalizationSettings.SelectedLocale;
+        if (selected != null && selected.Identifier.Code == code)
+            return;
+
+        var locale = code == defaultLocale.Identifier.Code ? defaultLocale :
+            LocalizationSettings.AvailableLocales.Locales.Find(item => item.Identifier.Code == code);
+        if (locale != null)
+            LocalizationSettings.SelectedLocale = locale;
+        else
+            currentLanguage = selected?.Identifier.Code;
     }
 
     private void OnLocaleChanged(Locale newLocale)
     {
-        // Update current language
-        currentLanguage = newLocale.Identifier.Code;
+        if (!isActiveAndEnabled || pendingLanguage != null || newLocale == null || newLocale != LocalizationSettings.SelectedLocale)
+            return;
 
-        // Update UI selection state
+        currentLanguage = newLocale.Identifier.Code;
         UpdateButtonSelection();
     }
 
     private void Update()
     {
-        // Ensure button sprite changes are applied
+        ApplyPendingLanguage();
         UpdateButtonSelection();
     }
 
@@ -84,9 +127,16 @@ public class LocalSelector : MonoBehaviour
         }
     }
 
-    private void OnDestroy()
+    private void OnDisable()
     {
-        // Unsubscribe from events to prevent memory leaks
+        if (!started)
+            return;
+
+        pendingLanguage = null;
+        if (englishButton != null)
+            englishButton.onClick.RemoveListener(SelectEnglish);
+        if (chineseButton != null)
+            chineseButton.onClick.RemoveListener(SelectChinese);
         LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
     }
 }

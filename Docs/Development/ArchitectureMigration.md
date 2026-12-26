@@ -1064,6 +1064,22 @@ The activation trial with temporary observation probes in a disposable Editor co
 
 **Fallback.** Keep the last verified production path and the P1 safeguards if any critical route fails. Preserve both save generations and the supported route to read each.
 
+### Windows locale preload at `b5caf58` (2026-12-26 UTC)
+
+[Main Menu startup evidence](../../Tests/LocaleStartup.md) records a separate selector patch and two diagnostic builds. The selector binds in Start, keeps the latest requested button, waits for successful localization initialization before assignment and retires queued work on disable. The prior default and English launches each logged a preload failure despite successful settled checks. The fixed player passed six launches, including a repeat on the same output. Default and English first-frame samples were English before the Chinese menu default settled. Two isolated Editor runs passed 35 and 41 checks with no preload errors. Existing Editor SearchDatabase errors remain. Confirm first paint, focus, immediate New Game and return to menu manually. This leaves P8 route acceptance open.
+
+### P8 archive identity check (2026-12-26 UTC)
+
+[Windows preflight](../../Tests/P8WindowsEvidence.md#exact-windows-input-gate) now pins Git conversion per export, checks the exact map version and all nine edition hashes before launching Unity, and requires the same ten entries in the post-build report. Six pinned source exports passed and 24 negative controls were refused. The full ad3dc1e export reproduced the old tar and all 233 previously recorded rows, with seven new rows in the 240-input inventory. The existing player report predates this stricter gate. Repeat the gate and verify imported versions at the next isolated Windows build. Runtime identity, read history and production defaults are unchanged.
+
+### P8 Windows compilation and cold locale checks at `ad3dc1e` (2026-12-26 UTC)
+
+**Build passed. Localization and interactive acceptance remain open.** [Windows evidence and reproduction](../../Tests/P8WindowsEvidence.md) covers a fresh export of Develop at `ad3dc1e5040bff602958cde76fc30d36612f1783` and a separate diagnostic export with automatic shutdown. Both Windows x64 Mono builds exited 0. Two scenes and nine Addressables bundles shipped. All 13 files in StreamingAssets/aa matched the `c3a8d5c` baseline. Its two missing scripts, two CRT warnings and the hierarchy add-on warning recurred. Empty-directory sidecars in the Git export caused additional import notices.
+
+The production game assembly contains the legacy route, DialogueSegmentMap and ReadLedger. The trial runner, P6 stage and P7 candidate code remain Editor-only. No Editor assembly references appeared among the 153 managed DLLs. An offline no-debug player compiler comparison of `ad3dc1e` and `270b6f1` produced byte-identical game assemblies. This gate does not clear the P7 presentation or session acceptance criteria.
+
+Three headless diagnostic processes reached Main Menu and exited 0. Default and English argument starts still logged the asset table preload error. Direct zh-Hans startup avoided it. All settled in Chinese and all 18 explicit table queries succeeded. Verify the original startup operation and real UI language changes before closing this issue. No foreground, slot or player interaction tests were run.
+
 ## Tooling and scope
 
 The [production systems roadmap](ProductionSystemsRoadmap.md) records the required Director Workbench play-from-line workflow and proposed safeguards for typed authoring, asset identity and content publication. Deliver these capabilities alongside P4–P8 as their dependencies become available. The migration phases below retain their existing acceptance gates.
