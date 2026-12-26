@@ -35,9 +35,9 @@ public class SaveLoadSlot : MonoBehaviour
         date.text = readable ? file.timestamp : exists
             ? LocalizationManager.Instance.GetLocalizedString("unreadableSave")
             : "EMPTY FILE";
-        deleteButton.gameObject.SetActive(exists);
+        deleteButton.gameObject.SetActive(exists && VNGameSave.LegacyWritesAllowed);
         loadButton.gameObject.SetActive(readable && function == SaveAndLoadMenu.MenuFunction.load);
-        saveButton.gameObject.SetActive(function == SaveAndLoadMenu.MenuFunction.save);
+        saveButton.gameObject.SetActive(function == SaveAndLoadMenu.MenuFunction.save && VNGameSave.LegacyWritesAllowed);
 
         ReleasePreview();
         PreviewImage.texture = SaveAndLoadMenu.instance.emptyFileImage;
@@ -89,6 +89,7 @@ public class SaveLoadSlot : MonoBehaviour
 
     public void Delete()
     {
+        if (!VNGameSave.LegacyWritesAllowed) return;
         string localizedText = LocalizationManager.Instance.GetLocalizedString("deleteSave");
 
         Confirm(localizedText, OnConfirmDelete);
@@ -96,12 +97,14 @@ public class SaveLoadSlot : MonoBehaviour
 
     private void OnConfirmDelete()
     {
+        if (!VNGameSave.LegacyWritesAllowed) return;
         File.Delete(filePath);
         PopulatedDetails(SaveAndLoadMenu.instance.menuFunction);
     }
 
     private void OnConfirmSave()
     {
+        if (!VNGameSave.LegacyWritesAllowed) return;
         if (HistoryManager.instance.isViewHistory)
         {
             Dialog.Show("you can not save while viewing history", new UIConfirmationMenu.ConfirmationButton(null), new UIConfirmationMenu.ConfirmationButton(null));
@@ -146,6 +149,7 @@ public class SaveLoadSlot : MonoBehaviour
 
     public void Save()
     {
+        if (!VNGameSave.LegacyWritesAllowed) return;
         if (File.Exists(filePath) || File.Exists(PreviewPath))
         {
             string localizedText = LocalizationManager.Instance.GetLocalizedString("coverSave");

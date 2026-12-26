@@ -78,8 +78,23 @@ namespace VISUALNOVEL
             return save;
         }
 
+        internal static bool LegacyWritesAllowed
+        {
+            get
+            {
+#if UNITY_EDITOR
+                if (VNManager.StagingResume) return false;
+#endif
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+                if (VNManager.Session.Route != null) return false;
+#endif
+                return true;
+            }
+        }
+
         public void Save()
         {
+            if (!LegacyWritesAllowed) return;
             newGame = false;
             activeState = HistoryState.Capture();
             historyLogs = HistoryManager.instance.history.ToArray();
