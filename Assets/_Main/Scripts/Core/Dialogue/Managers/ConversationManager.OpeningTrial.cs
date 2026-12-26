@@ -91,7 +91,7 @@ namespace DIALOGUE
                 runner.BeginFlowers(source);
             else
                 PrepareOpening(runner, source, CommandManager.instance.Contracts);
-            if (runner.MediaTrial && runner.Diagnostic == null)
+            if (runner.MediaTrial && !runner.FlowerTrial && runner.Diagnostic == null)
                 runner.PrepareMedia(source, CommandManager.instance.Contracts);
             if (!runner.VideoTrial && !runner.ActorTrial && runner.InputSource == null && !runner.FlowerTrial && runner.Diagnostic == null)
             {
@@ -157,9 +157,15 @@ namespace DIALOGUE
             dialogueSystem.prormpt.Hide();
         }
 
-        private IEnumerator PresentTrial(StoryRunner runner)
+        internal void ResumeTrial(StoryRunner runner)
         {
-            if (runner.MediaTrial)
+            PromptStartedAt = Time.realtimeSinceStartupAsDouble;
+            trialProcess = dialogueSystem.StartCoroutine(PresentTrial(runner, true));
+        }
+
+        private IEnumerator PresentTrial(StoryRunner runner, bool resumed = false)
+        {
+            if (runner.MediaTrial && !resumed)
             {
                 // Main Menu releases its persistent music channel on scene change.
                 var first = runner.Current;
@@ -211,15 +217,15 @@ namespace DIALOGUE
                 if (step.Reason == Wait.Choice)
                 {
                     // Scene components initialize in Start. Bind this exact panel request after that frame.
-                    yield return null;
+                    if (!resumed) yield return null;
                     var panel = ChoicePanel.instance;
-                    if (panel == null || panel.isWaitingOnUserChoice)
+                    if (panel == null || panel.isWaitingOnUserChoice != resumed)
                     {
                         runner.Reject(step, "找不到可用的选项面板。");
                         Debug.LogWarning(runner.Diagnostic);
                         continue;
                     }
-                    panel.Show(line.dialoguesData.rawData, runner.ChoiceTitles);
+                    if (!resumed) panel.Show(line.dialoguesData.rawData, runner.ChoiceTitles);
                     var request = pendingChoice = panel.lastDecision;
                     while (panel != null && panel.isWaitingOnUserChoice && panel.lastDecision == request)
                         yield return null;

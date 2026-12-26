@@ -16,7 +16,7 @@ namespace VISUALNOVEL
         internal readonly Dictionary<string, VariableStore.Database> Databases = VariableStore.CreateDatabases();
     }
 
-    public class VNManager : MonoBehaviour
+    public partial class VNManager : MonoBehaviour
     {
         public static VNManager instance { get; private set; }
 
@@ -30,6 +30,8 @@ namespace VISUALNOVEL
         internal static void BeginSession(VNGameSave file, List<Conversation> queue = null)
         {
 #if UNITY_EDITOR
+            if (StagingResume)
+                throw new System.InvalidOperationException("恢复验证尚未结束，请稍后再试。");
             if (Session.Trial != null && DialogueSystem.instance != null)
                 DialogueSystem.instance.conversationManager.StopConversation();
 #endif
@@ -77,6 +79,9 @@ namespace VISUALNOVEL
         private void Awake()
         {
             instance = this;
+#if UNITY_EDITOR
+            if (TakePendingResume()) return;
+#endif
             if (Session.File == null)
                 BeginSession(new VNGameSave());
             else
@@ -89,6 +94,7 @@ namespace VISUALNOVEL
                 return;
 
 #if UNITY_EDITOR
+            if (RetirePendingResume()) return;
             Session.Trial?.Cancel();
 #endif
             instance = null;
@@ -97,6 +103,13 @@ namespace VISUALNOVEL
 
         private void Start()
         {
+#if UNITY_EDITOR
+            if (staging != null)
+            {
+                StartCoroutine(ActivateResume());
+                return;
+            }
+#endif
             LoadGame();
         }
 

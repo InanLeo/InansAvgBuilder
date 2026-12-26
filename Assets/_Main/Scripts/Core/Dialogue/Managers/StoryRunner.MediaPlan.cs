@@ -60,6 +60,7 @@ namespace DIALOGUE
             }
             else
             {
+                if (prelude) Add(2, 2, 2, false, 0);
                 bool memory = false;
                 foreach (var (speech, toggleRow, picture) in en ? new[] { (215, 198, 210), (367, 365, 356) } :
                                            new[] { (217, 200, 212), (365, 363, 354) })
@@ -87,13 +88,14 @@ namespace DIALOGUE
                     (T)c.Values.Single(value => value.Field.Name == field).Value;
 
                 // The reviewed -s and a bare -i before it leave both legacy defaults intact.
-                string[] ignored = ActorTrial ? new[] { "-i", "-s" } : new[] { "-s" };
+                bool background = ActorTrial && join != 2;
+                string[] ignored = background ? new[] { "-i", "-s" } : new[] { "-s" };
                 bool valid = VideoTrial ? call.Issues == CommandIssue.None :
                     call.Issues == CommandIssue.UnusedFlag &&
                     call.UnusedFlags.Select(f => f.Text).SequenceEqual(ignored) &&
                     !Read<bool>(call, "immediate") && Read<float>(call, "speed") == 1;
                 if (!valid || call.Name != "SetLayerMedia" || call.Wait != waitProbe ||
-                    Read<string>(call, "panel") != (ActorTrial ? "Background" : "Cinematic") ||
+                    Read<string>(call, "panel") != (background ? "Background" : "Cinematic") ||
                     Read<int>(call, "layer") != 0)
                 {
                     Reject(Origin.ResourceKey, row, "不支持此舞台图层指令。");
@@ -107,8 +109,8 @@ namespace DIALOGUE
                     Join = join, Wait = call.Wait, Immediate = Read<bool>(call, "immediate"),
                     Speed = Read<float>(call, "speed"), Sound = new StageAudio(),
                     Image = new StageVisuals(memory, false,
-                        ActorTrial ? new StagePanel("Background", layer) : new StagePanel("Background"),
-                        new StagePanel("Cinematic", ActorTrial ? new StageLayer(0) : layer),
+                        background ? new StagePanel("Background", layer) : new StagePanel("Background"),
+                        new StagePanel("Cinematic", background ? new StageLayer(0) : layer),
                         new StagePanel("ForeGround"))
                 };
                 if (songRow > 0)

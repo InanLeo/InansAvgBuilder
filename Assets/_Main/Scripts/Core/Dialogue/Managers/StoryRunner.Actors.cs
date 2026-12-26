@@ -15,11 +15,14 @@ namespace DIALOGUE
         // command after this speech. NextSpeech is its group's presentation boundary.
         private Dictionary<int, (StageActor[] Actors, int Next, int NextSpeech)> actorWindow;
 
-        internal void BeginActors(Conversation source, CommandCatalog catalog)
+        internal void BeginActors(Conversation source, CommandCatalog catalog) =>
+            PrepareActors(source, catalog, false);
+
+        private void PrepareActors(Conversation source, CommandCatalog catalog, bool detached)
         {
             if (Started) throw new InvalidOperationException();
             Origin = source?.Origin;
-            if (!ActorTrial || SessionChanged || !ConversationManager.VerifiedYuri(source))
+            if (!ActorTrial || (!detached && SessionChanged) || !ConversationManager.VerifiedYuri(source))
             {
                 Reject(Origin?.ResourceKey ?? "未知来源", 1, "角色试验仅支持已核实的 Yuri 章节。");
                 return;
@@ -62,7 +65,13 @@ namespace DIALOGUE
                 actorWindow.Add(index, (cast.Select(a => a.Freeze(line.speakerData.charName)).ToArray(),
                     last ? lines.Length : groups[i + 1][0] - 1, last ? lines.Length : speech[i + 1] - 1));
             }
-            Enter(speech[0] - 1, 0);
+            // The isolated history probe includes the opening narration before the selected excerpt.
+            if (prelude)
+            {
+                lines[2] = DialogueParser.Parse(raw[2]);
+                actorWindow.Add(2, (Array.Empty<StageActor>(), groups[0][0] - 1, speech[0] - 1));
+            }
+            Enter(prelude ? 2 : speech[0] - 1, 0);
         }
 
         // Scratch data exists only during preflight. No live actor or progress mutation.

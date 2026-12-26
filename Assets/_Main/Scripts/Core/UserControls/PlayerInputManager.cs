@@ -82,7 +82,11 @@ namespace DIALOGUE
                 WaitForRelease();
         }
 
-        private bool CanInteract => focused && !MenuOwnsInput && !waitingForRelease && blockedFrame != Time.frameCount;
+        private bool CanInteract =>
+#if UNITY_EDITOR
+            !VISUALNOVEL.VNManager.StagingResume &&
+#endif
+            focused && !MenuOwnsInput && !waitingForRelease && blockedFrame != Time.frameCount;
         internal bool CanSubmitPanel => CanInteract && !LogOpen;
         internal bool CanToggleLog => CanInteract && (LogOpen || !PanelOpen);
         internal bool CanRoute => CanSubmitPanel && !PanelOpen;

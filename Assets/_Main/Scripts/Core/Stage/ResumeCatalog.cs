@@ -141,7 +141,7 @@ namespace VISUALNOVEL
             IDictionary<string, object> variables, IReadOnlyList<ResumeAddress> tail)
         {
             if (runner == null || runner != VNManager.Session.Trial || step == null || runner.Current != step ||
-                runner.PendingStage != null || runner.Origin == null || runner.Diagnostic != null ||
+                runner.PendingStage != null || runner.PendingMedia != null || runner.Origin == null || runner.Diagnostic != null ||
                 (step.Reason != Wait.Confirm && step.Reason != Wait.Choice && step.Reason != Wait.TextInput))
                 throw new InvalidDataException("not-settled");
             if (runner.InputSource != null)

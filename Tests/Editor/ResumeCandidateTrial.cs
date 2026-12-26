@@ -18,7 +18,7 @@ using UnityEngine.Localization.Settings;
 using VISUALNOVEL;
 
 [InitializeOnLoad]
-public static class ResumeCandidateTrial
+public static partial class ResumeCandidateTrial
 {
     private const string Timer = "Goldfish.ResumeCandidateTrial.Deadline";
     private const string Yuri = "Dialogue Files/Yuri event DEMO";
@@ -49,7 +49,8 @@ public static class ResumeCandidateTrial
             throw new InvalidOperationException("Use an isolated P6a batch copy with empty slots.");
 
         EditorSceneManager.OpenScene("Assets/Scenes/Main Menu.unity");
-        SessionState.SetFloat(Timer, (float)EditorApplication.timeSinceStartup + 120);
+        SessionState.SetFloat(Timer, (float)EditorApplication.timeSinceStartup +
+            (Environment.GetCommandLineArgs().Contains("-activateResume") ? 240 : 120));
         EditorApplication.EnterPlaymode();
     }
 
@@ -262,6 +263,12 @@ public static class ResumeCandidateTrial
         Application.logMessageReceived += Observe;
         Check(DialogueSegmentMap.TryCreate(Resources.Load<TextAsset>(DialogueSegmentMap.Resource).text,
             Resources.Load<TextAsset>, out map, out _), "verified map");
+        if (Environment.GetCommandLineArgs().Contains("-activateResume"))
+        {
+            var activation = Activation();
+            while (activation.MoveNext()) yield return null;
+            yield break;
+        }
         if (!English)
         {
             Flowers(0);
@@ -324,6 +331,23 @@ public static class ResumeCandidateTrial
             detached.Stage.Visuals.Panels[1].Layers.Single().Empty && detached.Stage.Audio.Tracks.Single().Channel == 1 &&
             detached.Variables["code"].Equals("007") && detached.Variables["flag"].Equals(false), "all media and typed values");
         Check(ResumeReadback.Matches(detached.Stage, out var issue), "settled bindings " + issue);
+        var moving = CHARACTERS.CharacterManager.instance.GetCharacter("Asako");
+        var target = moving.targetPosition;
+        var offset = new Vector2(.1f, 0);
+        moving.root.anchorMin += offset;
+        moving.root.anchorMax += offset;
+        Check(moving.targetPosition == target && !moving.isMoving &&
+            !ResumeReadback.Matches(detached.Stage, out issue) && issue == "unsettled-actor",
+            "correct target with stale live anchors");
+        InvalidCapture(() => catalog.Capture(runner, wait, stageState, values, Empty));
+        moving.MovetoPosition(target, .5f);
+        Check(moving.isMoving && !ResumeReadback.Matches(detached.Stage, out _) &&
+            runner.Current == wait && Game.prormpt.isShowing, "motion blocks capture only");
+        Game.ConfirmAt(Story.PromptStartedAt - 1);
+        Check(runner.Current == wait, "input older than the visible wait");
+        while (moving.isMoving) yield return null;
+        Check(ResumeReadback.Matches(detached.Stage, out _) && runner.Current == wait,
+            "capture eligible again after the actual move");
         var surface = GraphicPanelManager.instance.GetPanel("Background").GetLayer(0).currentGraphic;
         var original = surface.renderer.texture;
         try

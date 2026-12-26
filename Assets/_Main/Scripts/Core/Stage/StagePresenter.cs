@@ -38,14 +38,14 @@ namespace VISUALNOVEL
         private long revision;
 
         private bool Bound => dialogue != null && dialogue == DialogueSystem.instance &&
-            cast != null && cast == CharacterManager.instance && session == VNManager.Session &&
+            cast != null && cast == CharacterManager.instance && session == VNManager.PresentationSession &&
             !dialogue.isRunningConversation && dialogue.conversationManager.conversation == null;
 
         internal StagePresenter(DialogueSystem dialogue, CharacterManager cast)
         {
             this.dialogue = dialogue;
             this.cast = cast;
-            session = VNManager.Session;
+            session = VNManager.PresentationSession;
             if (!Application.isBatchMode || !Bound || cast.allCharacters.Length != 0 ||
                 dialogue.conversationManager.architect.isBuilding)
                 throw new InvalidOperationException("Stage trial requires an idle batch scene and empty cast.");

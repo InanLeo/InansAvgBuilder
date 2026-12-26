@@ -10,21 +10,25 @@ namespace DIALOGUE
 {
     internal sealed partial class StoryRunner
     {
-        internal enum StageSample { Opening, Flowers, Actors, FullOpening, FullActors, Video, WaitVideo }
+        internal enum StageSample { Opening, Flowers, Actors, FullOpening, FullActors, Video, WaitVideo, FullFlowers, ActorsWithPrelude }
         internal bool StageTrial { get; }
         internal bool ActorTrial { get; }
         internal StageState ConfirmedStage { get; private set; }
         internal Operation PendingStage { get; private set; }
+        private bool PresentationChanged => VNManager.PresentationSession.Trial != this;
+        private readonly bool prelude;
         private Step presenting;
         private StagePresenter presenter;
 
-        internal StoryRunner(StageSample sample) : this(sample == StageSample.Flowers)
+        internal StoryRunner(StageSample sample) : this(sample == StageSample.Flowers || sample == StageSample.FullFlowers)
         {
             if (!Enum.IsDefined(typeof(StageSample), sample)) throw new ArgumentOutOfRangeException(nameof(sample));
             StageTrial = true;
-            ActorTrial = sample == StageSample.Actors || sample == StageSample.FullActors;
+            prelude = sample == StageSample.ActorsWithPrelude;
+            ActorTrial = sample == StageSample.Actors || sample == StageSample.FullActors || prelude;
             VideoTrial = sample == StageSample.Video || sample == StageSample.WaitVideo;
-            MediaTrial = sample == StageSample.FullOpening || sample == StageSample.FullActors || VideoTrial;
+            MediaTrial = sample == StageSample.FullOpening || sample == StageSample.FullActors ||
+                sample == StageSample.FullFlowers || prelude || VideoTrial;
             waitProbe = sample == StageSample.WaitVideo;
         }
 
@@ -39,14 +43,14 @@ namespace DIALOGUE
             string label = TagManager.Inject(speaker?.displayName ?? "");
             if (string.Equals(label, "narrator", StringComparison.OrdinalIgnoreCase)) label = "";
             var source = new DialogueSegmentSource(Origin, step.Instruction + 1, step.SegmentOffset + 1);
-            var speech = new StageSpeech(source, ActorTrial ? id : null, id, label,
+            var speech = new StageSpeech(source, ActorTrial && actorWindow[step.Instruction].Actors.Length != 0 ? id : null, id, label,
                 prefix, TagManager.Inject(part.dialogues), speed);
             return new StageState(ActorTrial ? actorWindow[step.Instruction].Actors : Array.Empty<StageActor>(), speech);
         }
 
         internal Operation PresentStage(Step step, DialogueSystem system)
         {
-            if (!StageTrial || SessionChanged || step != Current || step?.Reason != Wait.Reveal ||
+            if (!StageTrial || PresentationChanged || step != Current || step?.Reason != Wait.Reveal ||
                 presenting != null) return null;
 
             presenting = step;
@@ -59,7 +63,7 @@ namespace DIALOGUE
                     (ConfirmedStage?.Actors.FirstOrDefault(old => old.Id == a.Id)?.Visible ?? false))
                     .Select(a => a.Id).ToArray();
                 var operation = replay == null ? presenter.Present(target, fades) : presenter.BeginRestore(target);
-                if (step != Current || SessionChanged || presenting != step)
+                if (step != Current || PresentationChanged || presenting != step)
                 {
                     presenter.Cancel(operation);
                     return null;
@@ -74,7 +78,7 @@ namespace DIALOGUE
         }
 
         private bool OwnsStage(Step step, Operation operation) =>
-            !SessionChanged && step != null && step == Current && step == presenting &&
+            !PresentationChanged && step != null && step == Current && step == presenting &&
             operation != null && operation == PendingStage;
 
         internal bool AccelerateStage(Step step, Operation operation, int frame)
@@ -119,7 +123,7 @@ namespace DIALOGUE
 
         internal bool RestoreStage(Step step)
         {
-            if (SessionChanged || step != Current || step?.Reason != Wait.Confirm ||
+            if (PresentationChanged || step != Current || step?.Reason != Wait.Confirm ||
                 ConfirmedStage == null || presenting != null) return false;
             try
             {

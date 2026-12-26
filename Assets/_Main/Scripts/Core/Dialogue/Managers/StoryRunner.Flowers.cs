@@ -29,11 +29,13 @@ namespace DIALOGUE
 
         // This sample starts at the two assignments on rows 7–8 and ends at the heading on row 28.
         // Validate the complete window before writing a variable. All branch indices are physical.
-        internal void BeginFlowers(Conversation source)
+        internal void BeginFlowers(Conversation source) => PrepareFlowers(source, false);
+
+        private void PrepareFlowers(Conversation source, bool detached)
         {
             if (Started) throw new InvalidOperationException();
             Origin = source?.Origin;
-            if (!FlowerTrial || SessionChanged || Origin == null || Origin.Parent != null ||
+            if (!FlowerTrial || (!detached && SessionChanged) || Origin == null || Origin.Parent != null ||
                 Origin.ResourceKey != FlowerKey || Origin.Locale != "zh-Hans" || Origin.Version != FlowerVersion ||
                 source.GetProgress() != 0 || source.Count < 28)
             {
@@ -94,13 +96,16 @@ namespace DIALOGUE
             if (!Assignment(raw[6], "=", out string first, out object firstValue) ||
                 !Assignment(raw[7], "=", out string second, out object secondValue) ||
                 first != options[0].variable || second != options[1].variable || first == second ||
-                VariableStore.HasVariable(first) || VariableStore.HasVariable(second))
+                (!detached && (VariableStore.HasVariable(first) || VariableStore.HasVariable(second))))
             {
                 Reject(FlowerKey, 7, "送花样例需要全新会话及有效的初始赋值。");
                 return;
             }
-            VariableStore.CreateVariable(first, firstValue);
-            VariableStore.CreateVariable(second, secondValue);
+            if (!detached)
+            {
+                VariableStore.CreateVariable(first, firstValue);
+                VariableStore.CreateVariable(second, secondValue);
+            }
             Current = new Step(9, -1, Wait.Choice, false, -1);
         }
 

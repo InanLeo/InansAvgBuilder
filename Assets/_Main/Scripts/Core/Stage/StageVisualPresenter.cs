@@ -128,7 +128,7 @@ namespace VISUALNOVEL
         private static bool Idle => DialogueSystem.instance != null && !DialogueSystem.instance.isRunningConversation &&
             DialogueSystem.instance.conversationManager.conversation == null;
 
-        private bool Bound => this != null && isActiveAndEnabled && session == VNManager.Session && Idle &&
+        private bool Bound => this != null && isActiveAndEnabled && session == VNManager.PresentationSession && Idle &&
             manager != null && manager == GraphicPanelManager.instance && memory != null &&
             memory == MemoryController.instance && memory.StageReady && crt != null;
 
@@ -142,7 +142,7 @@ namespace VISUALNOVEL
                 throw new InvalidOperationException("Visual stage requires idle, empty batch scene bindings.");
 
             var presenter = panels.gameObject.AddComponent<StageVisualPresenter>();
-            presenter.session = VNManager.Session;
+            presenter.session = VNManager.PresentationSession;
             presenter.manager = panels;
             presenter.memory = overlay;
             presenter.crt = filters.StageCrt;

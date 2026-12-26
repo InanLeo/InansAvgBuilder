@@ -1,0 +1,256 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using DIALOGUE;
+using History;
+using UnityEngine;
+using UnityEngine.Localization.Settings;
+using UnityEngine.SceneManagement;
+
+namespace VISUALNOVEL
+{
+    // Disposable menu-to-scene trial only. History belongs to this in-memory capture, never to a slot.
+    internal sealed class ResumeCapture
+    {
+        internal readonly string Data;
+        private readonly string[] log;
+
+        private ResumeCapture(string data, string[] history)
+        {
+            Data = data;
+            log = history;
+        }
+
+        internal static ResumeCapture Take(ResumeCatalog catalog, StoryRunner owner, StoryRunner.Step wait)
+        {
+            var session = VNManager.Session;
+            var game = DialogueSystem.instance;
+            var history = HistoryManager.instance;
+            if (owner == null || session.Trial != owner || wait == null || owner.Current != wait ||
+                !owner.MediaTrial || session.PendingQueue != null || game == null || game.isRunningConversation ||
+                game.conversationManager.GetConversationQueue().Length != 0 || history == null ||
+                history.isViewHistory || history.history.Count > HistoryManager.HISTORY_CACHE_LIMIT ||
+                session.File.playerName != null ||
+                (wait.Reason == StoryRunner.Wait.Choice ? ChoicePanel.instance?.isWaitingOnUserChoice != true :
+                 wait.Reason != StoryRunner.Wait.Confirm || !game.prormpt.isShowing))
+                throw new InvalidDataException("not-capturable");
+
+            var values = ReadValues(session);
+            var log = history.history.Select(h => JsonUtility.ToJson(h)).ToArray();
+            var candidate = catalog.Capture(owner, wait, owner.ConfirmedStage, values, Array.Empty<ResumeAddress>());
+            return new ResumeCapture(ResumeMemory.Encode(candidate), log);
+        }
+
+        internal static Dictionary<string, object> ReadValues(GameSession session)
+        {
+            var values = new Dictionary<string, object>();
+            foreach (var db in session.Databases.Values)
+                foreach (var pair in db.Variables)
+                {
+                    if (db.name == "VN" && pair.Key == "mainCharName") continue;
+                    var name = db.name == "Default" ? pair.Key : db.name + "." + pair.Key;
+                    values.Add(name, pair.Value.Get());
+                }
+            return values;
+        }
+
+        internal void RestoreLog()
+        {
+            var history = HistoryManager.instance;
+            if (history == null || history.history.Count != 0) throw new InvalidDataException("busy-history");
+            foreach (var json in log)
+            {
+                var item = JsonUtility.FromJson<HistoryState>(json);
+                if (item?.dialogue == null || JsonUtility.ToJson(item) != json)
+                    throw new InvalidDataException("invalid-log");
+                history.history.Add(item);
+                history.logManager.AddLog(item);
+            }
+        }
+
+        internal bool SameLog() => HistoryManager.instance != null &&
+            log.SequenceEqual(HistoryManager.instance.history.Select(h => JsonUtility.ToJson(h)));
+    }
+
+    public partial class VNManager
+    {
+        internal sealed class ResumeRequest
+        {
+            internal readonly GameSession Previous = Session;
+            internal readonly GameSession Detached;
+            internal readonly ResumeCapture Capture;
+            internal readonly ResumeRule Rule;
+            internal readonly ResumeCandidate Candidate;
+            internal bool Validating, Published;
+            internal string Error;
+
+            internal ResumeRequest(ResumeCapture capture, ResumeCatalog catalog, ResumeCandidate candidate)
+            {
+                Capture = capture;
+                Candidate = candidate;
+                var site = candidate.Boundary.Current;
+                Rule = catalog.Resolve(site.Resource, site.Version, site.Locale, site.Id);
+                var session = Detached = new GameSession { File = new VNGameSave(), Trial = StoryRunner.Rebuild(candidate) };
+                foreach (var pair in candidate.Variables)
+                {
+                    var name = pair.Key.Split('.');
+                    if (name.Length > 2 || name.Any(string.IsNullOrEmpty) ||
+                        (name.Length == 2 && (name[0] == "VN" || name[0] == "Default")))
+                        throw new InvalidDataException("unsupported-variable");
+                    var key = name.Length == 2 ? name[0] : "Default";
+                    if (!session.Databases.TryGetValue(key, out var db))
+                        session.Databases.Add(key, db = new VariableStore.Database(key));
+                    db.Variables.Add(name.Last(), new VariableStore.Variable<object>(pair.Value));
+                }
+                var links = new VariableStore.Database("VN");
+                links.Variables.Add("mainCharName", new VariableStore.Variable<string>("",
+                    () => session.File.playerName, value => session.File.playerName = value));
+                session.Databases.Add("VN", links);
+            }
+        }
+
+        private static ResumeRequest reserved;
+        private ResumeRequest staging;
+        internal static bool StagingResume => reserved != null || (instance != null && instance.staging != null);
+        internal static GameSession PresentationSession =>
+            instance != null && instance.staging != null ? instance.staging.Detached : Session;
+
+        internal static bool TryResume(ResumeCapture capture, ResumeCatalog catalog, out ResumeRequest request, out string issue)
+        {
+            request = null;
+            issue = "unavailable";
+            if (!Application.isBatchMode || Application.companyName != "P0Isolation" || StagingResume ||
+                capture == null || catalog == null || instance != null || MainMenu.instance == null ||
+                Session.File != null || Session.Trial != null || Session.PendingQueue != null) return false;
+            if (!ResumeMemory.TryPrepare(capture.Data, catalog, out var candidate, out issue)) return false;
+            if (candidate.Boundary.Current.Locale != LocalizationSettings.SelectedLocale.Identifier.Code)
+            {
+                issue = "locale-mismatch";
+                return false;
+            }
+            try
+            {
+                request = reserved = new ResumeRequest(capture, catalog, candidate);
+                MainMenu.instance.ContinueGame();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                reserved?.Detached.Trial.Cancel();
+                reserved = request = null;
+                issue = ex.Message;
+                return false;
+            }
+        }
+
+        private bool TakePendingResume()
+        {
+            staging = reserved;
+            reserved = null;
+            return staging != null;
+        }
+
+        private bool RetirePendingResume()
+        {
+            if (staging == null) return false;
+            staging.Error ??= "scene-retired";
+            staging.Detached.Trial.Cancel();
+            staging = null;
+            instance = null;
+            return true;
+        }
+
+        private IEnumerator ActivateResume()
+        {
+            var request = staging;
+            var prepare = StageResume(request);
+            double deadline = Time.realtimeSinceStartupAsDouble + 25;
+            while (staging == request)
+            {
+                try
+                {
+                    if (Session != request.Previous || instance != this ||
+                        request.Candidate.Boundary.Current.Locale != LocalizationSettings.SelectedLocale.Identifier.Code)
+                        throw new InvalidDataException("stale-owner");
+                    if (Time.realtimeSinceStartupAsDouble >= deadline) throw new TimeoutException("stage-timeout");
+                    if (!prepare.MoveNext()) break;
+                }
+                catch (Exception ex)
+                {
+                    request.Error = ex.Message;
+                    request.Detached.Trial.Cancel();
+                    Debug.LogWarning("恢复试验已中止，原会话未被替换。 " + ex.Message);
+                    if (instance == this && Session == request.Previous) SceneManager.LoadScene(MainMenu.MAIN_MENU_SCENE);
+                    yield break;
+                }
+                yield return null;
+            }
+            if (request != staging || instance != this || Session != request.Previous) yield break;
+            // The first point at which input, stores, file and progress refer to the new playthrough.
+            Session = request.Detached;
+            staging = null;
+            request.Published = true;
+            DialogueSystem.instance.conversationManager.ResumeTrial(Session.Trial);
+        }
+
+        private IEnumerator StageResume(ResumeRequest request)
+        {
+            yield return null;
+            while (MemoryController.instance == null || !MemoryController.instance.StageReady ||
+                   AudioManager.instance == null || AudioManager.instance.channels.Values.Any(c => !c.StageIdle))
+                yield return null;
+
+            var runner = request.Detached.Trial;
+            var game = DialogueSystem.instance;
+            if (game == null || game.isRunningConversation || game.conversationManager.GetConversationQueue().Length != 0 ||
+                ChoicePanel.instance == null || ChoicePanel.instance.isWaitingOnUserChoice)
+                throw new InvalidDataException("busy-scene");
+            if (game.autoReader != null && game.autoReader.isOn) game.autoReader.Disable();
+            if (request.Candidate.Stage != null)
+            {
+                if (!game.dialogueContainer.isVisable) game.dialogueContainer.Show();
+                var step = runner.Current;
+                var op = runner.PresentStage(step, game);
+                if (op == null) throw new InvalidDataException(runner.Diagnostic ?? "missing-operation");
+                while (runner.Current == step && !runner.TryConfirmStage(step, op)) yield return null;
+                if (runner.Current.Reason != StoryRunner.Wait.Confirm)
+                    throw new InvalidDataException(runner.Diagnostic ?? "retired-operation");
+                while (!game.PresentsDialogue) yield return null;
+            }
+            else
+            {
+                ChoicePanel.instance.Show(runner.Line.dialoguesData.rawData, runner.ChoiceTitles);
+            }
+            request.Capture.RestoreLog();
+            var current = runner.Current;
+            var panel = ChoicePanel.instance;
+            var decision = panel.lastDecision;
+            request.Validating = true;
+            yield return null; // Allow deferred destruction and layout work before the final readback.
+            if (game != DialogueSystem.instance || game.isRunningConversation || game.conversationManager.GetConversationQueue().Length != 0 ||
+                runner.Current != current || runner.PendingStage != null || runner.PendingMedia != null ||
+                !request.Rule.Matches(runner, current) || !request.Capture.SameLog() || panel != ChoicePanel.instance ||
+                panel.lastDecision != decision || panel.isWaitingOnUserChoice != (current.Reason == StoryRunner.Wait.Choice))
+                throw new InvalidDataException("changed-boundary");
+            if (request.Candidate.Stage != null)
+            {
+                if (!ResumeReadback.Matches(request.Candidate.Stage, out var reason)) throw new InvalidDataException(reason);
+            }
+            else if (decision == null || decision.question != runner.Line.dialoguesData.rawData ||
+                     !decision.choices.SequenceEqual(request.Candidate.Boundary.Options))
+                throw new InvalidDataException("changed-choice");
+            var session = request.Detached;
+            var values = ResumeCapture.ReadValues(session);
+            if (session.Trial != runner || session.File?.newGame != true || session.File.playerName != null ||
+                session.PendingQueue != null || values.Count != request.Candidate.Variables.Count ||
+                values.Any(pair => !request.Candidate.Variables.TryGetValue(pair.Key, out var expected) ||
+                    !Equals(pair.Value, expected)) || game.autoReader?.isOn == true || game.prormpt.isShowing)
+                throw new InvalidDataException("changed-session");
+            game.Inputs.WaitForRelease();
+        }
+    }
+}
+#endif

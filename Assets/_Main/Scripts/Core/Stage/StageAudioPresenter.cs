@@ -38,7 +38,7 @@ namespace VISUALNOVEL
         private static bool Idle => DialogueSystem.instance != null && !DialogueSystem.instance.isRunningConversation &&
             DialogueSystem.instance.conversationManager.conversation == null;
 
-        private bool Bound => this != null && isActiveAndEnabled && session == VNManager.Session && Idle &&
+        private bool Bound => this != null && isActiveAndEnabled && session == VNManager.PresentationSession && Idle &&
             DialogueSystem.instance.gameObject == gameObject && manager != null &&
             manager == AudioManager.instance && manager.StageOwner == owner;
 
@@ -49,7 +49,7 @@ namespace VISUALNOVEL
                 throw new InvalidOperationException("Sustained audio requires an idle scene and empty channels.");
 
             var presenter = DialogueSystem.instance.gameObject.AddComponent<StageAudioPresenter>();
-            presenter.session = VNManager.Session;
+            presenter.session = VNManager.PresentationSession;
             presenter.manager = service;
             service.StageOwner = presenter.owner;
             return presenter;

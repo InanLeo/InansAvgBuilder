@@ -50,7 +50,7 @@ namespace DIALOGUE
         private void StartMedia(Step owner, int join, StageVisuals image, StageAudio sound, bool restore,
             bool immediate = false, float speed = 1, float startGain = 0)
         {
-            if (PendingMedia != null || SessionChanged || Current != owner)
+            if (PendingMedia != null || PresentationChanged || Current != owner)
                 throw new InvalidOperationException("Invalid stage operation owner.");
             visuals ??= StageVisualPresenter.Bind(GraphicPanelManager.instance, MemoryController.instance,
                 MaterialSwitchController.instance);
@@ -108,6 +108,9 @@ namespace DIALOGUE
                     throw new InvalidOperationException("Incompatible replay edition.");
                 StartMedia(step, index, replay.Visuals, replay.Audio, true);
             }
+            else if (FlowerTrial && ConfirmedStage == null)
+                StartMedia(step, index, new StageVisuals(false, false, new StagePanel("Background"),
+                    new StagePanel("Cinematic"), new StagePanel("ForeGround")), new StageAudio(), false);
             else if (ActorTrial && step.SegmentOffset == 0 && mediaPlans.TryGetValue(index, out var plan))
                 StartMedia(step, index, plan.Image, plan.Sound, false, plan.Immediate, plan.Speed, plan.StartGain);
             else
@@ -115,7 +118,7 @@ namespace DIALOGUE
         }
 
         private bool OwnsMedia(Step step) =>
-            !SessionChanged && step != null && Current == step && PendingMedia?.Owner == step &&
+            !PresentationChanged && step != null && Current == step && PendingMedia?.Owner == step &&
             visuals != null && audio != null && visuals.Current(PendingMedia.Visual) && audio.Current(PendingMedia.Sound);
 
         private bool CheckMedia(Step step)
@@ -138,7 +141,7 @@ namespace DIALOGUE
             if (!OwnsMedia(step) || !MediaReady ||
                 !visuals.TryConfirm(group.Visual, out var picture) ||
                 !audio.TryConfirm(group.Sound, out var sound) ||
-                PendingMedia != group || SessionChanged || Current != step) return false;
+                PendingMedia != group || PresentationChanged || Current != step) return false;
             PendingMedia = null;
             state = state.WithVisuals(picture).WithAudio(sound);
             return true;
