@@ -71,3 +71,18 @@ The journey continues through the real Honda → Natasha Load, all five manual a
 The gap checks use 100 actual history objects. In Chinese, H163 → H160 → H163 → H164 checks Shot43 at depth 1. In English, N13 → N12 → N13 → N15 checks Shot48 at depth 0. Depth 20 must remain empty. Review and return preserve the prompt token and history references. The new input appends exactly one live record, leaving the previous 99 objects in order. This covers live navigation. No original save is loaded or rewritten.
 
 The nine prior command errors are explicit compatibility decisions for this diagnostic route only. T331 and T333 are described above. Chinese N63 leaves the current song in place. Chinese N292 rejects a repeated layer flag and preserves the active video. English N30, N119 and N326 each reference an unavailable sound. Each rejected command consumes one step, emits a source warning and starts no media. The English N63 stop, N289 Shot74 and both languages' N62 cue remain ordinary commands. Neither script text nor intended future authoring is inferred from these samples.
+
+## Live legacy save across a language boundary
+
+For the separate old-format check, run the same fresh private D3D11 Editor setup with `-p8FullDemo -p8English -p8LegacyLocale` and no runner switch. Use a new `-p8Profile`. The test plays from Main Menu, writes a real inline English H351.2 through VNGameSave.Save in private slot 78, and reopens the identical bytes twice through MainMenu.LoadGame. The first load leaves the serialized Chinese menu default in place. The second uses the actual English selector. This is a route test, not a recommendation for language policy.
+
+On `ba8879d`, `hondaInlineEn1.log` (SHA-256 prefix 598A2A317136) passed 1,538 checks and reached both N12.1 prompts. The two original Tsumugi errors occurred before saving. There were no additional errors during load. The encrypted record was 326,177 bytes (SHA-256 prefix 17804B2F5BA3) and stayed byte-identical after both loads and transitions. The separate JPEG is not evidence of preview validity.
+
+| Menu on load | Inline H351.2 text SHA-256 prefix | History | Next source after H366 | N12.1 text SHA-256 prefix |
+| --- | --- | ---: | --- | --- |
+| zh-Hans | F2236A5C0FC7 | 100 | Natasha Dream DEMO, 3D40C88511DB | BD1046AEF9B6 |
+| en | F2236A5C0FC7 | 100 | Natasha Dream DEMO_eng, 96FE5D454C26 | 9DAF68AD8208 |
+
+Both loaded queues lacked source identity. Neither adopted StoryRunner. A fresh confirm reached the real Shot48 under the selected locale. The old record identifies neither a unique translation nor a continuity policy. No conversion, locale override, text replacement or read credit was added.
+
+The matched post-repair controls `demoLegacyZh3.log` and `demoLegacyEn3.log` also passed `-FullDemo -ReviewGaps` comparisons against their trial peers at 2,093 and 2,092 observations. Both owners passed the sparse history checks and released the video target. For each language, the two controls and the trial produced identical ledger and backup bytes (Chinese C72C2349 / 8F2A2099, English F7206C6F / 9ECFF793).

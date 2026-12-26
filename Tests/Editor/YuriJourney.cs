@@ -337,6 +337,73 @@ public static class YuriJourney
         EditorApplication.Exit(exit);
     }
 
+    // Capture via the live legacy writer and reload the identical inline queue twice.
+    // Only the menu locale changes. Never infer a source identity for a restored line.
+    private static IEnumerator LegacyLocale()
+    {
+        var save = VNGameSave.activeFile;
+        string text = Story.architect.currentText;
+        Check(!OptIn && English && FullDemo && VNManager.Session.Route == null &&
+            Story.conversation.Origin.ResourceKey == Chapter("Honda event DEMO") &&
+            Story.CurrentSegment.Value.Segment == 2 && HistoryManager.instance.history.Count == 100,
+            "English H351.2 on legacy");
+        active = false;
+        save.slotNumber = 78;
+        Check(!File.Exists(save.filePath) && !File.Exists(save.screenshotPath), "fresh slot");
+        save.Save();
+        byte[] bytes = File.ReadAllBytes(save.filePath);
+        var data = JsonUtility.FromJson<VN_ConversationData>(save.activeConversations.Single());
+        Check(data.progress == 350 && data.conversation.SequenceEqual(Story.conversation.GetLines()),
+            "inline English queue");
+        int expectedErrors = errors;
+        Debug.Log($"P8 locale saved=351.2 history={save.historyLogs.Length} text={Hash(text)} errors={errors}");
+        foreach (string locale in new[] { "zh-Hans", "en" })
+        {
+            stage = "legacy home " + locale;
+            VNMenuManager.instance.Home();
+            while (MainMenu.instance == null || Game != null) yield return null;
+            yield return null;
+            Check(LocalizationSettings.SelectedLocale.Identifier.Code == "zh-Hans", "menu default");
+            if (locale == "en")
+            {
+                var selector = UnityEngine.Object.FindFirstObjectByType<LocalSelector>();
+                Check(selector != null && selector.englishButton.isActiveAndEnabled, "language button");
+                selector.englishButton.onClick.Invoke();
+                yield return null;
+            }
+            Check(LocalizationSettings.SelectedLocale.Identifier.Code == locale, "menu selection");
+            var loaded = VNGameSave.Read(save.filePath);
+            Check(loaded != null && loaded.activeConversations.Single() == save.activeConversations.Single(),
+                "same queue");
+            MainMenu.instance.LoadGame(loaded);
+            stage = "legacy load " + locale;
+            while (Game == null) yield return null;
+            Game.SendMessage("OnApplicationFocus", true);
+            Time.timeScale = 8;
+            while (!Story.CanAdvance || Story.architect.isBuilding || !Game.Inputs.CanRoute) yield return null;
+            var source = Story.conversation;
+            Check(VNManager.Session.File == loaded && VNManager.Session.Route == null &&
+                VNManager.Session.Trial == null && !COMMANDS.CommandManager.instance.OwnsOperations &&
+                source.Origin == null && source.GetProgress() == 350 && Story.architect.currentText == text &&
+                source.GetLines().SequenceEqual(data.conversation), "English inline without provenance");
+            Check(File.ReadAllBytes(save.filePath).SequenceEqual(bytes), "slot unchanged after load");
+            Debug.Log($"P8 locale menu={locale} restored=351.2 origin=none text={Hash(text)} history={HistoryManager.instance.history.Count}");
+            stage = "legacy H366 " + locale;
+            Game.OnUserPrompt_next();
+            while (Story.conversation == source || !Story.CanAdvance || Story.architect.isBuilding) yield return null;
+            string key = "Dialogue Files/Natasha Dream DEMO" + (locale == "en" ? "_eng" : "");
+            var incoming = Story.conversation;
+            Check(incoming.Origin?.ResourceKey == key && incoming.Origin.Locale == locale &&
+                Story.conversationProgress == 11 && Story.CurrentSegment.Value.Segment == 1 &&
+                Story.architect.currentText == DialogueParser.Parse(incoming.GetLines()[11]).dialoguesData.segments.Single().dialogues &&
+                TextureName(GraphicPanelManager.instance.GetPanel("Cinematic").GetLayer(0).currentGraphic) == "Shot48",
+                "Natasha 12 from selected language");
+            Check(File.ReadAllBytes(save.filePath).SequenceEqual(bytes) && errors == expectedErrors, "preserve file and errors");
+            Debug.Log($"P8 locale menu={locale} next=12.1 source={key} version={incoming.Origin.Version} text={Hash(Story.architect.currentText)} unchanged=True");
+        }
+        stage = "legacy locale complete";
+    }
+
     private static IEnumerator Run()
     {
         stage = "menu";
@@ -430,6 +497,12 @@ public static class YuriJourney
                   (owner == null || owner.Current.Reason == StoryRunner.Wait.Confirm &&
                    owner.Current.SegmentOffset + 1 == visible.Segment), "current prompt");
             lastTime = Story.Presentation;
+            if (id == honda && row == 351 && Args.Contains("-p8LegacyLocale"))
+            {
+                var test = LegacyLocale();
+                while (test.MoveNext()) yield return null;
+                yield break;
+            }
             if (priorRecords != null)
             {
                 var records = HistoryManager.instance.history;
