@@ -22,6 +22,7 @@ public static class YuriJourney
     private const string Timer = "Goldfish.YuriJourney.Deadline";
     private static readonly string[] Args = Environment.GetCommandLineArgs();
     private static bool OptIn => Args.Contains("-goldfishYuriRoute");
+    private static bool ThroughTsumugi => Args.Contains("-p8ThroughTsumugi");
     private static bool English => Args.Contains("-p8English");
     private static string Locale => English ? "en" : "zh-Hans";
     private static string Chapter(string name) => "Dialogue Files/" + name + (English ? "_eng" : "");
@@ -251,8 +252,10 @@ public static class YuriJourney
         owner = (StoryRunner)typeof(GameSession).GetField("Route", BindingFlags.NonPublic | BindingFlags.Instance)
             ?.GetValue(VNManager.Session);
         Check((owner != null) == OptIn && VNManager.Session.Trial == null, "entry");
-        string key = Chapter("Yuri event DEMO");
+        string first = Chapter("Yuri event DEMO");
+        string key = first;
         string next = Chapter("Tsumugi Dream DEMO");
+        string end = ThroughTsumugi ? Chapter("Honda event DEMO") : next;
         int last = -1, lastTime = -1, exits = 0;
         bool auto = false, skip = false, history = false, fast = false, quick = false;
         double changed = EditorApplication.timeSinceStartup;
@@ -264,13 +267,14 @@ public static class YuriJourney
             if (source == null) { yield return null; continue; }
             string id = source.Origin?.ResourceKey;
             int row = Story.conversationProgress + 1;
-            if (last != row)
+            if (last != row || id != key)
             {
                 changed = EditorApplication.timeSinceStartup;
                 stage = id + ":" + row;
-                if (id == next && key != next)
+                if (id == next && key != next && exits < (ThroughTsumugi ? 2 : 1))
                 {
                     key = next;
+                    next = end;
                     exits++;
                     Debug.Log($"P8 entered {id} commands={commands} segments={segments} prompts={prompts}");
                 }
@@ -278,13 +282,13 @@ public static class YuriJourney
                     owner.Chapter == source && owner.Current.Instruction == row - 1), "progress");
                 last = row;
             }
-            if (id != next && row == 4 && Story.WaitingForCommand && !fast && Game.Inputs.CanRoute)
+            if (id == first && row == 4 && Story.WaitingForCommand && !fast && Game.Inputs.CanRoute)
             {
                 Game.OnUserPrompt_next();
                 fast = true;
             }
-            if (id != next && (row == 10 || row == 12) && Game.autoReader.isOn) Game.autoReader.Disable();
-            bool normalReveal = id != next && row >= (English ? 429 : 427) && row <= (English ? 443 : 441) &&
+            if (id == first && (row == 10 || row == 12) && Game.autoReader.isOn) Game.autoReader.Disable();
+            bool normalReveal = id == first && row >= (English ? 429 : 427) && row <= (English ? 443 : 441) &&
                 !Args.Contains("-p8Rapid");
             if (Story.architect.isBuilding && row != 30 && !normalReveal && !Game.autoReader.isOn)
                 Story.architect.ForceComplete();
@@ -298,10 +302,33 @@ public static class YuriJourney
                   (owner == null || owner.Current.Reason == StoryRunner.Wait.Confirm &&
                    owner.Current.SegmentOffset + 1 == visible.Segment), "current prompt");
             lastTime = Story.Presentation;
-            if (id == next)
+            if (id == end)
             {
                 Check(row == 3 || row == 5, "next chapter");
+                if (ThroughTsumugi)
+                {
+                    var layer = GraphicPanelManager.instance.GetPanel("Cinematic").GetLayer(0);
+                    Check(TextureName(layer.currentGraphic) == "Shot923", "Honda image");
+                    var actors = CharacterManager.instance;
+                    Check(!actors.HasCharacter("Honda Mon") &&
+                        actors.GetCharacter("Honda Yuuichiro").root.GetComponent<CanvasGroup>().alpha == 0 &&
+                        actors.GetCharacter("Honda Mom").root.GetComponent<CanvasGroup>().alpha == 0, "Tsumugi cleanup");
+                    Debug.Log($"P8 boundary {row} Honda Shot923 Yuuichiro=hidden Mom=hidden Mon=absent");
+                }
                 if (row == 5) break;
+            }
+            else if (id != first)
+            {
+                Check(exits == 1 && ThroughTsumugi, "unexpected intermediate chapter");
+                if (row == 3 || row == 5)
+                {
+                    var layer = GraphicPanelManager.instance.GetPanel("Cinematic").GetLayer(0);
+                    if (owner != null && row == 5)
+                        Check(owner.Current.NextInstruction == 7, "skip only Tsumugi blank rows 6 and 7");
+                    var texture = TextureName(layer.currentGraphic);
+                    Check(texture == (row == 3 ? "Shot00" : "Shot01"), "Tsumugi image");
+                    Debug.Log($"P8 boundary {row} Tsumugi {texture}");
+                }
             }
             else if (row == 7)
             {
@@ -364,12 +391,13 @@ public static class YuriJourney
             Game.OnUserPrompt_next();
             yield return null;
         }
-        Check(Game != null && exits == 1 && history && fast && skip && auto && quick, "route controls");
-        Check(segments == 281 && prompts == 174 && commands == (English ? 203 : 202), "chapter totals");
+        Check(Game != null && exits == (ThroughTsumugi ? 2 : 1) && history && fast && skip && auto && quick, "route controls");
+        Check(ThroughTsumugi ? segments == 400 && prompts == 270 && commands == 354 :
+            segments == 281 && prompts == 174 && commands == (English ? 203 : 202), "chapter totals");
         Check(!OptIn || errors == 0, "runner logged errors");
         string ledger = File.ReadAllText(Path.Combine(FilePaths.runtimePath, "Profile", "read-ledger.dat"));
         Debug.Log($"P8 ledger {Hash(ledger)}");
-        if (owner != null) Check(owner.ChapterExits == 1 && owner.Current.NextInstruction == 5, "single chapter exit");
+        if (owner != null) Check(owner.ChapterExits == exits && owner.Current.NextInstruction == 5, "single chapter exit");
         Check(!Directory.EnumerateFiles(FilePaths.gameSaves).Any(), "no slots");
         var retired = owner?.Current;
         if (owner != null)

@@ -142,6 +142,14 @@ namespace DIALOGUE
             foreach (var command in line.commandData.commands)
             {
                 if (runner.Current != step) yield break;
+                if (Route == runner && line.commandData.commands.Count == 1 && !command.waitForCompletionm &&
+                    command.arguments.Length == 0 && KnownRejection(runner.Chapter, step.Instruction + 1, command.name))
+                {
+                    Debug.LogWarning($"{runner.Origin.ResourceKey}:{step.Instruction + 1}：沿用旧版行为，未执行 {command.name}。");
+                    if (!runner.FinishUnavailable(step))
+                        runner.Reject(step, "无效指令已过期。");
+                    yield break;
+                }
                 if (command.name == "SetLayerMedia" && (command.arguments.Length < 2 ||
                     GraphicPanelManager.instance?.GetPanel(command.arguments[0]) == null ||
                     Resources.Load<Texture>(FilePaths.resources_backgroundImages + command.arguments[1]) == null))
@@ -168,7 +176,8 @@ namespace DIALOGUE
                 }
                 if (wait && Route == runner) waitingCommand = null;
             }
-            runner.FinishCommands(step);
+            if (runner.Current == step && !runner.FinishCommands(step))
+                runner.Reject(step, "指令完成记录与当前行不一致。");
         }
     }
 }

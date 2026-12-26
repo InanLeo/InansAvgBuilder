@@ -109,6 +109,15 @@ namespace DIALOGUE
             return true;
         }
 
+        // A pinned legacy rejection never launched work. It cannot complete a real operation.
+        internal bool FinishUnavailable(Step owner)
+        {
+            if (!ChapterTrial || owner == null || owner != Current || owner.Reason != Wait.Commands ||
+                WaitingOperation != Guid.Empty || launched != 0 || Line.commandData.commands.Count != 1) return false;
+            AdvanceChapter(owner);
+            return true;
+        }
+
         internal bool FinishCommands(Step owner)
         {
             if (!ChapterTrial || owner == null || owner != Current || owner.Reason != Wait.Commands ||

@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Linq;
 using COMMANDS;
+using CHARACTERS;
 using UnityEngine;
 using VISUALNOVEL;
 using Wait = DIALOGUE.StoryRunner.Wait;
@@ -45,24 +46,51 @@ namespace DIALOGUE
             return process = dialogueSystem.StartCoroutine(RunYuriRoute(runner));
         }
 
+        private const string Yuri = "Dialogue Files/Yuri event DEMO";
+        private const string Tsumugi = "Dialogue Files/Tsumugi Dream DEMO";
+        private const string Honda = "Dialogue Files/Honda event DEMO";
+        private static bool ThroughTsumugi => Environment.GetCommandLineArgs().Contains("-p8ThroughTsumugi");
+
+        // An unavailable command is a reviewed no-op only on the two original Tsumugi
+        // resources. Any new spelling, registration or target needs a new decision.
+        private static bool KnownRejection(Conversation source, int row, string name)
+        {
+            if (source?.Origin == null || !ThroughTsumugi ||
+                source.Origin.ResourceKey != Tsumugi + (source.Origin.Locale == "en" ? "_eng" : "") ||
+                ChapterWindow(source) != 5 || source.GetLines()[row - 1] != name + "()") return false;
+            if (row == 331 && name == "Honda Mon.Hide")
+                return !CharacterManager.instance.HasCharacter("Honda Mon");
+            return row == 333 && name == "Honda Yuuichiro" &&
+                CommandManager.instance.Contracts.Find("", name) == null;
+        }
+
         private static bool PrepareYuriRoute(StoryRunner runner, Conversation source)
         {
             int row = 1;
             try
             {
-                bool first = runner.Chapter == null;
-                string key = first ? "Dialogue Files/Yuri event DEMO" : "Dialogue Files/Tsumugi Dream DEMO";
+                string key = runner.ChapterExits switch
+                {
+                    0 when runner.Chapter == null => Yuri,
+                    0 => Tsumugi,
+                    1 when ThroughTsumugi => Honda,
+                    _ => throw new InvalidOperationException("试验路线已结束。")
+                };
                 var origin = source?.Origin;
                 if (origin == null || source.GetProgress() != 0 || origin.Parent != null ||
                     (origin.Locale != "en" && origin.Locale != "zh-Hans") ||
                     origin.ResourceKey != key + (origin.Locale == "en" ? "_eng" : "") ||
-                    ChapterWindow(source) != (first ? 3 : 5) || (!first && runner.Origin.Locale != origin.Locale))
+                    (runner.Chapter != null && runner.Origin.Locale != origin.Locale) ||
+                    (key == Honda ? origin.Version != (origin.Locale == "en"
+                        ? "793AE7C39CAB2F7F10A6C086FDD8E0353D136E8F78178A4F62A0C9B9075F20B2"
+                        : "6614094C90AF41AF5476D7D4D9CB94D925F7034CE991B43C8C8132269615DCFA")
+                        : ChapterWindow(source) != (key == Yuri ? 3 : 5)))
                     throw new InvalidOperationException("章节或语言版本未经验证。");
 
                 // Use the raw legacy parser and registry for these immutable editions. No
                 // projection may supply a guessed receiver, argument, translation or default.
                 var catalog = CommandManager.instance.Contracts;
-                int length = first ? source.Count : 5;
+                int length = key == Yuri || (key == Tsumugi && ThroughTsumugi) ? source.Count : 5;
                 var parsed = new DialogueLine[length];
                 int speech = 0, segments = 0, commands = 0;
                 for (int index = 0; index < length; index++)
@@ -84,15 +112,23 @@ namespace DIALOGUE
                         var command = line.commandData.commands[call.Ordinal - 1];
                         const CommandIssue legacyFlags = CommandIssue.ReceiverUnverified | CommandIssue.TargetsUnverified |
                             CommandIssue.UnusedFlag | CommandIssue.DiscardedTerminator | CommandIssue.EmptyTargets;
-                        if (call.Definition == null || (call.Issues & ~legacyFlags) != 0 ||
+                        bool unavailable = calls.Count == 1 && !call.ExplicitWait && call.Tokens.Count == 0 &&
+                            call.Issues == CommandIssue.Unknown && KnownRejection(source, row, call.Name);
+                        if ((!unavailable && (call.Definition == null || (call.Issues & ~legacyFlags) != 0)) ||
                             call.Name != command.name || call.ExplicitWait != command.waitForCompletionm ||
                             !command.arguments.SequenceEqual(call.Tokens.Select(t => t.Text)))
                             throw new InvalidOperationException($"未验证的指令 {call.Name}（{call.Issues}）。");
                         commands++;
                     }
                 }
-                if (first ? speech != 172 || segments != 279 || commands != (origin.Locale == "en" ? 200 : 199)
-                          : speech != 2 || segments != 2 || commands != 3)
+                bool english = origin.Locale == "en";
+                var expected = key switch
+                {
+                    Yuri => (172, 279, english ? 200 : 199),
+                    Tsumugi when ThroughTsumugi => (96, 119, english ? 151 : 152),
+                    _ => (2, 2, 3)
+                };
+                if ((speech, segments, commands) != expected)
                     throw new InvalidOperationException("章节内的对白或指令数量不符。");
                 return runner.ActivateChapter(source, parsed);
             }
@@ -147,7 +183,7 @@ namespace DIALOGUE
             CancelChapterOperations();
             if (runner.Diagnostic != null) Debug.LogWarning(runner.Diagnostic);
             else if (runner.Current.Reason == Wait.Finished)
-                Debug.Log("章节试验已在 Tsumugi 第二段对白后停止。");
+                Debug.Log("章节试验已在核实的终点停止。");
             process = null;
         }
 

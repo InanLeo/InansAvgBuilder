@@ -1076,6 +1076,12 @@ The activation trial with temporary observation probes in a disposable Editor co
 
 **Pending.** The default remains the legacy route. The trial is not a full chapter save adapter. Keep later chapters, their unresolved dispatches, actual standalone opt-in execution and human review open.
 
+### Two complete chapters from Main Menu (2026-12-26 UTC)
+
+[Through Tsumugi](../../Tests/YuriJourney.md#opt-in-through-tsumugi) adds an explicit second switch inside the isolated route. A single StoryRunner carries Yuri and Tsumugi through both authored Load calls to Honda 5. At Tsumugi 5 it points at index 7 (row 8) after the two blank lines. The old short trial still stops at its previous endpoint. Two separate source-bound rejected calls at Tsumugi 331 and 333 now consume one step each, without launching an effect. Any unexplained completion count mismatch rejects the step.
+
+In four cold Editor processes based on `e035087`, `throughLegacyZh1`, `throughRunZh1`, `throughLegacyEn1` and `throughRunEn1`, both comparisons passed 1,037 ordered observations each. Each legacy run passed 1,007 checks with exactly the two expected command errors. Each trial passed 884 with two source warnings and zero gameplay errors. English retained 160 existing glyph/atlas warnings on both sides. Each language's disposable ledgers and backups matched byte for byte (Chinese SHA-256 prefixes 7487DB7C / CED21D3B, English AD283F0E / 89F41A97). No slots written. The recurring pre-Play Editor SearchDatabase exception is independent. Both non-Editor source configurations compiled (146 files), with the isolated Editor runner passing 82 step checks. No player or default switch. Honda after 5, Natasha and the ending are separate gates.
+
 ### Keep scene fades with their owning GameObjects (2026-12-26 UTC)
 
 [Four menu round trips](../../Tests/TweenOwnership.md) previously reproduced three destroyed MainMenu.mainPanel setters and 800 RawImageController.Character setters. The two runtime files match `945e4d9` and the diagnostic and notes match `77459ff`. All three UI fades now link to their actual GameObject. This leaves the duration and per-frame scheduling unchanged.

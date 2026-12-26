@@ -40,6 +40,7 @@ if ($YuriRoute) {
         @('Characters/CharacterHighlighter.cs','if (Superseded()) yield break;','SpeakerDelay(-1);',''),
         @('Characters/CharacterHighlighter.cs','yield return new WaitForSeconds(waitTime);','SpeakerDelay(1);','SpeakerDelay(-1);'),
         @('Conmmands/CommandManager.cs','if (commandName.Contains(SUB_COMMAND_IDENTIFIER))','Command(commandName, args);',''),
+        @('Dialogue/Managers/ConversationManager.Chapters.cs','if (!runner.FinishUnavailable(step))','Command(command.name, command.arguments);',''),
         @('Dialogue/Managers/ConversationManager.cs','yield return BuildDialogue(segment.dialogues, segment.appendText);','','Segment();'),
         @('Dialogue/Managers/ConversationManager.cs','while (!userPrompt)','Prompt();',''),
         @('IO/FilePaths.cs','public static readonly string root = $"{Application.dataPath}/gameData/";','','','public static readonly string root = global::YuriJourney.Profile + "gameData/";'),
