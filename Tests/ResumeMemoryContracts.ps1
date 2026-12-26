@@ -1,9 +1,10 @@
 #requires -Version 7.4
 # Compile the current codec with an already imported, trusted isolated Editor project.
-# No Editor process, slot access, package resolution or application startup.
+# No Editor process, game slot access, package resolution or application startup.
 param(
     [Parameter(Mandatory)][string]$Project,
-    [Parameter(Mandatory)][string]$UnityData
+    [Parameter(Mandatory)][string]$UnityData,
+    [switch]$ScratchFiles
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path -LiteralPath $Project).Path
@@ -34,15 +35,32 @@ try {
     $scratch = New-Item -ItemType Directory -Path "P7Codec-$([guid]::NewGuid().ToString('N'))"
     $exe = Join-Path $scratch.FullName 'Codec.exe'
     $rsp = Join-Path $scratch.FullName 'Codec.rsp'
-    $refs += @('-target:exe','-main:ResumeMemoryContracts',('-out:"' + $exe + '"'),
-        ('"' + $PSScriptRoot + '/ResumeMemoryContracts.cs"'))
+    $suite = if ($ScratchFiles) { 'ResumeFileContracts' } else { 'ResumeMemoryContracts' }
+    $refs += @('-target:exe',("-main:$suite"),('-out:"' + $exe + '"'),
+        ('"' + $PSScriptRoot + '/' + $suite + '.cs"'))
+    if ($ScratchFiles) { $refs += '-define:P7_SCRATCH_WORKER' }
     [IO.File]::WriteAllLines($rsp, [string[]]$refs)
     & "$data/NetCoreRuntime/dotnet.exe" "$data/DotNetSdkRoslyn/csc.dll" "@$rsp"
     if ($LASTEXITCODE) { throw 'Codec compilation failed.' }
     $library = (Get-Item -LiteralPath ($package[0].Substring(3).Trim('"'))).Directory.FullName
     $env:MONO_PATH = "$data/Managed/UnityEngine;$data/Managed;$library;$projectRoot/Library/ScriptAssemblies"
-    & "$data/MonoBleedingEdge/bin/mono.exe" $exe
-    if ($LASTEXITCODE) { throw 'Codec test failed.' }
+    $mono = "$data/MonoBleedingEdge/bin/mono.exe"
+    if (!$ScratchFiles) {
+        & $mono $exe
+        if ($LASTEXITCODE) { throw 'Codec test failed.' }
+        return
+    }
+
+    $token = [guid]::NewGuid().ToString('N')
+    $dir = New-Item -ItemType Directory -Path (Join-Path $scratch.FullName "P7Scratch-$token")
+    [IO.File]::WriteAllBytes((Join-Path $dir.FullName "owner-$token.lock"), [byte[]]@())
+    $PSNativeCommandUseErrorActionPreference = $false
+    foreach ($phase in @('write', 'interrupt', 'recover', 'reopen')) {
+        $expected = if ($phase -eq 'interrupt') { 73 } else { 0 }
+        & $mono $exe $phase $dir.FullName $token
+        if ($LASTEXITCODE -ne $expected) { throw "Scratch test $phase failed with code $LASTEXITCODE." }
+    }
+    Write-Output "Scratch evidence $($dir.FullName)"
 }
 finally {
     $env:MONO_PATH = $previous

@@ -348,6 +348,31 @@ public static partial class ResumeCandidateTrial
         while (moving.isMoving) yield return null;
         Check(ResumeReadback.Matches(detached.Stage, out _) && runner.Current == wait,
             "capture eligible again after the actual move");
+
+        var mover = CHARACTERS.CharacterManager.instance.GetCharacter("Asako");
+        var position = mover.targetPosition;
+        var min = mover.root.anchorMin;
+        var max = mover.root.anchorMax;
+        var shift = new Vector2(.12f, -.04f);
+        try
+        {
+            mover.root.anchorMin = min + shift;
+            mover.root.anchorMax = max + shift;
+            Check(mover.targetPosition == position && !mover.isMoving &&
+                !ResumeReadback.Matches(detached.Stage, out issue) && issue == "unsettled-actor",
+                "stale anchors despite correct target");
+            InvalidCapture(() => catalog.Capture(runner, wait, stageState, values, Empty));
+            mover.root.anchorMin = min;
+            Check(!ResumeReadback.Matches(detached.Stage, out _), "drifted upper anchor");
+            Check(runner.Current == wait && Game.prormpt.isShowing && runner.ConfirmedStage == actor,
+                "skipping cache preserves playable ownership");
+        }
+        finally
+        {
+            mover.root.anchorMin = min;
+            mover.root.anchorMax = max;
+        }
+        Check(ResumeReadback.Matches(detached.Stage, out _), "actual anchors match prefab-relative target");
         var surface = GraphicPanelManager.instance.GetPanel("Background").GetLayer(0).currentGraphic;
         var original = surface.renderer.texture;
         try
@@ -422,8 +447,21 @@ public static partial class ResumeCandidateTrial
             HistoryManager.instance.history.Count == count && Story.architect.currentText == oldText &&
             activeTrack == AudioManager.instance.channels[1].activeTrack && activeTrack.StageStarts == 1 &&
             MemoryController.instance.StageEnabled && Game.prormpt.isShowing, "unchanged live scene and owner");
+        // Exercise real nonblocking movement without delaying the authored confirmation. Even if
+        // the rect reaches its target this frame the coroutine can still own a pending mutation.
+        mover.root.anchorMin = min + shift;
+        mover.root.anchorMax = max + shift;
+        mover.MovetoPosition(position, .05f);
+        Check(mover.isMoving && mover.targetPosition == position && mover.root.anchorMin != min &&
+            !ResumeReadback.Matches(stageState, out issue) && issue == "unsettled-actor", "movement in flight");
+        mover.root.anchorMin = min;
+        mover.root.anchorMax = max;
+        Check(mover.isMoving && !ResumeReadback.Matches(stageState, out _), "pending ownership after convergence");
+        InvalidCapture(() => catalog.Capture(runner, wait, stageState, Seeds(), Empty));
+        Check(Game.prormpt.isShowing && runner.Current == wait, "motion does not block prompt");
         Game.OnUserPrompt_next();
-        while (runner.Current == wait) yield return null;
+        Check(runner.Current != wait && runner.Confirm(wait, Time.frameCount + 1) == StoryRunner.Input.Rejected,
+            "immediate advance and stale input rejected");
         InvalidCapture(() => catalog.Capture(runner, wait, stageState, Seeds(), Empty));
         Check(data == ResumeMemory.Encode(detached) && data == ResumeMemory.Encode(snapshot), "old candidate after runner advance");
         Check(!Directory.EnumerateFileSystemEntries(FilePaths.gameSaves).Any() && errors == 0, "no slots or runtime errors");
