@@ -855,6 +855,8 @@ History is read-only. Rewinding live choices and variables is a separate rollbac
 
 ## Tooling and scope
 
+The [production systems roadmap](ProductionSystemsRoadmap.md) records the required Director Workbench play-from-line workflow and proposed safeguards for typed authoring, asset identity and content publication. Deliver these capabilities alongside P4–P8 as their dependencies become available. The migration phases below retain their existing acceptance gates.
+
 | Earliest phase | Useful tool | Deferred scope |
 | --- | --- | --- |
 | P2–P3 | Read-only Inspector fields for session identity, current input owner, wait reason, effective parameters and sources | A unified debug console |
