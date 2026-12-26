@@ -1,0 +1,7 @@
+STOP zhConfirm specificStop=True sentinel=True duplicate=True natural=True append=True force=True nativeGone=True revoked=True
+STOP zhConfirm line=291 wait=Confirm textPreserved=True locale=zh-Hans
+STOP zhReplace line=291 oldOwnerRejected=True newHandleSurvived=True
+STOP enConfirm specificStop=True sentinel=True duplicate=True natural=True append=True force=True nativeGone=True revoked=True
+STOP enConfirm line=288 wait=Confirm textPreserved=True locale=en
+STOP enReplace line=288 oldOwnerRejected=True newHandleSurvived=True
+STOP enReplace exit=0 errors=0 homes=4

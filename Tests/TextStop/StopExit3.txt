@@ -1,0 +1,37 @@
+EXIT start backend=Direct3D11 englishFirst=False tokens=False
+EXIT zh0 accepted before=1489197088 after=903298336 runner=431489616
+EXIT zh0 pendingHome s=903298336 r=431489616 v=58456 tmp=59222 liveS=903298336 same=True file=True trial=True sameManager=True managerAlive=True dialogueAlive=True tmpAlive=True tmpClrNull=False getterClrNull=False owns=True building=True pendingStage=True media=True step=Reveal
+EXIT zh0 sceneUnloaded s=903298336 r=431489616 v=58456 tmp=59222 liveS=1821331640 same=False file=False trial=False sameManager=False managerAlive=False dialogueAlive=False tmpAlive=False tmpClrNull=False getterClrNull=True owns=True building=True pendingStage=False media=False step=Cancelled
+EXIT zh0 menu s=903298336 r=431489616 v=58456 tmp=59222 liveS=1821331640 same=False file=False trial=False sameManager=False managerAlive=False dialogueAlive=False tmpAlive=False tmpClrNull=False getterClrNull=True owns=True building=True pendingStage=False media=False step=Cancelled
+EXIT zh0 clean=True menu=True
+EXIT en1 accepted before=1821331640 after=-622232680 runner=-1004612736
+EXIT en1 pendingHome s=-622232680 r=-1004612736 v=64356 tmp=65122 liveS=-622232680 same=True file=True trial=True sameManager=True managerAlive=True dialogueAlive=True tmpAlive=True tmpClrNull=False getterClrNull=False owns=True building=True pendingStage=True media=True step=Reveal
+EXIT en1 sceneUnloaded s=-622232680 r=-1004612736 v=64356 tmp=65122 liveS=1476688184 same=False file=False trial=False sameManager=False managerAlive=False dialogueAlive=False tmpAlive=False tmpClrNull=False getterClrNull=True owns=False building=False pendingStage=False media=False step=Cancelled
+EXIT en1 menu s=-622232680 r=-1004612736 v=64356 tmp=65122 liveS=1476688184 same=False file=False trial=False sameManager=False managerAlive=False dialogueAlive=False tmpAlive=False tmpClrNull=False getterClrNull=True owns=False building=False pendingStage=False media=False step=Cancelled
+EXIT en1 clean=True menu=True
+EXIT zh2 accepted before=1476688184 after=-1832324400 runner=431489616
+EXIT zh2 pendingHome s=-1832324400 r=431489616 v=70214 tmp=70980 liveS=-1832324400 same=True file=True trial=True sameManager=True managerAlive=True dialogueAlive=True tmpAlive=True tmpClrNull=False getterClrNull=False owns=True building=True pendingStage=True media=True step=Reveal
+EXIT zh2 sceneUnloaded s=-1832324400 r=431489616 v=70214 tmp=70980 liveS=175514008 same=False file=False trial=False sameManager=False managerAlive=False dialogueAlive=False tmpAlive=False tmpClrNull=False getterClrNull=True owns=True building=True pendingStage=False media=False step=Cancelled
+EXIT zh2 menu s=-1832324400 r=431489616 v=70214 tmp=70980 liveS=175514008 same=False file=False trial=False sameManager=False managerAlive=False dialogueAlive=False tmpAlive=False tmpClrNull=False getterClrNull=True owns=True building=True pendingStage=False media=False step=Cancelled
+EXIT zh2 clean=True menu=True
+EXIT en3 accepted before=175514008 after=561179520 runner=-1004612736
+EXIT en3 pendingHome s=561179520 r=-1004612736 v=76072 tmp=76838 liveS=561179520 same=True file=True trial=True sameManager=True managerAlive=True dialogueAlive=True tmpAlive=True tmpClrNull=False getterClrNull=False owns=True building=True pendingStage=True media=True step=Reveal
+EXIT en3 sceneUnloaded s=561179520 r=-1004612736 v=76072 tmp=76838 liveS=1011327160 same=False file=False trial=False sameManager=False managerAlive=False dialogueAlive=False tmpAlive=False tmpClrNull=False getterClrNull=True owns=False building=False pendingStage=False media=False step=Cancelled
+EXIT en3 menu s=561179520 r=-1004612736 v=76072 tmp=76838 liveS=1011327160 same=False file=False trial=False sameManager=False managerAlive=False dialogueAlive=False tmpAlive=False tmpClrNull=False getterClrNull=True owns=False building=False pendingStage=False media=False step=Cancelled
+EXIT en3 clean=True menu=True
+EXIT zh4 accepted before=1011327160 after=-1592974008 runner=431489616
+EXIT zh4 pendingHome s=-1592974008 r=431489616 v=81930 tmp=82696 liveS=-1592974008 same=True file=True trial=True sameManager=True managerAlive=True dialogueAlive=True tmpAlive=True tmpClrNull=False getterClrNull=False owns=True building=True pendingStage=True media=True step=Reveal
+EXIT zh4 sceneUnloaded s=-1592974008 r=431489616 v=81930 tmp=82696 liveS=-1473259216 same=False file=False trial=False sameManager=False managerAlive=False dialogueAlive=False tmpAlive=False tmpClrNull=False getterClrNull=True owns=True building=True pendingStage=False media=False step=Cancelled
+EXIT zh4 menu s=-1592974008 r=431489616 v=81930 tmp=82696 liveS=-1473259216 same=False file=False trial=False sameManager=False managerAlive=False dialogueAlive=False tmpAlive=False tmpClrNull=False getterClrNull=True owns=True building=True pendingStage=False media=False step=Cancelled
+EXIT zh4 clean=True menu=True
+EXIT en5 accepted before=-1473259216 after=561179520 runner=-1004612736
+EXIT en5 pendingHome s=561179520 r=-1004612736 v=87788 tmp=88554 liveS=561179520 same=True file=True trial=True sameManager=True managerAlive=True dialogueAlive=True tmpAlive=True tmpClrNull=False getterClrNull=False owns=True building=True pendingStage=True media=True step=Reveal
+EXIT en5 sceneUnloaded s=561179520 r=-1004612736 v=87788 tmp=88554 liveS=1385605728 same=False file=False trial=False sameManager=False managerAlive=False dialogueAlive=False tmpAlive=False tmpClrNull=False getterClrNull=True owns=False building=False pendingStage=False media=False step=Cancelled
+EXIT en5 menu s=561179520 r=-1004612736 v=87788 tmp=88554 liveS=1385605728 same=False file=False trial=False sameManager=False managerAlive=False dialogueAlive=False tmpAlive=False tmpClrNull=False getterClrNull=True owns=False building=False pendingStage=False media=False step=Cancelled
+EXIT en5 clean=True menu=True
+EXIT zh6 accepted before=1385605728 after=-1592974008 runner=431489616
+EXIT zh6 confirmedHome s=-1592974008 r=431489616 v=93646 tmp=94412 liveS=-1592974008 same=True file=True trial=True sameManager=True managerAlive=True dialogueAlive=True tmpAlive=True tmpClrNull=False getterClrNull=False owns=False building=False pendingStage=False media=False step=Confirm
+EXIT zh6 sceneUnloaded s=-1592974008 r=431489616 v=93646 tmp=94412 liveS=-1206621960 same=False file=False trial=False sameManager=False managerAlive=False dialogueAlive=False tmpAlive=False tmpClrNull=False getterClrNull=True owns=False building=False pendingStage=False media=False step=Cancelled
+EXIT zh6 menu s=-1592974008 r=431489616 v=93646 tmp=94412 liveS=-1206621960 same=False file=False trial=False sameManager=False managerAlive=False dialogueAlive=False tmpAlive=False tmpClrNull=False getterClrNull=True owns=False building=False pendingStage=False media=False step=Cancelled
+EXIT zh6 clean=True menu=True
+EXIT zh6 exit=0 errors=0 stopErrors=0 homes=7

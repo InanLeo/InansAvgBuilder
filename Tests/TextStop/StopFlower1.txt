@@ -1,0 +1,4 @@
+P5b simulated checks=39
+P5b route answer=0 reward=13 result=20 parent=28 history=2
+P5b route answer=1 reward=15 result=24 parent=28 history=2
+P5b exit=0 checks=87 errors=0 stage=complete
