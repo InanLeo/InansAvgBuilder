@@ -1,12 +1,22 @@
 #requires -Version 7.4
 # Read-only evidence check for the private full Windows journey (derived from 1ea2be2).
-param([Parameter(Mandatory)][string]$Root, [switch]$IncludeJourneys)
+param([Parameter(Mandatory)][string]$Root, [switch]$IncludeJourneys, [switch]$AfterSlotGuard)
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath $Root).Path
 $source = Join-Path $root 'Source'
 $data = Join-Path $root 'Player/Route_Data'
 $aa = Join-Path $data 'StreamingAssets/aa'
 $pin = '0f5045ac2bb338462806b7b58704d0df04ce3aa3'
+if ($AfterSlotGuard) {
+    $pin = 'f264a5cb8f4b72768de2a406d08046b65c7fb927'
+    # Bind the raw editions, runtime sources, packages and exact probe content before launch.
+    if (!(Test-Path "$root/pristine.csv") -or !(Test-Path "$root/inputs.csv") -or
+        (Get-FileHash "$root/pristine.csv").Hash -cne 'CCA51CAC3472F142E203A10FCC7224EB1701B85EE9265ECCB04D251CE3ADB3EC' -or
+        (Get-FileHash "$root/inputs.csv").Hash -cne 'D01F845BE07C66C2B06941FF7D8C8E78BA546E4ED11C03EAFE74465680A18CA3') {
+        throw 'Incorrect f264a5c input inventory.'
+    }
+}
+$expectedScripts = if ($AfterSlotGuard) { 238 } else { 237 }
 $result = Get-Content -Raw -LiteralPath "$root/build-result.json" | ConvertFrom-Json
 if ($result.commit -cne $pin -or $null -eq $result.exitCode -or $result.exitCode -ne 0 -or
     $result.define -cne 'GOLDFISH_ROUTE_TRIAL' -or (Test-Path "$source/.git")) { throw 'Wrong build.' }
@@ -22,7 +32,7 @@ $identity = Get-Content "$data/app.info"
 if (($identity -join '|') -cnotlike 'P0Isolation|GoldfishP8Route*') { throw 'Wrong application.' }
 $inputs = Import-Csv -LiteralPath "$root/inputs.csv"
 $dialogue = @(& "$PSScriptRoot/P8SourceInputs.ps1" -Source $source -DialogueOnly)
-if ($dialogue.Count -ne 10 -or @($inputs.path -match '\.cs$').Count -ne 237 -or
+if ($dialogue.Count -ne 10 -or @($inputs.path -match '\.cs$').Count -ne $expectedScripts -or
     ($inputs.path | Group-Object | Where-Object Count -ne 1)) { throw 'Unexpected input inventory.' }
 foreach ($entry in $dialogue) {
     if ($entry.path -cnotin $inputs.path) { throw "Unrecorded edition $($entry.path)" }
@@ -38,6 +48,41 @@ if ($lines -notcontains '-define:UNITY_STANDALONE_WIN' -or $lines -notcontains '
     $lines -match '^-define:UNITY_EDITOR|BuildRoutePlayer.cs' -or !($lines -match 'RoutePlayerProbe.cs') -or !($lines -match 'YuriJourney.cs') -or
     !($lines -match 'StoryRunner.Chapters.cs') -or !($lines -match 'ConversationManager.Yuri.cs')) {
     throw 'Unexpected player define, assembly or test setup.'
+}
+function Test-RouteSlotGuard($Reader, $Metadata) {
+    # Unity 6000.3.8f1 Windows release IL at this pin. Resolve tokens per assembly, including after stripping.
+    $bodies = @{}
+    $tokens = @{}
+    foreach ($handle in $Metadata.MethodDefinitions) {
+        $method = $Metadata.GetMethodDefinition($handle)
+        $name = $Metadata.GetString($method.Name)
+        if ($name -cnotin 'Save','Delete','OnConfirmSave','OnConfirmDelete','get_LegacyWritesAllowed','get_Session') { continue }
+        $type = $Metadata.GetString($Metadata.GetTypeDefinition($method.GetDeclaringType()).Name)
+        if ($type -cnotin 'VNGameSave','SaveLoadSlot','VNManager') { continue }
+        $key = "$type.$name"
+        $tokens[$key] = [System.Reflection.Metadata.Ecma335.MetadataTokens]::GetToken([System.Reflection.Metadata.EntityHandle]$handle)
+        $bodies[$key] = [System.Reflection.Metadata.PEReaderExtensions]::GetMethodBody($Reader, $method.RelativeVirtualAddress).GetILBytes()
+    }
+    $field = foreach ($handle in $Metadata.FieldDefinitions) {
+        $item = $Metadata.GetFieldDefinition($handle)
+        if ($Metadata.GetString($item.Name) -ceq 'Route' -and
+            $Metadata.GetString($Metadata.GetTypeDefinition($item.GetDeclaringType()).Name) -ceq 'GameSession') {
+            [System.Reflection.Metadata.Ecma335.MetadataTokens]::GetToken([System.Reflection.Metadata.EntityHandle]$handle)
+        }
+    }
+    # call get_Session, ldfld Route, return false when non-null and true otherwise.
+    $guard = 'VNGameSave.get_LegacyWritesAllowed'
+    $body = $bodies[$guard]
+    if (!$field -or !$tokens['VNManager.get_Session'] -or $body.Length -ne 16 -or
+        $body[0] -ne 0x28 -or [BitConverter]::ToInt32($body,1) -ne $tokens['VNManager.get_Session'] -or
+        $body[5] -ne 0x7B -or [BitConverter]::ToInt32($body,6) -ne $field -or
+        [Convert]::ToHexString($body,10,6) -cne '2C02162A172A') { throw 'Missing session route check.' }
+    # Each entry must call this guard first, branch over ret only when allowed.
+    foreach ($key in 'VNGameSave.Save','SaveLoadSlot.Save','SaveLoadSlot.Delete','SaveLoadSlot.OnConfirmSave','SaveLoadSlot.OnConfirmDelete') {
+        $body = $bodies[$key]
+        if ($body.Length -lt 8 -or $body[0] -ne 0x28 -or [BitConverter]::ToInt32($body,1) -ne $tokens[$guard] -or
+            [Convert]::ToHexString($body,5,3) -cne '2D012A') { throw "Missing early exit on $key" }
+    }
 }
 function Test-RouteAssembly([string]$File) {
     $stream = [IO.File]::OpenRead($File)
@@ -55,7 +100,8 @@ function Test-RouteAssembly([string]$File) {
         foreach ($name in 'VNManager','VNGameSave','GameSession','ConversationManager','StoryRunner','RoutePlayerProbe','YuriJourney') {
             if ($name -cnotin $types) { throw "Missing $name" }
         }
-        if ($types -match '^(BuildRoutePlayer|Resume[A-Z]|Stage(State|Speech|Actor|Presenter|Audio|Visual)|ReviewHistory|LegacyResumePreflight)') {
+        if ($AfterSlotGuard) { Test-RouteSlotGuard $pe $md }
+        if ($types -match '^(BuildRoutePlayer|OpeningResume|Resume[A-Z]|Stage(State|Speech|Actor|Presenter|Audio|Visual)|ReviewHistory|LegacyResumePreflight)') {
             throw 'Unexpected Editor-only script in player.'
         }
     }
@@ -91,6 +137,9 @@ if ($IncludeJourneys) {
             $run = @($journeys | Where-Object mode -ceq $key)
             if ($run.Count -ne 1 -or $run[0].exitCode -ne 0 -or $null -eq $run[0].exitCode -or
                 $run[0].hash -cne (Get-FileHash $file).Hash) { throw "Failed process $key" }
+            if ($AfterSlotGuard -and ($run[0].mainWindowSeen -isnot [bool] -or $run[0].mainWindowSeen)) {
+                throw "Expected an isolated background process for $key"
+            }
             $profile = $run[0].profile
             $params = $run[0].args
             if ($profile -cnotmatch '^[a-f0-9]{32}$' -or $profile -cnotin $params -or
@@ -101,6 +150,10 @@ if ($IncludeJourneys) {
             }
             $dir = "$root/Player/Journey-$profile/Appdata"
             $log = Get-Content $file
+            if ($AfterSlotGuard -and (!($log -match '^ +Renderer: +NVIDIA GeForce RTX 2080 Ti ') -or
+                $log -match 'Could not find material|Video shaders not found|custom render path shader|NullGfxDevice')) {
+                throw "Unexpected renderer or missing video shader for $key"
+            }
             if (!($log -match '^ +Version: +Direct3D 11') -or $log -match 'NullGfxDevice') {
                 throw "Expected actual Direct3D 11 for $key"
             }

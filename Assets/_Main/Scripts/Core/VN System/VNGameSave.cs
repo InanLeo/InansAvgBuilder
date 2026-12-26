@@ -106,8 +106,16 @@ namespace VISUALNOVEL
            
 
             string SaveJSON = JsonUtility.ToJson(this);
-            FileManager.Save(filePath, SaveJSON, ENCRYPT);
-            ScreenShotMaster.CaptureScreenshot(VNManager.instance.mainCamera, Screen.width, Screen.height, SCREENSHOT_DOWNSCALE, screenshotPath);
+            bool paired = SlotPreview.Enabled;
+            bool marked = paired && SlotPreview.Begin(filePath);
+            try { FileManager.Save(filePath, SaveJSON, ENCRYPT); }
+            catch
+            {
+                if (marked) SlotPreview.UndoMark(filePath);
+                throw;
+            }
+            if (paired) SlotPreview.Capture(this, SaveJSON);
+            else ScreenShotMaster.CaptureScreenshot(VNManager.instance.mainCamera, Screen.width, Screen.height, SCREENSHOT_DOWNSCALE, screenshotPath);
         }
 
         public void Activate()

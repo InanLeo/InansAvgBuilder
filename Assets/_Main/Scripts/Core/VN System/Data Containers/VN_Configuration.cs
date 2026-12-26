@@ -73,6 +73,16 @@ public class VN_Configuration
 
     public void Save()
     {
-        FileManager.Save(filePath, JsonUtility.ToJson(this),encrypt: ENCRYPT);
+        string json = JsonUtility.ToJson(this);
+        try
+        {
+            FileManager.Save(filePath, json, encrypt: ENCRYPT);
+        }
+        catch (System.Exception e) when (e is System.IO.IOException || e is System.UnauthorizedAccessException ||
+                                         e is System.Security.SecurityException)
+        {
+            // Preferences are optional on the way into or out of a scene. Story writes stay independent.
+            Debug.LogWarning($"无法保存偏好设置，本次更改可能不会保留。{e.Message}");
+        }
     }
 }

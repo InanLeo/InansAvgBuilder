@@ -1,12 +1,12 @@
 param([Parameter(Mandatory)][string]$Root,
       [Parameter(Mandatory)][ValidateSet('zh-Hans','en')][string]$Locale,
-      [Parameter(Mandatory)][ValidateSet('legacy','runner')][string]$Owner)
+      [Parameter(Mandatory)][ValidateSet('legacy','runner')][string]$Owner, [switch]$AfterSlotGuard)
 
 # Only the private diagnostic is eligible. Resolve all paths before starting a hidden process.
 $ErrorActionPreference = 'Stop'
 $root = (Get-Item -LiteralPath $Root).FullName
 if ($root -match '\s' -or (Test-Path "$root/.git") -or (Test-Path "$root/Source/.git")) { throw 'Use the verified private build.' }
-$evidence = & "$PSScriptRoot/P8DemoPlayerEvidence.ps1" -Root $root | ConvertFrom-Json
+$evidence = & "$PSScriptRoot/P8DemoPlayerEvidence.ps1" -Root $root -AfterSlotGuard:$AfterSlotGuard | ConvertFrom-Json
 $pinned = Get-Content -Raw -LiteralPath "$root/verified.json" | ConvertFrom-Json
 foreach ($name in $pinned.outputs.psobject.Properties.Name) {
     if ($pinned.outputs.$name -cne $evidence.outputs.$name) { throw "Output drift $name" }
@@ -37,12 +37,16 @@ if ($Owner -ceq 'runner') { $options += '-goldfishYuriRoute' }
 $watch = [Diagnostics.Stopwatch]::StartNew()
 $process = Start-Process -FilePath $exe -WorkingDirectory $player -ArgumentList $options -WindowStyle Hidden -PassThru
 "Started $key PID $($process.Id)"
-$process.WaitForExit()
+$windowSeen = $false
+while (!$process.WaitForExit(100)) {
+    $process.Refresh()
+    if ($process.MainWindowHandle -ne [IntPtr]::Zero) { $windowSeen = $true }
+}
 $watch.Stop()
 $history += [ordered]@{ mode=$key; profile=$identity; args=$options; pid=$process.Id; exitCode=$process.ExitCode
-    seconds=$watch.Elapsed.TotalSeconds; hash=(Get-FileHash -LiteralPath $log).Hash }
+    mainWindowSeen=$windowSeen; seconds=$watch.Elapsed.TotalSeconds; hash=(Get-FileHash -LiteralPath $log).Hash }
 ConvertTo-Json -InputObject $history -Depth 5 | Set-Content -LiteralPath $manifest -Encoding utf8NoBOM
 Select-String -LiteralPath $log -Pattern '^P8 (player |exit|restart|entered |review |video |surface |end )|^.*Exception:' |
     Select-Object -Last 15 | ForEach-Object { $_.Line.Substring(0, [Math]::Min($_.Line.Length, 172)) }
 "Exited $($process.ExitCode) in $([int]$watch.Elapsed.TotalSeconds)s"
-if ($process.ExitCode) { throw "$key did not complete." }
+if ($process.ExitCode -or ($AfterSlotGuard -and $windowSeen)) { throw "$key did not complete." }

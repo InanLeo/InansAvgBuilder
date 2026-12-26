@@ -1088,6 +1088,8 @@ The [Route opening checkpoint](../../Tests/P8OpeningResume.md) uses a real chapt
 
 ### Windows full route comparison (2026-12-26 UTC)
 
+[Windows after the slot guard](../../Tests/P8WindowsAfterGuard.md) compares the bilingual player on `f264a5c`. [Private slot and configuration checks](../../Tests/P8PrivateSlots.md) cover the later preference write fix and explicitly gated thumbnail proof. The legacy thumbnail policy remains the default. The existing disabled Editor component still prevents a clean strict slot process exit.
+
 [Four private Windows journeys](../../Tests/P8FullDemo.md) on the earlier runtime at `0f5045a` matched 2,093 Chinese and 2,092 English ordered observations from Main Menu through Home. The same hidden D3D11 player exercised both schedulers, 4K playback, sparse review, old surface release, separate ledger roots and one fresh confirmation after restart. The first build failed content compilation despite an exit code of zero. The rebuilt package passed the content gate. This is an instrumented batch comparison with no audio output. It does not activate the new route by default or establish player restore, interactive pacing or final audiovisual approval.
 
 ### Opt-in full demo and live history through Home (2026-12-26 UTC)

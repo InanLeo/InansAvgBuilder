@@ -46,7 +46,8 @@ public class SaveLoadSlot : MonoBehaviour
 
         try
         {
-            byte[] data = File.ReadAllBytes(PreviewPath);
+            byte[] data = SlotPreview.Enabled ? SlotPreview.Read(filePath, PreviewPath) : File.ReadAllBytes(PreviewPath);
+            if (data == null) return;
             preview = new Texture2D(2, 2);
             if (ImageConversion.LoadImage(preview, data))
             {
@@ -98,7 +99,13 @@ public class SaveLoadSlot : MonoBehaviour
     private void OnConfirmDelete()
     {
         if (!VNGameSave.LegacyWritesAllowed) return;
-        File.Delete(filePath);
+        bool marked = SlotPreview.Enabled && SlotPreview.Begin(filePath);
+        try { File.Delete(filePath); }
+        catch
+        {
+            if (marked) SlotPreview.UndoMark(filePath);
+            throw;
+        }
         PopulatedDetails(SaveAndLoadMenu.instance.menuFunction);
     }
 
