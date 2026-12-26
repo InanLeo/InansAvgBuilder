@@ -143,7 +143,7 @@ namespace DIALOGUE
             {
                 if (runner.Current != step) yield break;
                 if (Route == runner && line.commandData.commands.Count == 1 && !command.waitForCompletionm &&
-                    command.arguments.Length == 0 && KnownRejection(runner.Chapter, step.Instruction + 1, command.name))
+                    KnownRejection(runner.Chapter, step.Instruction + 1, command.name, command.arguments))
                 {
                     Debug.LogWarning($"{runner.Origin.ResourceKey}:{step.Instruction + 1}：沿用旧版行为，未执行 {command.name}。");
                     if (!runner.FinishUnavailable(step))
@@ -152,9 +152,9 @@ namespace DIALOGUE
                 }
                 if (command.name == "SetLayerMedia" && (command.arguments.Length < 2 ||
                     GraphicPanelManager.instance?.GetPanel(command.arguments[0]) == null ||
-                    Resources.Load<Texture>(FilePaths.resources_backgroundImages + command.arguments[1]) == null))
+                    CDM_DatabaseExtension_GraphicPanels.ResolveLayerMedia(command.arguments[1], out _) == null))
                 {
-                    runner.Reject(step, "过场图层或图片缺失。");
+                    runner.Reject(step, "过场图层或媒体资源缺失。");
                     yield break;
                 }
                 bool wait = command.waitForCompletionm || command.name == "wait";

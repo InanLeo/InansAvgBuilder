@@ -56,3 +56,18 @@ Use the same isolated copy and probes. Supply `-p8ThroughTsumugi` to both proces
 After Tsumugi 5 the original runner trial would have had next index 5. The expanded route checks next index 7, skipping the two blank lines to physical row 8. Tsumugi 331 names an absent `Honda Mon`. Row 333 calls an unregistered `Honda Yuuichiro`. The legacy process logs these two errors. The runner consumes each as a separate unavailable command with a source warning. It never redirects the receiver, calls Hide on another actor or invents a completed effect. The command trace counts these two recorded rejections at their actual positions. It does not count them as successful dispatches. The comparator requires each diagnostic once in order and rejects other legacy errors.
 
 The combined route reaches Honda 3 and 5 with two chapter exits. Four additional observations check the bound textures of Tsumugi 3 and 5 (Shot00 and Shot01) and Honda 3 and 5 (Shot923), continued absence of Mon and zero root opacity on Yuuichiro and Mom. The menu, history, skip, Auto, fast-forward, original six stage samples and retirement checks still run. The 354 authored calls, 400 presented segments and 270 prompt waits in each language include the opening samples of Honda. No choice or text input appears in these authored chapters.
+
+## Four-chapter ending and sparse history
+
+Add `-p8FullDemo -p8ReviewGaps` in place of `-p8ThroughTsumugi`. Use a hidden Unity 6000.3.8f1 Editor with `-batchmode -force-d3d11 -noaudio -job-worker-count 1`, the same isolated copy and observation sites, and a fresh 32-hex `-p8Profile` per process. Use `-p8English` for English. Run one new game without the runner flag and one with `-goldfishYuriRoute` in each language. The full switch alone does not activate the runner. Compare the corresponding original logs in order.
+
+```powershell
+pwsh -NoProfile -File Tests/CompareYuriJourney.ps1 -FullDemo -ReviewGaps -Locale zh-Hans -Legacy $zhControl -Runner $zhTrial
+pwsh -NoProfile -File Tests/CompareYuriJourney.ps1 -FullDemo -ReviewGaps -Locale en -Legacy $enControl -Runner $enTrial
+```
+
+The journey continues through the real Honda → Natasha Load, all five manual append boundaries, the localized ending confirmation and its Home button. The driver simulates clicks, accelerates typing and uses an 8× clock. It samples actual bound Shot48 at N12/13/15, channel 1 at N64/73, independently observed Natasha cue starts and the video before and after replacement. At the video prompt the simulated reader stays until a nonzero frame decodes with the correct target and muted source. No runtime wait was added. The prompt trace includes the scripted quick line at Yuri 30. The independent QA control at `49e3f40` counts manual waits only.
+
+The gap checks use 100 actual history objects. In Chinese, H163 → H160 → H163 → H164 checks Shot43 at depth 1. In English, N13 → N12 → N13 → N15 checks Shot48 at depth 0. Depth 20 must remain empty. Review and return preserve the prompt token and history references. The new input appends exactly one live record, leaving the previous 99 objects in order. This covers live navigation. No original save is loaded or rewritten.
+
+The nine prior command errors are explicit compatibility decisions for this diagnostic route only. T331 and T333 are described above. Chinese N63 leaves the current song in place. Chinese N292 rejects a repeated layer flag and preserves the active video. English N30, N119 and N326 each reference an unavailable sound. Each rejected command consumes one step, emits a source warning and starts no media. The English N63 stop, N289 Shot74 and both languages' N62 cue remain ordinary commands. Neither script text nor intended future authoring is inferred from these samples.

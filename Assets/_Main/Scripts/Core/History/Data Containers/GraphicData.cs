@@ -77,7 +77,16 @@ namespace History
                 foreach (var LayerData in panelData.layers)
                 {
                     var layer = panel.GetLayer(LayerData.depth, createIfDoesNotExist: true);
-                    if (layer.currentGraphic == null || layer.currentGraphic.graphicName != LayerData.graphicName)
+                    // Capture retains every allocated depth on a nonempty panel. An empty depth
+                    // has neither a name nor a path and must never reach the asset dictionary.
+                    if (string.IsNullOrEmpty(LayerData.graphicPath))
+                    {
+                        if (string.IsNullOrEmpty(LayerData.graphicName) && !LayerData.isVideo && !LayerData.useAudio)
+                            layer.Clear(immediate: true);
+                        else
+                            Debug.LogWarning($"History state: missing path for '{LayerData.graphicName}' on {panel.panelName} layer {LayerData.depth}");
+                    }
+                    else if (layer.currentGraphic == null || layer.currentGraphic.graphicName != LayerData.graphicName)
                     {
                         if (!LayerData.isVideo)
                         {

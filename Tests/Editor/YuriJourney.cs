@@ -22,7 +22,9 @@ public static class YuriJourney
     private const string Timer = "Goldfish.YuriJourney.Deadline";
     private static readonly string[] Args = Environment.GetCommandLineArgs();
     private static bool OptIn => Args.Contains("-goldfishYuriRoute");
-    private static bool ThroughTsumugi => Args.Contains("-p8ThroughTsumugi");
+    private static bool FullDemo => Args.Contains("-p8FullDemo");
+    private static bool ThroughTsumugi => FullDemo || Args.Contains("-p8ThroughTsumugi");
+    private static int RequiredExits => FullDemo ? 3 : ThroughTsumugi ? 2 : 1;
     private static bool English => Args.Contains("-p8English");
     private static string Locale => English ? "en" : "zh-Hans";
     private static string Chapter(string name) => "Dialogue Files/" + name + (English ? "_eng" : "");
@@ -206,6 +208,106 @@ public static class YuriJourney
             $"actors={string.Join("|", actors)} panels={string.Join("|", panels)} audio={Music()}");
     }
 
+    private static HistoryState[] priorRecords;
+    private static string priorLive;
+    private static int expectedRow;
+    private static int reviews;
+
+    private static IEnumerator CheckSparse(int row, int depth, string image, int next)
+    {
+        var manager = HistoryManager.instance;
+        var panel = GraphicPanelManager.instance.GetPanel("Cinematic");
+        var view = Game.dialogueContainer.dialogueText;
+        var token = Story.Presentation;
+        var records = manager.history.ToArray();
+        var record = records.Last();
+        var previous = record.dialogue.currentDialogue;
+        var text = view.text;
+        var depths = record.graphics.Single(p => p.panelName == "Cinematic").layers;
+        bool Matches() => panel.GetLayer(20) != null && panel.GetLayer(20).currentGraphic == null &&
+            TextureName(panel.GetLayer(depth).currentGraphic) == image;
+        Check(records.Length == HistoryManager.HISTORY_CACHE_LIMIT && previous != text &&
+            depths.Any(d => d.depth == 20 && d.graphicPath == null && d.graphicName == null) &&
+            depths.Any(d => d.depth == depth && d.graphicName == image) && Matches(), "sparse setup");
+        manager.GoBack();
+        yield return null;
+        Check(manager.isViewHistory && !Story.CanAdvance && Story.Presentation == token &&
+            view.text == previous && manager.history.SequenceEqual(records) && Matches(), "sparse review");
+        manager.GoForward();
+        yield return null;
+        Check(!manager.isViewHistory && Story.CanAdvance && Game.prormpt.isShowing && Story.Presentation == token &&
+            view.text == text && manager.history.SequenceEqual(records) && Matches(), "sparse return");
+        priorRecords = records;
+        priorLive = text;
+        expectedRow = next;
+        Debug.Log($"P8 review {row} {image} empty20 back return");
+    }
+
+    private static int n62;
+    private static bool observedVideo;
+    private static RenderTexture retainedVideo;
+    private static GraphicObject retainedImage;
+
+    private static void ObserveCue(AudioSource source)
+    {
+        if (Story.conversation?.Origin?.ResourceKey != Chapter("Natasha Dream DEMO")) return;
+        int row = Story.conversationProgress + 1;
+        Debug.Log($"P8 cue {row} {source.clip.name}");
+        if (row == 62 && source.clip.name == "DemoNatashaVib3t") n62++;
+    }
+
+    private static IEnumerator ObserveNatasha(int row, int segment)
+    {
+        var layer = GraphicPanelManager.instance.GetPanel("Cinematic").GetLayer(0);
+        if (row == 12 || row == 13 || row == 15)
+        {
+            if (row == 12) retainedImage = layer.currentGraphic;
+            Check(retainedImage == layer.currentGraphic && TextureName(retainedImage) == "Shot48", "Natasha entry");
+            Debug.Log($"P8 boundary {row} Natasha Shot48");
+        }
+        if (row == 64 || row == 73)
+        {
+            string track = AudioManager.instance.channels.TryGetValue(1, out var channel) &&
+                channel.activeTrack != null ? channel.activeTrack.StageSource.clip.name : "-";
+            if (row == 64)
+                Check((track == "-") == English && segment == (English ? 7 : 6) && n62 == 1, "Natasha song stop");
+            else Check(track.Contains("Memory_of_Chiemi"), "Natasha next song");
+            Debug.Log($"P8 audio {row}.{segment} {track}");
+        }
+        if (row == (English ? 288 : 291))
+        {
+            var graphic = layer.currentGraphic;
+            var video = graphic.video;
+            retainedVideo = video.targetTexture;
+            int presentation = Story.Presentation;
+            float until = Time.realtimeSinceStartup + 18;
+            while ((!video.isPrepared || video.frame < 1) && Time.realtimeSinceStartup < until) yield return null;
+            Check(Story.CanAdvance && Story.Presentation == presentation && graphic == layer.currentGraphic &&
+                video.isPrepared && video.frame > 0 && video.clip.name == "ShotVedio01" &&
+                retainedVideo != null && retainedVideo.IsCreated() && retainedVideo.width == video.clip.width &&
+                retainedVideo.height == video.clip.height && graphic.audio.mute &&
+                graphic.renderer.material.GetTexture("_MainTex") == retainedVideo, "video readback");
+            observedVideo = true;
+            Debug.Log($"P8 video {row} {video.clip.name} {retainedVideo.width}x{retainedVideo.height} muted");
+        }
+        if (row == (English ? 294 : 297))
+        {
+            var graphic = layer.currentGraphic;
+            if (English) Check(TextureName(graphic) == "Shot74", "English replacement");
+            else Check(graphic.isVideo && graphic.video.targetTexture == retainedVideo && retainedVideo.IsCreated() &&
+                graphic.renderer.material.GetTexture("_MainTex") == retainedVideo, "Chinese retained video");
+            Debug.Log($"P8 video {row} {graphic.graphicName}");
+        }
+        if (row == (English ? 304 : 307))
+        {
+            Check(TextureName(layer.currentGraphic) == "Shot77", "video successor");
+            bool released = retainedVideo == null || !retainedVideo.IsCreated();
+            Debug.Log($"P8 surface released={released}");
+            Check(released, "retired video target");
+            Debug.Log($"P8 video {row} Shot77");
+        }
+    }
+
     private static void Observe(string message, string stack, LogType type)
     {
         if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert) errors++;
@@ -243,6 +345,16 @@ public static class YuriJourney
         yield return null;
         Check(DialogueSegmentMap.TryCreate(Resources.Load<TextAsset>(DialogueSegmentMap.Resource).text,
             Resources.Load<TextAsset>, out _, out _), "edition");
+        if (FullDemo)
+        {
+            var image = COMMANDS.CDM_DatabaseExtension_GraphicPanels.ResolveLayerMedia("Shot19", out var path);
+            Check(image is Texture && path == FilePaths.resources_backgroundImages + "Shot19", "image resource");
+            var clip = COMMANDS.CDM_DatabaseExtension_GraphicPanels.ResolveLayerMedia("ShotVedio01", out path);
+            Check(clip is UnityEngine.Video.VideoClip && path == FilePaths.resources_backgroundVideos + "ShotVedio01",
+                "video resource");
+            Check(COMMANDS.CDM_DatabaseExtension_GraphicPanels.ResolveLayerMedia("P8_MISSING_813F", out _) == null,
+                "missing resource");
+        }
         Application.logMessageReceived += Observe;
         active = true;
         MainMenu.instance.ClickStartNewGame();
@@ -255,7 +367,10 @@ public static class YuriJourney
         string first = Chapter("Yuri event DEMO");
         string key = first;
         string next = Chapter("Tsumugi Dream DEMO");
-        string end = ThroughTsumugi ? Chapter("Honda event DEMO") : next;
+        string honda = Chapter("Honda event DEMO");
+        string natasha = Chapter("Natasha Dream DEMO");
+        string end = FullDemo ? natasha : ThroughTsumugi ? honda : next;
+        if (FullDemo) AudioManager.instance.StageCueStarted += ObserveCue;
         int last = -1, lastTime = -1, exits = 0;
         bool auto = false, skip = false, history = false, fast = false, quick = false;
         double changed = EditorApplication.timeSinceStartup;
@@ -263,6 +378,19 @@ public static class YuriJourney
         {
             if (owner?.Diagnostic != null) throw new InvalidDataException(owner.Diagnostic);
             if (EditorApplication.timeSinceStartup - changed > 32) throw new TimeoutException(stage);
+            if (FullDemo && UIConfirmationMenu.instance != null && UIConfirmationMenu.instance.IsOpen)
+            {
+                if (owner != null && owner.Current.Reason != StoryRunner.Wait.Finished)
+                {
+                    yield return null;
+                    continue;
+                }
+                Check(!Game.Inputs.CanRoute && key == natasha && exits == 3 && observedVideo,
+                    "ending modal and input fence");
+                Check(owner == null || owner.Current.Instruction + 1 == (English ? 486 : 490), "authored final row");
+                Debug.Log("P8 end confirmation");
+                break;
+            }
             var source = Story.conversation;
             if (source == null) { yield return null; continue; }
             string id = source.Origin?.ResourceKey;
@@ -271,11 +399,11 @@ public static class YuriJourney
             {
                 changed = EditorApplication.timeSinceStartup;
                 stage = id + ":" + row;
-                if (id == next && key != next && exits < (ThroughTsumugi ? 2 : 1))
+                if (id == next && key != next && exits < RequiredExits)
                 {
                     key = next;
-                    next = end;
                     exits++;
+                    next = exits == 1 && ThroughTsumugi ? honda : end;
                     Debug.Log($"P8 entered {id} commands={commands} segments={segments} prompts={prompts}");
                 }
                 Check(id == key && source.Origin.Locale == Locale && (owner == null ||
@@ -302,7 +430,33 @@ public static class YuriJourney
                   (owner == null || owner.Current.Reason == StoryRunner.Wait.Confirm &&
                    owner.Current.SegmentOffset + 1 == visible.Segment), "current prompt");
             lastTime = Story.Presentation;
-            if (id == end)
+            if (priorRecords != null)
+            {
+                var records = HistoryManager.instance.history;
+                Check(row == expectedRow && records.Count == priorRecords.Length &&
+                    records.Take(records.Count - 1).SequenceEqual(priorRecords.Skip(1)) &&
+                    records.Last().dialogue.currentDialogue == priorLive, "sparse single advance");
+                priorRecords = null;
+                reviews++;
+                Debug.Log($"P8 review next={row} retained=99");
+            }
+            bool sparse = FullDemo && Args.Contains("-p8ReviewGaps") &&
+                ((!English && id == honda && row == 163) || (English && id == natasha && row == 13));
+            if (sparse)
+            {
+                var check = CheckSparse(row, English ? 0 : 1, English ? "Shot48" : "Shot43", English ? 15 : 164);
+                while (check.MoveNext()) yield return null;
+            }
+            if (FullDemo && id == natasha)
+            {
+                var test = ObserveNatasha(row, visible.Segment);
+                while (test.MoveNext()) yield return null;
+            }
+            else if (FullDemo && id == honda && row > 5)
+            {
+                Check(exits == 2, "Honda entry");
+            }
+            else if (id == end || id == honda)
             {
                 Check(row == 3 || row == 5, "next chapter");
                 if (ThroughTsumugi)
@@ -315,7 +469,7 @@ public static class YuriJourney
                         actors.GetCharacter("Honda Mom").root.GetComponent<CanvasGroup>().alpha == 0, "Tsumugi cleanup");
                     Debug.Log($"P8 boundary {row} Honda Shot923 Yuuichiro=hidden Mom=hidden Mon=absent");
                 }
-                if (row == 5) break;
+                if (row == 5 && !FullDemo) break;
             }
             else if (id != first)
             {
@@ -388,19 +542,36 @@ public static class YuriJourney
             }
             if (Game.autoReader.isOn) Game.autoReader.Disable();
             Game.OnUserPrompt_next();
-            Game.OnUserPrompt_next();
+            if (!sparse) Game.OnUserPrompt_next();
             yield return null;
         }
-        Check(Game != null && exits == (ThroughTsumugi ? 2 : 1) && history && fast && skip && auto && quick, "route controls");
-        Check(ThroughTsumugi ? segments == 400 && prompts == 270 && commands == 354 :
+        Check(Game != null && exits == RequiredExits && history && fast && skip && auto && quick, "route controls");
+        Check(FullDemo ? segments == (English ? 792 : 790) && prompts == (English ? 561 : 560) &&
+            commands == (English ? 711 : 712) && n62 == 1 :
+            ThroughTsumugi ? segments == 400 && prompts == 270 && commands == 354 :
             segments == 281 && prompts == 174 && commands == (English ? 203 : 202), "chapter totals");
         Check(!OptIn || errors == 0, "runner logged errors");
         string ledger = File.ReadAllText(Path.Combine(FilePaths.runtimePath, "Profile", "read-ledger.dat"));
         Debug.Log($"P8 ledger {Hash(ledger)}");
-        if (owner != null) Check(owner.ChapterExits == exits && owner.Current.NextInstruction == 5, "single chapter exit");
+        if (owner != null) Check(owner.ChapterExits == exits && owner.Current.NextInstruction == (FullDemo ? English ? 486 : 490 : 5), "chapter exits");
         Check(!Directory.EnumerateFiles(FilePaths.gameSaves).Any(), "no slots");
         var retired = owner?.Current;
-        if (owner != null)
+        if (FullDemo)
+        {
+            if (Args.Contains("-p8ReviewGaps")) Check(reviews == 1, "sparse review not reached");
+            AudioManager.instance.StageCueStarted -= ObserveCue;
+            var modal = UIConfirmationMenu.instance;
+            var yes = (UnityEngine.UI.Button)typeof(UIConfirmationMenu)
+                .GetField("yesButton", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(modal);
+            Check(yes.isActiveAndEnabled && yes.interactable, "end choice");
+            yes.onClick.Invoke();
+            while (MainMenu.instance == null || Game != null) yield return null;
+            yield return null;
+            Check(owner == null || (!owner.Complete(retired) && !owner.Reject(retired, "late") &&
+                owner.Confirm(retired, Time.frameCount) == StoryRunner.Input.Rejected), "end retirement");
+            Debug.Log("P8 end home");
+        }
+        else if (owner != null)
         {
             Check(!CharacterHighlighter.Instance.characters.Any(c => c.name == "Yuri" || c.name == "Asako"),
                 "Yuri speakers released");

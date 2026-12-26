@@ -137,6 +137,16 @@ namespace COMMANDS
 
         }
 
+        // Keep the route preflight and actual renderer on identical resource precedence.
+        internal static UnityEngine.Object ResolveLayerMedia(string mediaName, out string path)
+        {
+            path = FilePaths.GetPathToResources(FilePaths.resources_backgroundImages, mediaName);
+            var image = Resources.Load<Texture>(path);
+            if (image != null) return image;
+            path = FilePaths.GetPathToResources(FilePaths.resources_backgroundVideos, mediaName);
+            return Resources.Load<VideoClip>(path);
+        }
+
         private static IEnumerator SetLayerMedia(string[] data)
         {
             //parameters availabel to function
@@ -185,14 +195,7 @@ namespace COMMANDS
             parameters.TryGetValue(PARAM_USEVIDEOAUDIO, out useAudio, defaultValue: false);
 
             //now run the logic
-            pathToGraphic = FilePaths.GetPathToResources(FilePaths.resources_backgroundImages, mediaName);
-            graphic = Resources.Load<Texture>(pathToGraphic);
-
-            if(graphic == null)
-            {
-                pathToGraphic = FilePaths.GetPathToResources(FilePaths.resources_backgroundVideos, mediaName);
-                graphic = Resources.Load<VideoClip>(pathToGraphic);
-            }
+            graphic = ResolveLayerMedia(mediaName, out pathToGraphic);
 
             if(graphic == null)
             {

@@ -49,19 +49,51 @@ namespace DIALOGUE
         private const string Yuri = "Dialogue Files/Yuri event DEMO";
         private const string Tsumugi = "Dialogue Files/Tsumugi Dream DEMO";
         private const string Honda = "Dialogue Files/Honda event DEMO";
-        private static bool ThroughTsumugi => Environment.GetCommandLineArgs().Contains("-p8ThroughTsumugi");
+        private const string Natasha = "Dialogue Files/Natasha Dream DEMO";
+        private static readonly bool FullDemo = Environment.GetCommandLineArgs().Contains("-p8FullDemo");
+        private static readonly bool ThroughTsumugi = FullDemo || Environment.GetCommandLineArgs().Contains("-p8ThroughTsumugi");
 
-        // An unavailable command is a reviewed no-op only on the two original Tsumugi
-        // resources. Any new spelling, registration or target needs a new decision.
-        private static bool KnownRejection(Conversation source, int row, string name)
+        private static bool VerifiedEdition(Conversation source, string key)
         {
-            if (source?.Origin == null || !ThroughTsumugi ||
-                source.Origin.ResourceKey != Tsumugi + (source.Origin.Locale == "en" ? "_eng" : "") ||
-                ChapterWindow(source) != 5 || source.GetLines()[row - 1] != name + "()") return false;
-            if (row == 331 && name == "Honda Mon.Hide")
-                return !CharacterManager.instance.HasCharacter("Honda Mon");
-            return row == 333 && name == "Honda Yuuichiro" &&
-                CommandManager.instance.Contracts.Find("", name) == null;
+            var origin = source.Origin;
+            bool english = origin.Locale == "en";
+            if (origin.ResourceKey != key + (english ? "_eng" : "")) return false;
+            return key switch
+            {
+                Yuri => ChapterWindow(source) == 3,
+                Tsumugi => ChapterWindow(source) == 5,
+                Honda => origin.Version == (english
+                    ? "793AE7C39CAB2F7F10A6C086FDD8E0353D136E8F78178A4F62A0C9B9075F20B2"
+                    : "6614094C90AF41AF5476D7D4D9CB94D925F7034CE991B43C8C8132269615DCFA"),
+                Natasha => origin.Version == (english
+                    ? "96FE5D454C269D8834BEA1154EB58DC58FA1164A44858323679689A2B65C3B98"
+                    : "3D40C88511DBAB50FEBEA24A519C326121BFCFB8148F2F9BABD6FC5459227111"),
+                _ => false
+            };
+        }
+
+        // Only single calls in these immutable resources may reproduce verified legacy failures.
+        private static bool KnownRejection(Conversation source, int row, string name, string[] args)
+        {
+            if (source?.Origin == null || !ThroughTsumugi) return false;
+            string raw = source.GetLines()[row - 1];
+            if (VerifiedEdition(source, Tsumugi))
+            {
+                if (args.Length != 0 || raw != name + "()") return false;
+                if (row == 331 && name == "Honda Mon.Hide")
+                    return !CharacterManager.instance.HasCharacter("Honda Mon");
+                return row == 333 && name == "Honda Yuuichiro" &&
+                    CommandManager.instance.Contracts.Find("", name) == null;
+            }
+            if (!FullDemo || !VerifiedEdition(source, Natasha)) return false;
+            if (source.Origin.Locale == "en")
+                return (row == 30 || row == 119 || row == 326) && name == "Playsfx" &&
+                    args.Length == 1 && raw == "Playsfx(" + args[0] + ")" &&
+                    Resources.Load<AudioClip>(FilePaths.GetPathToResources(FilePaths.resources_SFX, args[0])) == null;
+            if (row == 63 && name == "stop" && raw == "stop()")
+                return CommandManager.instance.Contracts.Find("", name) == null;
+            return row == 292 && name == "SetLayerMedia" &&
+                raw == "SetLayerMedia(Cinematic Shot74 -l 1 -i false -spd 0.8 -l true)";
         }
 
         private static bool PrepareYuriRoute(StoryRunner runner, Conversation source)
@@ -74,23 +106,20 @@ namespace DIALOGUE
                     0 when runner.Chapter == null => Yuri,
                     0 => Tsumugi,
                     1 when ThroughTsumugi => Honda,
+                    2 when FullDemo => Natasha,
                     _ => throw new InvalidOperationException("试验路线已结束。")
                 };
                 var origin = source?.Origin;
                 if (origin == null || source.GetProgress() != 0 || origin.Parent != null ||
                     (origin.Locale != "en" && origin.Locale != "zh-Hans") ||
-                    origin.ResourceKey != key + (origin.Locale == "en" ? "_eng" : "") ||
                     (runner.Chapter != null && runner.Origin.Locale != origin.Locale) ||
-                    (key == Honda ? origin.Version != (origin.Locale == "en"
-                        ? "793AE7C39CAB2F7F10A6C086FDD8E0353D136E8F78178A4F62A0C9B9075F20B2"
-                        : "6614094C90AF41AF5476D7D4D9CB94D925F7034CE991B43C8C8132269615DCFA")
-                        : ChapterWindow(source) != (key == Yuri ? 3 : 5)))
+                    !VerifiedEdition(source, key))
                     throw new InvalidOperationException("章节或语言版本未经验证。");
 
                 // Use the raw legacy parser and registry for these immutable editions. No
                 // projection may supply a guessed receiver, argument, translation or default.
                 var catalog = CommandManager.instance.Contracts;
-                int length = key == Yuri || (key == Tsumugi && ThroughTsumugi) ? source.Count : 5;
+                int length = FullDemo || key == Yuri || (key == Tsumugi && ThroughTsumugi) ? source.Count : 5;
                 var parsed = new DialogueLine[length];
                 int speech = 0, segments = 0, commands = 0;
                 for (int index = 0; index < length; index++)
@@ -112,8 +141,9 @@ namespace DIALOGUE
                         var command = line.commandData.commands[call.Ordinal - 1];
                         const CommandIssue legacyFlags = CommandIssue.ReceiverUnverified | CommandIssue.TargetsUnverified |
                             CommandIssue.UnusedFlag | CommandIssue.DiscardedTerminator | CommandIssue.EmptyTargets;
-                        bool unavailable = calls.Count == 1 && !call.ExplicitWait && call.Tokens.Count == 0 &&
-                            call.Issues == CommandIssue.Unknown && KnownRejection(source, row, call.Name);
+                        bool unavailable = calls.Count == 1 && !call.ExplicitWait &&
+                            (call.Issues == CommandIssue.Unknown || call.Issues == CommandIssue.DuplicateFlag) &&
+                            KnownRejection(source, row, call.Name, command.arguments);
                         if ((!unavailable && (call.Definition == null || (call.Issues & ~legacyFlags) != 0)) ||
                             call.Name != command.name || call.ExplicitWait != command.waitForCompletionm ||
                             !command.arguments.SequenceEqual(call.Tokens.Select(t => t.Text)))
@@ -126,6 +156,8 @@ namespace DIALOGUE
                 {
                     Yuri => (172, 279, english ? 200 : 199),
                     Tsumugi when ThroughTsumugi => (96, 119, english ? 151 : 152),
+                    Honda when FullDemo => (131, 161, 141),
+                    Natasha when FullDemo => english ? (157, 233, 219) : (156, 231, 220),
                     _ => (2, 2, 3)
                 };
                 if ((speech, segments, commands) != expected)

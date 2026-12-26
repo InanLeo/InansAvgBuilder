@@ -1076,6 +1076,19 @@ The activation trial with temporary observation probes in a disposable Editor co
 
 **Pending.** The default remains the legacy route. The trial is not a full chapter save adapter. Keep later chapters, their unresolved dispatches, actual standalone opt-in execution and human review open.
 
+### Opt-in full demo and live history through Home (2026-12-26 UTC)
+
+The [full journey](../../Tests/YuriJourney.md#four-chapter-ending-and-sparse-history) requires an isolated batch profile and both route switches for StoryRunner. Both paths resolve a layer image before trying a video, with explicit missing-resource refusal during runner preflight. All three chapter transitions and ending actions use the original commands and scene bindings. The pilot has three chapter exits and one localized ending dialog. Version-bound compatibility handles the exact nine failed calls across both languages without dispatching invented actions. New unknown commands are still refused.
+
+The prior `5f3e170` QA reproducer `4c44668` found that an allocated empty depth reached a dictionary lookup with a null key, trapping the user in history. GraphicData now clears just that recorded depth when both name and path are empty and neither video nor audio is specified. Incomplete named metadata still reports a warning. Omitted depths have no new clearing policy. The same data path may read old records, but no conversion or old-save compatibility claim follows from live review.
+
+| Hidden Editor journey | Legacy errors | Runner errors | Ordered matches | Calls | Segments | Prompt waits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Chinese | 4 | 0 | 2,093 | 712 | 790 | 560 |
+| English | 5 | 0 | 2,092 | 711 | 792 | 561 |
+
+The two original control logs `demoLegacyZh2.log` and `demoLegacyEn2.log` predate the target release and sparse review changes. `demoRunZh3.log` and `demoRunEn3.log` passed 1,805 and 1,808 checks, including H163 and N13 review respectively, retained 99 ordered history objects after one fresh advance, decoded muted 3840×2160 video and released both targets at the successor. Each run returned via the actual Home button. Both 146-file non-Editor source configurations compiled and the 82 runner checks passed. The independent pre-Play SearchDatabase exception, existing duplicate actor warning and English font warnings remain. A standalone player journey, post-ending restart, old-save handoff across locales, human presentation and input acceptance are distinct gates. The production default stays legacy.
+
 ### Retire legacy layer video surfaces (2026-12-26 UTC)
 
 In the two control journeys from Main Menu (`demoLegacyZh2.log`, `demoLegacyEn2.log`), the correct Shot77 was visible while the 3840×2160 render target of ShotVedio01 remained allocated at Chinese N307 and English N304. The existing stage presenter manages its own render targets. GraphicLayer now separately tracks the exact target and material allocated for each of its own videos. Replacement, direct clear and panel scene unload release that pair. No content, duration, loop or audio policy changed.
