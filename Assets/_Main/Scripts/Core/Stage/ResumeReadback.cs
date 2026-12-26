@@ -48,7 +48,8 @@ namespace VISUALNOVEL
                 foreach (var layer in actor.layers)
                 {
                     if (layer.layer < 0 || layer.layer >= spec.Sprites.Count || layer.renderer == null ||
-                        layer.isTransitioningLayer || layer.isChangingColor || spec.Sprites[layer.layer] == null ||
+                        layer.isTransitioningLayer || layer.isChangingColor || layer.isLevelingAlphas || layer.isFlipping ||
+                        spec.Sprites[layer.layer] == null || !LayerMatches(actor, spec, layer) ||
                         !actor.config.sprites.TryGetValue(spec.Sprites[layer.layer], out var sprite) ||
                         sprite == null || layer.renderer.sprite != sprite ||
                         layer.renderer.transform.localScale.x != (spec.FacingLeft ? 1 : -1) ||
@@ -118,6 +119,32 @@ namespace VISUALNOVEL
             Vector2 span = rect.anchorMax - rect.anchorMin;
             Vector2 min = Vector2.Scale(Vector2.one - span, spec.Position.Value);
             return actor.root.anchorMin == min && actor.root.anchorMax == min + span;
+        }
+
+        // A correctly named sprite can be attached to a disabled Image, an inactive ancestor,
+        // or an invisible group. Inspect the leaf and its effective canvas chain. An authored
+        // empty slot needs no pixels. A hidden cast member must still retain its sprite keys.
+        private static bool LayerMatches(Character_Sprite actor, StageActor spec, CharacterSpriteLayer layer)
+        {
+            var image = layer.renderer;
+            if (!image.transform.IsChildOf(actor.root) || image.overrideSprite != image.sprite) return false;
+            if (spec.Sprites[layer.layer] == "empty") return true;
+            if (!image.isActiveAndEnabled || image.canvas == null || !image.canvas.isActiveAndEnabled)
+                return !spec.Visible;
+
+            float opacity = image.color.a * image.canvasRenderer.GetAlpha();
+            for (Transform item = image.transform; item != null; item = item.parent)
+            {
+                bool stop = false;
+                foreach (var group in item.GetComponents<CanvasGroup>())
+                {
+                    if (!group.isActiveAndEnabled) continue;
+                    opacity *= group.alpha;
+                    stop |= group.ignoreParentGroups;
+                }
+                if (stop) break;
+            }
+            return Mathf.Approximately(opacity, spec.Visible ? 1f : 0f);
         }
 
         private static bool Bound(StageLayer spec, GraphicObject graphic)

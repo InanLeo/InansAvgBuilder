@@ -14,6 +14,7 @@ using UnityEngine;
 using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Newtonsoft.Json.Linq;
 using VISUALNOVEL;
 using Wait = DIALOGUE.StoryRunner.Wait;
 
@@ -96,7 +97,9 @@ public static partial class ResumeCandidateTrial
         Check(runner.Current == before, "pre-prompt input");
         Game.OnUserPrompt_next();
         var next = runner.Current;
+        accepted = next != before ? 1 : 0;
         Game.OnUserPrompt_next();
+        repeated = runner.Current != next ? 1 : 0;
         Check(before != next && runner.Current == next &&
             runner.Confirm(before, Time.frameCount + 1) == StoryRunner.Input.Rejected &&
             !runner.Reject(before, "late") && !runner.Cancel(before), "first confirm once");
@@ -122,14 +125,16 @@ public static partial class ResumeCandidateTrial
         while (locale.MoveNext()) yield return null;
     }
 
-    private static IEnumerator Restore(ResumeCapture snapshot, ResumeCatalog book, StoryRunner.Step stale, bool damage = false)
+    private static IEnumerator Restore(ResumeCapture snapshot, ResumeCatalog book, StoryRunner.Step stale, bool damage = false, bool disableBody = false)
     {
         var previous = VNManager.Session;
         Check(VariableStore.CreateVariable("menu", "retained"), "menu sentinel");
         double old = Time.realtimeSinceStartupAsDouble;
         Check(!VNManager.TryResume(snapshot, new ResumeCatalog(Locale), out _, out _) &&
             VNManager.Session == previous && !VNManager.StagingResume, "reject bad edition before scene");
+        if (!damage) BeginScope(true);
         Check(VNManager.TryResume(snapshot, book, out var request, out var issue), "reserve " + issue);
+        if (!damage) restoring = request;
         Check(!VNManager.TryResume(snapshot, book, out _, out _) && request.Previous == previous &&
             request.Detached != previous && request.Candidate != null && !request.Published &&
             VNManager.Session == previous, "one reservation");
@@ -149,7 +154,13 @@ public static partial class ResumeCandidateTrial
         {
             var actor = CharacterManager.instance.GetCharacter("Yuri");
             var destination = actor.targetPosition;
-            actor.root.anchorMin += Vector2.right * .13f;
+            if (disableBody)
+            {
+                var body = ((Character_Sprite)CharacterManager.instance.GetCharacter("Asako")).layers[0].renderer;
+                Check(body.isActiveAndEnabled && body.sprite.name == "asako_body", "recreated body");
+                body.enabled = false;
+            }
+            else actor.root.anchorMin += Vector2.right * .13f;
             Check(actor.targetPosition == destination, "wrong actual anchor with right destination");
         }
         while (!request.Published && request.Error == null) yield return null;
@@ -169,7 +180,7 @@ public static partial class ResumeCandidateTrial
             var locale = SelectMenuLocale();
             while (locale.MoveNext()) yield return null;
             VariableStore.RemoveVariable("menu");
-            Debug.Log("P7 handoff rejected actual anchor drift before swap");
+            Debug.Log("P7 handoff rejected " + (disableBody ? "disabled Asako body" : "actual anchor drift") + " before swap");
             yield break;
         }
         Check(request.Published && request.Error == null && VNManager.Session == request.Detached &&
@@ -179,9 +190,10 @@ public static partial class ResumeCandidateTrial
         Game.ConfirmAt(old);
         yield return null;
         Game.ConfirmAt(old);
-        Check(!runner.Complete(stale) && !runner.Cancel(stale) && !runner.Reject(stale, "foreign") &&
-            runner.Confirm(stale, Time.frameCount) == StoryRunner.Input.Rejected &&
-            !runner.Choose(stale, 0) && runner.Current == current && snapshot.SameLog() &&
+        oldCallbacks = new[] { runner.Complete(stale), runner.Cancel(stale), runner.Reject(stale, "foreign"),
+            runner.Confirm(stale, Time.frameCount) != StoryRunner.Input.Rejected, runner.Choose(stale, 0),
+            runner.Current != current }.Count(result => result);
+        Check(oldCallbacks == 0 && snapshot.SameLog() &&
             !VariableStore.HasVariable("menu") && previous.Databases["Default"].Variables["menu"].Get().Equals("retained"),
             "old session and stale input");
         Value("code", "007");
@@ -198,10 +210,50 @@ public static partial class ResumeCandidateTrial
         return runner;
     }
 
+    private static void CheckBodyVisibility(ResumeCatalog book, StoryRunner runner)
+    {
+        var wait = runner.Current;
+        var asako = (Character_Sprite)CharacterManager.instance.GetCharacter("Asako");
+        var body = asako.layers[0].renderer;
+        var group = body.GetComponent<CanvasGroup>();
+        var parent = body.transform.parent.gameObject;
+        var empty = asako.layers.Single(l => l.layer == 1).renderer;
+        Check(body.isActiveAndEnabled && body.sprite.name == "asako_body" && group != null &&
+            group.alpha == 1 && empty.sprite.name == "empty", "real body, layer group and empty slot");
+        void Refused()
+        {
+            InvalidCapture(() => ResumeCapture.Take(book, runner, wait));
+            Check(!ResumeReadback.Matches(runner.ConfirmedStage, out var why) && why == "unsettled-actor" &&
+                runner.Current == wait && Game.prormpt.isShowing, "invisible body cannot be captured");
+        }
+        try
+        {
+            body.enabled = false;
+            Refused();
+            body.enabled = true;
+            group.alpha = 0;
+            Refused();
+            group.alpha = 1;
+            parent.SetActive(false);
+            Refused();
+            parent.SetActive(true);
+            empty.enabled = false;
+            Check(ResumeReadback.Matches(runner.ConfirmedStage, out _), "intentional empty and hidden layers");
+        }
+        finally
+        {
+            body.enabled = true;
+            group.alpha = 1;
+            parent.SetActive(true);
+            empty.enabled = true;
+        }
+    }
+
     private static IEnumerator Activation()
     {
         var locale = SelectMenuLocale();
         while (locale.MoveNext()) yield return null;
+        InitializeEvidence();
         var actors = ActorBook();
         stage = "actor-control";
         int row = English ? 215 : 217;
@@ -215,10 +267,12 @@ public static partial class ResumeCandidateTrial
         while (Awaiting(control, 3)) yield return null;
         WaitAt(control, 3);
         AdvanceOnce(control);
+        ObserveCancel(control, actors);
         InvalidCapture(() => ResumeCapture.Take(actors, control, control.Current));
         while (Awaiting(control, row)) yield return null;
         var original = control.Current;
         var snapshot = ResumeCapture.Take(actors, control, original);
+        CheckBodyVisibility(actors, control);
         var log = HistoryManager.instance.history.Single();
         Check(!string.IsNullOrEmpty(log.dialogue.currentDialogue) && log.graphics.Count > 0 &&
             !VNManager.TryResume(snapshot, actors, out _, out _) && VNManager.Session.Trial == control,
@@ -231,6 +285,8 @@ public static partial class ResumeCandidateTrial
                 stage = "actor-rollback";
                 var fail = Restore(snapshot, actors, original, true);
                 while (fail.MoveNext()) yield return null;
+                var body = Restore(snapshot, actors, original, true, true);
+                while (body.MoveNext()) yield return null;
                 stage = "actor-restore";
                 var restore = Restore(snapshot, actors, original);
                 while (restore.MoveNext()) yield return null;
@@ -247,7 +303,13 @@ public static partial class ResumeCandidateTrial
                 runner.Current.NextInstruction == row && MemoryController.instance.StageEnabled &&
                 AudioManager.instance.channels[1].activeTrack.StageStarts == 1 &&
                 HistoryManager.instance.history.Count == 1, "first wait");
+            var point = ObservePoint("yuri", runner, snapshot, actors, pass == 0);
+            if (pass == 1) Rejected(actors, snapshot, true);
+            int first = runner.Current.NextInstruction + 1;
+            var command = DialogueParser.Parse(Read(Yuri).GetLines()[first - 1]).commandData.commands.Single().name;
             AdvanceOnce(runner);
+            VerifyCredit(point);
+            int firstAccepted = accepted, firstRepeated = repeated;
             while (Awaiting(runner, row + 2)) yield return null;
             WaitAt(runner, row + 2);
             var reply = runner.ConfirmedStage;
@@ -255,12 +317,23 @@ public static partial class ResumeCandidateTrial
                 reply.Speech.Text == runner.Line.dialoguesData.segments[1].dialogues &&
                 !face.SequenceEqual(reply.Actors.Single(a => a.Id == "HondaL").Sprites), "face and appended reply");
             var text = Story.architect.currentText;
+            int changes = actions.Count(a => a == command);
+            int delay = point == null ? 0 : delays.Single();
             AdvanceOnce(runner);
             while (Awaiting(runner, last)) yield return null;
             WaitAt(runner, last);
             Check(yuri == CharacterManager.instance.GetCharacter("Yuri") && yuri.isVisable &&
                 !MemoryController.instance.StageEnabled && runner.Current.NextInstruction == last,
                 "same hidden actor returns");
+            if (point != null) point["subsequent"] = JObject.FromObject(new
+            {
+                action = original.Reason.ToString().ToLowerInvariant(), accepted = firstAccepted,
+                repeated = firstRepeated, first, command, commandCount = changes, row = reply.Speech.Line,
+                part = reply.Speech.Part, actor = reply.Speech.ActorId, delayMs = delay, text = Hash(text),
+                returned = runner.Current.Instruction + 1, yuriVisible = yuri.isVisable,
+                sameActor = yuri == CharacterManager.instance.GetCharacter("Yuri"),
+                memory = MemoryController.instance.StageEnabled ? "on" : "off", memoryChanges
+            });
             string observations = text + "|" + Story.architect.currentText + "|" +
                 string.Join("|", HistoryManager.instance.history.Select(h => h.dialogue.currentDialogue));
             if (pass == 0) downstream = observations;
@@ -282,6 +355,7 @@ public static partial class ResumeCandidateTrial
             }
         }
         Check(!Directory.EnumerateFileSystemEntries(FilePaths.gameSaves).Any() && errors == 0, "no slots or runtime errors");
+        CompleteEvidence();
         stage = "activation-complete";
     }
 
@@ -314,6 +388,8 @@ public static partial class ResumeCandidateTrial
             }
             var runner = VNManager.Session.Trial;
             int row = answer == 0 ? 20 : 24;
+            var id = answer == 0 ? "raelin" : "stella";
+            JObject choiceSample = null, choiceNext = null;
             if (pass != 2)
             {
                 var choice = runner.Current;
@@ -322,15 +398,28 @@ public static partial class ResumeCandidateTrial
                     ChoicePanel.instance.lastDecision.choices.SequenceEqual(new[] { "Raelin", "Stella" }), "choice");
                 Value("Raelin.love", 32);
                 Value("Stella.love", 27);
+                choiceSample = ObservePoint("choose-" + id, runner, prompt, flowers, pass == 0);
                 Game.OnUserPrompt_next();
                 buttons[answer].onClick.Invoke();
+                var decision = ChoicePanel.instance.lastDecision;
+                int selected = decision.answerIndex;
                 buttons[answer].onClick.Invoke();
+                int duplicate = decision.answerIndex == selected && !ChoicePanel.instance.isWaitingOnUserChoice ? 0 : 1;
                 buttons[1 - answer].onClick.Invoke();
+                int opposite = decision.answerIndex != selected ? 1 : 0;
                 Check(!ChoicePanel.instance.isWaitingOnUserChoice && ChoicePanel.instance.lastDecision.answerIndex == answer,
                     "one button answer");
                 while (Awaiting(runner, row)) yield return null;
                 Check(!runner.Choose(choice, 1 - answer) && runner.RewardOrigin.ReturnLine == 17 &&
                     runner.RewardOrigin.SourceLine(0) == (answer == 0 ? 13 : 15), "reward once");
+                if (choiceSample != null) choiceNext = JObject.FromObject(new
+                {
+                    action = decision.choices[selected], accepted = selected == answer ? 1 : 0,
+                    repeated = duplicate, conflicting = opposite, first = runner.RewardOrigin.SourceLine(0),
+                    rewardCount = actions.Count(a => a == "setter"), choiceReturn = runner.RewardOrigin.ReturnLine,
+                    condition = runner.Origin.BranchLine, row = runner.Current.Instruction + 1,
+                    branchReturn = runner.Origin.ReturnLine, variables = LiveValues()
+                });
             }
             else Check(runner.RewardOrigin == null, "no reward replay");
             WaitAt(runner, row);
@@ -346,7 +435,12 @@ public static partial class ResumeCandidateTrial
                 oldResult = child;
             }
             else Check(result.Data == copy.Data, "child matches control");
+            var returnSample = pass == 1 ? null : ObservePoint("return-" + id, runner, copy, flowers, pass == 0);
+            if (pass == 2 && answer == 0) Rejected(flowers, result, false);
+            int first = child.NextInstruction + 1;
             AdvanceOnce(runner);
+            VerifyCredit(returnSample);
+            int firstAccepted = accepted, firstRepeated = repeated;
             while (Awaiting(runner, 28)) yield return null;
             WaitAt(runner, 28);
             if (pass == 0) heading = Story.architect.currentText;
@@ -354,6 +448,20 @@ public static partial class ResumeCandidateTrial
                 HistoryManager.instance.history.Count == 1 && !runner.Choose(oldChoice, answer), "one heading");
             AdvanceOnce(runner);
             Check(runner.Current.Reason == Wait.Finished && runner.Current.NextInstruction == 28, "leave 29 untouched");
+            int parentVisits = visits.Count(v => v == 28);
+            if (choiceSample != null)
+            {
+                choiceNext["parent"] = visits.Last();
+                choiceNext["parentVisits"] = parentVisits;
+                choiceSample["subsequent"] = choiceNext;
+            }
+            if (returnSample != null) returnSample["subsequent"] = JObject.FromObject(new
+            {
+                action = child.Reason.ToString().ToLowerInvariant(), accepted = firstAccepted, repeated = firstRepeated,
+                first, rewardCount = actions.Count(a => a == "setter"), parentVisits,
+                parentText = runner.ConfirmedStage.Speech.Text, next = runner.Current.NextInstruction + 1,
+                variables = LiveValues()
+            });
             Value("Raelin.love", answer == 0 ? (object)42d : 32);
             Value("Stella.love", answer == 1 ? (object)37d : 27);
             Debug.Log($"P7 handoff {stage} child={row} return=26 heading=28 next=29 digest={copy.Data.Substring(0, 16)}");

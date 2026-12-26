@@ -126,7 +126,7 @@ namespace DIALOGUE
                 CommandManager.instance.EndOperation(runner.WaitingOperation, true);
                 return;
             }
-            switch (runner.Confirm(presented, Time.frameCount))
+            switch (runner.ConfirmManual(presented, Time.frameCount, dialogueSystem))
             {
                 // Do not expose the next cursor with the previous row's active prompt.
                 case StoryRunner.Input.Advance when runner.ChapterTrial: dialogueSystem.prormpt.Hide(); break;

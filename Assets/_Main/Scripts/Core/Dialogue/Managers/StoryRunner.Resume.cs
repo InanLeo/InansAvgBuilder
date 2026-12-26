@@ -9,6 +9,55 @@ namespace DIALOGUE
 {
     internal sealed partial class StoryRunner
     {
+        // This explicit opt-in belongs to the disposable play session. It is never serialized
+        // or inherited by another runner, an ordinary player load or a Director preview.
+        private ReadLedger trialLedger;
+        private Conversation trialSource;
+
+        internal void BindTrialReads(ReadLedger ledger)
+        {
+            if (Application.companyName != "P0Isolation" || !Application.isBatchMode || !MediaTrial ||
+                SessionChanged || trialLedger != null || Origin == null || ledger == null)
+                throw new InvalidOperationException("无法绑定试验会话的已读记录。");
+            string key = FlowerTrial ? FlowerKey : "Dialogue Files/Yuri event DEMO";
+            var source = FileManager.ReadConversation(Resources.Load<TextAsset>(key), key);
+            if (source?.Origin == null || source.Origin.ResourceKey != Origin.ResourceKey ||
+                source.Origin.Locale != Origin.Locale || source.Origin.Version != Origin.Version)
+                throw new InvalidOperationException("试验文本版本不匹配。");
+            trialSource = source;
+            trialLedger = ledger;
+        }
+
+        internal Input ConfirmManual(Step expected, int frame, DialogueSystem system)
+        {
+            var origin = Origin;
+            var result = Confirm(expected, frame);
+            if (result == Input.Advance && trialLedger != null) RecordManualRead(expected, origin, system);
+            return result;
+        }
+
+        private void RecordManualRead(Step accepted, DialogueOrigin origin, DialogueSystem system)
+        {
+            if (trialLedger == null || SessionChanged || accepted == Current || accepted?.Reason != Wait.Confirm ||
+                system == null || !system.PresentsDialogue || system.Inputs.ReadingPaused || origin == null ||
+                ConfirmedStage == null) return;
+            var speech = ConfirmedStage.Speech;
+            var text = system.conversationManager.architect;
+            if (text.isBuilding || text.tmpro == null || !text.tmpro.isActiveAndEnabled ||
+                text.tmpro.text != speech.Prefix + speech.Text || text.tmpro.textInfo.characterCount == 0 ||
+                text.tmpro.maxVisibleCharacters < text.tmpro.textInfo.characterCount) return;
+            if (speech.Line != accepted.Instruction + 1 || speech.Part != accepted.SegmentOffset + 1 ||
+                speech.Resource != origin.ResourceKey || speech.Locale != origin.Locale || speech.Version != origin.Version)
+                return;
+            int index = origin.Parent == null ? accepted.Instruction : 0;
+            if (origin.SourceLine(index) != speech.Line) return;
+            var body = origin.Parent == null ? trialSource.GetLines() :
+                trialSource.GetLines().GetRange(accepted.Instruction, 1);
+            var view = new Conversation(body, index);
+            view.SetOrigin(origin);
+            trialLedger.TryMark(view, view.SegmentSource(index, speech.Part));
+        }
+
         // Recompute the executable continuation from the edition, never from a serialized row alone.
         // No assignments, input or command handlers run while preparing the detached runner.
         internal static StoryRunner Rebuild(ResumeCandidate candidate)
