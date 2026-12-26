@@ -374,6 +374,48 @@ Use `TryCreate` with the imported manifest text and `Resources.Load<TextAsset>`.
 4. Cold PID 47800 passed 11/11, verifying before and after loading 65. The primary SHA-256 was `891F1C05D0027AFF9AC5A339D164E17FBF5C01B7FEFA55CB088F97A283528E48` in both processes. The backup held only the first unit. Independent disk roots exercised a blocked directory, exclusive lock, failed stage cleanup, retry, stale writer, abandoned stage, backup rotation and explicit recovery to a clean root. Bad checksum, empty, truncated, duplicate, unordered, invalid-key, unknown and future payloads were preserved. No forced termination or power-cut test.
 5. ProfileLifetime cold passed 9/9, SessionReplacement 22/22 and SessionIsolation 51/51. Offline identity and map checks passed 37/37 and 30/30. The baseline SearchDatabase exception recurred before Play. No foreground or standalone run.
 
-### Next isolated task
+### Original recording investigation (completed below)
 
 Trace the current segment after `BuildDialogue` returns in `ConversationManager.BuildLineSegments`, and compare this with the next accepted advance. Observe natural completion, forced reveal, timed append, Auto, quick-read, choice, input, history, interruption and session replacement. Record cancellation and owner changes before deciding which event can commit a read. Do not mark live progress yet. Expand reviewed story coverage separately and verify the Skip gate independently against the [approved policy](ArchitectureMigration.md#p3-handoff-for-the-next-thread-2026-12-25-utc).
+
+## Recording completed speech at `47f57fb` (2026-12-26 UTC)
+
+This supersedes the opt-in-only status above. The existing prompt event still owns advancement. The ledger is a side effect of consuming a qualified advance. It does not supply a Skip decision.
+
+### Recording contract
+
+- [DialogueSystem](../../Assets/_Main/Scripts/Core/Dialogue/DialogueSystem.cs) attributes an accepted manual confirm or an ordinary Auto dispatch only for the duration of that event. [AutoReader](../../Assets/_Main/Scripts/Core/Dialogue/AutoReader.cs) carries the presentation number captured by its ordinary timer. An old timer can still signal the legacy route, but it cannot give a replacement credit. Skip force-completion disqualifies the current presentation even if Skip later turns off.
+- [ConversationManager](../../Assets/_Main/Scripts/Core/Dialogue/Managers/ConversationManager.cs) accepts credit only for a fresh signal during the actual advance wait. At consumption the manager still has to own the observed source, prompts must be enabled, reading must be unpaused and the dialogue canvases and typewriter must show complete nonempty target text. The resolver checks the current body, edition, locale, physical source and full branch route. The first eligible advance opens the profile ledger. Failed writes grant nothing and do not hold up play.
+- A reveal request, completion of typing alone, an unconfirmed timed transition, generic system signal, fast Skip, panel response, history navigation, unknown origin or cancelled wait supplies no credit. Stop, replacement, release and new presentations invalidate pending attribution. A separate deliberate confirm after manual reveal can count. A prompt accepted and then cancelled before consumption cannot.
+- The authored `next()` command starts quick reading on the **following** speech. Its system signal is uncredited. There is no assumed equivalence between that timer and ordinary Auto. A distinct manual takeover still requires an accepted advance. Leave other build methods and automatic-only transitions uncredited pending evidence. No changes to legacy prompt timing, speed, menu ownership, settings, manual choices or input submission.
+
+### Isolated verification
+
+Use the [disposable setup](#reproduce-in-a-disposable-editor) with a new `P0Isolation` product beginning with `P4Mark`. Exclude both data directories. Put [ReadCompletion](../../Tests/Editor/ReadCompletion.cs) in the copy's `Assets/Editor`. Start a new hidden Unity 6000.3.8f1 batch process for each step with a distinct log and `-executeMethod ReadCompletion.Begin`. Omit `-quit`. Use disposable slots 73 and 74 only.
+
+1. Run with `-markControl` on the unmodified runtime at `47f57fb`. Expect no ledger. Then use the implementation with no extra flag. Each route passed 47/47. The live test supplies a thirteenth binding in memory only, for the Chinese Yuri line 30 targeted by `next()`. The file on disk is unchanged.
+2. The nine `P4Trace` rows (UTF-8, LF joined) matched SHA-256 `7B8FFA97442E10ACB7A691D8106785C7ED44EEA33BFA4533FB4AD956FE3E14D0`. These compare displayed text, cursor and segment. Control and final measured 0.500 and 0.501 seconds for the timed append, 1.502 and 1.501 seconds for ordinary Auto. Existing 0.12 second tolerance.
+3. Fast Skip during typing, history back and forward, replacing the target during Auto delay, immediate load after confirm, legacy queue advance and partial or completed reveal alone created no file. Manual reveal then confirm, natural typing then confirm, Auto after the timed append and an explicitly confirmed Load2 branch narration produced exactly four local keys. No credit for unmapped speech, the scripted quick target, returning from the branch, panel submission or going Home during typing. The choice and input panels both required manual action.
+4. Keep the profile and run again with `-ledgerCold`. Writer PID 46292 and cold PID 42524 used the same ledger SHA-256 `DB8D8F615152EDDD6F8DA31D99DB743FFF2A3086091BAB09F45BF8945C290396`. Cold passed 8/8, including the encrypted slot 74 load. The shipped map and reopened ledger returned no credit for the inline queue. Reloading the same speech via the verified Yuri resource returned the existing credit.
+5. OriginContracts passed 123/123 Chinese and 54/54 English. All 21 Chinese route rows matched the control. ReadingSources passed 65/65, PanelOwnership 29/29, SkipOwnership 11/11 and HistoryOwnership 21/21. Offline identity and map checks passed 37/37 and 30/30. The baseline SearchDatabase exception and TestDialogueFile warning recurred. No foreground or standalone run.
+
+### Required later Skip acceptance case (unverified)
+
+The live marking route uses Yuri 8 with a timed `{wa 0.5}` append and only its second part mapped. OriginContracts resolves two `{a}` parts via generic signals without marking them. Neither verifies mixed read status within a line. The manual A signal waits for confirmation without clearing history. C waits and clears. WA delays and clears. WC delays without clearing. Do not use a history clear or the line cursor as evidence of a completed part.
+
+1. Use a disposable resource containing `narrator "A{a}B"` with separately versioned, verified units for parts 1 and 2. Follow it with a manual choice and a text input, exercising both panels. Run separately per locale. Start empty, fully present A and deliberately confirm it. At the unchanged physical row, verify only A persisted, then interrupt B and reopen the profile.
+2. With Skip-unread OFF, replay A under Skip. Stop on B with A intact and B readable. No queued fast prompt may consume B. Neither starting nor revealing B grants credit. A fresh deliberate advance after full display can mark B. Both panels must wait for explicit submission.
+3. Restore the A-only fixture. With Skip-unread ON, fast traversal can pass B without marking it. Choice and input still need explicit submissions. Check the other locale remains unread and exercise resume-after-choice independently. Compare current and pending part IDs, the visible text and disk set at each boundary.
+
+### Coverage handoff
+
+Only **12** entries ship, ten across the eight main chapter files and two Chinese Load2 outcomes. Skip-unread remains open. A read-only inventory of the four chapter pairs used the v1 standalone speech predicate on each parsed part between the first and last quote. A possible confirmation point was counted for a final part or one followed by an A or C signal. These counts describe syntax only. They do not prove execution, branch ownership, translation equivalence or read eligibility.
+
+| Chapter | Candidate parts zh-Hans / en | Possible confirmation points zh-Hans / en |
+| --- | --- | --- |
+| Yuri | 267 / 222 | 169 / 162 |
+| Tsumugi | 102 / 99 | 89 / 89 |
+| Honda | 142 / 138 | 131 / 130 |
+| Natasha | 194 / 192 | 161 / 160 |
+
+Next, produce a per-locale inventory starting with both Yuri resources. Retain the reviewed keys, assign independent explicit units for newly verified spans and compare manifest coverage with actual route traces and missing or rejected parts. Report automatic-only transitions, empty trailing signals, command mixtures, repeated text and unresolved routes separately. Keep version mismatch and old queues unknown. Repeat per chapter, reviewing Natasha splits and offsets separately. No positional or text-based translation credit. Defer the Skip gate to a separate change.

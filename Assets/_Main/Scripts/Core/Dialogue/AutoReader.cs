@@ -107,11 +107,14 @@ namespace DIALOGUE
             StatusText.text = string.Empty;
         }
 
+        private int timedPresentation;
+
         private IEnumerator WaitForReadingTime(bool quick)
         {
             while (!architect.isBuilding && !conversationManager.isWaitingOnAutuTimer)
                 yield return null;
 
+            timedPresentation = conversationManager.Presentation;
             float elapsed = 0f;
             while (architect.isBuilding || conversationManager.isWaitingOnAutuTimer)
             {
@@ -150,6 +153,7 @@ namespace DIALOGUE
             while (ReadingPaused)
                 yield return null;
 
+            conversationManager.SkipPresentation();
             architect.ForceComplete();
             float remaining = 0.05f;
             do
@@ -173,13 +177,13 @@ namespace DIALOGUE
 
             if(!architect.isBuilding && architect.currentText != string.Empty)
             {
-                DialogueSystem.instance.OnSystemPrompt_next();
+                DialogueSystem.instance.AutoPrompt(conversationManager.Presentation);
             }
 
             while (conversationManager.isRunning)
             {
-                //read and wait
-                if (!skip)
+                bool fast = skip;
+                if (!fast)
                 {
                     yield return WaitForReadingTime(false);
                 }
@@ -190,8 +194,11 @@ namespace DIALOGUE
                     yield return WaitForSkip();
                 }
 
-                DialogueSystem.instance.OnSystemPrompt_next();
-                
+                if (fast)
+                    DialogueSystem.instance.OnSystemPrompt_next();
+                else
+                    DialogueSystem.instance.AutoPrompt(timedPresentation);
+
             }
 
             Disable();

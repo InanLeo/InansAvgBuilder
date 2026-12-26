@@ -37,8 +37,43 @@ namespace DIALOGUE
         public DialogueSegmentSource? CurrentSegment { get; private set; }
         public DialogueSegmentSource? PendingSegment { get; private set; }
 
+        private ReadLedger ledger;
+        private bool awaitingAdvance;
+        private bool readAdvance;
+        private bool skipped;
+        internal int Presentation { get; private set; }
+
+        internal void SkipPresentation() => skipped = true;
+
+        private void ResetPresentation()
+        {
+            Presentation++;
+            awaitingAdvance = readAdvance = skipped = false;
+        }
+
+        private void RecordCompletion()
+        {
+            if (!readAdvance || skipped || !allowUserprompts || !CurrentSegment.HasValue ||
+                dialogueSystem.Inputs.ReadingPaused || !dialogueSystem.PresentsDialogue ||
+                architect.isBuilding || architect.buildmethod != TextArchitect.Buildmethod.typewriter ||
+                !architect.tmpro.isActiveAndEnabled || architect.currentText != architect.fulltargetText ||
+                architect.tmpro.textInfo.characterCount == 0 ||
+                architect.tmpro.maxVisibleCharacters < architect.tmpro.textInfo.characterCount) return;
+
+            if (ledger == null)
+            {
+                var manifest = Resources.Load<TextAsset>(DialogueSegmentMap.Resource);
+                DialogueSegmentMap.TryCreate(manifest?.text, Resources.Load<TextAsset>, out var map, out _);
+                ledger = new ReadLedger(map);
+            }
+
+            // Storage failure leaves the segment unread. It must never block the existing advance.
+            ledger.TryMark(conversation, CurrentSegment);
+        }
+
         private void ClearSegmentSource()
         {
+            ResetPresentation();
             CurrentSegment = null;
             PendingSegment = null;
         }
@@ -66,7 +101,11 @@ namespace DIALOGUE
                 if (architect.isBuilding)
                     revealRequested = true;
                 else
+                {
+                    if (!userPrompt)
+                        readAdvance = awaitingAdvance && dialogueSystem.ReadPrompt && dialogueSystem.autoReader?.skip != true;
                     userPrompt = true;
+                }
             }
             
         }
@@ -270,6 +309,7 @@ namespace DIALOGUE
 
                 PendingSegment = owner.SegmentSource(localIndex, i + 1);
                 yield return WaitForDialogueSegmentSignalToBeTriggered(segment);
+                ResetPresentation();
                 CurrentSegment = PendingSegment;
                 PendingSegment = null;
 
@@ -360,12 +400,16 @@ namespace DIALOGUE
         IEnumerator WaitForUserInput()
         {
             PromptStartedAt = Time.realtimeSinceStartupAsDouble;
+            awaitingAdvance = true;
             dialogueSystem.prormpt.Show();
             while (!userPrompt)
             {
                 yield return null;
             }
 
+            awaitingAdvance = false;
+            RecordCompletion();
+            readAdvance = false;
             dialogueSystem.prormpt.Hide();
             userPrompt = false;
         }

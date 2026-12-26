@@ -163,15 +163,27 @@ namespace DIALOGUE
             if (instance != this || time < conversationManager.PromptStartedAt || !Inputs.TryConfirm())
                 return;
 
-            onUserPrompt_Next?.Invoke();
+            DispatchPrompt(true);
 
             if (autoReader != null && autoReader.isOn)
                 autoReader.Disable();
         }
 
-        public void OnSystemPrompt_next()
+        internal bool PresentsDialogue => mainCanvas.alpha > 0 && dialogueCanvas.alpha > 0 && dialogueContainer.isVisable;
+        internal bool ReadPrompt { get; private set; }
+
+        public void OnSystemPrompt_next() => DispatchPrompt(false);
+
+        internal void AutoPrompt(int presentation) =>
+            DispatchPrompt(conversationManager.Presentation == presentation);
+
+        // Keep the legacy event and its order. Only the current dispatch carries attribution.
+        private void DispatchPrompt(bool readPrompt)
         {
-            onUserPrompt_Next?.Invoke();
+            bool previous = ReadPrompt;
+            ReadPrompt = readPrompt;
+            try { onUserPrompt_Next?.Invoke(); }
+            finally { ReadPrompt = previous; }
         }
 
         public void OnSystemPrompt_Clear()
