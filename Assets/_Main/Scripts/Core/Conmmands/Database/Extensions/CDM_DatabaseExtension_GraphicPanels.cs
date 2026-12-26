@@ -5,6 +5,8 @@ using UnityEngine;
 using UnityEngine.Video;
 using System;
 
+using static COMMANDS.CommandLayout;
+
 namespace COMMANDS
 {
     public class CDM_DatabaseExtension_GraphicPanels : CMD_DatabaseExtension
@@ -21,8 +23,22 @@ namespace COMMANDS
         // private static string HOMEDIRECTORY_SYMBOL = "~/";
         new public static void Extend(CommandDatabase database)
         {
-            database.AddCommand("setlayermedia", new Func<string[], IEnumerator>(SetLayerMedia));
-            database.AddCommand("clearlayermedia", new Func<string[], IEnumerator>(ClearLayerMedia));
+            database.AddCommand("setlayermedia", new Func<string[], IEnumerator>(SetLayerMedia),
+                new CommandLayout(StopEffect.ConditionalFinalizer, TargetKind.None, 0, 0,
+                    Arg<string>("panel", PARAM_PANEL, null),
+                    Arg("layer", PARAM_LAYER, 0, "layer index"),
+                    Arg<string>("media", PARAM_MEDIA, null),
+                    Arg("immediate", PARAM_IMMEDIATE, false),
+                    Arg("speed", PARAM_SPEED, 1f),
+                    Arg<string>("blend", PARAM_BLENDTEX, null),
+                    Arg("audio", PARAM_USEVIDEOAUDIO, false)));
+            database.AddCommand("clearlayermedia", new Func<string[], IEnumerator>(ClearLayerMedia),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.None, 0, 0,
+                    Arg<string>("panel", PARAM_PANEL, null),
+                    Arg("layer", PARAM_LAYER, -1, "layer index"),
+                    Arg("immediate", PARAM_IMMEDIATE, false),
+                    Arg("speed", PARAM_SPEED, 1f),
+                    Arg<string>("blend", PARAM_BLENDTEX, null)));
         }
         private static IEnumerator ClearLayerMedia(string[] data)
         {

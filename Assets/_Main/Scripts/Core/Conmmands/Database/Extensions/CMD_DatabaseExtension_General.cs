@@ -6,6 +6,8 @@ using DIALOGUE;
 using DG.Tweening;
 using UnityEngine.Localization.Settings;
 
+using static COMMANDS.CommandLayout;
+
 namespace COMMANDS
 {
     public class CMD_DatabaseExtension_General : CMD_DatabaseExtension
@@ -18,15 +20,26 @@ namespace COMMANDS
         private static string[] PARAM_TIME => new string[] { "-T", "-time" };
         new public static void Extend(CommandDatabase database)
         {
-            database.AddCommand("wait", new Func<string, IEnumerator>(Wait));
+            database.AddCommand("wait", new Func<string, IEnumerator>(Wait),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.None, 0, 1,
+                    Direct("time", 0f, unit: "scaled seconds")));
 
             database.AddCommand("showdb", new Func<IEnumerator>(ShowDialogueBox));
             database.AddCommand("hidedb", new Func<IEnumerator>(HideDialogueBox));
 
-            database.AddCommand("showui", new Func<string[],IEnumerator>(ShowDialogueSystem));
-            database.AddCommand("hideui", new Func<string[],IEnumerator>(HideDialogueSystem));
+            database.AddCommand("showui", new Func<string[],IEnumerator>(ShowDialogueSystem),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.None, 0, 0,
+                    Arg("speed", PARAM_SPEED, 1f),
+                    Arg("immediate", PARAM_IMMEDIATE, false)));
+            database.AddCommand("hideui", new Func<string[],IEnumerator>(HideDialogueSystem),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.None, 0, 0,
+                    Arg("speed", PARAM_SPEED, 1f),
+                    Arg("immediate", PARAM_IMMEDIATE, false)));
 
-            database.AddCommand("load", new Action<string[]>(LoadNewDialogueFile));
+            database.AddCommand("load", new Action<string[]>(LoadNewDialogueFile),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.None, 0, 0,
+                    Arg<string>("file", PARAM_FILEPATH, null),
+                    Arg("enqueue", PARAM_ENQUEUE, false)));
             database.AddCommand("next", new Action(NextLine));
             database.AddCommand("Mainsecene", new Action(ToMainScene));
             database.AddCommand("chapter", new Action(Chapter));

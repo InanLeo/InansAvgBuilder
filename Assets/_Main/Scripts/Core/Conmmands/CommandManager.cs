@@ -37,22 +37,29 @@ namespace COMMANDS
             {
                 instance = this;
 
-                database = new CommandDatabase();
-
-                Assembly assembly = Assembly.GetExecutingAssembly();
-                Type[] extensionTypes = assembly.GetTypes().Where(t => t.IsSubclassOf(typeof(CMD_DatabaseExtension))).ToArray();
-
-                foreach (Type extension in extensionTypes)
-                {
-                    MethodInfo extendMethod = extension.GetMethod("Extend");
-                    extendMethod.Invoke(null, new object[] { database });
-                }
+                database = new CommandDatabase(subDatabase);
+                Register(database);
             }
             else
             {
                 DestroyImmediate(gameObject);
             }
 
+        }
+
+        public CommandCatalog Contracts => new CommandCatalog(database);
+
+        internal static CommandDatabase Register(CommandDatabase database)
+        {
+            Assembly assembly = Assembly.GetExecutingAssembly();
+            Type[] extensionTypes = assembly.GetTypes().Where(t => t.IsSubclassOf(typeof(CMD_DatabaseExtension))).ToArray();
+
+            foreach (Type extension in extensionTypes)
+            {
+                MethodInfo extendMethod = extension.GetMethod("Extend");
+                extendMethod.Invoke(null, new object[] { database });
+            }
+            return database;
         }
 
         private void OnDestroy()
@@ -268,22 +275,6 @@ namespace COMMANDS
 
         }
 
-        public CommandDatabase CreateSubDataBase(string name)
-        {
-            name = name.ToLower();
-
-            if(subDatabase.TryGetValue(name, out CommandDatabase db))
-            {
-                Debug.LogWarning($"a database by the name of '{name}' is already exist");
-                return db;
-
-            }
-
-            CommandDatabase newDatabase = new CommandDatabase();
-
-            subDatabase.Add(name, newDatabase);
-
-            return newDatabase;
-        }
+        public CommandDatabase CreateSubDataBase(string name) => database.CreateScope(name);
     }
 }

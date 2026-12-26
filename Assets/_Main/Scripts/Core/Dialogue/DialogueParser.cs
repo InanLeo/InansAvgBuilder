@@ -30,6 +30,9 @@ namespace DIALOGUE
         }
 
 
+        // Raw pre-injection suffix for tools. Do not evaluate session variables during inspection.
+        internal static string CommandSource(string line) => RipConent(line).Item3;
+
         private static (string,string,string) RipConent(string rawLine)
         {
             string speaker = "", dialogues = "", commands = " ";

@@ -1,8 +1,8 @@
 # Goldfish Syndrome architecture migration
 
-**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership, manual reveal and advance, Auto pause, manual takeover, history, choice, text entry and held confirmation across scenes are verified in isolated Editor Play Mode. Text speed, Skip Unread, preference restoration and Inspector diagnostics passed automated checks. P3 remains open. P4 comparison, identity and profile persistence checks are in progress. P5 through P8 have not started.
+**Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership, manual reveal and advance, Auto pause, manual takeover, history, choice, text entry and held confirmation across scenes are verified in isolated Editor Play Mode. Text speed, Skip Unread, preference restoration and Inspector diagnostics passed automated checks. P3 remains open. P4 now has a shared read-only command catalog, source projections and verified identity and profile persistence checks. Content decisions and execution gates remain open. P5 through P8 have not started.
 
-**Next proposed work** — Complete the desktop acceptance checks in the [Skip handoff](#skip-unread-and-preference-restoration-at-b92cea0-2026-12-26-utc) when authorized. Auto and scripted quick-read timing are verified. Run the retained Milestone A player check when the desktop is available. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Complete the desktop acceptance checks in the [Skip handoff](#skip-unread-and-preference-restoration-at-b92cea0-2026-12-26-utc) when authorized. Use the [P4 command contract](#shared-command-contract-at-06df63e-2026-12-26-utc) for read-only authoring diagnostics and separate unresolved calls from any runner trial. Run the retained Milestone A player check when the desktop is available. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -608,6 +608,14 @@ Isolated Unity 6000.3.8f1 batch Play Mode passed 177/177 Chinese control, 468/46
 The five-process policy chain passed 725/725 checks in isolated Editor Play Mode. The 12 regression runs passed 381/381. Offline checks passed 67/67. Both live and cold Natasha replays stopped at part two with the prefix intact. The mixed-read choice and input probes stopped before the panel with the setting off. With it on they reached the panel without answering it or granting credit. The original SceneConfirm fixture was unavailable. See the separate opening-slot check in the evidence.
 
 **Remaining acceptance.** Check the visible controls and prompt, held input, focus return, branch pacing and mixed-read stops on the desktop with the user. No foreground or standalone acceptance was performed. The five English quotation cases remain unknown. P3 and P4 stay open. No P5 work.
+
+### Shared command contract at `06df63e` (2026-12-26 UTC)
+
+[Read-only API and evidence](LegacyContracts.md#shared-command-contract-at-06df63e-2026-12-26-utc). The live manager and detached tools share the extension registration path. All 60 registrations expose their own spelling, scope, handler, shared delegates and argument metadata or explicit unknowns. Source-linked values use the legacy parameter reader. Existing dispatch, waits and Skip continue to use the live runner.
+
+Unity verified the detached catalog before Play and passed 38/38 handler and 37/37 dispatch checks. Across eight production scripts the projection matched all 4,837 lookups. Of 1,423 occurrences, 1,419 yielded typed projections. Three globals are unknown and one command rejects a duplicate flag. Load2 contains no command occurrences. Parser and mapping regressions passed 67/67.
+
+**Remaining gates.** Keep malformed, unregistered, duplicate and unverified inputs out of any new execution path. Resolve candidate receiver and asset dependencies against the appropriate story context. Confirm the intended ambiguous inputs with authors before changing source. Keep P3 desktop checks open. Require a supported subset and an isolated trace comparison before a P5a runner trial. Command retirement and operation ownership belong to P5c. No P5 runtime switch was made.
 
 ### Compatibility cases from the initial review
 

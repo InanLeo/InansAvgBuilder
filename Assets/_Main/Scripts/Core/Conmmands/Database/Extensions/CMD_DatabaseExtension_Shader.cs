@@ -6,6 +6,8 @@ using System.Collections.Generic;
 using System.Security.Cryptography;
 using UnityEngine;
 
+using static COMMANDS.CommandLayout;
+
 namespace COMMANDS
 {
 
@@ -21,7 +23,9 @@ namespace COMMANDS
         new public static void Extend(CommandDatabase database)
         {
             //variable assignment
-            database.AddCommand("ToggleCRT", new Action<string[]>(ToggleCRT));
+            database.AddCommand("ToggleCRT", new Action<string[]>(ToggleCRT),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.None, 0, 0,
+                    Arg("enabled", new[] { "-e", "-enabled" }, true)));
             
 
         }

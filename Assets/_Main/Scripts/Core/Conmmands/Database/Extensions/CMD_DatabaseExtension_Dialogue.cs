@@ -4,6 +4,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+using static COMMANDS.CommandLayout;
+
 namespace COMMANDS
 {
     public class CMD_DatabaseExtension_Dialogue : CMD_DatabaseExtension
@@ -23,12 +25,19 @@ namespace COMMANDS
         {
 
 
-            database.AddCommand("setFontStyle", new Action<string[]>(SetFontStyle));
+            database.AddCommand("setFontStyle", new Action<string[]>(SetFontStyle),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.None, 0, 0,
+                    Arg("fontStyle", PARAM_FONTSTYLE, 5, range: "1 Bold, 2 Italic, 3 Underline, 4 Strikethrough, otherwise Normal")));
 
 
-            database.AddCommand("setAlignment", new Action<string[]>(SetAlignment));
+            database.AddCommand("setAlignment", new Action<string[]>(SetAlignment),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.None, 0, 0,
+                    Arg("alignment", PARAM_ALIGNMENT, 5, range: "1 Center, 2 MidlineJustified, otherwise TopLeft")));
 
-            database.AddCommand("setspacingoptions", new Action<string[]>(SetSpacingOptions));
+            database.AddCommand("setspacingoptions", new Action<string[]>(SetSpacingOptions),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.None, 0, 0,
+                    Arg<string>("option", PARAM_OPTIONS, null, range: "character | word | line | paragraph"),
+                    Arg("number", PARAM_NUMBER, 0f)));
         }
 
         public static void SetAlignment(string[] data)

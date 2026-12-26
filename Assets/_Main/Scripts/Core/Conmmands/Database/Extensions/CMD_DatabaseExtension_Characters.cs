@@ -9,6 +9,8 @@ using CHARACTERS;
 
 
 
+using static COMMANDS.CommandLayout;
+
 namespace COMMANDS
 {
 
@@ -36,39 +38,103 @@ namespace COMMANDS
 
         new public static void Extend(CommandDatabase database)
         {
-            database.AddCommand("show", new Func<string[], IEnumerator>(ShowAll));
-            database.AddCommand("hide", new Func<string[], IEnumerator>(ShowAll));
-            database.AddCommand("createcharacter", new Action<string[]>(CreateCharacter));
-            database.AddCommand("movecharacter", new Func<string[], IEnumerator>(MoveCharacter));
-            database.AddCommand("sort", new Action<string[]>(Sort));
-            database.AddCommand("highlight", new Func<string[], IEnumerator>(HighlightAll));
-            database.AddCommand("unhighlight", new Func<string[], IEnumerator>(UnHighlightAll));
+            database.AddCommand("show", new Func<string[], IEnumerator>(ShowAll),
+                new CommandLayout(StopEffect.ConditionalFinalizer, TargetKind.ActorList, 0, 0,
+                    Arg("immediate", PARAM_IMMEDIATE, false)));
+            database.AddCommand("hide", new Func<string[], IEnumerator>(ShowAll),
+                new CommandLayout(StopEffect.ConditionalFinalizer, TargetKind.ActorList, 0, 0,
+                    Arg("immediate", PARAM_IMMEDIATE, false)));
+            database.AddCommand("createcharacter", new Action<string[]>(CreateCharacter),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.FirstActor, 0, 1,
+                    Direct<string>("actor", null),
+                    Arg("enabled", PARAM_ENABLE, false),
+                    Arg("immediate", PARAM_IMMEDIATE, false)));
+            database.AddCommand("movecharacter", new Func<string[], IEnumerator>(MoveCharacter),
+                new CommandLayout(StopEffect.ConditionalFinalizer, TargetKind.FirstActor, 0, 1,
+                    Direct<string>("actor", null),
+                    Arg("x", new[] { PARAM_XPOS }, 0f, "relative UI position"),
+                    Arg("y", new[] { PARAM_YPOS }, 0f, "relative UI position"),
+                    Arg("speed", PARAM_SPEED, 1f),
+                    Arg("smooth", PARAM_SMOOTH, false),
+                    Arg("immediate", PARAM_IMMEDIATE, false)));
+            database.AddCommand("sort", new Action<string[]>(Sort),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.ActorList, 0, 0));
+            database.AddCommand("highlight", new Func<string[], IEnumerator>(HighlightAll),
+                new CommandLayout(StopEffect.ConditionalFinalizer, TargetKind.ActorList, 0, 0,
+                    Arg("immediate", PARAM_IMMEDIATE, false),
+                    Arg("only", PARAM_ONLY, false)));
+            database.AddCommand("unhighlight", new Func<string[], IEnumerator>(UnHighlightAll),
+                new CommandLayout(StopEffect.ConditionalFinalizer, TargetKind.ActorList, 0, 0,
+                    Arg("immediate", PARAM_IMMEDIATE, false),
+                    Arg("only", PARAM_ONLY, false)));
 
-            database.AddCommand("highlist", new Action<string[]>(highList));
-            database.AddCommand("unhighlist", new Action<string[]>(UnhighList));
+            database.AddCommand("highlist", new Action<string[]>(highList),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.FirstActor, 0, 1,
+                    Direct<string>("actor", null)));
+            database.AddCommand("unhighlist", new Action<string[]>(UnhighList),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.FirstActor, 0, 1,
+                    Direct<string>("actor", null)));
 
             //add cammands to characters
-            CommandDatabase baseCommand = CommandManager.instance.CreateSubDataBase(CommandManager.DATABASE_CHARACTERS_BASE);
-            baseCommand.AddCommand("move", new Func<string[], IEnumerator>(MoveCharacter));
-            baseCommand.AddCommand("show", new Func<string[], IEnumerator>(Show));
-            baseCommand.AddCommand("hide", new Func<string[], IEnumerator>(Hide));
-            baseCommand.AddCommand("setpriority", new Action<string[]>(SetPriority));
-            baseCommand.AddCommand("setposition", new Action<string[]>(SetPosition));
-            baseCommand.AddCommand("setscale", new Action<string[]>(SetScale));
-            baseCommand.AddCommand("setLeft", new Action<string[]>(SetLeft));
-            baseCommand.AddCommand("setRight", new Action<string[]>(SetRight));
+            CommandDatabase baseCommand = database.CreateScope(CommandManager.DATABASE_CHARACTERS_BASE);
+            baseCommand.AddCommand("move", new Func<string[], IEnumerator>(MoveCharacter),
+                new CommandLayout(StopEffect.ConditionalFinalizer, TargetKind.Receiver, 0, 1,
+                    Arg("x", new[] { PARAM_XPOS }, 0f, "relative UI position"),
+                    Arg("y", new[] { PARAM_YPOS }, 0f, "relative UI position"),
+                    Arg("speed", PARAM_SPEED, 1f),
+                    Arg("smooth", PARAM_SMOOTH, false),
+                    Arg("immediate", PARAM_IMMEDIATE, false)));
+            baseCommand.AddCommand("show", new Func<string[], IEnumerator>(Show),
+                new CommandLayout(StopEffect.ConditionalFinalizer, TargetKind.Receiver, 0, 1,
+                    Arg("immediate", PARAM_IMMEDIATE, false)));
+            baseCommand.AddCommand("hide", new Func<string[], IEnumerator>(Hide),
+                new CommandLayout(StopEffect.ConditionalFinalizer, TargetKind.Receiver, 0, 1,
+                    Arg("immediate", PARAM_IMMEDIATE, true)));
+            baseCommand.AddCommand("setpriority", new Action<string[]>(SetPriority),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.Receiver, 0, 2,
+                    Direct("priority", 0, 1)));
+            baseCommand.AddCommand("setposition", new Action<string[]>(SetPosition),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.Receiver, 1, 2,
+                    Arg("x", new[] { PARAM_XPOS }, 0f, "relative UI position"),
+                    Arg("y", new[] { PARAM_YPOS }, 0f, "relative UI position")));
+            baseCommand.AddCommand("setscale", new Action<string[]>(SetScale),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.Receiver, 0, 1,
+                    Arg("scale", PARAM_SCALE, 0f, "uniform local scale"),
+                    Arg("immediate", PARAM_IMMEDIATE, true)));
+            baseCommand.AddCommand("setLeft", new Action<string[]>(SetLeft),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.Receiver, 0, 1));
+            baseCommand.AddCommand("setRight", new Action<string[]>(SetRight),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.Receiver, 0, 1));
 
 
-            baseCommand.AddCommand("setColor", new Func<string[], IEnumerator>(SetColor));
-            baseCommand.AddCommand("highlight", new Func<string[], IEnumerator>(Highlight));
-            baseCommand.AddCommand("unhighlight", new Func<string[], IEnumerator>(UnHighlight));
+            baseCommand.AddCommand("setColor", new Func<string[], IEnumerator>(SetColor),
+                new CommandLayout(StopEffect.ConditionalFinalizer, TargetKind.Receiver, 1, 2,
+                    Arg<string>("color", PARAM_COLOR, null),
+                    Arg("speed", PARAM_SPEED, 1f),
+                    Arg("immediate", PARAM_IMMEDIATE, true)));
+            baseCommand.AddCommand("highlight", new Func<string[], IEnumerator>(Highlight),
+                new CommandLayout(StopEffect.ConditionalFinalizer, TargetKind.Receiver, 0, 1,
+                    Arg("immediate", PARAM_IMMEDIATE, false)));
+            baseCommand.AddCommand("unhighlight", new Func<string[], IEnumerator>(UnHighlight),
+                new CommandLayout(StopEffect.ConditionalFinalizer, TargetKind.Receiver, 0, 1,
+                    Arg("immediate", PARAM_IMMEDIATE, false)));
             
 
 
             //add cammands for sprite character
-            CommandDatabase spriteCommand = CommandManager.instance.CreateSubDataBase(CommandManager.DATABASE_CHARACTERS_SPRITE);
-            spriteCommand.AddCommand("setSprite", new Func<string[], IEnumerator>(SetSprite));
-            baseCommand.AddCommand("faceDarken", new Func<string[], IEnumerator>(FaceDarken));
+            CommandDatabase spriteCommand = database.CreateScope(CommandManager.DATABASE_CHARACTERS_SPRITE);
+            spriteCommand.AddCommand("setSprite", new Func<string[], IEnumerator>(SetSprite),
+                new CommandLayout(StopEffect.ConditionalFinalizer, TargetKind.Receiver, 1, 2,
+                    Arg<string>("sprite", PARAM_SPRITE, null),
+                    Arg("layer", PARAM_LAYER, 0, "layer index"),
+                    Arg("speed", PARAM_SPEED, 0.1f),
+                    Arg("immediate", PARAM_IMMEDIATE, true, unlessPreviousFound: true)));
+            baseCommand.AddCommand("faceDarken", new Func<string[], IEnumerator>(FaceDarken),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.Receiver, 1, 2,
+                    Arg<string>("material", PARAM_MATERIAL, null),
+                    Arg("layer", PARAM_LAYER, 0, "layer index"),
+                    Arg("intensity", PARAM_INTENSITY, 1f),
+                    Arg("speed", PARAM_SPEED, 1f)));
 
         }
 

@@ -3,6 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+using static COMMANDS.CommandLayout;
+
 namespace COMMANDS
 {
 
@@ -12,7 +14,9 @@ namespace COMMANDS
         new public static void Extend(CommandDatabase datebase)
         {
             //variable assignment
-            datebase.AddCommand("setplayername", new Action<string>(SetPlayerNameVariable));
+            datebase.AddCommand("setplayername", new Action<string>(SetPlayerNameVariable),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.None, 0, 0,
+                    Direct("name", "")));
         }
         private static void SetPlayerNameVariable(string data)
         {

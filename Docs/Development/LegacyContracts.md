@@ -613,3 +613,50 @@ The original SceneConfirm run stopped before Play because its hash-pinned P0 Yur
 Use the existing Editor test entry points in the same isolated setup. SkipOwnership explicitly enables fast unread passage for its unversioned timing control. Run ReadCompletion with a fresh ledger and empty fixture slot 74, then `-ledgerCold` on the same data. Use fresh test data for the configuration chain and the remaining profile fixtures. SessionReplacement used `-fixturePage8`. ProfileLifetime used `-fixturePage7`, then the same flag with `-verifyProfile`.
 
 Two stale test expectations were corrected in isolation. The earlier completion fixture omitted the now-mapped Load2 row 5, and the first English quick probe assumed Yuri 28 ended on eligible speech. The corrected probes assert the actual source boundaries. The known Unity SearchDatabase exception and TestDialogueFile warning appeared outside the probes. No standalone build, physical input, uninterrupted full playthrough or human review ran. Verify the visible bilingual labels, pacing, focus recovery and held input on desktop before closing manual acceptance.
+
+## Shared command contract at `06df63e` (2026-12-26 UTC)
+
+### Consumer API
+
+[CommandCatalog](../../Assets/_Main/Scripts/Core/Conmmands/CommandCatalog.cs) snapshots the registrations performed by [CommandManager](../../Assets/_Main/Scripts/Core/Conmmands/CommandManager.cs). The same extension methods build a private root for tools. The character extension attaches its two scopes to the supplied root. Rebuilding a catalog never calls a story handler or changes the active registry. Keep new registration methods free of scene side effects.
+
+```csharp
+var catalog = COMMANDS.CommandCatalog.Create();
+var sprite = catalog.Find("character_sprite", "setSprite");
+var commands = catalog.Project(resourcePath, physicalLineNumber, originalLine);
+foreach (var call in commands)
+{
+    var flags = call.Issues;
+    var fields = call.Definition?.Arguments;
+    var values = call.Values;
+}
+```
+
+Cache one catalog per inspection. Use `CommandManager.instance.Contracts` to include live registrations. Find uses an empty scope for global commands, exact scope keys and the registry's current-culture lowercase method lookup. Definitions expose registration spelling, scope, handler, coroutine shape, same-scope shared delegates, target policy, minimum input count, lookup start, ordered fields and stop metadata. Aliases describe shared handlers. Each registration remains independently addressable. For example global hide uses ShowAll, while actor hide uses Hide. The catalog does not add a new spelling for either one.
+
+[CommandProjection](../../Assets/_Main/Scripts/Core/Conmmands/CommandProjection.cs) consumes a resource path including the locale suffix, one-based physical line number and unmodified line. Record each call's one-based ordinal, column and Raw length. NameColumn excludes the wait prefix. Token columns and lengths count UTF-16 code units including quotes. Retain the original line for separators and surrounding whitespace. These positions are local to this revision. They confer no read identity.
+
+- Read the field type, default, aliases in precedence order, unit, range and lookup kind from `Arguments`. A null range or unit means unverified. Never infer a slider or clamp based on a sample value. Spacing, alignment and font codes reflect the existing DialogueSystem branches. A track selector returns an integer channel or a string key. A sprite speed suppresses the immediate lookup and forces a transition.
+- Lookup values come from the real [CommandParameters](../../Assets/_Main/Scripts/Core/Conmmands/CommandParameters.cs) reader with optional source tracing. A supplied value links to its exact token and optional named flag. A missing value uses the handler fallback. Negative numbers, empty flags, duplicate flags, case and consumption order retain their legacy behavior. When a flag has no value, the source points at the flag itself. Preserve unused flags and the complete token list.
+- Wait matches the parsed prefix or exact lowercase `wait`. The legacy waiter stops the latest active process on a prompt, which can be a different process. A conditional finalizer records a handler that can attach a termination callback. This does not promise that the callback is attached or safe, or that skipping settles the intended operation. The existing finalization and unload rules still apply.
+- Treat issues as review data. A candidate receiver needs the actual cast, declaration order and type. Actor lists depend on live targets. Zero targets can short-circuit. The projection does not load assets or predict effects. Invalid direct values, unknown handlers, duplicate flags, discarded terminators, malformed fragments, session substitutions and opaque handlers must remain visible to the author. Keep their original text. Do not enable automatic rewriting, execution or translation mapping from this output.
+- The raw suffix comes from DialogueParser before TagManager. Quoted commas still split under DL_COMMAND_DATA. A malformed or dynamic line supplies no trusted typed values. Non-command dialogue, assignments and logical blocks remain with their own parsers. The Workbench must retain enclosing branch context when presenting the per-line results. Internal issue flags are stable programmatic diagnostics for this version. Localize any Editor guidance into Chinese.
+
+### Evidence
+
+Unity 6000.3.8f1 hidden batch passed detached construction and a sample projection before Play Mode with no live manager. [HandlerContracts](../../Tests/Editor/HandlerContracts.cs) passed 38/38 through Main Menu and Game Scene, including the original 23 checks. [CommandCoverage](../../Tests/Editor/CommandCoverage.cs) passed 37/37. Offline parser, identity and map regressions passed 37/37 and 30/30. The first schema probe compared two null token references as a receiver. Correcting the comparison in the test exposed no runtime difference. The existing SearchDatabase indexing exception recurred outside the tests.
+
+| Resource | Chinese commands | English commands | Waits per language |
+| --- | ---: | ---: | ---: |
+| Yuri | 199 | 200 | 11 |
+| Tsumugi | 152 | 151 | 5 |
+| Honda | 141 | 141 | 4 |
+| Natasha | 220 | 219 | 10 |
+
+The 148 physical Load2 rows yielded zero commands. Logical conditions stayed out of the command catalog. The two languages yielded 1,423 source rows, 1,419 typed rows, 4,837 lookup comparisons with zero differences, 60 waits, 12 discarded terminators and eight empty target lists. Tsumugi 333 in both languages and Chinese Natasha 63 remain unregistered. Chinese Natasha 292 still rejects repeated `-l`. The previous 3,716-row trace shape gained 15 policy checks for 3,731 rows. This is a comparison against recorded counts and the independent in-process oracle.
+
+The existing projection oracle remains independent. It checks the new typed values, defaults, successful reads, flag order and token spans against the legacy reader and the original source-based expectation. The opening stayed at cursor 2. The tests do not run scanned story handlers. A separate dispatch regression covers live waiting, overlapping commands, termination and teardown.
+
+### Limits before P5
+
+No scheduling or Skip path consumes the projection. Keep unresolved content on the legacy runner. The three unknown calls, duplicate flag, truncated endings, uncertain actor targets, missing media and the previously observed Shot47 interruption fault remain open. The projection describes current behavior. Author decisions on intended aliases, corrections, numeric bounds and cancellation guarantees still require explicit evidence. No desktop, standalone or complete story acceptance ran.

@@ -5,6 +5,8 @@ using COMMANDS;
 using UnityEngine;
 
 
+using static COMMANDS.CommandLayout;
+
 namespace COMMANDS
 {
     public class CMD_DatabaseExtension_Audio : CMD_DatabaseExtension
@@ -25,17 +27,51 @@ namespace COMMANDS
         new public static void Extend(CommandDatabase database)
         {
 
-            database.AddCommand("playsfx", new Action<string[]>(PlaySFX));
-            database.AddCommand("stopsfx", new Action<string>(StopSFX));
+            database.AddCommand("playsfx", new Action<string[]>(PlaySFX),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.None, 0, 0,
+                    Arg<string>("key", PARAM_SFX, null),
+                    Arg("volume", PARAM_VOLUME, 1f),
+                    Arg("pitch", PARAM_PITCH, 1f),
+                    Arg("loop", PARAM_LOOP, false)));
+            database.AddCommand("stopsfx", new Action<string>(StopSFX),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.None, 0, 0,
+                    Direct("key", "")));
 
-            database.AddCommand("playvoice", new Action<string[]>(PlayVoice));
-            database.AddCommand("stopvoice", new Action<string>(StopSFX));
+            database.AddCommand("playvoice", new Action<string[]>(PlayVoice),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.None, 0, 0,
+                    Arg<string>("key", PARAM_SFX, null),
+                    Arg("volume", PARAM_VOLUME, 1f),
+                    Arg("pitch", PARAM_PITCH, 1f),
+                    Arg("loop", PARAM_LOOP, false)));
+            database.AddCommand("stopvoice", new Action<string>(StopSFX),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.None, 0, 0,
+                    Direct("key", "")));
 
-            database.AddCommand("playsong", new Action<string[]>(PlaySong));
-            database.AddCommand("playambience", new Action<string[]>(PlayAmbience));
+            database.AddCommand("playsong", new Action<string[]>(PlaySong),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.None, 0, 0,
+                    Arg<string>("song", PARAM_SONG, null),
+                    Arg("channel", PARAM_CHANNEL, 1, "channel index"),
+                    Arg("volume", PARAM_VOLUME, 1f),
+                    Arg("startVolume", PARAM_START_VOLUME, 0f),
+                    Arg("pitch", PARAM_PITCH, 1f),
+                    Arg("loop", PARAM_LOOP, true),
+                    Arg("immediate", PARAM_IMMEDIATE, false)));
+            database.AddCommand("playambience", new Action<string[]>(PlayAmbience),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.None, 0, 0,
+                    Arg<string>("ambience", PARAM_AMBIENCE, null),
+                    Arg("channel", PARAM_CHANNEL, 0, "channel index"),
+                    Arg("volume", PARAM_VOLUME, 1f),
+                    Arg("startVolume", PARAM_START_VOLUME, 0f),
+                    Arg("pitch", PARAM_PITCH, 1f),
+                    Arg("loop", PARAM_LOOP, true),
+                    Arg("immediate", PARAM_IMMEDIATE, false)));
 
-            database.AddCommand("stopsong", new Action<string>(StopSong));
-            database.AddCommand("stopambience", new Action<string>(StopAmbience));
+            database.AddCommand("stopsong", new Action<string>(StopSong),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.None, 0, 0,
+                    Direct("track", "1", track: true)));
+            database.AddCommand("stopambience", new Action<string>(StopAmbience),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.None, 0, 0,
+                    Direct("track", "0", track: true)));
         }
 
         private static void PlaySong(string[] data)

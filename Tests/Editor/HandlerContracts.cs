@@ -38,6 +38,11 @@ public static class HandlerContracts
             FilePaths.root != Application.dataPath + "/gameData/")
             throw new InvalidOperationException("Use an isolated Editor copy with a disposable product identity.");
 
+        var detached = CommandCatalog.Create();
+        if (CommandManager.instance != null || detached.Definitions.Count != 60 ||
+            (float)detached.Project("fixture", 1, "wait(2)").Single().Values.Single().Value != 2f)
+            throw new InvalidOperationException("Detached catalog requires no live scene or manager.");
+        Debug.Log("P4schema detached verified");
         EditorSceneManager.OpenScene("Assets/Scenes/Main Menu.unity");
         SessionState.SetFloat(Timer, (float)EditorApplication.timeSinceStartup + 100);
         EditorApplication.EnterPlaymode();
@@ -77,6 +82,7 @@ public static class HandlerContracts
             BuildIndex();
             global = Field<CommandDatabase>(CommandManager.instance, "database");
             scopes = Field<Dictionary<string, CommandDatabase>>(CommandManager.instance, "subDatabase");
+            VerifyCatalog();
             config = game.config.characterConfigurationAsset;
             foreach (string suffix in new[] { "", "_eng" })
             {
@@ -84,6 +90,9 @@ public static class HandlerContracts
                 foreach (string chapter in Chapters)
                     Trace(chapter + suffix);
             }
+            Check(reads == 4837 && commands == 1423 && unknownCount == 3 && duplicateCount == 1 &&
+                discarded == 12 && empty == 8 && waitingCount == 60,
+                $"schema commands={commands} reads={reads} unknown={unknownCount} duplicate={duplicateCount} discarded={discarded} empty={empty} waits={waitingCount}");
             Check(before == 2 && game.conversationManager.conversationProgress == before, "opening unchanged");
             Check(comparisons == 4837 && differences == 0, $"typed comparisons={comparisons} differences={differences}");
             Check(total == 1423 && projected == 1419 && unknown == 3 && duplicates == 1, $"commands={total} projected={projected} unknown={unknown} duplicate={duplicates}");
@@ -137,6 +146,105 @@ public static class HandlerContracts
         config.characters.FirstOrDefault(c => string.Equals(c.name, name, StringComparison.OrdinalIgnoreCase) ||
             string.Equals(c.alias, name, StringComparison.OrdinalIgnoreCase));
 
+    private static CommandCatalog catalog;
+    private static CommandProjection current;
+    private static int reads, lookup, commands, unknownCount, duplicateCount, discarded, empty, waitingCount;
+
+    private static void Require(bool condition, string detail)
+    {
+        if (!condition) throw new InvalidOperationException(at + " projection mismatch " + detail);
+    }
+
+    private static void VerifyCatalog()
+    {
+        catalog = CommandCatalog.Create();
+        var live = CommandManager.instance.Contracts;
+        Check(catalog.Definitions.Count == 60 && live.Definitions.Count == 60, "complete registration inventory");
+        foreach (var entry in catalog.Definitions)
+        {
+            var db = entry.Scope == "" ? global : scopes[entry.Scope];
+            var actual = db.GetCommand(entry.Name).Method;
+            var peer = live.Find(entry.Scope, entry.Name);
+            Require(entry.Handler == actual.DeclaringType.FullName + "." + actual.Name &&
+                entry.Handler == peer.Handler && entry.Coroutine == peer.Coroutine &&
+                entry.Arguments.Count == peer.Arguments.Count && entry.OnStop == peer.OnStop, entry.Name);
+        }
+        Check(catalog.Find("", "hide").Aliases.Contains("show") &&
+            catalog.Find("", "stopvoice").Aliases.Contains("stopsfx") &&
+            !catalog.Find("characters", "hide").Aliases.Contains("show"), "shared handlers by scope");
+        Check(catalog.Find("", "print_mp").Opaque && catalog.Find("", "stop") == null &&
+            catalog.Find("", "wait").Arguments.Single().Unit == "scaled seconds", "unknown and example semantics");
+
+        CommandProjection One(string source) => catalog.Project("fixture", 7, source).Single();
+        Check(!One("Wait(1)").Wait && One("wait(1)").Wait && One("[wait]Wait(1)").Wait &&
+            One("wait(1)").StopsLatestProcessOnPrompt, "case-sensitive wait and explicit prefix");
+        var calls = catalog.Project("fixture", 7, "  wait(1),wait(1)");
+        Check(calls.Count == 2 && calls[0].NameColumn == 3 && calls[1].NameColumn == 11 &&
+            calls[1].Ordinal == 2 && (float)calls[1].Values.Single().Value == 1f, "repeated source spans");
+        var quoted = One("load(\"two words\" -enqueue true)");
+        Check(quoted.Values[0].Source.Raw == "\"two words\"" && quoted.Values[1].Flag.Text == "-enqueue" &&
+            (bool)quoted.Values[1].Value, "quoted input and long flag");
+        Check(catalog.Project("fixture", 7, "load(\"a,b\")").All(x =>
+            x.Issues.HasFlag(CommandIssue.Unsupported) && x.Values.Count == 0) &&
+            One("wait(").Issues.HasFlag(CommandIssue.Malformed), "malformed fragments stay visible");
+        Check(One("load(<input>)").Issues.HasFlag(CommandIssue.Dynamic) &&
+            One("wait($clock)").Values.Count == 0, "no session expansion");
+        Check(One("wait(no)").Issues.HasFlag(CommandIssue.InvalidDirect) &&
+            One("wait()").Issues.HasFlag(CommandIssue.MissingInput) &&
+            (int)One("stopsong()").Values.Single().Value == 1 &&
+            (string)One("stopsong(track)").Values.Single().Value == "track", "direct and overloaded arguments");
+        var scoped = One("character_sprite.setSprite(Yuri body -spd 2 -i true)");
+        Check(scoped.Receiver == null && scoped.Values.Count == 3 && scoped.UnusedFlags.Single().Text == "-i" &&
+            scoped.Definition.OnStop == StopEffect.ConditionalFinalizer, "explicit scope and speed precedence");
+        var receiver = One("Unknown.setSprite(body)");
+        Check(receiver.Receiver.Text == "Unknown" && receiver.Issues.HasFlag(CommandIssue.ReceiverUnverified) &&
+            receiver.Definition.Scope == "character_sprite", "candidate does not establish actor existence");
+        var audio = One("playsfx(-SFX clip -volume 0.75)");
+        Check((string)audio.Values[0].Value == "clip" && (float)audio.Values[1].Value == 0.75f &&
+            One("playsfx(-sfx clip)").Issues.HasFlag(CommandIssue.UnusedFlag), "case-sensitive flags");
+        Check(One("load(-f a -f b)").Issues.HasFlag(CommandIssue.DuplicateFlag) &&
+            One("load(-f a -f b)").Values.Count == 0, "duplicate rejection without dispatch");
+
+        const string branch = "Dialogue Files/testing/Load2";
+        using var input = new StringReader(Resources.Load<TextAsset>(branch).text);
+        int physical = 0, events = 0;
+        string raw;
+        while ((raw = input.ReadLine()) != null)
+            events += catalog.Project(branch, ++physical, raw).Count;
+        Check(physical > 100 && events == 0, $"Load2 physical={physical} commands={events}");
+    }
+
+    private static void CompareLookup<T>(string[] aliases, T fallback, bool found, T value, string source)
+    {
+        var binding = current.Values.Where(v => v.Field.Flags.Count != 0).ElementAt(lookup++);
+        string origin = binding.Source == null ? "default" :
+            (binding.Flag?.Text ?? "pos") + $"@{binding.Source.Column}+{binding.Source.Length}";
+        if (binding.Source != null && binding.Source == current.Receiver) origin = "pos@receiver";
+        Require(binding.Field.Flags.SequenceEqual(aliases) && binding.Field.ValueType == typeof(T) &&
+            Equals(binding.Field.DefaultValue, fallback) && binding.Supplied == found &&
+            Equals(binding.Value, value) && origin == source, aliases[0] + " " + origin + " vs " + source);
+        reads++;
+    }
+
+    private static void CompareCommand(string file, int line, int ordinal, int begin, int close,
+        string name, List<Token> tokens, bool wait)
+    {
+        var issues = current.Issues;
+        Require(current.Resource == "Dialogue Files/" + file && current.Line == line && current.Ordinal == ordinal &&
+            current.NameColumn == begin + 1 && current.Column + current.Raw.Length == close + 2 &&
+            current.Name == name && current.Wait == wait && tokens.Select(t => t.Text + "@" + t.Span).SequenceEqual(
+                current.Tokens.Select(t => t.Text + $"@{t.Column}+{t.Length}")), "source or wait");
+        Require((issues & (CommandIssue.Malformed | CommandIssue.Unsupported | CommandIssue.Dynamic |
+            CommandIssue.MissingInput | CommandIssue.InvalidDirect)) == 0, issues.ToString());
+        if (issues.HasFlag(CommandIssue.Unknown)) unknownCount++;
+        if (issues.HasFlag(CommandIssue.DuplicateFlag)) duplicateCount++;
+        if (issues.HasFlag(CommandIssue.DiscardedTerminator)) discarded++;
+        if (issues.HasFlag(CommandIssue.EmptyTargets)) empty++;
+        if (wait) waitingCount++;
+        lookup = 0;
+        commands++;
+    }
+
     private static void Trace(string file)
     {
         trace.Clear();
@@ -158,6 +266,9 @@ public static class HandlerContracts
                     if (Definition(name) == null)
                         Note("speaker without explicit config " + name);
                 }
+                var items = catalog.Project("Dialogue Files/" + file, line, raw);
+                Require(items.Count == (parsed.hasComands ? parsed.commandData.commands.Count : 0), "command count");
+                int ordinal = 0;
                 if (!parsed.hasComands)
                     continue;
                 int search = 0;
@@ -185,7 +296,10 @@ public static class HandlerContracts
                     bool wait = command.waitForCompletionm || command.name == "wait";
                     if (wait) waits++;
                     total++;
+                    current = items[ordinal++];
+                    CompareCommand(file, line, ordinal, begin, close, command.name, tokens, wait);
                     Inspect(command.name, tokens, wait);
+                    Require(lookup == current.Values.Count(v => v.Field.Flags.Count != 0), "lookup count");
                 }
             }
         }
@@ -257,6 +371,7 @@ public static class HandlerContracts
                     try { new CommandParameters(data, start); }
                     catch (ArgumentException)
                     {
+                        Require(current.Issues.HasFlag(CommandIssue.DuplicateFlag), "duplicate");
                         duplicates++;
                         Note($"duplicate {token.Text}@{token.Span} rejected");
                         return;
@@ -312,6 +427,7 @@ public static class HandlerContracts
                     break;
                 }
             bool ok = actual.TryGetValue(aliases, out T legacy, fallback);
+            CompareLookup(aliases, fallback, found, value, source);
             comparisons++;
             if (ok != found || !EqualityComparer<T>.Default.Equals(value, legacy))
             {
@@ -365,6 +481,7 @@ public static class HandlerContracts
         trace.AppendLine($"P4b source {at} {name}({raw}) wait={wait}");
         if (!db.HasCommand(method))
         {
+            Require(current.Issues.HasFlag(CommandIssue.Unknown), "unknown");
             unknown++;
             Note("unregistered " + name);
             return;
@@ -377,6 +494,7 @@ public static class HandlerContracts
             tokens.Insert(0, new Token { Text = actor, Span = "receiver" });
         }
         var target = db.GetCommand(method).Method;
+        Require(current.Definition.Handler == target.DeclaringType.FullName + "." + target.Name, "delegate");
         string label = $"P4b typed {at} {id} {target.Name}/{target.ReturnType.Name}";
         string direct = "";
         switch (id)
