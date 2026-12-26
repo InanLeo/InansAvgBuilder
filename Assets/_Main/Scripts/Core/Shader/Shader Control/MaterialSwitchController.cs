@@ -82,6 +82,10 @@ public class MaterialSwitchController : MonoBehaviour
         SetFeatureActive(null);
     }
 
+#if UNITY_EDITOR
+    internal FullScreenPassRendererFeature StageCrt => CRT;
+#endif
+
     public void SetCRTActive()
     {
         CRT.SetActive(true);

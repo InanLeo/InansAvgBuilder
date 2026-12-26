@@ -32,6 +32,18 @@ public class MemoryController : MonoBehaviour
         MemoryCG = new CanvasGroupController(this, Memory);
     }
 
+#if UNITY_EDITOR
+    internal bool StageReady => Memory != null && MemoryCG != null && !MemoryCG.isShowing && !MemoryCG.isHiding;
+    internal bool StageEnabled => isOn;
+    internal float StageAlpha => Memory.alpha;
+
+    internal void SetStageMemory(bool enabled, float alpha)
+    {
+        isOn = enabled;
+        MemoryCG.alpha = alpha;
+    }
+#endif
+
     public void toggleMemory()
     {
         if (!isOn)

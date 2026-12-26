@@ -18,7 +18,7 @@ using UnityEngine.Localization.Settings;
 using VISUALNOVEL;
 
 [InitializeOnLoad]
-public static class ActorStageTrial
+public static partial class ActorStageTrial
 {
     private const string Timer = "Goldfish.ActorStageTrial.Deadline";
     private const string Yuri = "Dialogue Files/Yuri event DEMO";
@@ -239,6 +239,18 @@ public static class ActorStageTrial
         return result;
     }
 
+    // The P6a trial remains standalone. Extra media trials use the same menu and scene lifetimes.
+    static partial void VisualBoundary(int pass, int index, StageState saved, ref IEnumerator work);
+    private static StageVisuals confirmedVisuals;
+    private static IEnumerator CheckVisuals(int pass, int index, StageState saved)
+    {
+        if (!Environment.GetCommandLineArgs().Contains("-stageVisuals")) yield break;
+        IEnumerator work = null;
+        VisualBoundary(pass, index, saved, ref work);
+        if (work == null) throw new InvalidOperationException("Missing VisualStageTrial.");
+        while (work.MoveNext()) yield return null;
+    }
+
     private static IEnumerator Run()
     {
         while (MainMenu.instance == null || !LocalizationSettings.InitializationOperation.IsDone) yield return null;
@@ -310,6 +322,8 @@ public static class ActorStageTrial
                         watcher.Additions = 0;
                         presenter.Restore(saved);
                         Check(!Text.isBuilding && !Game.prormpt.isShowing, "silent immediate restore");
+                        var restoring = CheckVisuals(pass, i, saved);
+                        while (restoring.MoveNext()) yield return null;
                         var before = Cast.GetCharacter("Yuri");
                         presenter.Restore(saved);
                         float settle = Time.time + 3;
@@ -332,6 +346,12 @@ public static class ActorStageTrial
                     Check(Story.conversation == null && !Story.isRunning && Story.CurrentSegment == null &&
                         HistoryManager.instance.history.Count == history && session == VNManager.Session, "no progress writer");
                 }
+                if (pass != 2 || i != 0)
+                {
+                    var visuals = CheckVisuals(pass, i, saved);
+                    while (visuals.MoveNext()) yield return null;
+                    if (pass == 1 && i == 0 && confirmedVisuals != null) saved = saved.WithVisuals(confirmedVisuals);
+                }
                 if (i == 0) yuri = Cast.GetCharacter("Yuri");
                 Check(yuri == Cast.GetCharacter("Yuri") && yuri.isVisable == (i == 2), "same hidden Yuri reappears");
                 var observed = ObserveStage(target);
@@ -342,6 +362,8 @@ public static class ActorStageTrial
                 }
                 else Check(observed == traces[i], "matches live presentation");
             }
+            var media = CheckVisuals(pass, 3, saved);
+            while (media.MoveNext()) yield return null;
             if (pass == 1)
             {
                 stage = "cancel";

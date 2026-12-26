@@ -14,7 +14,12 @@ namespace VISUALNOVEL
         internal IReadOnlyList<StageActor> Actors { get; }
         internal StageSpeech Speech { get; }
 
-        internal StageState(IEnumerable<StageActor> actors, StageSpeech speech)
+        internal StageVisuals Visuals { get; }
+
+        internal StageState WithVisuals(StageVisuals confirmed) =>
+            new StageState(Actors, Speech, confirmed ?? throw new ArgumentNullException(nameof(confirmed)));
+
+        internal StageState(IEnumerable<StageActor> actors, StageSpeech speech, StageVisuals visuals = null)
         {
             var ordered = actors.ToArray();
             var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -25,6 +30,7 @@ namespace VISUALNOVEL
                 throw new ArgumentException("Unresolved stage speaker.");
             Actors = Array.AsReadOnly(ordered);
             Speech = speech;
+            Visuals = visuals;
         }
     }
 
