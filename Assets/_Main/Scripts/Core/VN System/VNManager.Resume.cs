@@ -105,6 +105,9 @@ namespace VISUALNOVEL
                 var site = candidate.Boundary.Current;
                 Rule = catalog.Resolve(site.Resource, site.Version, site.Locale, site.Id);
                 Opening = opening;
+                if (opening == null && candidate.Boundary.Next?.Id ==
+                    candidate.Boundary.Current.Locale + OpeningResume.Face)
+                    throw new InvalidDataException("route-required");
                 opening?.Check(capture);
                 var session = Detached = new GameSession { File = new VNGameSave() };
                 if (opening == null) session.Trial = StoryRunner.Rebuild(candidate);

@@ -56,7 +56,7 @@ public static class OpeningResumeTrial
             File.Create(Path.Combine(Scratch, "owner-" + Token.ToString("N") + ".lock")).Dispose();
         }
         EditorSceneManager.OpenScene("Assets/Scenes/Main Menu.unity");
-        SessionState.SetFloat(Clock, (float)EditorApplication.timeSinceStartup + 55);
+        SessionState.SetFloat(Clock, (float)EditorApplication.timeSinceStartup + (Args.Contains("-p8Honda") ? 150 : 55));
         EditorApplication.EnterPlaymode();
     }
 
@@ -239,22 +239,150 @@ public static class OpeningResumeTrial
         {
             for (int i = 0; i < 4; i++) { Game.OnUserPrompt_next(); yield return null; }
             var next = player.actions["Next"];
-            Check(next.IsPressed() && Game.Inputs.WaitingForRelease && !Game.Inputs.CanRoute && Count == 1 &&
+            Check(next.IsPressed() && Game.Inputs.WaitingForRelease && !Game.Inputs.CanRoute && Count == plan.HistorySize &&
                 Owner.SettledOpening && Credits(), $"held confirm escaped next={next.IsPressed()} held={Game.Inputs.WaitingForRelease} " +
                 $"canRoute={Game.Inputs.CanRoute} history={Count} key={keyboard.spaceKey.isPressed} device={keyboard.enabled}");
             InputSystem.QueueStateEvent(keyboard, new KeyboardState());
             phase = "fresh confirm";
         }
-        while (!At(7)) yield return null;
+        while (!At(plan.Index + 1)) yield return null;
         Check(plan.Take(Live, Owner.Current).HistoryPayload == capture.HistoryPayload, "cold history");
     }
 
     private static ResumeCapture Damage(OpeningResume plan, ResumeCapture capture)
     {
         Check(ResumeMemory.TryPrepare(capture.Data, plan.Catalog, out var valid, out _), "decode");
-        var altered = new StageVisuals(true, false, valid.Stage.Visuals.Panels.ToArray());
+        var altered = new StageVisuals(!valid.Stage.Visuals.Memory, false, valid.Stage.Visuals.Panels.ToArray());
         return ResumeCapture.FromScratch(new ResumeCandidate(valid.Boundary,
             valid.Stage.WithVisuals(altered), new Dictionary<string, object>()), capture.HistoryPayload);
+    }
+
+    private static IEnumerator ReachHonda()
+    {
+        int row = Locale == "en" ? 215 : 217;
+        phase = "route";
+        MainMenu.instance.ClickStartNewGame();
+        while (Game == null || Game.autoReader == null) yield return null;
+        Game.SendMessage("OnApplicationFocus", true);
+        Time.timeScale = 6;
+        int seen = -1;
+        while (!At(row))
+        {
+            if (Owner.Diagnostic != null) throw new InvalidDataException(Owner.Diagnostic);
+            if (Manager.architect.isBuilding) Manager.architect.ForceComplete();
+            if (Manager.CanAdvance && Game.Inputs.CanRoute && seen != Manager.Presentation && Manager.CurrentSegment?.Line != row)
+            {
+                seen = Manager.Presentation;
+                Game.OnUserPrompt_next();
+            }
+            yield return null;
+        }
+        float end = Time.realtimeSinceStartup + 2;
+        while (Time.realtimeSinceStartup < end) yield return null;
+        Check(Count == 100, "history capacity");
+    }
+
+    private static void RejectEntry(ResumeCandidate valid, string[] records)
+    {
+        string data = Newtonsoft.Json.JsonConvert.SerializeObject(records);
+        var bytes = System.Text.Encoding.UTF8.GetBytes(data);
+        try { ResumeCapture.FromScratch(valid, Convert.ToBase64String(bytes)); }
+        catch (InvalidDataException) { checks++; return; }
+        throw new InvalidDataException("bad history accepted");
+    }
+
+    private static string[] Ledger()
+    {
+        var path = Path.Combine(FilePaths.runtimePath, "Profile", "read-ledger.dat");
+        return File.Exists(path) ? File.ReadAllLines(path).Where(s => s.StartsWith(Locale + ":")).ToArray() :
+            Array.Empty<string>();
+    }
+
+    private static IEnumerator RunHonda()
+    {
+        var plan = new OpeningResume(honda: true);
+        int row = plan.Index + 1;
+        var store = new ResumeScratchStore(Scratch, Token, plan.Catalog, ResumeCandidateTrial.OpeningDependencies);
+        bool control = Args.Contains("-p8Control");
+        ResumeCapture capture;
+        if (Cold)
+        {
+            phase = "cold prepare";
+            var before = Live;
+            Check(store.TryOpenSession(1, false, out capture, out revision, out var problem), "open " + problem);
+            Check(!VNManager.TryResume(capture, plan.Catalog, out _, out _) && Live == before &&
+                !VNManager.StagingResume, "excerpt must not take over chapter");
+            yield return ColdMenu(plan, capture, true);
+            Check(Credits(), "cold history granted credit");
+        }
+        else
+        {
+            yield return ReachHonda();
+            phase = "capture";
+            var session = Live;
+            var wait = Owner.Current;
+            capture = plan.Take(session, wait);
+            if (!control)
+            {
+                Check(ResumeMemory.TryPrepare(capture.Data, plan.Catalog, out var valid, out _), "decode");
+                var records = HistoryManager.instance.history.Select(h => JsonUtility.ToJson(h)).ToArray();
+                RejectEntry(valid, records.Skip(1).ToArray());
+                var swapped = records.ToArray();
+                (swapped[49], swapped[50]) = (swapped[50], swapped[49]);
+                RejectEntry(valid, swapped);
+                int i = Array.FindIndex(records, s => s.Contains("yuri_body_01"));
+                records[i] = records[i].Replace("yuri_body_01", "unknown");
+                RejectEntry(valid, records);
+                var request = new ResumeSaveRequest(plan.Catalog, Owner, plan);
+                Check(request.Poll(snapshot => store.TrySaveSession(1, snapshot, null, out revision, out _)) ==
+                    ResumeSaveRequest.Status.Written, "save " + request.Issue);
+                Check(store.TryOpenSession(1, false, out var opened, out var rev, out var issue) &&
+                    rev == revision && opened.HistoryPayload == capture.HistoryPayload, "reload " + issue);
+                Check(!VNManager.TrySwapOpening(plan, Damage(plan, capture), session, wait, out _) &&
+                    Live == session && Owner.Current == wait && capture.SameLog(), "damaged candidate");
+                Check(VNManager.TrySwapOpening(plan, opened, session, wait, out var reason), "swap " + reason);
+                Game.OnUserPrompt_next();
+                Check(Live != session && Owner != session.Route && session.Route.Current.Terminal &&
+                    !session.Route.Reject(wait, "late"), "old session");
+            }
+        }
+        phase = "review";
+        Time.timeScale = 6;
+        while (!At(row)) yield return null;
+        var runner = Owner;
+        var step = runner.Current;
+        Check(Live.Trial == null && runner.SettledOpening && Manager.GetConversationQueue().Single() == runner.Chapter &&
+            Manager.CurrentSegment.Value.Origin == runner.Origin && step.NextInstruction == row && Count == 100 &&
+            !Manager.CanSkip && capture.SameLog(), "handoff");
+        var ledger = Ledger();
+        var history = HistoryManager.instance;
+        var prior = history.history.ToArray();
+        string digest = Digest(Manager.architect.currentText, prior);
+        history.GoBack();
+        yield return null;
+        Check(history.isViewHistory && !Manager.CanAdvance && Game.dialogueContainer.dialogueText.text ==
+            prior.Last().dialogue.currentDialogue, "last review");
+        history.GoForward();
+        for (int i = 0; i < 10; i++) yield return null;
+        Check(!history.isViewHistory && Game.Inputs.CanRoute && At(row) && ledger.SequenceEqual(Ledger()) &&
+            runner.Current == step && capture.SameLog() && Game.dialogueContainer.nameContainer.nameText.text == "Honda",
+            "review changed live");
+        Check(plan.Take(Live, step).HistoryPayload == capture.HistoryPayload, "post-review readback");
+        phase = "next";
+        int clears = 0;
+        Game.onClear += () => clears++;
+        Game.ConfirmAt(Manager.PromptStartedAt - 1);
+        Check(clears == 0 && Owner.Current == step, "stale input");
+        Game.OnUserPrompt_next();
+        Game.OnUserPrompt_next();
+        while (!At(row + 2, 2)) yield return null;
+        Check(Count == 100 && clears == 2 && runner == Owner && !runner.Reject(step, "stale") &&
+            Owner.Current.NextInstruction == row + 3 && history.history.Take(98).SequenceEqual(prior.Skip(2)) &&
+            history.history[98].dialogue.currentSpeaker == "Honda" && Ledger().Except(ledger).Count() == 1,
+            $"unexpected next clears={clears} speaker={history.history[98].dialogue.currentSpeaker} credit={Ledger().Except(ledger).Count()}");
+        Debug.Log($"P8OPEN memory={row}.1>{row + 2}.2 next={row + 4} records={Count} clears={clears} " +
+            $"prior={digest} credit={Ledger().Except(ledger).Single()} final={Manager.architect.currentText.Length}");
+        phase = "complete";
     }
 
     private static IEnumerator Run()
@@ -270,6 +398,11 @@ public static class OpeningResumeTrial
             InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
         keyboard = InputSystem.AddDevice<Keyboard>();
         yield return Menu();
+        if (Args.Contains("-p8Honda"))
+        {
+            yield return RunHonda();
+            yield break;
+        }
         var plan = new OpeningResume();
         var store = new ResumeScratchStore(Scratch, Token, plan.Catalog, ResumeCandidateTrial.OpeningDependencies);
         if (Args.Contains("-p8Control"))

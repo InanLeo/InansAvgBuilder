@@ -94,6 +94,10 @@ namespace History
                             if (tex != null)
                             {
                                 layer.SetTexture(tex, filePath: LayerData.graphicPath, immediate: true);
+#if UNITY_EDITOR
+                                if (VISUALNOVEL.VNManager.Session?.Route != null)
+                                    VISUALNOVEL.OpeningResume.Bind(layer.currentGraphic, tex);
+#endif
                             }
                             else
                             {

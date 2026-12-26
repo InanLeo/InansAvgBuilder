@@ -38,7 +38,7 @@ namespace VISUALNOVEL
             {
                 inputs = DialogueSystem.instance?.Inputs;
                 if (inputs == null || !inputs.CanRoute || catalog != opening.Catalog || runner != owner.Route ||
-                    initial == null || initial.Instruction != 6 || initial.SegmentOffset != 0 ||
+                    initial == null || initial.Instruction != opening.Index || initial.SegmentOffset != 0 ||
                     (initial.Reason != StoryRunner.Wait.Reveal && initial.Reason != StoryRunner.Wait.Confirm))
                     throw new InvalidOperationException("当前章节不能在此处保存。");
                 inputEpoch = inputs.ResumeInputEpoch;

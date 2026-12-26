@@ -54,7 +54,7 @@ namespace History
             nameText.text = data.currentSpeaker;
             if (nameText.text != string.Empty)
             {
-                ds.dialogueContainer.nameContainer.Show();
+                ds.dialogueContainer.nameContainer.Show(data.currentSpeaker);
             }
             else
             {

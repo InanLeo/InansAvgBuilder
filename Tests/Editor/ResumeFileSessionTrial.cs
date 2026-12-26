@@ -43,6 +43,12 @@ public static partial class ResumeCandidateTrial
             foreach (var actor in candidate.Stage.Actors)
                 Include(Resources.Load<GameObject>("Character Art/" + actor.Definition + "/Character - [" + actor.Definition + "]"));
             Include(Resources.Load<Texture>(FilePaths.resources_backgroundImages + "Shot19"));
+            if (candidate.Boundary.Next?.Id == site.Locale + OpeningResume.Face)
+            {
+                foreach (var id in new[] { "Background05", "Background06", "Background07", "Shot00", "Shot20", "Shot21" })
+                    Include(Resources.Load<Texture>(FilePaths.resources_backgroundImages + id));
+                Include(Resources.Load<AudioClip>(FilePaths.resources_music + "Asako_and_Yuri_maou_bgm_healing15"));
+            }
             foreach (var layer in candidate.Stage.Visuals.Panels.SelectMany(p => p.Layers).Where(l => !l.Empty))
                 Include(Resources.Load<Texture>(layer.Asset));
             foreach (var track in candidate.Stage.Audio.Tracks) Include(Resources.Load<AudioClip>(track.Asset));
