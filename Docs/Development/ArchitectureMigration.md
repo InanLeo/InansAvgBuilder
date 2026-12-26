@@ -713,6 +713,32 @@ Every presenter must define four behaviors.
 
 **Fallback.** Revert a single medium at the next session boundary. Keep a single writer for every property.
 
+### P6a isolated actor and dialogue trial from `608d004` (2026-12-26 UTC)
+
+**Status.** Editor-only, opt-in foundation on `codex/goldfish-p6-stage-state`. The production entry, P5 runner, commands, history, slots and authored sources are unchanged. P6 remains open. The probe supplies explicit logical results for three selected waits and compares against production presenters in a separate scene. No live P5 session publishes these results yet.
+
+**Runner contract.** [StageState](../../Assets/_Main/Scripts/Core/Stage/StageState.cs) freezes a back-to-front cast including hidden actors, their definition keys, display names, priority, pose, facing, per-layer sprite keys and absolute highlight. Unspecified pose and layer inputs use prefab defaults. [StagePresenter](../../Assets/_Main/Scripts/Core/Stage/StagePresenter.cs) binds one idle scene and session and refuses active legacy playback. Give it a fresh empty cast, a ready dialogue canvas and the existing typewriter. Keep it exclusive to this medium for that session.
+
+1. At an admitted operation boundary, resolve aliases and expressions once. Supply the speaker ID separately from the expanded label, the immutable edition and visible line and part, the expanded prefix and segment, and the segment speed. The proposal contains no scene handles. `Present(target, fadeActors)` uses the existing typewriter and optional 0.3 second visibility fades. The other pose inputs must already represent settled targets. The runner owns delays, command grouping, automatic highlight decisions and eligibility for fast-forward.
+2. Retain the operation alongside the P5 step. `FastForward(op)` settles only that operation. `TryConfirm(op, out state)` consumes a completed presentation once. The runner checks that its own step is still current before publishing the returned immutable value and completing its wait. Keep the next instruction, branch stack, read credit and prompt ownership in the runner.
+3. `Cancel(op)` invalidates pending work and stops only its reveal and fades. Discard provisional views at scene retirement or apply a compatible confirmed state. `Restore(state)` resolves every required definition, prefab, layer and sprite before applying absolute values. It sets label and type directly, without triggering randomized speaking animation, command dispatch, history capture or audio. A smaller roster or changed definition needs a fresh scene in this slice.
+
+**Reproduction.** Make a disposable P0 copy with company `P0Isolation`, a unique product starting with `GoldfishP6a`, empty data directories and no Git metadata. Place [ActorStageTrial.cs](../../Tests/Editor/ActorStageTrial.cs) at `Assets/ActorStageTrial.cs` in the copy for access to internal members. Run Unity 6000.3.8f1 with `-batchmode -nographics -noaudio -job-worker-count 2 -projectPath <copy> -executeMethod ActorStageTrial.Begin -logFile <fresh-log>`. Repeat in a fresh process with `-trialEnglish`. Let the probe exit. Menu transitions can write disposable settings.
+
+**Evidence.** In `Goldfish-P6a-608d004`, `zh-settled.log` passed 263/263 checks and `en-settled.log` passed 260/260. Each process exited 0 with no runtime errors during the probe. Each used Main Menu and New Game three times. The first leg dispatched selected unmodified actor commands and sought to real speech through `Say`. The second presented independent result fixtures continuously, retaining the first confirmed state in memory. The third used a recreated Game Scene, applied that retained state twice and presented the remaining two results. The fixture retires the opening and empty queue before each stage leg. It grants no read credit. No slot or preview was produced.
+
+| Checkpoint | zh-Hans row.part and view digest prefix | English row.part and view digest prefix |
+| --- | --- | --- |
+| HondaL shown as Honda, Yuri hidden | 217.1 `81442C63EB9D39FA` | 215.1 `84FAA3753145A04A` |
+| Asako speaking, HondaL dimmed | 219.2 `A3CC6720BA83891F` | 217.2 `73ED42A2F0C0F351` |
+| Same Yuri reappears, HondaL hidden | 365.2 `BC2FC36B8BC6C192` | 367.2 `5824C54EBD73EF29` |
+
+The measured view trace matched across all three legs in each language. It includes text hash, name, font, speed, order, anchors, scale and sprite names. Separate checks cover identity, per-layer facing and tint, highlight, label visibility, typing completion, hidden reuse and scene disposal. Chinese text hashes also matched the independent QA recording from `c76ed53b` at cursors 216, 218 and 364. An observer on the persistent SFX root detected a test child and zero additions during both restores through settling. Cancellation, late and duplicate completion, fast-forward, rejected sprite input, separate instance and definition, narration and prefab defaults were exercised.
+
+The first abbreviated control omitted the narrator's WA speed reset. Retaining that preceding row corrected the comparison. The first English run matched the views but logged two localization preload errors after Home. Waiting for initialization before and after each test locale selection removed those errors. Production locale handling is unchanged. The known pre-Play SearchDatabase exception recurred. DOTween safe mode reported 428 and 416 missing targets respectively, predominantly RawImage. Their individual origins were not traced. About 23 minutes including shared Editor waits and the initial import. No human review.
+
+**Boundaries and next work.** This checks selected actor and dialogue states in memory. It skips intervening story content. No player build, foreground input, visual or timing sign-off, cold save, branch resume or full-stage result. The production hidden-actor and history defects remain. P5 integration must supply confirmed command results and select one writer at session creation. P6b should add panel identities and per-depth empty, image or video targets with explicit video audio, memory and filter values. Use absolute filter state and retire owned transitions and video targets on replacement. Keep sustained channels and one-shot event verification separate for P6c. Compare the complete route with the QA stage comparator only after all media supply observations. Roll back by opening a fresh session on the unchanged legacy path.
+
 ## P7 — Prove restoration in memory before writing new saves
 
 ### P7a — Define a resumable point

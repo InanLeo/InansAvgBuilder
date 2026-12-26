@@ -42,6 +42,14 @@ namespace CHARACTERS
             this.layer = layer;
         }
 
+#if UNITY_EDITOR
+        internal void ApplyStageFacing(bool left)
+        {
+            isFacingLeft = left;
+            renderer.transform.localScale = new Vector3(left ? 1 : -1, 1, 1);
+        }
+#endif
+
         public void SetSprite(Sprite sprite)
         {
             renderer.sprite = sprite;
