@@ -1,6 +1,7 @@
 #requires -Version 7.4
 # Install or remove passive observation calls only in an exact disposable source copy.
-param([Parameter(Mandatory)][string]$Project, [switch]$Remove)
+# The optional Yuri traversal also redirects both data roots to a fresh, private test directory.
+param([Parameter(Mandatory)][string]$Project, [switch]$Remove, [switch]$YuriRoute)
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath $Project).Path
 $source = (Resolve-Path -LiteralPath "$PSScriptRoot/..").Path
@@ -30,6 +31,21 @@ $sites = @(
     @('Dialogue/Managers/StoryRunner.Stage.cs','ConfirmedStage = result;', '', 'Confirmed(result.Speech.Line);'),
     @('Stage/ResumeScratchStore.cs','using var lease = Lease(true);', 'Trace("scratch-write");','')
 )
+$probe = 'global::ResumeCandidateTrial.'
+if ($YuriRoute) {
+    if (!(Test-Path -LiteralPath "$root/Assets/YuriJourney.cs")) { throw 'Missing route probe' }
+    $probe = 'global::YuriJourney.'
+    $sites = @(
+        @('Characters/CharacterHighlighter.cs','DehighlightAllExcept(speaker);','SpeakerDelay(1);',''),
+        @('Characters/CharacterHighlighter.cs','if (Superseded()) yield break;','SpeakerDelay(-1);',''),
+        @('Characters/CharacterHighlighter.cs','yield return new WaitForSeconds(waitTime);','SpeakerDelay(1);','SpeakerDelay(-1);'),
+        @('Conmmands/CommandManager.cs','if (commandName.Contains(SUB_COMMAND_IDENTIFIER))','Command(commandName, args);',''),
+        @('Dialogue/Managers/ConversationManager.cs','yield return BuildDialogue(segment.dialogues, segment.appendText);','','Segment();'),
+        @('Dialogue/Managers/ConversationManager.cs','while (!userPrompt)','Prompt();',''),
+        @('IO/FilePaths.cs','public static readonly string root = $"{Application.dataPath}/gameData/";','','','public static readonly string root = global::YuriJourney.Profile + "gameData/";'),
+        @('IO/FilePaths.cs','return "Assets/Appdata/";','','','return global::YuriJourney.Profile + "Appdata/";')
+    )
+}
 $updates = @{}
 foreach ($site in $sites) {
     $relative = "Assets/_Main/Scripts/Core/$($site[0])"
@@ -46,9 +62,10 @@ foreach ($site in $sites) {
     $pattern = '(?m)^([ ]*)' + [regex]::Escape($site[1]) + '(\r?\n)'
     $hits = [regex]::Matches($content, $pattern)
     if ($hits.Count -ne 1) { throw "Probe site changed $relative $($site[1])" }
-    $before = $hits[0].Groups[1].Value + 'global::ResumeCandidateTrial.'
+    $before = $hits[0].Groups[1].Value + $probe
     $newline = $hits[0].Groups[2].Value
     $line = $hits[0].Value
+    if ($site.Count -gt 4) { $line = $hits[0].Groups[1].Value + $site[4] + $newline }
     if ($site[2]) { $line = $before + $site[2] + $newline + $line }
     if ($site[3]) { $line += $before + $site[3] + $newline }
     $updates[$path].modified = $content.Replace($hits[0].Value, $line)

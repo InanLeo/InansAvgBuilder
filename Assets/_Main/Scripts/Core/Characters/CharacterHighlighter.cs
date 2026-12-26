@@ -14,6 +14,10 @@
         [SerializeField] public bool isHighlightingEnabled = true;
 
         private Character currentSpeaker = null;
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+        private object latestSpeech;
+        private readonly Dictionary<Character, object> mouths = new();
+#endif
 
         private void Awake()
         {
@@ -51,6 +55,12 @@
         private IEnumerator HandleSpeakerHighlight(string speakerName)
         {
             Character speaker = characters.Find(c => c.name == speakerName);
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+            var route = VISUALNOVEL.VNManager.Session.Route;
+            object ticket = route != null ? latestSpeech = new object() : null;
+            bool Superseded() => route != null && (route != VISUALNOVEL.VNManager.Session.Route ||
+                route.Current?.Terminal != false || latestSpeech != ticket || !characters.Contains(speaker));
+#endif
 
             if (speaker != null && !isHighlightingEnabled)
             {
@@ -61,7 +71,11 @@
 
 
                 // 如果当前说话人和上一个说话人是同一个，则继续动画但不取消高亮
-                if (speaker != null && speaker == currentSpeaker)
+                if (speaker != null && speaker == currentSpeaker
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+                    && (route == null || speaker.highlighted)
+#endif
+                )
                 {
                     yield return ContinueSpeakingAnimation(speaker);
                 }
@@ -72,8 +86,15 @@
 
                     if (speaker != null)
                     {
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+                        // Another line may have begun during the authored selection delay.
+                        if (Superseded()) yield break;
+#endif
                         currentSpeaker = speaker;
                         yield return speaker.Highlight();
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+                        if (route != null && Superseded()) yield break;
+#endif
                         yield return ContinueSpeakingAnimation(speaker);
                     }
                 }
@@ -103,11 +124,24 @@
                     Sprite expressionSprite = configData.sprites[randomExpression];
                     Sprite emptySprite = character.GetSprite("empty");
 
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+                    var route = VISUALNOVEL.VNManager.Session.Route;
+                    object mouth = route != null ? mouths[speaker] = new object() : null;
+#endif
                     character.TransitionSpreite(expressionSprite, 3);
 
                     float waitTime = Random.Range(1f, 2f);
                     yield return new WaitForSeconds(waitTime);
 
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+                    if (route != null)
+                    {
+                        if (!mouths.TryGetValue(speaker, out var active) || active != mouth) yield break;
+                        mouths.Remove(speaker);
+                        if (VISUALNOVEL.VNManager.Session.Route != route || route.Current?.Terminal != false ||
+                            !characters.Contains(speaker)) yield break;
+                    }
+#endif
                     character.TransitionSpreite(emptySprite, 3);
                 }
             }

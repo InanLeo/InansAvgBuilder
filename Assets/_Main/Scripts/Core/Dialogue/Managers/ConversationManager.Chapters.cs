@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -13,6 +13,7 @@ namespace DIALOGUE
     {
         private readonly List<(StoryRunner.Step Owner, CoroutineWrapper Handle)> chapterHandles = new();
 
+#if UNITY_EDITOR
         private Coroutine StartChapterTrial(StoryRunner runner, Conversation source)
         {
             CommandManager.instance.EnableOperationOwnership();
@@ -33,11 +34,17 @@ namespace DIALOGUE
             return trialProcess;
         }
 
+#endif
+
         // Only the reviewed command windows and disposable QA resources can run here.
         private static int ChapterWindow(Conversation source)
         {
             var origin = source.Origin;
+#if UNITY_EDITOR
             if (origin == null) return !source.HasOriginRecord && source.Count <= 16 && source.file == "" ? source.Count : 0;
+#else
+            if (origin == null) return 0;
+#endif
             if (origin.Parent != null) return 0;
             string key = origin.ResourceKey;
             if (key.StartsWith("Dialogue Files/P5QA_", StringComparison.Ordinal)) return Math.Min(64, source.Count);
@@ -51,6 +58,7 @@ namespace DIALOGUE
             };
         }
 
+#if UNITY_EDITOR
         private static bool Supported(CommandProjection call, bool authored)
         {
             if (call.Definition == null) return false;
@@ -102,6 +110,8 @@ namespace DIALOGUE
             if (!runner.ActivateChapter(source, window)) runner.RejectIncoming(source, 1, "章节切换已失效。");
         }
 
+#endif
+
         private void CancelChapterOperations()
         {
             CommandManager.instance?.CancelOperations();
@@ -132,7 +142,8 @@ namespace DIALOGUE
             foreach (var command in line.commandData.commands)
             {
                 if (runner.Current != step) yield break;
-                if (command.name == "SetLayerMedia" && (GraphicPanelManager.instance?.GetPanel("Cinematic") == null ||
+                if (command.name == "SetLayerMedia" && (command.arguments.Length < 2 ||
+                    GraphicPanelManager.instance?.GetPanel(command.arguments[0]) == null ||
                     Resources.Load<Texture>(FilePaths.resources_backgroundImages + command.arguments[1]) == null))
                 {
                     runner.Reject(step, "过场图层或图片缺失。");
@@ -147,6 +158,7 @@ namespace DIALOGUE
                     runner.Reject(step, $"指令未能启动 {command.name}。");
                     yield break;
                 }
+                if (wait && Route == runner) waitingCommand = handle;
                 chapterHandles.Add((step, handle));
                 PollOperations(runner);
                 while (runner.Current == step && runner.WaitingOperation != Guid.Empty)
@@ -154,6 +166,7 @@ namespace DIALOGUE
                     yield return null;
                     PollOperations(runner);
                 }
+                if (wait && Route == runner) waitingCommand = null;
             }
             runner.FinishCommands(step);
         }

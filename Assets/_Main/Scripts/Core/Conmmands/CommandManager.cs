@@ -95,8 +95,17 @@ namespace COMMANDS
             return true;
         }
 
-#if UNITY_EDITOR
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
         internal Guid ExecutingId => executing?.ID ?? Guid.Empty;
+        internal bool OwnsOperations => ownsOperations;
+
+        internal void ReleaseOperationOwnership()
+        {
+            CancelOperations();
+            if (activeProcess.Count != 0 || interruptions.Count != 0)
+                throw new InvalidOperationException("指令尚未结束，无法交接会话。");
+            ownsOperations = false;
+        }
 
         // Drive nested iterators in the handler's scope, leaving engine waits to Unity. A parallel
         // operation registering a callback after yielding must still bind to its own command.
@@ -302,7 +311,7 @@ namespace COMMANDS
             if (ownsOperations)
             {
                 var handle = cmd.runningProcess = new CoroutineWrapper(this, null) { OperationId = cmd.ID };
-#if UNITY_EDITOR
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
                 handle.Attach(StartCoroutine(RunOwned(cmd)));
 #else
                 handle.Attach(StartCoroutine(RunningProcess(cmd)));

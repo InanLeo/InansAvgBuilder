@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
 using System;
 using System.Collections.Generic;
 

@@ -1064,6 +1064,18 @@ The activation trial with temporary observation probes in a disposable Editor co
 
 **Fallback.** Keep the last verified production path and the P1 safeguards if any critical route fails. Preserve both save generations and the supported route to read each.
 
+### Opt-in chapter traversal (2026-12-26 UTC)
+
+**Entry.** [Bilingual Yuri traversal](../../Tests/YuriJourney.md) covers New Game through the first two Tsumugi prompts. Use an explicitly requested isolated batch session only. One runner advances the chapter and segment cursor. The same presenters, controls and command delegates remain responsible for rendering, input and effects. The trial checks exact resources and raw arguments before activation. A new session retires the old operations and restores the ordinary scheduler. No new player slot, save conversion, scene binding or production default is enabled.
+
+**Coverage.** The final editable source checks compiled 146 runtime sources with and without the opt-in symbol. QA `6f7ea29` passed 82/82. In four isolated Editor runs the ordered text, commands, prompts, six steady samples and private ledger agreed across 665 Chinese and 666 English observations per pair. Each old run reported six destroyed RawImage errors. Each opted-in traversal reported zero runtime errors. Missing glyphs and a destroyed CanvasGroup warning remain separate. The stricter trial retains the identities of images being cleared and rejects superseded speaker requests. See [the detailed evidence](../../Tests/YuriJourney.md#evidence-boundaries) for first actionable timing, the earlier rapid differences and the separate rapid check.
+
+**Adjacent gates.** The integrated startup selector and seven fixture, preflight and evidence files match the corresponding blobs from `8a5c95b` and `9ca1787`. In the existing disposable Editor copy the test identity guard alone was narrowed to its exact private company and product. Normal and first-frame menu checks passed 35/35 and 41/41 with zero preload errors. A fresh export fixture at `c94b5ac` passed all nine editions. LF export, single Natasha drift, changed map and missing source were refused. The historical Windows build report below describes its own source count and compile flags. A new export needs a new manifest.
+
+**Independent recovery.** QA `d33300a` tested `5482f44` in two processes (162 and 253 checks). Load, confirmation, focus loss and a same-frame modal open/close all refused the staged swap. Explicit release, exit and retry reached the expected live prompt without crediting review. This is the separate P7 path.
+
+**Pending.** The default remains the legacy route. The trial is not a full chapter save adapter. Keep later chapters, their unresolved dispatches, actual standalone opt-in execution and human review open.
+
 ### Windows locale preload at `b5caf58` (2026-12-26 UTC)
 
 [Main Menu startup evidence](../../Tests/LocaleStartup.md) records a separate selector patch and two diagnostic builds. The selector binds in Start, keeps the latest requested button, waits for successful localization initialization before assignment and retires queued work on disable. The prior default and English launches each logged a preload failure despite successful settled checks. The fixed player passed six launches, including a repeat on the same output. Default and English first-frame samples were English before the Chinese menu default settled. Two isolated Editor runs passed 35 and 41 checks with no preload errors. Existing Editor SearchDatabase errors remain. Confirm first paint, focus, immediate New Game and return to menu manually. This leaves P8 route acceptance open.

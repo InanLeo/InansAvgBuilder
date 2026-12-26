@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
 using System;
 using Signal = DIALOGUE.DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal;
 
@@ -75,7 +75,9 @@ namespace DIALOGUE
 
         private void Fail(string resource, int row, string reason)
         {
+#if UNITY_EDITOR
             RetireStage();
+#endif
             if (ChapterTrial) ClearOperations();
             Diagnostic = $"{resource}:{row}: {reason}";
             Current = new Step(row - 1, -1, Wait.Unsupported, false);
@@ -84,7 +86,9 @@ namespace DIALOGUE
         // Session teardown owns the whole runner, including work that has no pending step yet.
         internal void Cancel()
         {
+#if UNITY_EDITOR
             RetireStage();
+#endif
             if (ChapterTrial)
             {
                 ClearOperations();
@@ -102,7 +106,14 @@ namespace DIALOGUE
             {
                 launched = 0;
                 Chapter.SetProgress(index);
+                bool command = lines[index].hasComands;
+                bool more = !command && part + 1 < lines[index].dialoguesData.segments.Count;
+                int next = more ? index : index + 1;
+                while (next < lines.Length && lines[next] == null) next++;
+                Current = new Step(index, command ? -1 : part, command ? Wait.Commands : Wait.Reveal, more, next);
+                return;
             }
+#if UNITY_EDITOR
             if (actorWindow != null)
             {
                 bool more = part + 1 < lines[index].dialoguesData.segments.Count;
@@ -113,7 +124,9 @@ namespace DIALOGUE
                 bool more = part + 1 < lines[index].dialoguesData.segments.Count;
                 Current = new Step(index, part, Wait.Reveal, more, more ? index : branches[index].Next);
             }
-            else if (lines[index].hasComands)
+            else
+#endif
+            if (lines[index].hasComands)
                 Current = new Step(index, -1, Wait.Commands, false);
             else
                 Current = new Step(index, part, Wait.Reveal, part + 1 < lines[index].dialoguesData.segments.Count);
@@ -126,6 +139,7 @@ namespace DIALOGUE
                 AdvanceChapter(step);
                 return;
             }
+#if UNITY_EDITOR
             if (branches != null && step.NextInstruction != step.Instruction)
             {
                 if (SourceIntact(step.Instruction)) EnterBranch(step.NextInstruction);
@@ -138,6 +152,7 @@ namespace DIALOGUE
             }
             if (FlowerTrial && step.NextInstruction == parentIndex)
                 Origin = Origin.Parent;
+#endif
             if (step.NextInstruction < lines.Length)
                 Enter(step.NextInstruction, step.NextSegmentOffset);
             else
@@ -146,7 +161,10 @@ namespace DIALOGUE
 
         internal Input Confirm(Step step, int frame)
         {
-            if (step == null || step != Current || Reviewing || (StageTrial && SessionChanged) || frame <= lastFrame ||
+#if UNITY_EDITOR
+            if (Reviewing || (StageTrial && SessionChanged)) return Input.Rejected;
+#endif
+            if (step == null || step != Current || frame <= lastFrame ||
                 (step.Reason != Wait.Reveal && step.Reason != Wait.Confirm)) return Input.Rejected;
 
             lastFrame = frame;
@@ -161,7 +179,9 @@ namespace DIALOGUE
 
         internal bool Complete(Step step)
         {
+#if UNITY_EDITOR
             if (StageTrial && (SessionChanged || step?.Reason == Wait.Reveal || HasMediaCommand(step))) return false;
+#endif
             return CompleteCore(step);
         }
 

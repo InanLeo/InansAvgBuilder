@@ -12,6 +12,15 @@ namespace VISUALNOVEL
         internal StoryRunner Trial;
         internal object Presentation = new object();
 #endif
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+        internal StoryRunner Route;
+        internal StoryRunner ActiveChapter => Route ??
+#if UNITY_EDITOR
+            (Trial?.ChapterTrial == true ? Trial : null);
+#else
+            null;
+#endif
+#endif
         internal VNGameSave File;
         internal List<Conversation> PendingQueue;
         internal readonly Dictionary<string, VariableStore.Database> Databases = VariableStore.CreateDatabases();
@@ -36,6 +45,15 @@ namespace VISUALNOVEL
             if (Session.Trial != null && DialogueSystem.instance != null)
                 DialogueSystem.instance.conversationManager.StopConversation();
 #endif
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+            if (Session.Route != null)
+            {
+                if (DialogueSystem.instance != null) DialogueSystem.instance.conversationManager.StopConversation();
+                else Session.Route.Cancel();
+                if (COMMANDS.CommandManager.instance != null)
+                    COMMANDS.CommandManager.instance.ReleaseOperationOwnership();
+            }
+#endif
             Session = new GameSession { File = file, PendingQueue = queue };
 #if UNITY_EDITOR
             if (Application.isBatchMode && Application.companyName == "P0Isolation" &&
@@ -43,6 +61,11 @@ namespace VISUALNOVEL
                 file?.newGame == true && queue == null && instance == null && MainMenu.instance != null &&
                 System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-goldfishChapterTrial") >= 0)
                 Session.Trial = StoryRunner.ForChapters();
+#endif
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+            if (Session.ActiveChapter == null && file?.newGame == true && queue == null && instance == null &&
+                MainMenu.instance != null && ConversationManager.YuriRouteRequested())
+                Session.Route = StoryRunner.ForChapters();
 #endif
             if (instance != null)
                 instance.GetComponent<VNDatabaseLinkSetup>().SetupExternalLinks();
@@ -97,6 +120,9 @@ namespace VISUALNOVEL
 #if UNITY_EDITOR
             if (RetirePendingResume()) return;
             Session.Trial?.Cancel();
+#endif
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+            Session.Route?.Cancel();
 #endif
             instance = null;
             Session = new GameSession();

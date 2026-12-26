@@ -29,8 +29,8 @@ namespace DIALOGUE
         private LogicalLineManager logicalLineManager;
 
         public Conversation conversation =>
-#if UNITY_EDITOR
-            Trial?.ChapterTrial == true ? Trial.Chapter :
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+            VISUALNOVEL.VNManager.Session.ActiveChapter is StoryRunner active ? active.Chapter :
 #endif
             (conversationQueue.isEmpty() ? null : conversationQueue.top);
         public int conversationProgress => conversation?.GetProgress() ?? -1;
@@ -56,8 +56,15 @@ namespace DIALOGUE
         internal void SkipCommand()
         {
             // A generic prompt could leak into new speech if the command finished this frame.
-            if (WaitingForCommand)
-                CommandManager.instance.StopCurrentProcess();
+            if (!WaitingForCommand) return;
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+            if (Route != null)
+            {
+                CommandManager.instance.EndOperation(waitingCommand.OperationId, true);
+                return;
+            }
+#endif
+            CommandManager.instance.StopCurrentProcess();
         }
 
         internal bool CanSkip => VN_Configuration.activeConfig?.skipUnreadText == true ||
@@ -117,8 +124,8 @@ namespace DIALOGUE
         }
 
         public Conversation[] GetConversationQueue() =>
-#if UNITY_EDITOR
-            Trial?.ChapterTrial == true ? Trial.Chapters :
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+            VISUALNOVEL.VNManager.Session.ActiveChapter is StoryRunner active ? active.Chapters :
 #endif
             conversationQueue.GetReadonly();
 
@@ -127,6 +134,13 @@ namespace DIALOGUE
 
         private void Onuserprompt_Next()
         {
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+            if (Route != null)
+            {
+                if (WaitingForCommand) { SkipCommand(); return; }
+                if (!architect.isBuilding && !awaitingAdvance) return;
+            }
+#endif
 #if UNITY_EDITOR
             if (Trial != null)
             {
@@ -150,6 +164,9 @@ namespace DIALOGUE
 
         public Coroutine StartConversation(Conversation conversation)
         {
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+            if (Route != null) return StartYuriRoute(Route, conversation);
+#endif
 #if UNITY_EDITOR
             if (Trial != null) return StartTrial(Trial, conversation);
 #endif
@@ -177,6 +194,13 @@ namespace DIALOGUE
 
         public void StopConversation()
         {
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+            if (Route != null)
+            {
+                Route.Cancel();
+                CancelChapterOperations();
+            }
+#endif
             ClearSegmentSource();
 #if UNITY_EDITOR
             if (Trial != null) StopTrial(Trial);
@@ -353,13 +377,24 @@ namespace DIALOGUE
                 DL_DIALOGUE_DATA.DIALOGUE_SEGMENT segment = line.segments[i];
 
                 PendingSegment = owner.SegmentSource(localIndex, i + 1);
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+                var runner = Route;
+                var signal = runner?.Current;
+#endif
                 yield return WaitForDialogueSegmentSignalToBeTriggered(segment);
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+                if (runner != null && !AcceptSignal(runner, signal, localIndex, i)) yield break;
+                var reveal = runner?.Current;
+#endif
                 ResetPresentation();
                 Presenting = true;
                 CurrentSegment = PendingSegment;
                 PendingSegment = null;
 
                 yield return BuildDialogue(segment.dialogues, segment.appendText);
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+                if (runner != null && (runner != Route || !runner.Complete(reveal))) yield break;
+#endif
             }
 
         }

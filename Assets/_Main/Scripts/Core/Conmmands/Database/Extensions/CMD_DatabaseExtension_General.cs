@@ -130,8 +130,8 @@ namespace COMMANDS
             
             TextAsset file = Resources.Load<TextAsset>(filePath);
 
-#if UNITY_EDITOR
-            if (VISUALNOVEL.VNManager.Session.Trial is StoryRunner runner && runner.ChapterTrial)
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+            if (VISUALNOVEL.VNManager.Session.ActiveChapter is StoryRunner runner)
             {
                 var id = CommandManager.instance.ExecutingId;
                 if (file == null) throw new InvalidOperationException($"找不到章节资源 {filePath}。");

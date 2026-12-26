@@ -81,6 +81,43 @@ namespace COMMANDS
                 blendTex = Resources.Load<Texture>(FilePaths.resources_blendTextures + blendTexName);
             }
 
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+            // A panel owns its coroutines even after the command iterator exits. Keep
+            // non-blocking clears addressable through replacement and fast-forward.
+            if (VISUALNOVEL.VNManager.Session.Route != null && CommandManager.instance.ExecutingId != Guid.Empty)
+            {
+                var owner = GraphicPanelManager.instance;
+                var clearing = new List<(GraphicLayer layer, GraphicObject graphic, Coroutine fade)>();
+                bool found = layer == -1;
+                foreach (var target in panel.layers)
+                {
+                    if (layer != -1 && target.layerDepth != layer) continue;
+                    found = true;
+                    var retiring = new List<GraphicObject>(target.oldGraphics);
+                    if (target.currentGraphic != null) retiring.Add(target.currentGraphic);
+                    foreach (var graphic in retiring)
+                    {
+                        if (immediate) graphic.Destory();
+                        else clearing.Add((target, graphic, graphic.FadeOut(transitionSpeed, blendTex)));
+                    }
+                }
+                if (!found) throw new InvalidOperationException($"找不到图层 {panelName}/{layer}。");
+                if (clearing.Count == 0) yield break;
+                CommandManager.instance.OnInterruption(_ =>
+                {
+                    foreach (var item in clearing)
+                    {
+                        if (item.graphic.renderer == null || (item.layer.currentGraphic != item.graphic &&
+                            !item.layer.oldGraphics.Contains(item.graphic))) continue;
+                        if (owner != null && item.fade != null) owner.StopCoroutine(item.fade);
+                        // Retire the original image only. Never clear a successor's layer.
+                        item.graphic.Destory();
+                    }
+                });
+                while (clearing.Exists(item => item.graphic.renderer != null)) yield return null;
+                yield break;
+            }
+#endif
             if(layer == -1)
             {
                 panel.Clear(transitionSpeed,blendTex,immediate);
@@ -173,7 +210,7 @@ namespace COMMANDS
 
             if(graphic is Texture)
             {
-#if UNITY_EDITOR
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
                 if (CommandManager.instance.ExecutingId != System.Guid.Empty)
                 {
                     // The fade belongs to the panel manager. Stopping the command alone leaves it alive.
