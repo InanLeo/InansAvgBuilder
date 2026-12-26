@@ -92,3 +92,26 @@ Require equivalence with uninterrupted play at the target and on the next action
 **4. Bilingual audit and handoff · deferred.** Revisit if repeated cross-day review becomes costly. Compare two rounds of edits with ordinary diffs. Require one-to-many pairing, reopening on context changes and no missed revisions. The review record must never become a second source of dialogue.
 
 **5. Verification evidence registry · deferred.** Revisit if conflicting results across revisions recur. A trial must distinguish old trace replay, current Editor execution and standalone builds. Reject mismatched content, code or build evidence. Measure time saved before automating test selection.
+
+## Director workflow acceptance gates
+
+**Scope.** These are acceptance criteria. Workbench `504d729` demonstrates replay of a pinned, saved Simplified Chinese Yuri opening in an isolated Editor. Its batch check held line 71 for 0.75 seconds. That observation leaves the first human input and repeated draft use unverified. Report each pass with its tested routes, locales and environment.
+
+| Gate | Required demonstration |
+| --- | --- |
+| **G1 · Saved route and handoff** | Replay from Main Menu into Game View. Let the authored `next()` own Yuri 29–30. At 71, hold confirm across handoff, release and wait three seconds without advancement. One fresh press starts the entrance sequence exactly once. Repeat with cancellation, focus loss and a stale request. |
+| **G2 · Current draft** | Freeze the selected revision. In a disposable copy compare the intended edit with the actual Unity import and live origin. Change Yuri 71 text, then try a separate change to the move at 76. Offer handoff at 71 to watch 76 overlap Asako's entrance at 81. Reject a stale import. Show **隔离草稿** and the revision. Use the candidate's own resource, version, locale, route and segment for temporary positioning. Never grant read credit, write progress or borrow a published ID. |
+| **G3 · Dependency integrity** | Check encoding, imported text, P4 command semantics and resolved actor, prefab, layer and sprite identities against their authoritative sources. Reordering aliases must invalidate affected results even when both prefabs load. Preserve legacy bindings until explicitly reviewed. |
+| **G4 · Designer handoff** | A designer independently edits, plays, checks the result, exits, revises and repeats. Recover from an external source change without losing the draft or Undo. Require no manual project setup, data cleanup or log inspection. Record time to control and time back to editing. G4 qualifies only the demonstrated scope for daily use. |
+| **G5 · Production Apply** | Keep **应用到草稿** separate from publication. Until all readers pin one edition, export reviewed candidates only. Recheck the base, both locales, dependencies, full segment map and legacy compatibility. Interrupt staging and activation separately. Verify atomic selection of a complete edition, rollback, old saves and another chapter's read credit after restart. |
+| **G6 · Fast entry** | After P6/P7, restore a compatible earlier snapshot and replay forward. Compare stage, history, variables, return path and first subsequent action against uninterrupted play. Reject stale snapshots and fall back to normal replay. |
+
+**Replay interface.** The runtime grants exclusive replay control only in verified isolation, exposes the current session, presentation sequence, segment and input owner together, and atomically accepts at most one advance for the expected wait. Reject stale or competing inputs. On release or cancellation, retire queued requests and require fresh input. Director requests actions through this boundary. The runtime remains the sole progress writer.
+
+**Minimum evidence.** Attach runtime revision, imported versions, resolved dependencies, requested and observed stops, and check results to each candidate. Invalidate affected reviews on change. Items 4 and 5 remain deferred.
+
+### Text presentation in Director
+
+Support expressive bilingual typography and procedural text in three linked views. **原文** preserves authored tags and placeholders. **分段** shows speed, waits, append or replace behavior and legal handoffs. **呈现** uses explicit test values and locale to show font fallback, missing glyphs, wrapping and overflow. Flag unknown tags and unresolved values without sampling live player input. Compare Yuri 8 and Natasha 35 against Game View for timed and manual appends, checking each language independently.
+
+**Design sources.** Nan confirmed the [GDD updated 2026-02-25](https://docs.google.com/document/d/18EWQMo9nsJqZau3dTKxuDtKRqEmFK54s/edit) as the design reference and requested expressive bilingual typography. Check intent against current decisions and runtime behavior. The [TDD updated 2025-02-28](https://docs.google.com/document/d/14HBxjEspbrXZ07DgPX-BkWAGr5uPwHUAeB9TzYcl0k4/edit) provides historical context. The 2024 GDD and LDD in the [project folder](https://drive.google.com/drive/folders/1BUw3gIG2AtAGyiGKOwJM8ibgEQ9QHj-i) mix in unrelated template material. Modification dates alone do not establish authority.
