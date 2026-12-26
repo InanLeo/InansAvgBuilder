@@ -111,9 +111,17 @@ namespace DIALOGUE
             return trialProcess;
         }
 
+        internal void RenewReviewPrompt() => PromptStartedAt = Time.realtimeSinceStartupAsDouble;
+
         internal void ConfirmTrial(StoryRunner runner)
         {
-            if (!allowUserprompts || runner != Trial) return;
+            if (runner != Trial) return;
+            if (runner.Reviewing)
+            {
+                runner.NavigateReview(runner.Current, runner.ReviewView, VISUALNOVEL.ReviewHistory.Direction.Forward);
+                return;
+            }
+            if (!allowUserprompts) return;
             if (runner.StageTrial && presented?.Reason == Wait.Reveal)
             {
                 runner.AccelerateStage(presented, runner.PendingStage, Time.frameCount);

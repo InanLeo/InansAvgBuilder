@@ -999,6 +999,18 @@ Use the same two processes as above. Also supply `-MemoryEvidence <evidence.json
 
 **Evidence.** `sessionsW2.log` and `sessionsR2.log` passed 331 and 220 checks (PIDs 69040 and 68784). All 15 observed waits matched the QA-approved `observe2` recovery fields. An altered visible option refused capture and replacement. The retained event, a duplicate, an opposing answer and the old runner all failed to change rewards twice. Both branch returns retained a single parent visit. The non-Editor pass compiled 144 sources. The baseline Editor search indexing exception still precedes gameplay.
 
+#### P7b review on the active stage after `861958a`
+
+[StoryRunner.Review](../../Assets/_Main/Scripts/Core/Dialogue/Managers/StoryRunner.Review.cs) binds only on explicit request in the isolated actor trial. The runner records a checked speech wait when manual confirmation actually retires it. The legacy text log still includes the fragment before `{wa 0.3}`. That automatic fragment is not another manual wait. An immutable review entry owns no progression, variables, cue or read operation. It is scoped to the original runner generation and a single-use view.
+
+[ResumeReviewTrial](../../Tests/Editor/ResumeReviewTrial.cs) uses the existing `HistoryManager.GoBack`, `GoForward` and dialogue confirmation paths. A held or earlier confirmation cannot advance the underlying wait. Reviewing invalidates pending capture requests and blocks new captures and live replacement. The presenter may redraw only an unchanged actor roster and matching sustained media. An unverified presentation leaves input blocked. The same live step and confirmed stage have to survive actual readback before releasing input. Other stages, review navigation from older slots and a general review UI remain outside this proof.
+
+**Reproduction.** Copy the additional trial alongside the P7a scripts and run `ResumeCandidateTrial.Begin -reviewSpeech` in the guarded hidden batch project. Repeat with `-trialEnglish`. `reviewReal1.log` and `reviewRealEn1.log` passed 31 checks each. HondaL appeared as Honda during both visits from the appended Asako reply. Both the history Forward entry and a fresh confirmation returned to Asako. Stale view requests, direct confirmation, pending saves and attempts to swap while reviewing could not change progress. The track reference, history bytes, string value and disposable ledger stayed unchanged during review. A subsequent manual confirmation earned the Asako read unit and returned Yuri once. The non-Editor compile covered 145 sources. The pre-play Editor indexing exception recurred outside the trial.
+
+**Cross-check.** `observe3.log` passed 293 checks on the combined code. The unchanged `bafb326` memory comparator accepted five routes and eleven rejection cases. SHA-256 of `evidence.json` was `E10A11B97E6CB81F899C60A533C8FAD512DF2E24A9FD6173236C52DEC4982F07`. Rechecking the earlier `sessionsW2` and `sessionsR2` observations against that report passed. Separate log mutations to a row, variable type, process ID and continuation digest all failed comparison as expected. These are comparator tests, separate from the runtime rejection probes.
+
+**Edition boundary.** All nine source files in the actual disposable Editor project and Develop matched the imported hashes in the map. The map itself was `BBED03461D303B480A5B6A48C504ABD5332A369A9484AFA77B09F8C7E1041D6E` in both. The Git integration worktree's CRLF map was `A0E0E9D59AA89264189188EEF4415672AD5B12744643810759B16E8F1AC95970`. Do not transfer version-sensitive evidence to that alternate export. P8 must preflight the actual export and map before launching Unity. No text normalization or identity change was made.
+
 ### P7c — Import legacy saves and write versioned slots
 
 1. Keep the legacy decoder read-only. Support inline conversation text with progress and file references with ranges and progress. Check the language and available content version before mapping chapter, node, segment and return positions. If cross-language alignment is uncertain, prefer the original story language and explain the limitation.
@@ -1027,7 +1039,7 @@ Use the same two processes as above. Also supply `-MemoryEvidence <evidence.json
 
 1. Append an immutable entry only after confirmed display, retaining its verified segment identity, displayed speaker, text and confirmed stage. Keep up to 100 per session. Legacy log strings could be displayed separately as unverified text after validation.
 2. For review, retain the live session generation, wait identity and confirmed stage. Give navigation an ephemeral index and exclusive input ownership. Reject stale review callbacks, block progression and save capture during review, and never replay one-shots or mutate variables, gallery or read markers.
-3. On exit, revalidate generation and wait, restore and verify the live presentation, then return input after release. Discard a stale review if the live owner changed. Never serialize the review index or derive profile progress from a restored slot. Live presenter and input integration remain proposals. See the P7b read-only review trial above.
+3. On exit, revalidate generation and wait, restore and verify the live presentation, then return input after release. Discard a stale review if the live owner changed. Never serialize the review index or derive profile progress from a restored slot. The P7b active-stage trial above covers the two adjacent speech waits only. Wider presenter and input integration remain open.
 
 ## P8 — Switch the default path using production evidence
 

@@ -222,7 +222,8 @@ public static partial class ResumeCandidateTrial
     {
         var snapshot = ResumeCapture.Take(book, runner, runner.Current);
         Check(ResumeMemory.TryPrepare(snapshot.Data, book, out var candidate, out _), "read identity");
-        readRoot = Path.Combine(scratchRoot, Guid.NewGuid().ToString("N"));
+        readRoot = Path.Combine(scratchRoot ?? Directory.GetParent(Application.dataPath).FullName,
+            "P7Credit-" + Guid.NewGuid().ToString("N"));
         BindCredit(runner, candidate);
         AdvanceOnce(runner);
         Check(new ReadLedger(map, readRoot).HasRead(readView, readUnit), "fresh input earned read credit");

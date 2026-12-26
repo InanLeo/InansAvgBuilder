@@ -263,6 +263,12 @@ public static partial class ResumeCandidateTrial
         Application.logMessageReceived += Observe;
         Check(DialogueSegmentMap.TryCreate(Resources.Load<TextAsset>(DialogueSegmentMap.Resource).text,
             Resources.Load<TextAsset>, out map, out _), "verified map");
+        if (Environment.GetCommandLineArgs().Contains("-reviewSpeech"))
+        {
+            var review = ReviewSpeech();
+            while (review.MoveNext()) yield return null;
+            yield break;
+        }
         if (Environment.GetCommandLineArgs().Contains("-resumeFiles"))
         {
             var filing = FileSessions();
@@ -478,10 +484,10 @@ public static partial class ResumeCandidateTrial
 // Reuse the isolated P6 actor expectations, independently of the running command projection.
 public static partial class ActorStageTrial
 {
-    internal static StageState ReviewedYuri(Conversation view)
+    internal static StageState ReviewedYuri(Conversation view, int index = 0)
     {
         source = view;
-        return Target(0);
+        return Target(index);
     }
 }
 #endif

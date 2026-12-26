@@ -14,7 +14,11 @@ namespace History
         public static HistoryManager instance { get; private set; }
         public List<HistoryState> history = new List<HistoryState>();
 
-        public bool isViewHistory => navigation.isViewingHistory;
+        public bool isViewHistory =>
+#if UNITY_EDITOR
+            VISUALNOVEL.VNManager.Session.Trial?.Reviewing == true ||
+#endif
+            navigation.isViewingHistory;
 
         private HistoryNavigation navigation;
         public HistoryLogManager logManager { get; private set; }
@@ -65,8 +69,31 @@ namespace History
             
         }
 
-        public void GoForward() => navigation.GoForward();
+        public void GoForward()
+        {
+#if UNITY_EDITOR
+            if (RouteReview(VISUALNOVEL.ReviewHistory.Direction.Forward)) return;
+#endif
+            navigation.GoForward();
+        }
 
-        public void GoBack() => navigation.GoBack();
+        public void GoBack()
+        {
+#if UNITY_EDITOR
+            if (RouteReview(VISUALNOVEL.ReviewHistory.Direction.Back)) return;
+#endif
+            navigation.GoBack();
+        }
+
+#if UNITY_EDITOR
+        private bool RouteReview(VISUALNOVEL.ReviewHistory.Direction direction)
+        {
+            var runner = VISUALNOVEL.VNManager.Session.Trial;
+            if (runner?.ReviewBound != true) return false;
+            if (instance == this && !navigation.disableHistory && DialogueSystem.instance.Inputs.CanRoute)
+                runner.NavigateReview(runner.Current, runner.ReviewView, direction);
+            return true;
+        }
+#endif
     }
 }

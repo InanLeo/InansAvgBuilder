@@ -17,6 +17,7 @@ namespace VISUALNOVEL
         private readonly StoryRunner runner;
         private readonly DialogueOrigin origin;
         private readonly StoryRunner.Step initial;
+        private readonly int reviewGeneration;
         private readonly ResumeCatalog catalog;
         private StoryRunner.Step observed;
 
@@ -26,9 +27,10 @@ namespace VISUALNOVEL
             this.runner = runner ?? throw new ArgumentNullException(nameof(runner));
             owner = VNManager.Session;
             initial = runner.Current;
+            reviewGeneration = runner.ReviewGeneration;
             origin = runner.Origin;
             if (!Application.isBatchMode || Application.companyName != "P0Isolation" ||
-                owner.Trial != runner || !runner.MediaTrial || initial == null || origin == null ||
+                owner.Trial != runner || !runner.MediaTrial || runner.Reviewing || initial == null || origin == null ||
                 (initial.Reason != StoryRunner.Wait.Reveal && initial.Reason != StoryRunner.Wait.Confirm &&
                  initial.Reason != StoryRunner.Wait.Choice))
                 throw new InvalidOperationException("当前会话不支持此存档请求。");
@@ -43,6 +45,7 @@ namespace VISUALNOVEL
 
         private bool Owns(StoryRunner.Step step) =>
             owner == VNManager.Session && runner == owner.Trial && runner.Origin == origin &&
+            !runner.Reviewing && runner.ReviewGeneration == reviewGeneration &&
             runner.Current == step && (observed != null ? step == observed :
                 step == initial || initial.Reason == StoryRunner.Wait.Reveal &&
                 step?.Reason == StoryRunner.Wait.Confirm && step.Instruction == initial.Instruction &&

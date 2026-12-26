@@ -31,7 +31,9 @@ namespace DIALOGUE
         internal Input ConfirmManual(Step expected, int frame, DialogueSystem system)
         {
             var origin = Origin;
+            var captured = ReviewedWait(expected);
             var result = Confirm(expected, frame);
+            if (result == Input.Advance && ReviewBound) RecordReview(captured);
             if (result == Input.Advance && trialLedger != null) RecordManualRead(expected, origin, system);
             return result;
         }

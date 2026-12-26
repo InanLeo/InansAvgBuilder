@@ -146,7 +146,7 @@ namespace DIALOGUE
 
         internal Input Confirm(Step step, int frame)
         {
-            if (step == null || step != Current || (StageTrial && SessionChanged) || frame <= lastFrame ||
+            if (step == null || step != Current || Reviewing || (StageTrial && SessionChanged) || frame <= lastFrame ||
                 (step.Reason != Wait.Reveal && step.Reason != Wait.Confirm)) return Input.Rejected;
 
             lastFrame = frame;
