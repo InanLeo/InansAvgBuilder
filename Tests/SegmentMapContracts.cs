@@ -37,7 +37,7 @@ public static class SegmentMapContracts
                 bytes = File.ReadAllBytes(Path.Combine(root, "Dialogue Files", key + ".txt"))
             };
         TextAsset Load(string key) => assets.GetValueOrDefault(key);
-        Check(DialogueSegmentMap.TryCreate(manifest, Load, out var map, out var line) && map.Count == 12,
+        Check(DialogueSegmentMap.TryCreate(manifest, Load, out var map, out var line) && map.Count >= 335,
             "checked-in subset, error row " + line);
 
         const string resource = "Dialogue Files/test";

@@ -2,7 +2,7 @@
 
 **Status** — Milestone A checklist complete with known baseline defects. Windows x64 build passed. Interactive P1 player checks and human review remain pending. P2 objective exit passed in isolated Editor Play Mode. P3 menu ownership, manual reveal and advance, Auto pause, manual takeover, history, choice, text entry and held confirmation across scenes are verified in isolated Editor Play Mode. Text speed restoration and Inspector diagnostics passed automated checks. P3 remains open. P4 comparison, identity and profile persistence checks are in progress. P5 through P8 have not started.
 
-**Next proposed work** — Expand verified locale-specific story coverage starting with Yuri. See [recording and coverage evidence](#recording-verified-speech-at-47f57fb-2026-12-26-utc) and the approved Skip policy in the [P3 handoff](#p3-handoff-for-the-next-thread-2026-12-25-utc). Auto and scripted quick-read timing are verified. Run the retained Milestone A player check when the desktop is available. The first recommended stopping point for content development is the end of P3.
+**Next proposed work** — Expand both Tsumugi editions using the [Yuri inventory and evidence](#yuri-mapping-at-15d01dc-2026-12-26-utc) and the approved Skip policy in the [P3 handoff](#p3-handoff-for-the-next-thread-2026-12-25-utc). Auto and scripted quick-read timing are verified. Run the retained Milestone A player check when the desktop is available. The first recommended stopping point for content development is the end of P3.
 
 Read this plan and the [project card](Project.md) at the start of every Goldfish task. The card describes the existing game. This document describes the target architecture, the migration order and the evidence needed to change the default path. Check the current code and working tree before relying on either. The user's request determines the task. Reading this plan does not start a migration, authorize an installation, select a test mode or authorize a commit.
 
@@ -582,7 +582,13 @@ Isolated Unity Editor Play Mode passed 45/45 write and rollback checks and 11/11
 
 Isolated control and live routes passed 47/47 each with identical text, segment and cursor traces. Cold Editor reload passed 8/8. OriginContracts passed 123/123 Chinese and 54/54 English. All 21 Chinese route rows matched the control. ReadingSources passed 65/65, PanelOwnership 29/29, SkipOwnership 11/11 and HistoryOwnership 21/21. Offline identity and map checks passed 37/37 and 30/30. The baseline SearchDatabase exception and TestDialogueFile warning recurred. No foreground or standalone run.
 
-**Next.** Expand verified locale-specific coverage starting with Yuri. The twelve current bindings are insufficient for Skip-unread. Keep any Skip gate separate. P3 and P4 remain open.
+### Yuri mapping at `15d01dc` (2026-12-26 UTC)
+
+[Inventory, assignment safeguards, exclusions and evidence](LegacyContracts.md#yuri-coverage-at-15d01dc-2026-12-26-utc). The manifest retains all twelve original bindings and adds 323 locale-specific Yuri units. It covers 168 of 267 nonempty Chinese parts and 161 of 223 English parts, including every supported independent confirmation in the pinned editions. Automatic transitions, empty parts, the scripted quick target and one malformed English quotation remain unbound.
+
+Isolated Unity Editor checks passed 156/156 Chinese, 87/87 English, 51/51 completion and 8/8 cold load. Offline checks passed 37/37 and 30/30. No production script or runtime changes.
+
+**Next.** Inventory Tsumugi in both locales, then Honda and Natasha. Keep the unverified mixed-read Skip gate separate. P3 and P4 remain open.
 
 ### Compatibility cases from the initial review
 

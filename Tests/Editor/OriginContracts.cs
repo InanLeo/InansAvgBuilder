@@ -149,7 +149,7 @@ public static class OriginContracts
         stage = "mapping";
         var manifest = Resources.Load<TextAsset>(DialogueSegmentMap.Resource);
         Check(DialogueSegmentMap.TryCreate(manifest.text, Resources.Load<TextAsset>, out map, out int row)
-            && map.Count == 12, "partial manifest, error row " + row);
+            && map.Count >= 335, "partial manifest, error row " + row);
         Check(EditorApplication.ExecuteMenuItem("金鱼综合征/校验对白片段映射"), "validator entry");
         stage = "opening";
         LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales.Single(l => l.Identifier.Code == Locale);
@@ -186,6 +186,31 @@ public static class OriginContracts
         Check(Mathf.Abs(delay - 0.5f) < 0.12f, "authored append timing");
         while (!Waiting) yield return null;
         Observe(Chapters[0], 8, 2, unit: "yuri/opening/salesman@1");
+
+        stage = "Yuri coverage";
+        string repeated = null;
+        foreach (var sample in new (int row, int part, string id)[]
+        {
+            (9, 1, English ? "u053185b01e6e51da" : "u8b213670e12a4da5"),
+            (16, 3, null), // Empty speed reset after the last spoken part.
+            (19, 1, English ? "uc1f9d578d361bc0d" : "u46468c11ccf89601"),
+            (21, 1, English ? "uc84e2bed88ca1b84" : "u829e195584456895"),
+            (30, 1, null), // Reserved for authored quick-read review.
+            (110, English ? 1 : 2, English ? "u2627ed7018fcee84" : "ued9aa38236282057"),
+            (257, 1, English ? null : "u0447a1adb994c955"),
+            (445, English ? 1 : 2, English ? "u9aea7ba4e02c1807" : "u44f0dde813f5f3e2")
+        })
+        {
+            game.prormpt.Hide();
+            Manager.StopConversation();
+            first.SetProgress(sample.row - 1);
+            game.Say(first);
+            while (!Waiting) yield return null;
+            Observe(Chapters[0], sample.row, sample.part,
+                unit: sample.id == null ? null : "yuri/speech/" + sample.id + "@1");
+            if (sample.row == 19) repeated = Manager.architect.currentText;
+            if (sample.row == 21) Check(repeated == Manager.architect.currentText, "same visible answer, separate keys");
+        }
 
         for (int i = 1; i < Chapters.Length; i++)
         {

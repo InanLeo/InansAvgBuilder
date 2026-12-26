@@ -103,7 +103,12 @@ public static class ReadCompletion
     private const string Greeting = "zh-Hans:yuri/opening/greeting@1";
     private const string Salesman = "zh-Hans:yuri/opening/salesman@1";
     private const string Reward = "zh-Hans:flowers/higher-raelin/result@1";
-    private static readonly string[] Final = { Late, Greeting, Salesman, Reward };
+    private const string Name = "zh-Hans:yuri/speech/u8b213670e12a4da5@1";
+    private const string Warning = "zh-Hans:yuri/speech/u1b6f6e7676f705ec@1";
+    private const string Split = "P4ManualAppend";
+    private const string A = "zh-Hans:test/append/a@1";
+    private static readonly string[] BeforeSplit = { Late, Greeting, Salesman, Name, Warning, Reward };
+    private static readonly string[] Final = BeforeSplit.Concat(new[] { A }).ToArray();
 
     private static void Expect(params string[] expected)
     {
@@ -161,8 +166,10 @@ public static class ReadCompletion
     private sealed class Manifest : ResourcesAPI
     {
         public TextAsset Asset;
+        public TextAsset Append;
         protected override UnityEngine.Object Load(string path, Type type) =>
-            path == DialogueSegmentMap.Resource && type == typeof(TextAsset) ? Asset : base.Load(path, type);
+            path == DialogueSegmentMap.Resource && type == typeof(TextAsset) ? Asset :
+            path == "Dialogue Files/" + Split && type == typeof(TextAsset) ? Append : base.Load(path, type);
     }
 
     private static IEnumerator Run()
@@ -198,12 +205,20 @@ public static class ReadCompletion
         string manifest = Resources.Load<TextAsset>(DialogueSegmentMap.Resource).text;
         const string row = "8|2|root|yuri/opening/salesman@1";
         int insert = manifest.IndexOf(row, StringComparison.Ordinal) + row.Length;
-        var provider = new Manifest { Asset = new TextAsset(manifest.Insert(insert, "\n30|1|root|test/quick/target@1")) };
-        Check(ResourcesAPI.overrideAPI == null && DialogueSegmentMap.TryCreate(provider.Asset.text,
-            Resources.Load<TextAsset>, out var probe, out _) && probe.Count == 13, "temporary next binding");
+        var append = new TextAsset("narrator \"A{a}B\"\ninput \"Name\"") { name = Split };
+        string extra = $"\nDialogue Files/{Split}|zh-Hans|{DialogueSegmentMap.Version(append)}\n" +
+            "1|1|root|test/append/a@1\n1|2|root|test/append/b@1";
+        var provider = new Manifest
+        {
+            Asset = new TextAsset(manifest.Insert(insert, "\n30|1|root|test/quick/target@1") + extra),
+            Append = append
+        };
+        if (ResourcesAPI.overrideAPI != null) throw new InvalidOperationException("Existing resource provider");
         ResourcesAPI.overrideAPI = provider;
         try
         {
+            Check(DialogueSegmentMap.TryCreate(provider.Asset.text, Resources.Load<TextAsset>, out var probe,
+                out int error) && probe.Count >= 338, "temporary quick and append bindings, error row " + error);
             Trace("natural");
             WriteSlot();
             Expect();
@@ -290,10 +305,10 @@ public static class ReadCompletion
             Check(Mathf.Abs(Time.time - started - reader.AutoDelay) < 0.12f, $"Auto delay {Time.time - started:F3}");
             Expect(Late, Greeting, Salesman);
             while (!Waiting) yield return null;
-            Trace("unknown");
+            Trace("name");
             game.OnUserPrompt_next();
             while (Cursor != 9 || !Waiting) yield return null;
-            Expect(Late, Greeting, Salesman);
+            Expect(Late, Greeting, Salesman, Name);
 
             stage = "authored";
             Check(yuri.GetLines()[28].Trim() == "next()", "authored next");
@@ -306,7 +321,7 @@ public static class ReadCompletion
                 quick.Resolve(yuri, Manager.CurrentSegment)?.Single() == "zh-Hans:test/quick/target@1", "mapped quick target");
             while (Cursor != 30 || !Waiting) yield return null;
             Trace("after-quick");
-            Expect(Late, Greeting, Salesman);
+            Expect(Late, Greeting, Salesman, Name, Warning);
 
             stage = "choice";
             Load("testing/Load2");
@@ -317,15 +332,15 @@ public static class ReadCompletion
             reader.Toggle_Auto();
             game.OnUserPrompt_next();
             Check(!reader.isOn && ChoicePanel.instance.isWaitingOnUserChoice, "choice remains manual");
-            Expect(Late, Greeting, Salesman);
+            Expect(Late, Greeting, Salesman, Name, Warning);
             Answer(0);
             while (!Waiting || Manager.GetConversationQueue().Length != 2) yield return null;
             Trace("branch");
-            Expect(Late, Greeting, Salesman);
+            Expect(Late, Greeting, Salesman, Name, Warning);
             game.OnUserPrompt_next();
             while (!Waiting || Manager.GetConversationQueue().Length != 1) yield return null;
             Trace("return");
-            Expect(Final);
+            Expect(BeforeSplit);
 
             stage = "input";
             game.prormpt.Hide();
@@ -344,6 +359,21 @@ public static class ReadCompletion
             button.onClick.Invoke();
             while (!Waiting) yield return null;
             Check(input.lastInput == "Fixture" && Cursor == 1, "manual submit");
+            Expect(BeforeSplit);
+
+            stage = "manual append";
+            Load(Split);
+            while (!Waiting || Manager.CurrentSegment?.Segment != 1) yield return null;
+            Check(Cursor == 0 && Manager.PendingSegment?.Segment == 2 && Manager.architect.currentText == "A" &&
+                probe.Resolve(Manager.conversation, Manager.CurrentSegment)?.Single() == A, "first part waiting");
+            Expect(BeforeSplit);
+            int count = HistoryManager.instance.history.Count;
+            game.OnUserPrompt_next();
+            while (!Waiting || Manager.CurrentSegment?.Segment != 2) yield return null;
+            Check(Cursor == 0 && Manager.architect.currentText == "AB" &&
+                probe.Resolve(Manager.conversation, Manager.CurrentSegment)?.Single() == "zh-Hans:test/append/b@1" &&
+                !input.isWaitingOnUserInput && HistoryManager.instance.history.Count == count,
+                "append preserves A, no clear or input submission");
             Expect(Final);
 
             stage = "home";
@@ -358,6 +388,7 @@ public static class ReadCompletion
         {
             ResourcesAPI.overrideAPI = null;
             UnityEngine.Object.DestroyImmediate(provider.Asset);
+            UnityEngine.Object.DestroyImmediate(provider.Append);
         }
     }
 }

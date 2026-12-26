@@ -419,3 +419,50 @@ Only **12** entries ship, ten across the eight main chapter files and two Chines
 | Natasha | 194 / 192 | 161 / 160 |
 
 Next, produce a per-locale inventory starting with both Yuri resources. Retain the reviewed keys, assign independent explicit units for newly verified spans and compare manifest coverage with actual route traces and missing or rejected parts. Report automatic-only transitions, empty trailing signals, command mixtures, repeated text and unresolved routes separately. Keep version mismatch and old queues unknown. Repeat per chapter, reviewing Natasha splits and offsets separately. No positional or text-based translation credit. Defer the Skip gate to a separate change.
+
+## Yuri coverage at `15d01dc` (2026-12-26 UTC)
+
+The [manifest](../../Assets/_Main/Resources/DialogueSegmentMap.txt) preserves all twelve existing assignments. It adds 323 explicit local keys and now has 335 entries. Yuri has 329 of these. Natasha still has four, Chinese Load2 two. Tsumugi and Honda are unmapped. No Skip policy switch, script edits, runtime code or player preference changes.
+
+### Inventory and exclusions
+
+| Pinned Yuri edition | zh-Hans | en |
+| --- | ---: | ---: |
+| Physical rows (excluding a trailing newline) | 459 | 461 |
+| Blank / command rows | 99 / 188 | 100 / 189 |
+| Dialogue rows | 172 | 172 |
+| Parsed nonempty parts | 267 | 223 |
+| Nonempty parts before an S / WA automatic transition | 49 / 49 | 24 / 36 |
+| Nonempty parts at a confirmation boundary | 169 | 163 |
+| Authored quick target at line 30 | 1 | 1 |
+| Unsupported extra quote at line 257 | 0 | 1 |
+| Mapped / supported independent confirmations | 168 / 168 | 161 / 161 |
+| Mapped / all nonempty parts | 168 / 267 | 161 / 223 |
+| Empty parts outside that denominator, including empty final parts | 12 (3 final) | 56 (9 final) |
+
+The parser returns English 257 as speech despite an extra closing quote. This explains the one additional candidate beyond the earlier standalone-quote estimate. Leave it unbound. Line 29 starts `next()` for line 30. Reserve the latter for a separate quick-read decision even though deliberate manual takeover is possible. Do not transfer a final wait on an empty speed reset to a previous nonempty part. Unlisted and changed sources remain unknown.
+
+The [inventory](../../Tests/YuriCoverage.cs) calls the production parser, validates the complete manifest and resolves every candidate on the matching source. The following signal determines the current part's wait. A and C require confirmation of the current part before appending or clearing. S, WA and WC supply no such confirmation. Only the last part receives the line-end wait. Neither Yuri edition has a manual A or C boundary, choice, input or conditional route. This allocator accepts only pinned linear editions and rejects logical lines. Load2 and the nested test remain separate route checks. Never use a root fallback for unknown branches.
+
+### Reproduce without editing assets
+
+Run in a fresh PowerShell 7.4+ process from the checkout. No live game data is needed.
+
+- `pwsh -NoProfile -NonInteractive -File Tests/SegmentIdentity.ps1` verifies both editions and the existing identity and map fixtures. A missing, unexpected or reused assignment, changed version, changed ID or failed insertion or split challenge fails the run.
+- Add `-YuriInventory` for deterministic CSV on stdout. Rows include locale, one-based physical row, part, starting signal, confirmation boundary, disposition and resolved locale-scoped unit. Part zero identifies blank and command rows. The key is empty for every exclusion.
+- Add `-ProposeYuri` alone to print the initial proposal on stdout. It accepts only the exact twelve-entry seed or the identical expanded result. A one-time allocator uses separate opaque token pools per resource and locale. The runtime reads the persisted assignments. No ID is computed from the live cursor, text or another language. Never pipe the output to the input asset. Future edits require review of the source pins and affected bindings. Preserve reviewed units, explicitly version semantic changes and reject stale or uncertain matches.
+
+### Unity sampling
+
+Use the [disposable setup](#reproduce-in-a-disposable-editor) with a fresh product beginning with `P4Mark`. Use the current [OriginContracts](../../Tests/Editor/OriginContracts.cs) in a new hidden Editor process per locale. Run [ReadCompletion](../../Tests/Editor/ReadCompletion.cs) normally and again with `-ledgerCold` on the same disposable data. Do not run these in a working player profile.
+
+- Offline CSV reproduced 1,134 records plus a header twice with SHA-256 `87FC625F44EBE581F32DBB63A7DFEB85DD60888392037647B874328A299C06BB` (UTF-8 with LF). Replaying the proposal matched the final asset byte for byte. Removing only the new assignments reproduced the original seed. Both editions rejected inserted and split source variants.
+- The Chinese control passed 123/123. All 21 original Chinese route observations matched. Both languages sampled the opening and eight further checkpoints directly on the live resource. Lines 19 and 21 display identical answers under distinct keys. Line 110 resolves part 2 in Chinese and part 1 in English. Line 257 resolves only in Chinese. Lines 16 and 30 intentionally yield no unit. Both timed appends measured 0.500 seconds. Existing Load2 arms, branch returns, nested occurrences and the edited synthetic fixture passed. These samples do not constitute uninterrupted chapter playthroughs.
+- In the Chinese marking run the isolated map includes three temporary bindings, one quick target and the two parts of `narrator "A{a}B"`. A deliberate confirm on A appended B on the same row, displayed AB and left the history count unchanged. The ledger went from six to seven keys, adding only A. Interrupting B left B unread. The following input remained closed. Writer PID 50988 and cold PID 44848 preserved ledger SHA-256 `DD9CAF69E33F3C29F7CD09A60D9B8FC013720AEC561A451A5E4D156EC7A10817`. Separate choice and input steps required manual submission. This covers the marking prerequisite only. The two Skip settings still require their own replay tests.
+- The first disposable import exposed CS0165 in the extended test, followed by a failed fixture lookup before the temporary provider was installed. Both were fixed in the test by registering the provider before validation inside the cleanup scope. The existing Unity SearchDatabase exception also appeared on the baseline. No player build or foreground interaction.
+
+Isolated Unity Editor checks passed 156/156 Chinese, 87/87 English, 51/51 completion and 8/8 cold load. Offline checks passed 37/37 and 30/30. No production script or runtime changes.
+
+### Next chapter
+
+Start with Tsumugi in both locales. Inventory the exact parser output including empty tails and mixed commands. Require explicit review of any branch frames before allocating units. Reuse all accepted assignments and append a separate edition-specific proposal for new spans. Validate repeated speech, authored timers, exclusions and the chapter return in the disposable Editor. Continue with Honda, then reconcile Natasha's split and displaced passages per locale. Keep the [mixed-read append gate](#required-later-skip-acceptance-case-unverified) separate.
