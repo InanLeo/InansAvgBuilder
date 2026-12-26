@@ -95,6 +95,8 @@ Require equivalence with uninterrupted play at the target and on the next action
 
 ## Director workflow acceptance gates
 
+For the two-edit Game View rehearsal, follow the [Director delivery acceptance procedure](DirectorDeliveryAcceptance.md) and record the pinned editions and results.
+
 **Scope.** These are acceptance criteria. Workbench `504d729` demonstrates replay of a pinned, saved Simplified Chinese Yuri opening in an isolated Editor. Its batch check held line 71 for 0.75 seconds. That observation leaves the first human input and repeated draft use unverified. Report each pass with its tested routes, locales and environment.
 
 | Gate | Required demonstration |
