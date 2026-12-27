@@ -30,15 +30,22 @@ namespace DIALOGUE.LogicalLines
             public static EncapsulatedData RipEncapsulationData(Conversation conversation, int startingIndex, bool ripHeaderAndEcapsulators = false, int parentStartingIndex = 0)
             {
                 
+                return ReadBlock(conversation.GetLines(), startingIndex, ripHeaderAndEcapsulators,
+                    parentStartingIndex, conversation.Origin != null);
+            }
+
+            internal static EncapsulatedData ReadBlock(IReadOnlyList<string> lines, int startingIndex,
+                bool ripHeaderAndEcapsulators, int parentStartingIndex = 0, bool recordIndices = true)
+            {
                 int encapsulationDepth = 0;
 
                 EncapsulatedData data = new EncapsulatedData { lines = new List<string>(),startingIndex = (startingIndex + parentStartingIndex), endingIndex = 0 };
 
                 // Keep actual parent indices even when nested delimiters are filtered out.
-                if (conversation.Origin != null) data.parentIndices = new List<int>();
-                for (int i = startingIndex; i < conversation.Count; i++)
+                if (recordIndices) data.parentIndices = new List<int>();
+                for (int i = startingIndex; i < lines.Count; i++)
                 {
-                    string line = conversation.GetLines()[i];
+                    string line = lines[i];
 
                     if (ripHeaderAndEcapsulators || (encapsulationDepth>0 && !IsEncapsulationEnd(line)))
                     {
@@ -291,6 +298,14 @@ namespace DIALOGUE.LogicalLines
                 {"<",(left,right)=>left < right  },
                 {"<=",(left,right)=>left <= right  },
             };
+
+            // Only suggest alternate operators within a comparison domain already required by the syntax.
+            internal static IEnumerable<string> OperatorDomain(string op)
+            {
+                if (op == "==" || op == "!=") return new[] { "==", "!=" };
+                if (boolOperators.ContainsKey(op)) return boolOperators.Keys;
+                return floatOperators.Keys.Intersect(intOperators.Keys);
+            }
 
             private static bool EvaluateExpression(string left, string op, string right)
             {

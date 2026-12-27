@@ -117,6 +117,13 @@ namespace DIALOGUE.LogicalLines
             return choices;
         }
 
+        // Keep the executor's choice type private to the parser boundary. Indices are zero based.
+        internal static IEnumerable<(int marker, string title, List<int> body)> ProjectOptions(EncapsulatedData data)
+        {
+            foreach (var option in new LL_Choice().GetChoiceFromData(data))
+                yield return (option.startIndex - 1, option.title, option.parentIndices ?? new List<int>());
+        }
+
         private void AddLineToResult(string line, ref Choice choice, ref int encapsulationDepth)
         {
             line.Trim();

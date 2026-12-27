@@ -123,6 +123,11 @@ namespace COMMANDS
             Definitions = definitions.AsReadOnly();
         }
 
+        // No catalog construction, command registration or runtime session access.
+        public static DIALOGUE.LogicalLines.LogicProjection ProjectLogic(string resourceKey, string locale,
+            string rawVersion, string executionVersion, IReadOnlyList<string> lines, int headerLine) =>
+            DIALOGUE.LogicalLines.LogicProjection.Read(resourceKey, locale, rawVersion, executionVersion, lines, headerLine);
+
         public IReadOnlyList<CommandProjection> Project(string resource, int line, string raw) =>
             CommandProjection.Read(this, resource, line, raw);
 

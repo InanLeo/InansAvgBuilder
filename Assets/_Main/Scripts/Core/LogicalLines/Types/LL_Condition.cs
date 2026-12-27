@@ -22,6 +22,19 @@ namespace DIALOGUE.LogicalLines
             return line.rawData.Trim().StartsWith(keyword);
         }
 
+        internal static bool TryProjectExpression(string source, out string expression)
+        {
+            var rule = new LL_Condition();
+            string raw = source.Trim();
+            int open = raw.IndexOf('(');
+            expression = null;
+            if (open < 0 || raw.Substring(0, open).TrimEnd() != rule.keyword ||
+                raw.LastIndexOf('(') != open || !raw.EndsWith(")") || raw.IndexOf(')') != raw.Length - 1)
+                return false;
+            expression = rule.ExtractConditon(raw);
+            return expression.Length != 0;
+        }
+
         public IEnumerator Execute(DialogueLine line)
         {
             string rawCondition = ExtractConditon(line.rawData.Trim());

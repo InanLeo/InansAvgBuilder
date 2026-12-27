@@ -18,6 +18,9 @@ namespace DIALOGUE
         private sealed class Document
         {
             public string Version;
+#if UNITY_EDITOR
+            public string ExecutionVersion;
+#endif
             public readonly Dictionary<(int row, int part), (string route, IReadOnlyList<string> units)> Entries = new();
         }
 
@@ -29,9 +32,55 @@ namespace DIALOGUE
         public static bool TryCreate(string text, Func<string, TextAsset> load, out DialogueSegmentMap map,
             out int errorLine)
         {
+            (string body, string version) Read(string key)
+            {
+                var asset = load(key);
+                return asset == null ? default : (asset.text, Version(asset));
+            }
+            return TryParse(text, load == null ? null : Read, out map, out errorLine);
+        }
+
+#if UNITY_EDITOR
+        // Exact map file editions. The checked-in LF and private CRLF inventories
+        // contain the same entries. Receipts and drafts retain the actual byte hash.
+        public const string ProjectMap = "BBED03461D303B480A5B6A48C504ABD5332A369A9484AFA77B09F8C7E1041D6E";
+        public const string TrialMap = "A0E0E9D59AA89264189188EEF4415672AD5B12744643810759B16E8F1AC95970";
+
+        public static DialogueSegmentMap CreateReviewed(byte[] manifest, Func<string, byte[]> load)
+        {
+            string digest = manifest == null ? null : DialogueSourceEdition.Digest(manifest);
+            if (load == null || (digest != ProjectMap && digest != TrialMap))
+                throw new InvalidDataException("unreviewed-segment-map");
+            (string, string, string) Read(string key, string locale)
+            {
+                var source = DialogueSourceEdition.ReadReviewed(key, locale, load(key));
+                return (source.Text, source.RawVersion, source.ExecutionVersion);
+            }
+            string text = new System.Text.UTF8Encoding(false, true).GetString(manifest);
+            if (!Parse(text, Read, out var map, out int line) || map.documents.Count != 9 || map.Count != 1117)
+                throw new InvalidDataException("invalid-reviewed-map: " + line);
+            return map;
+        }
+#endif
+
+        // The offline reader supplies the same text and exact byte digest as the imported asset.
+        internal static bool TryParse(string text, Func<string, (string body, string version)> read,
+            out DialogueSegmentMap map, out int errorLine)
+        {
+            (string, string, string) Read(string key, string locale)
+            {
+                var value = read(key);
+                return (value.body, value.version, null);
+            }
+            return Parse(text, read == null ? null : Read, out map, out errorLine);
+        }
+
+        private static bool Parse(string text, Func<string, string, (string, string, string)> read,
+            out DialogueSegmentMap map, out int errorLine)
+        {
             map = null;
             errorLine = 1;
-            if (text == null || load == null) return false;
+            if (text == null || read == null) return false;
             using var reader = new StringReader(text);
             if (reader.ReadLine() != Header) return false;
 
@@ -54,10 +103,13 @@ namespace DIALOGUE
                     if (!key.StartsWith("Dialogue Files/", StringComparison.Ordinal) ||
                         (locale != "zh-Hans" && locale != "en") || candidate.documents.ContainsKey((key, locale)))
                         return false;
-                    var asset = load(key);
-                    if (asset == null || Version(asset) != fields[2]) return false;
-                    lines = asset.text.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n');
+                    var (body, version, execution) = read(key, locale);
+                    if (body == null || version != fields[2]) return false;
+                    lines = body.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n');
                     document = new Document { Version = fields[2] };
+#if UNITY_EDITOR
+                    document.ExecutionVersion = execution;
+#endif
                     candidate.documents.Add((key, locale), document);
                     continue;
                 }
@@ -90,6 +142,78 @@ namespace DIALOGUE
             using var hash = SHA256.Create();
             return BitConverter.ToString(hash.ComputeHash(asset.bytes)).Replace("-", "");
         }
+
+#if UNITY_EDITOR
+        // Read-only Director association. Resolve the two independent parent
+        // identities. Line numbers are results of this proof, never inputs.
+        public bool TryBind(DialogueSourceEdition source, DialogueSourceEdition parent,
+            DialogueSourceEdition.FieldId origin, out DialogueSourceEdition.Field from,
+            out DialogueSourceEdition.Field target, out string reason)
+        {
+            from = target = default;
+            reason = "field-edition";
+            bool Reviewed(DialogueSourceEdition edition, out Document record)
+            {
+                record = null;
+                return edition != null && documents.TryGetValue((edition.ResourceKey, edition.Locale), out record) &&
+                    record.Version == edition.RawVersion && record.ExecutionVersion == edition.ExecutionVersion;
+            }
+            if (!origin.Edition.Matches(source) || !Reviewed(source, out var left) || !Reviewed(parent, out var right) ||
+                source.Locale != "zh-Hans" || parent.Locale != "en" || source.ResourceKey + "_eng" != parent.ResourceKey ||
+                source.Policy != DialogueSourceEdition.ReviewedUtf8 || parent.Policy != DialogueSourceEdition.Reviewed936)
+                return false;
+            reason = "field-role";
+            if (origin.Role != "speech.body" || origin.Ordinal != 0) return false;
+            reason = "field-owner";
+            const string language = "zh-Hans:";
+            if (origin.Owner == null || !origin.Owner.StartsWith(language, StringComparison.Ordinal)) return false;
+            // These two translated units were explicitly paired by the reviewed
+            // pilot. Other units require the same canonical owner on both sides.
+            string owner = origin.Owner.Substring(language.Length) switch
+            {
+                "yuri/speech/ud5d796bcdfe90ed5@1" => "yuri/speech/u8c869c64bdb88f79@1",
+                "yuri/speech/u9f307b2d91b06cc0@1" => "yuri/speech/ubd9065297c7cc27f@1",
+                var canonical => canonical
+            };
+            var destination = new DialogueSourceEdition.FieldId(new DialogueSourceEdition.EditionId(parent),
+                "en:" + owner, origin.Role, origin.Ordinal);
+            if (!LiteralField(left, source, origin, out var a) || !LiteralField(right, parent, destination, out var b))
+            {
+                reason = "field-unpaired-or-protected";
+                return false;
+            }
+            reason = "field-context";
+            if (a.Protection != b.Protection || a.Route != b.Route) return false;
+            from = a;
+            target = b;
+            reason = null;
+            return true;
+        }
+
+        private bool LiteralField(Document document, DialogueSourceEdition edition,
+            DialogueSourceEdition.FieldId id, out DialogueSourceEdition.Field field)
+        {
+            field = default;
+            foreach (var entry in document.Entries)
+            {
+                var (route, units) = entry.Value;
+                if (units.Count != 1 || units[0] != id.Owner) continue;
+                if (route != "root" || entry.Key.part != 1 || field.Line != 0) return false;
+                var lines = edition.Text.Split(new[] { "\r\n" }, StringSplitOptions.None);
+                int line = entry.Key.row;
+                if (line < 1 || line > lines.Length) return false;
+                string text = lines[line - 1];
+                var (who, body, commands) = DialogueParser.RipConent(text);
+                if (string.IsNullOrWhiteSpace(who) || string.IsNullOrWhiteSpace(body) ||
+                    !string.IsNullOrWhiteSpace(commands) || text != who + " \"" + body + "\"" ||
+                    body.IndexOfAny(new[] { '<', '>', '{', '}', '$', '\\', '"', '\r', '\n' }) >= 0 ||
+                    new DL_DIALOGUE_DATA(body).segments.Count != 1) return false;
+                int start = text.IndexOf('"') + 1;
+                field = new DialogueSourceEdition.Field(this, id, line, 1, start, body, route, text.Substring(0, start));
+            }
+            return field.Line != 0;
+        }
+#endif
 
         private static bool Positive(string text, out int value) =>
             int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out value) &&
