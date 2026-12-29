@@ -308,9 +308,9 @@ namespace VISUALNOVEL
 
         // Continue is an explicit load of a known, single-root speech wait. No guessed
         // identity for inline drafts, old saves or a queue missing its branch evidence.
-        internal bool TryContinueLabel(out string label)
+        internal bool TryGetContinueLocation(out (string ChapterKey, int Line, int Part) location)
         {
-            label = null;
+            location = default;
             if (resumeVersion != 1 || activeConversations?.Length != 1 ||
                 locale != UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale.Identifier.Code ||
                 !DateTime.TryParseExact(timestamp, "yy-MM-dd HH:mm:ss",
@@ -334,9 +334,7 @@ namespace VISUALNOVEL
                 _ => null
             };
             if (chapter == null) return false;
-            var strings = LocalizationManager.Instance;
-            label = string.Format(strings.GetLocalizedString("readContinue"), strings.GetLocalizedString(chapter),
-                head.GetProgress() + 1, visiblePart);
+            location = (chapter, head.GetProgress() + 1, visiblePart);
             return true;
         }
 

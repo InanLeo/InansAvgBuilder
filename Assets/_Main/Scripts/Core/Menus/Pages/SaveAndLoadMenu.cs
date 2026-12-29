@@ -108,7 +108,10 @@ public class SaveAndLoadMenu : MenuPage
             foreach (var entry in files)
             {
                 var candidate = VNGameSave.Read(entry.FullName);
-                if (candidate == null || !candidate.TryContinueLabel(out var label)) continue;
+                if (candidate == null || !candidate.TryGetContinueLocation(out var location)) continue;
+                var strings = LocalizationManager.Instance;
+                string label = string.Format(strings.GetLocalizedString("readContinue"),
+                    strings.GetLocalizedString(location.ChapterKey), location.Line, location.Part);
                 int index = candidate.slotNumber - 1;
                 PopulateSaveSlotForPage(index / slotsPerPage + 1);
                 saveSlots[index % slotsPerPage].MarkRecent(label, candidate.timestamp);

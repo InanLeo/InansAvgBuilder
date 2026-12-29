@@ -106,6 +106,8 @@ public sealed class ReadingColdPlayer : MonoBehaviour
                 var before = VNManager.Session;
                 Check(VNGameSave.Load(Record(foreign)) == null && VNManager.Session == before, "wrong language refused");
             }
+            var previous = VNManager.Session;
+            var active = VNGameSave.activeFile;
             VNMenuManager.instance.OpenLoadPage();
             var menu = SaveAndLoadMenu.instance;
             Check(menu.currentPage == (Slot - 1) / menu.slotsPerPage + 1, "recent page over newer unknown branch");
@@ -124,7 +126,11 @@ public sealed class ReadingColdPlayer : MonoBehaviour
             location.ForceMeshUpdate();
             Check(location.isActiveAndEnabled && !location.isTextOverflowing && location.textInfo.lineCount == 1,
                 "Continue fits preview");
+            Check(location.text == (Locale == "en" ? "Continue \u00b7 Natasha \u00b7 Line 36, part 2" :
+                "\u7ee7\u7eed\u9605\u8bfb \u00b7 \u5a1c\u5854\u838e \u00b7 \u7b2c35\u884c\u7b2c2\u6bb5") &&
+                VNManager.Session == previous && VNGameSave.activeFile == active, "exact label, browse only");
             button.onClick.Invoke();
+            Check(VNManager.Session != previous && VNGameSave.activeFile.slotNumber == Slot, "explicit slot load");
         }
         else MainMenu.instance.ClickStartNewGame();
         step = "game";
@@ -151,6 +157,8 @@ public sealed class ReadingColdPlayer : MonoBehaviour
             hidden.SetPosition(new Vector2(.35f,.45f));
             hidden.SetScale(Vector3.one * .8f);
             hidden.isVisable = false;
+            var honda = (Character_Sprite)hidden;
+            honda.SetSprite(honda.GetSprite("Honda30_face_03"), 2);
             MemoryController.instance.OpenRoot();
             var cue = new BankCue { sound = Rain, kind = BankKind.Ambience };
             BankAudioPlayer.Dispatch(cue.Argument());
@@ -167,6 +175,8 @@ public sealed class ReadingColdPlayer : MonoBehaviour
         var actor = CharacterManager.instance.GetCharacter("HondaL");
         Check(actor != null && !actor.isVisable && actor.root.localScale == Vector3.one * .8f &&
             actor.targetPosition == new Vector2(.35f,.45f), "hidden pose");
+        var spriteActor = (Character_Sprite)actor;
+        Check(spriteActor.layers[2].renderer.sprite == spriteActor.GetSprite("Honda30_face_03"), "hidden sprite binding");
         Check(MemoryController.instance.StageEnabled && MemoryController.instance.StageReady, "memory active");
         var track = AudioManager.instance.TryGetChannel(0)?.activeTrack;
         Check(track != null && track.isPlaying && track.loop && track.definition?.id == Rain &&
