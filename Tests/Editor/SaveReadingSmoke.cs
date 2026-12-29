@@ -74,7 +74,7 @@ namespace Goldfish.Narrative.Editor
                 started = true;
                 game = ds;
                 folder = FilePaths.gameSaves;
-                deadline = EditorApplication.timeSinceStartup + 100;
+                deadline = EditorApplication.timeSinceStartup + 75;
                 Check(FilePaths.DirectorRoot != null && FilePaths.root == FilePaths.DirectorRoot &&
                     folder == FilePaths.DirectorRoot + "Save Files/" && !Directory.Exists(folder), "private empty profile");
                 game.StartCoroutine(Guard());
@@ -122,7 +122,8 @@ namespace Goldfish.Narrative.Editor
 
         static void Answer(bool yes)
         {
-            var so = new SerializedObject(UIConfirmationMenu.instance);
+            var so = new SerializedObject(new SerializedObject(VNMenuManager.instance)
+                .FindProperty("uiChiceMenu").objectReferenceValue);
             Click((Button)so.FindProperty(yes ? "yesButton" : "noButton").objectReferenceValue);
         }
 
@@ -131,7 +132,7 @@ namespace Goldfish.Narrative.Editor
             if (save) VNMenuManager.instance.OpenSavePage();
             else VNMenuManager.instance.OpenLoadPage();
             Menu.PopulateSaveSlotForPage(13);
-            Check(Slot.fileNumber == 99 && !Menu.saveSlots[3].root.activeSelf, "last page");
+            Check(Slot.fileNumber == 99 && Slot.gameObject.activeInHierarchy && !Menu.saveSlots[3].gameObject.activeSelf, "last page");
         }
 
         static void Point(string name, bool pressed)
@@ -162,7 +163,7 @@ namespace Goldfish.Narrative.Editor
             VariableStore.CreateVariable("Probe.flag", false);
             VariableStore.CreateVariable("Probe.points", 42d);
             Open(true);
-            yield return new WaitForSecondsRealtime(0.7f);
+            yield return new WaitUntil(() => Slot.saveButton.IsInteractable());
             MemoryController.instance.OpenRoot();
             Click(Slot.saveButton);
             Check(!File.Exists(Record) && Slot.date.text == LocalizationManager.Instance.GetLocalizedString("savePending"),
@@ -240,10 +241,16 @@ namespace Goldfish.Narrative.Editor
             Point("HistoryForward", false);
             Check(!HistoryManager.instance.isViewHistory && Text == "After" && Story.conversationProgress == 3 &&
                 logs.SequenceEqual(HistoryManager.instance.history), "forward stops at live frontier");
+            bool skipUnread = VN_Configuration.activeConfig.skipUnreadText;
+            VN_Configuration.activeConfig.skipUnreadText = false;
+            game.autoReader.Toggle_Skip();
+            yield return new WaitForSecondsRealtime(0.2f);
+            Check(!game.autoReader.isOn && Waiting && Text == "After", "unknown source blocks read-only Skip");
+            VN_Configuration.activeConfig.skipUnreadText = skipUnread;
             game.autoReader.Toggle_Auto();
             yield return new WaitUntil(() => Waiting && Text == "End");
             Open(false);
-            yield return new WaitForSecondsRealtime(0.6f);
+            yield return new WaitUntil(() => Slot.loadButton.IsInteractable());
             actor.isVisable = true;
             MemoryController.instance.OpenRoot();
             var valid = File.ReadAllBytes(Record);
@@ -273,8 +280,14 @@ namespace Goldfish.Narrative.Editor
             WhiteScreenController.Instance.TriggerFade();
             game.OnUserPrompt_next();
             VNMenuManager.instance.OpenLoadPage();
-            yield return new WaitForSecondsRealtime(3.6f);
-            Check(Text == finalPart && !WhiteScreenController.Instance.canvasGroup.blocksRaycasts, "chapter release");
+            yield return new WaitForSecondsRealtime(0.2f);
+            Check(WhiteScreenController.Blocking && Text == finalPart && !Slot.loadButton.IsInteractable(),
+                "chapter rejects input and menus");
+            var white = WhiteScreenController.Instance.canvasGroup;
+            double end = Time.realtimeSinceStartupAsDouble + 6 + WhiteScreenController.Instance.fadeOutDuration;
+            while (WhiteScreenController.Blocking && Time.realtimeSinceStartupAsDouble < end) yield return null;
+            Check(Text == finalPart && !white.blocksRaycasts && white.alpha == 0,
+                $"chapter release alpha={white.alpha} blocked={white.blocksRaycasts} textUnchanged={Text == finalPart}");
             var fixture = File.ReadAllLines("Assets/_Main/Resources/Dialogue Files/testing/Load2.txt")
                 .SkipWhile(line => !line.StartsWith("$Raelin.love =")).TakeWhile(line => !line.StartsWith("#")).ToList();
             fixture.Add("narrator \"Frontier\"");
@@ -297,7 +310,7 @@ namespace Goldfish.Narrative.Editor
             HistoryManager.instance.GoBack();
             Check(!HistoryManager.instance.isViewHistory, "choice is a review boundary");
             Open(true);
-            yield return new WaitForSecondsRealtime(0.65f);
+            yield return new WaitUntil(() => Slot.saveButton.IsInteractable());
             Click(Slot.saveButton);
             Answer(true);
             yield return new WaitUntil(() => !valid.SequenceEqual(File.ReadAllBytes(Record)));
@@ -306,7 +319,7 @@ namespace Goldfish.Narrative.Editor
             game.OnUserPrompt_next();
             yield return new WaitUntil(() => Waiting && Text == "Frontier");
             Open(false);
-            yield return new WaitForSecondsRealtime(0.65f);
+            yield return new WaitUntil(() => Slot.loadButton.IsInteractable());
             Click(Slot.loadButton);
             yield return new WaitUntil(() => Waiting && Text.Contains("Raelin is higher"));
             yield return null;
@@ -315,7 +328,7 @@ namespace Goldfish.Narrative.Editor
             yield return new WaitUntil(() => Waiting && Text == "Frontier");
             Check(FlowerTotals(), "restore child returns exactly once");
             Open(false);
-            yield return new WaitForSecondsRealtime(0.65f);
+            yield return new WaitUntil(() => Slot.loadButton.IsInteractable());
             Click(Slot.deleteButton);
             Answer(true);
             Check(!File.Exists(Record) && !File.Exists(Image) && !File.Exists(Record + ".preview"),

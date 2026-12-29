@@ -109,7 +109,9 @@ public class SaveAndLoadMenu : MenuPage
 
             if (fileNum <= MAX_FILES)
             {
+                // All four slots in this row share the serialized root.
                 slot.root.SetActive(true);
+                slot.gameObject.SetActive(true);
                 string filePath = $"{FilePaths.gameSaves}{fileNum}{VNGameSave.FILE_TYPE}";
                 slot.fileNumber = fileNum;
                 slot.filePath = filePath;
@@ -119,7 +121,7 @@ public class SaveAndLoadMenu : MenuPage
             {
                 slot.fileNumber = 0;
                 slot.filePath = "";
-                slot.root.SetActive(false);
+                slot.gameObject.SetActive(false);
             }
         }
     }

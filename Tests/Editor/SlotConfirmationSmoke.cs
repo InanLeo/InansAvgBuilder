@@ -83,6 +83,8 @@ namespace Goldfish.Narrative.Editor
                 FilePaths.gameSaves == FilePaths.DirectorRoot + "Save Files/" &&
                 FilePaths.DirectorRoot.Contains("DirectorPreview") && FilePaths.root == FilePaths.DirectorRoot, "isolation or timeout");
             if (Time.frameCount < next || step == 0 && (!game.prormpt.isShowing || game.conversationManager.architect.isBuilding)) return;
+            if ((step == 17 || step == 22) &&
+                Slot.date.text == LocalizationManager.Instance.GetLocalizedString("savePending")) return;
             next = Time.frameCount + 8;
             Debug.Log("D8 STEP " + step);
             switch (step++)
@@ -158,6 +160,7 @@ namespace Goldfish.Narrative.Editor
                 case 15: Click(Slot.saveButton); break;
                 case 16: Answer(true); next += 40; break;
                 case 17:
+                    Debug.Log($"D8 overwrite date={Slot.date.text}, slot={VNGameSave.activeFile.slotNumber}, title={Field<TMP_Text>("title").text}");
                     Check(File.Exists(PathName) && !initial.SequenceEqual(File.ReadAllBytes(PathName)) &&
                         Slot.date.text != Stamp && VNGameSave.activeFile.slotNumber == 81, "confirmed overwrite");
                     Click(Slot.deleteButton);

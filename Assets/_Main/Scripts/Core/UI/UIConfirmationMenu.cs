@@ -19,6 +19,7 @@ public class UIConfirmationMenu : MonoBehaviour
 
     [SerializeField] private TextMeshProUGUI title;
 
+    private UnityEngine.Localization.Components.LocalizeStringEvent defaultTitle;
     private UnityAction onYes;
     private UnityAction onNo;
     private int requestId;
@@ -63,6 +64,13 @@ public class UIConfirmationMenu : MonoBehaviour
             return;
         }
 
+        // The prefab's asynchronous default Quit translation must not overwrite a live request.
+        var binding = this.title.GetComponent<UnityEngine.Localization.Components.LocalizeStringEvent>();
+        if (binding && binding.enabled)
+        {
+            defaultTitle = binding;
+            binding.enabled = false;
+        }
         this.title.text = title;
         int id = requestId;
         ConfirmationButton yes = options[0];
@@ -112,6 +120,11 @@ public class UIConfirmationMenu : MonoBehaviour
     public void ShowConUI()
     {
         ClearRequest();
+        if (defaultTitle)
+        {
+            defaultTitle.enabled = true;
+            defaultTitle = null;
+        }
         ShowPanel();
     }
 

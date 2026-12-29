@@ -226,6 +226,8 @@ namespace CHARACTERS
                 characterManager.StopCoroutine(co_flipping);
             isFacingLeft = true;
             co_flipping = characterManager.StartCoroutine(FaceDirection(isFacingLeft,speed,immediate));
+            // Immediate completion runs before StartCoroutine returns its handle.
+            if (immediate) co_flipping = null;
 
             return co_flipping;
         }
@@ -236,6 +238,8 @@ namespace CHARACTERS
                 characterManager.StopCoroutine(co_flipping);
             isFacingLeft = false;
             co_flipping = characterManager.StartCoroutine(FaceDirection(isFacingLeft, speed, immediate));
+            // Immediate completion runs before StartCoroutine returns its handle.
+            if (immediate) co_flipping = null;
 
             return co_flipping;
         }
