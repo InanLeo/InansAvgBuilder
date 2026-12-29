@@ -21,6 +21,8 @@ namespace Goldfish.Narrative.Editor
         static bool menu;
         static int phase;
         static int frame;
+        static float readyAt;
+        static GraphicObject previous;
 
         static SettingsAudioPlay()
         {
@@ -31,12 +33,14 @@ namespace Goldfish.Narrative.Editor
             WorkbenchLocalPreview.Closed += () =>
             {
                 EditorApplication.update -= CheckMenu;
-                Debug.Log($"S2_QA_CLOSED passed={phase == 2 && !WorkbenchLocalPreview.Active}");
+                Debug.Log($"S2_QA_CLOSED passed={SessionState.GetBool(Mode, false) && !WorkbenchLocalPreview.Active}");
+                SessionState.EraseBool(Mode);
             };
         }
 
         internal static void Run()
         {
+            SessionState.EraseBool(Mode);
             WorkbenchLocalPreview.Start(new List<string> {
                 "SetLayerMedia(Cinematic ShotVedio01 -l 0 -i true)",
                 "narrator \"QA\""
@@ -70,6 +74,7 @@ namespace Goldfish.Narrative.Editor
                 selector.chineseButton.onClick.Invoke();
                 selector.englishButton.onClick.Invoke();
                 selector.chineseButton.onClick.Invoke();
+                Debug.Log("S2_MENU_PASS initial=en mixers=-80");
                 menu = true;
             }
             catch (Exception e) { Debug.LogException(e); WorkbenchLocalPreview.Stop(); }
@@ -90,13 +95,39 @@ namespace Goldfish.Narrative.Editor
             frame = Time.frameCount;
             var layer = GraphicPanelManager.instance.GetPanel("Cinematic").GetLayer(0);
             var movie = layer.currentGraphic;
-            if (!movie.video.isPrepared || movie.video.frame < 1) return;
+            if (phase == 2)
+            {
+                if (movie == previous) return;
+                Require(!movie.useAudio, "muted during transition");
+                var pending = movie;
+                COMMANDS.CommandManager.instance.StopCurrentProcess();
+                Require(layer.currentGraphic != pending && !layer.currentGraphic.useAudio, "interrupted transition mute");
+                phase = 3;
+                readyAt = 0;
+                return;
+            }
+            if (!movie.video.isPrepared) return;
+            if (readyAt == 0) readyAt = Time.realtimeSinceStartup;
+            if (Time.realtimeSinceStartup - readyAt < 1) return;
+            // Background editors can pause even a silent control video. Record the playback
+            // observation separately. The Windows test requires decoded, advancing frames.
+            Debug.Log($"S2_VIDEO phase={phase} frame={movie.video.frame} playing={movie.video.isPlaying} paused={movie.video.isPaused}");
             var sound = AudioManager.instance;
             Require(!movie.useAudio && movie.audio.outputAudioMixerGroup == sound.masterMixer &&
                 movie.video.GetTargetAudioSource(0) == movie.audio, "video mute and routing");
             if (phase == 1)
             {
+                previous = movie;
+                COMMANDS.CommandManager.instance.Execute("SetLayerMedia", "Cinematic", "ShotVedio01", "-l", "0",
+                    "-i", "false", "-aud", "false", "-spd", "0.1");
                 phase = 2;
+                return;
+            }
+            if (phase == 3)
+            {
+                Debug.Log("S2_VIDEO_ROUTING_PASS restore and interrupted mute");
+                SessionState.SetBool(Mode, true);
+                phase = 4;
                 WorkbenchLocalPreview.Stop();
                 return;
             }
@@ -114,14 +145,23 @@ namespace Goldfish.Narrative.Editor
             var logs = HistoryManager.instance.logManager;
             var scale = (Slider)new SerializedObject(logs).FindProperty("logScaleSlider").objectReferenceValue;
             Require(scale.value == .25f, "history scale");
+            logs.AddLog(HistoryState.Capture());
+            var row = logs.scrollRect.content.GetComponentsInChildren<TMPro.TextMeshProUGUI>(true)
+                .Last(t => t.name == "DialogueText" && t.gameObject.activeSelf && t.text.Contains("QA"));
+            float initial = row.fontSize;
             scale.value = .75f;
+            Require(Mathf.Approximately(row.fontSize, initial + 1.5f), "actual history row font");
+            Debug.Log($"S2_HISTORY_FONT {initial} to {row.fontSize}");
             VN_Configuration.activeConfig.Save();
             var saved = JsonUtility.FromJson<VN_Configuration>(File.ReadAllText(VN_Configuration.filePath));
             Require(saved.language == "zh-Hans" && saved.historyLogscale == .75f && saved.dialogueAutoReadSpeed == 1,
                 "profile readback");
 
-            var track = sound.PlayTrack("Audio/Music/The_Wake_maou_bgm_piano41", 1, startingVolume: 1);
-            var clip = track.root.GetComponent<AudioSource>().clip;
+            const string key = "Audio/Music/The_Wake_maou_bgm_piano41";
+            var clip = Resources.Load<AudioClip>(key);
+            // Leave an older direct reference fading while the authored track takes ownership.
+            sound.PlayTrack(clip, 1, startingVolume: 1);
+            var track = sound.PlayTrack(key, 1, startingVolume: 1);
             Require(sound.PlayTrack(clip, 1, startingVolume: 1) == track, "menu continuity");
             var rain = sound.PlayTrack("Audio/Ambience/RainyMood", 0, true, .25f, .25f, .8f);
             var audio = AudioData.Capture();
@@ -144,6 +184,8 @@ namespace Goldfish.Narrative.Editor
             Require(layer.currentGraphic == movie && !movie.useAudio, "same video mute");
             layer.Clear(immediate: true);
             GraphicData.Apply(graphics);
+            Debug.Log("S2_GAME_PASS final=zh-Hans reading history mixer 0/25/100 ambience voice SFX video music");
+            readyAt = 0;
             phase = 1;
         }
     }

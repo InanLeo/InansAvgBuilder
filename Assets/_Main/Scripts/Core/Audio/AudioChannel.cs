@@ -54,10 +54,12 @@ public class AudioChannel
         volumeCap = Mathf.Clamp01(volumeCap);
         // Preserve playback position for an identical request (including menu music).
         // A changed resource or playback definition needs its own source and crossfade.
-        var existingTrack = tracks.Find(track => !track.fromBank && track.Exists &&
-            track.name == clip.name && (string.IsNullOrEmpty(filePath) || track.path == filePath) &&
-            track.loop == loop && track.volumeCap == volumeCap && track.pitch == pitch &&
-            track.root.GetComponent<AudioSource>().clip == clip);
+        bool Matches(AudioTrack candidate) => candidate != null && !candidate.fromBank && candidate.Exists &&
+            candidate.name == clip.name && (string.IsNullOrEmpty(filePath) || candidate.path == filePath) &&
+            candidate.loop == loop && candidate.volumeCap == volumeCap && candidate.pitch == pitch &&
+            candidate.root.GetComponent<AudioSource>().clip == clip;
+        // The menu references a clip directly. A fading predecessor can also match that request.
+        var existingTrack = Matches(activeTrack) ? activeTrack : tracks.Find(Matches);
         if (existingTrack != null)
         {
             if (!existingTrack.isPlaying)
