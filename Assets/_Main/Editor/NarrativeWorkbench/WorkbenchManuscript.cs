@@ -328,7 +328,7 @@ namespace Goldfish.Narrative.Editor
             foreach (var removed in oldNotes.Values) yield return "删除标注 · " + removed.Summary;
             string Show(WorkbenchManuscript.Line line, WorkbenchManuscript doc)
             {
-                string events = string.Concat(line.sounds.Select(WorkbenchAudioScore.Describe));
+                string events = string.Concat(line.sounds.Select(WorkbenchAudioAssets.Describe));
                 if (line.slots.Length == 0) return (line.pendingCast ? line.Label + " · " : line.narrationConfirmed ? "已确认旁白／内心 · " : "") + line.Render + events;
                 var slot = line.slots[0];
                 var card = doc.cards.SingleOrDefault(c => c.id == slot.plate);

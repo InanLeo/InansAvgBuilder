@@ -164,7 +164,7 @@ namespace Goldfish.Narrative.Editor
                     if (line.sounds.Count == 0 && line.kind is "空行" or "注释") continue;
                     var label = line.slots.Length == 0 ? line.Render : WorkbenchSceneMedia.Describe(line.slots[0]) + " " +
                         (Doc.cards.Find(c => c.id == line.slots[0].plate)?.name ?? line.slots[0].media);
-                    label += string.Concat(line.sounds.Select(WorkbenchAudioScore.Describe));
+                    label += string.Concat(line.sounds.Select(WorkbenchAudioAssets.Describe));
                     if (GUILayout.Button((cursor == i + 1 ? "▶ " : "") + (i + 1) + "  " + label, EditorStyles.wordWrappedLabel))
                     Jump(i);
                 }

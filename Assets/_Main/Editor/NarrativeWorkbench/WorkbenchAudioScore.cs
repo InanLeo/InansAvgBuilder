@@ -11,11 +11,6 @@ namespace Goldfish.Narrative.Editor
 {
     internal static class WorkbenchAudioScore
     {
-        internal static string Describe(BankCue e) =>
-            $"  ♪ {(e.after ? "行后" : "行前")}{Actions[(int)e.action]} · {(Saved?.Find(e.sound) is BankSound sound ? Display(sound) : e.sound)}" +
-            $"  {e.id.Substring(4, 6)}" + (e.action == BankAction.Start ? "" : " → " + e.target.Substring(4, 6)) +
-            (string.IsNullOrEmpty(e.continueTo) ? "" : "  延续至 " + e.continueTo);
-
         internal static BankCue Add(WorkbenchSceneDraft draft, int line, BankSound sound, BankAction action,
             BankCue target, bool after, string destination)
         {
@@ -220,7 +215,7 @@ namespace Goldfish.Narrative.Editor
             AudioPairTools(row);
             foreach (var e in row.sounds.OrderBy(x => x.after))
             {
-                GUILayout.Label((focusedEvent == e.id ? "▶ 目标启动 " : "") + WorkbenchAudioScore.Describe(e), EditorStyles.helpBox);
+                GUILayout.Label((focusedEvent == e.id ? "▶ 目标启动 " : "") + WorkbenchAudioAssets.Describe(e), EditorStyles.helpBox);
                 if (e.action != BankAction.Start && GUILayout.Button("定位启动事件 · " + e.target))
                 {
                     int at = Doc.lines.FindIndex(x => x.sounds.Any(c => c.id == e.target && c.action != BankAction.Stop));
@@ -253,7 +248,7 @@ namespace Goldfish.Narrative.Editor
                     .Select(e => (line: i + 1, cue: e))).ToList();
                 if (starts.Count == 0) { GUILayout.Label("上文尚无启动事件。"); return; }
                 int pick = EditorGUILayout.Popup("目标（候选含其他分支）", Math.Max(0, starts.FindIndex(p => p.cue.id == startChoice)),
-                    starts.Select(p => p.line + " " + WorkbenchAudioScore.Describe(p.cue)).ToArray());
+                    starts.Select(p => p.line + " " + WorkbenchAudioAssets.Describe(p.cue)).ToArray());
                 target = starts[pick].cue;
                 startChoice = target.id;
                 original = bank.Find(target.sound);

@@ -182,7 +182,7 @@ namespace Goldfish.Narrative.Editor
                     if (chapter.Sound(s.id) == null) chapter.sounds.Add(s);
                     chapter.entries.Add(new PublishedAudio.Entry { lineId = row.id, chineseUnit = cn.unit, englishUnit = en.unit,
                         chineseLine = cn.line, englishLine = en.line, cue = e });
-                    details.AppendLine(WorkbenchAudioScore.Describe(e) + "\n" + Summary(s) + "\n" + s.resource + " · " + e.id);
+                    details.AppendLine(WorkbenchAudioAssets.Describe(e) + "\n" + Summary(s) + "\n" + s.resource + " · " + e.id);
                 }
             }
 

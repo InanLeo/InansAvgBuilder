@@ -22,6 +22,11 @@ namespace Goldfish.Narrative.Editor
         internal static string Display(BankSound sound) =>
             (sound.ReplacementRequired ? "待替换 · " : "") + sound.title;
 
+        internal static string Describe(BankCue e) =>
+            $"  ♪ {(e.after ? "行后" : "行前")}{Actions[(int)e.action]} · {(Saved?.Find(e.sound) is BankSound sound ? Display(sound) : e.sound)}" +
+            $"  {e.id.Substring(4, 6)}" + (e.action == BankAction.Start ? "" : " → " + e.target.Substring(4, 6)) +
+            (string.IsNullOrEmpty(e.continueTo) ? "" : "  延续至 " + e.continueTo);
+
         internal static void Bind(BankSound sound, AudioClip clip)
         {
             string path = AssetDatabase.GetAssetPath(clip);
