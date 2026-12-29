@@ -99,6 +99,17 @@ public class GalleryMenu : MonoBehaviour
         button.colors = colors;
     }
 
+    private void BindReturn(Button button)
+    {
+        Bind(button);
+        var caption = button.GetComponentsInChildren<Image>(true).FirstOrDefault(i => i != button.image);
+        if (!caption) return;
+        caption.rectTransform.anchoredPosition = Vector2.zero;
+        caption.raycastTarget = false;
+        // Keep the former caption's lower edge clickable on the button itself.
+        button.image.raycastPadding = new Vector4(0, -10, 0, 0);
+    }
+
     private Button Arrow(int direction)
     {
         bool left = direction < 0;
@@ -120,8 +131,8 @@ public class GalleryMenu : MonoBehaviour
         var blocker = Create<Image>(root.transform, "Gallery backdrop", 0, 0, 10000, 10000);
         blocker.color = Color.black;
         blocker.transform.SetAsFirstSibling();
-        Bind(close);
-        Bind(BackButton);
+        BindReturn(close);
+        BindReturn(BackButton);
         for (int i = 0; i < PageSize; i++)
         {
             var frame = galleryPreviewButtons[i];
@@ -166,19 +177,20 @@ public class GalleryMenu : MonoBehaviour
         actionFrame = Time.frameCount;
         Show(root, true);
         Resize();
+        // This fixed-size frame does not resize with the canvas. Fit after CanvasScaler runs.
+        Canvas.preWillRenderCanvases += Resize;
         LoadPage(0, 0);
         if (!valid) Status(labels.unavailable);
     }
 
     private void Resize()
     {
-        var size = ((RectTransform)transform.parent).rect.size;
-        transform.localScale = Vector3.one * Mathf.Min(size.x / 2541.6f, size.y / 1430.5f);
-    }
-
-    private void OnRectTransformDimensionsChange()
-    {
-        if (opened) Resize();
+        var frame = (RectTransform)transform;
+        var size = frame.rect.size;
+        var available = ((RectTransform)frame.parent).rect.size;
+        if (available.x <= 0 || available.y <= 0 || size.x <= 0 || size.y <= 0) return;
+        var scale = Vector3.one * Mathf.Min(available.x / size.x, available.y / size.y);
+        if (frame.localScale != scale) frame.localScale = scale;
     }
 
     private void Status(string text)
@@ -263,11 +275,17 @@ public class GalleryMenu : MonoBehaviour
         close.interactable = false;
         Show(previewPanel, true);
         image.texture = texture;
-        var size = ((RectTransform)previewPanel.transform).rect.size;
+        // The authored preview background extends slightly beyond the frame.
+        // Fit the artwork to their intersection in panel space, independent of canvas scale.
+        var frame = (RectTransform)transform;
+        var panel = (RectTransform)previewPanel.transform;
+        var min = Vector2.Max(panel.rect.min, panel.InverseTransformPoint(frame.TransformPoint(frame.rect.min)));
+        var max = Vector2.Min(panel.rect.max, panel.InverseTransformPoint(frame.TransformPoint(frame.rect.max)));
+        var size = max - min;
         var natural = new Vector2(texture.width, texture.height);
         var rect = image.rectTransform;
         rect.anchorMin = rect.anchorMax = Vector2.one * 0.5f;
-        rect.anchoredPosition = Vector2.zero;
+        rect.anchoredPosition = (min + max) * 0.5f - panel.rect.center;
         rect.sizeDelta = natural * Mathf.Min(size.x / natural.x, size.y / natural.y);
         previous.gameObject.SetActive(FindUnlocked(-1) >= 0);
         next.gameObject.SetActive(FindUnlocked(1) >= 0);
@@ -365,6 +383,7 @@ public class GalleryMenu : MonoBehaviour
 
     private void Hide()
     {
+        Canvas.preWillRenderCanvases -= Resize;
         opened = false;
         preview = -1;
         Show(previewPanel, false);
