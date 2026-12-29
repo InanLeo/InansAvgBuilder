@@ -323,3 +323,177 @@ namespace Goldfish.Narrative.Editor
         }
     }
 }
+
+// Arm a single path in Edit mode and click the actual sandbox button with its window open.
+// 1: changed with lookup; 2: control with lookup; 3: changed without ever opening the notebook.
+namespace Goldfish.Narrative.Editor
+{
+    internal static class NotebookMenuSmoke
+    {
+        private const string Mark = "Goldfish.Notebook.MenuSmoke";
+        private static int path, lastFrame, frame, line = -1, action, pages, reached, prompts;
+        private static double start;
+        private static bool keyDown, finished;
+        private static Keyboard keyboard;
+        private static InputSettings prior;
+        private static string root;
+
+        [InitializeOnLoadMethod]
+        private static void Connect()
+        {
+            EditorApplication.playModeStateChanged += state =>
+            {
+                if (state == PlayModeStateChange.ExitingPlayMode && prior)
+                {
+                    if (keyboard != null && keyboard.added) InputSystem.RemoveDevice(keyboard);
+                    var test = InputSystem.settings;
+                    InputSystem.settings = prior;
+                    prior = null;
+                    UnityEngine.Object.DestroyImmediate(test);
+                }
+                if (state != PlayModeStateChange.EnteredPlayMode ||
+                    WorkbenchLocalPreview.Mode != WorkbenchNotebookSandbox.Mode) return;
+                path = SessionState.GetInt(Mark, 0);
+                if (path < 1 || path > 3) return;
+                SessionState.EraseInt(Mark);
+                Application.runInBackground = true;
+                root = Path.Combine("Library", "GoldfishNotebookReview", "Menu-" + Guid.NewGuid().ToString("N"));
+                Directory.CreateDirectory(root);
+                start = EditorApplication.timeSinceStartup;
+                WorkbenchLocalPreview.Observe += Drive;
+            };
+        }
+
+        private static void Check(bool value, string tag)
+        {
+            if (!value) throw new InvalidOperationException($"Notebook menu path {path}, line {line}, step {action}: {tag}");
+        }
+
+        private static void Press(Key key)
+        {
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState(key));
+            keyDown = true;
+            frame = Time.frameCount;
+        }
+
+        private static void Capture(string title) =>
+            ScreenCapture.CaptureScreenshot(Path.GetFullPath(Path.Combine(root, title + ".png")));
+
+        private static void Drive(DialogueSystem game)
+        {
+            if (finished || lastFrame == Time.frameCount) return;
+            lastFrame = Time.frameCount;
+            var run = WorkbenchNotebookSandbox.run;
+            Check(EditorApplication.timeSinceStartup - start < 75 && FilePaths.DirectorRoot != null &&
+                AudioListener.volume == 0, "timeout or isolation");
+            if (run == null) return;
+            if (keyboard == null)
+            {
+                Check(run.route == (path == 2 ? Route.Control : Route.Changed), "wrong menu selection");
+                prior = InputSystem.settings;
+                InputSystem.settings = UnityEngine.Object.Instantiate(prior);
+                InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+                InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+                keyboard = InputSystem.AddDevice<Keyboard>();
+                var player = UnityEngine.Object.FindFirstObjectByType<UnityEngine.InputSystem.PlayerInput>();
+                UnityEngine.InputSystem.Users.InputUser.PerformPairingWithDevice(keyboard, player.user);
+                player.actions.devices = new InputDevice[] { keyboard };
+                game.onUserPrompt_Next += () => prompts++;
+            }
+            if (DialogueSystemInspector.Owner(game) == "失去焦点")
+                game.SendMessage("OnApplicationFocus", true, SendMessageOptions.DontRequireReceiver);
+            if (keyDown)
+            {
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                keyDown = false;
+                return;
+            }
+            if (run.at != line)
+            {
+                Check(!run.open && (action == 0 || action == 5), "page changed the dialogue");
+                line = run.at;
+                action = 0;
+                frame = lastFrame;
+                return;
+            }
+            if (lastFrame - frame < 5 || line < 1) return;
+            if (path == 3) Check(!run.open, "never-open path");
+            if (game.conversationManager.architect.isBuilding)
+            {
+                if (line == run.c + 3 && path == 1 && action == 0)
+                {
+                    action = -1;
+                    Press(Key.N);
+                    return;
+                }
+                Check(!run.open, "opened while revealing");
+                Press(Key.Space);
+                return;
+            }
+            if (action == -1) { Check(!run.open, "stale early open"); action = 0; }
+            if (!game.prormpt.isShowing || game.conversationManager.conversationProgress != line) return;
+            Check(run.lines[line].EndsWith("\"" + game.conversationManager.architect.currentText + "\"", StringComparison.Ordinal), "wrong live text");
+            if (action == 0)
+            {
+                reached++;
+                if (line == run.a + 2) { Check(!run.Available, "bridge"); Capture("bridge"); }
+                if (line == run.c + 3 && path != 2) Capture("question");
+                if (line == run.end) Capture("end");
+                if (line == run.a || line == run.b || run.CheckingSource || line == run.end)
+                {
+                    if (path != 3)
+                    {
+                        Check(!run.open, "automatic opening");
+                        action = 1;
+                        Press(Key.N);
+                        return;
+                    }
+                }
+            }
+            else if (action == 1)
+            {
+                Check(run.open && !run.quotes && run.entry == 3, "lookup");
+                Check(run.Note == (path == 1 && line >= run.b ? run.data.notes[3].Replace("我用", "她用") : run.data.notes[3]), "attribution");
+                Check(run.Supplement == (path == 1 && line == run.end), "early addendum");
+                Capture("page-" + line);
+                pages++;
+                action = 2;
+                Press(Key.Q);
+                return;
+            }
+            else if (action == 2)
+            {
+                Check(run.open && run.quotes, "quote");
+                var text = UnityEngine.Object.FindObjectsByType<TMPro.TextMeshProUGUI>(FindObjectsSortMode.None);
+                Check(text.Any(t => t.name == "Record" && t.text.Contains(run.data.Quote(3).Replace("\n\n", "\n"))) &&
+                    text.Any(t => t.name == "Note" && t.text.Contains(run.Note)), "source or note missing");
+                Capture("quote-" + line);
+                action = 3;
+                Press(Key.Space);
+                return;
+            }
+            else if (action == 3)
+            {
+                Check(run.open && run.at == line, "space leaked from modal");
+                action = 4;
+                Press(Key.Escape);
+                return;
+            }
+            else if (action == 4)
+            {
+                Check(!run.open && run.at == line && Time.timeScale > 0, "close advanced");
+                action = 5;
+            }
+            if (line < run.end)
+            {
+                action = 5;
+                Press(Key.Space);
+                return;
+            }
+            Check(pages == (path == 1 ? 5 : path == 2 ? 3 : 0) && reached >= run.end - 2, "path length");
+            Debug.Log($"NOTEBOOK_MENU_PASS path={path} pages={pages} lines={reached} prompts={prompts} end={line} captures={root}");
+            finished = true;
+            WorkbenchLocalPreview.Stop();
+        }
+    }
+}

@@ -12,7 +12,6 @@ using static Goldfish.Narrative.Editor.WorkbenchYuriExcerpt;
 
 namespace Goldfish.Narrative.Editor
 {
-    [InitializeOnLoad]
     internal static class WorkbenchLocalPreview
     {
         private const string Key = "Goldfish.Director.Preview";
@@ -22,13 +21,22 @@ namespace Goldfish.Narrative.Editor
         internal static event Action Closed;
         internal static bool Active => FilePaths.DirectorRoot != null;
 
-        static WorkbenchLocalPreview()
+        // A restored EditorWindow can reference this type during deserialization.
+        // Never read editor session state in a static initializer.
+        [InitializeOnLoadMethod]
+        private static void Connect()
         {
             EditorApplication.playModeStateChanged += Changed;
-            if (Active && EditorApplication.isPlaying) EditorApplication.delayCall += () =>
-            {
-                if (VNManager.DirectorPreview == null) Stop();
-            };
+            EditorApplication.delayCall += Recover;
+        }
+
+        private static void Recover()
+        {
+            if (!Active) return;
+            if (!EditorApplication.isPlayingOrWillChangePlaymode && !EditorApplication.isPlaying)
+                Cleanup();
+            else if (EditorApplication.isPlaying && !leaving && VNManager.DirectorPreview == null)
+                Stop();
         }
 
         internal static List<string> Select(WorkbenchManuscript doc, int number)
@@ -107,8 +115,15 @@ namespace Goldfish.Narrative.Editor
             {
                 EditorSceneManager.playModeStartScene = menu;
                 EditorApplication.EnterPlaymode();
+                EditorApplication.delayCall += CheckLaunch;
             }
             catch { Cleanup(); throw; }
+        }
+
+        private static void CheckLaunch()
+        {
+            if (!EditorApplication.isPlayingOrWillChangePlaymode && !EditorApplication.isPlaying && Active)
+                Cleanup();
         }
 
         internal static string Mode => SessionState.GetString(Key + ".mode", "");
@@ -180,6 +195,7 @@ namespace Goldfish.Narrative.Editor
 
         private static void Cleanup()
         {
+            EditorApplication.delayCall -= CheckLaunch;
             WorkbenchArtPreview.Clear();
             EditorApplication.update -= Tick;
             VNManager.DirectorPreview = null;

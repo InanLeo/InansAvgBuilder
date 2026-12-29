@@ -60,7 +60,8 @@ namespace Goldfish.Narrative.Editor
         internal bool HasVisit => route != Route.NoVisit && at >= a;
         internal bool Changed => HasVisit && route == Route.Changed && at >= b;
         internal bool Supplement => Changed && at == end;
-        internal bool Available => at >= yuri && (at <= 21 || at == a || at == b || at == end);
+        internal bool CheckingSource => Changed && (at == c + 2 || at == c + 3);
+        internal bool Available => at >= yuri && (at <= 21 || at == a || at == b || CheckingSource || at == end);
         internal string Note => entry == 3 && Changed ? data.notes[3].Replace("我用", "她用") : data.notes[entry];
 
         internal NotebookRun(NotebookFixture fixture, Route version)
@@ -71,10 +72,20 @@ namespace Goldfish.Narrative.Editor
             lines.AddRange(data.source.Take(version == Route.NoVisit ? 21 : 27).Select(l => l.Script));
             yuri = 19;
             a = lines.Count;
-            if (version == Route.NoVisit) lines.Add(data.other.Script);
+            if (version == Route.NoVisit)
+            {
+                b = a;
+                lines.Add(data.other.Script);
+            }
             else
             {
                 lines.Add(data.a.Script);
+                // Neutral review boundary only. Keep the same gap in both versions.
+                lines.Add("SetLayerMedia(Background Shot00 -l 0 -i true)");
+                lines.Add("narrator \"评审样片 · 非正史　　场次间隔\"");
+                lines.Add("narrator \"另一场会面前。\"");
+                lines.Add(lines[0]);
+                b = lines.Count;
                 lines.Add(data.b.Script);
                 if (version == Route.Changed) lines.AddRange(data.c.Select(l => l.Script));
                 lines.Add(data.listen.Script);
@@ -82,7 +93,6 @@ namespace Goldfish.Narrative.Editor
                 lines.Add((version == Route.Changed ? data.last : data.neutral).Script);
             }
             end = lines.Count - 1;
-            b = Math.Min(a + 1, end);
             c = Math.Min(b + 1, end);
             pause = version == Route.Changed ? end - 1 : end;
         }
@@ -114,7 +124,6 @@ namespace Goldfish.Narrative.Editor
         }
     }
 
-    [InitializeOnLoad]
     internal sealed partial class WorkbenchNotebookSandbox : EditorWindow
     {
         internal const string Mode = "notebookR3";
@@ -126,7 +135,8 @@ namespace Goldfish.Narrative.Editor
         private Vector2 scroll;
         private static bool Current => WorkbenchLocalPreview.Active && WorkbenchLocalPreview.Mode == Mode;
 
-        static WorkbenchNotebookSandbox()
+        [InitializeOnLoadMethod]
+        private static void ConnectNotebook()
         {
             WorkbenchLocalPreview.Observe += Observe;
             WorkbenchLocalPreview.Closed += Cleanup;
@@ -167,6 +177,10 @@ namespace Goldfish.Narrative.Editor
             run = next;
             run.Enter(index, true);
             SessionState.SetInt(Key, (int)route);
+            // A jump from the review interlude must not leave the black card over the restored shot.
+            if (index <= run.a || index >= run.b)
+                GraphicPanelManager.instance.GetPanel("Background").GetLayer(0, true)
+                    .SetTexture(FilePaths.resources_backgroundImages + "Background05", immediate: true);
             game.Say(new Conversation(run.lines, index));
         }
 
@@ -201,7 +215,11 @@ namespace Goldfish.Narrative.Editor
                     {
                         choice = GUILayout.Toolbar(choice, new[] { "后期变化", "保留初记", "未经复诊" });
                         using (new EditorGUI.DisabledScope(EditorApplication.isPlayingOrWillChangePlaymode || WorkbenchLocalPreview.Active))
-                            if (GUILayout.Button("从头连续读", GUILayout.Height(30))) Launch((NotebookRun.Route)choice);
+                            if (GUILayout.Button("从头连续读", GUILayout.Height(30)))
+                            {
+                                message = null;
+                                Launch((NotebookRun.Route)choice);
+                            }
                     }
                 }
                 else if (run != null)

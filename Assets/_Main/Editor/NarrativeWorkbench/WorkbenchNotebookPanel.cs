@@ -21,6 +21,7 @@ namespace Goldfish.Narrative.Editor
         private static bool held, large;
         private static int frame = -1, rendered = -1;
         private static bool visible;
+        private static float? zoomPosition;
         private static readonly Color Paper = new(.08f, .085f, .1f, .98f);
         private static readonly Color Tan = new(.97f, .85f, .65f);
         private static readonly Color Plain = new(.94f, .93f, .89f);
@@ -110,7 +111,10 @@ namespace Goldfish.Narrative.Editor
             if (i % 2 == 1) Command(page, "上一则", .05f, .14f, .14f, .07f, () => run.Move(run.epoch, i - 1));
             if (i % 2 == 0) Command(page, "下一则", .81f, .14f, .14f, .07f, () => run.Move(run.epoch, i + 1));
             Label(RectUI(page, "Heading", .21f, .14f, .58f, .07f), run.data.titles[i], 36, Tan);
-            var viewport = RectUI(page, "Read", .08f, .26f, .84f, .57f);
+            bool compare = i == 3 && run.quotes;
+            if (compare)
+                Label(RectUI(page, "Note", .08f, .23f, .84f, .09f), "我记下的　" + run.Note, large ? 38 : 28, Tan);
+            var viewport = RectUI(page, "Read", .08f, compare ? .34f : .26f, .84f, compare ? .49f : .57f);
             viewport.gameObject.AddComponent<Image>().color = Color.clear;
             viewport.gameObject.AddComponent<RectMask2D>();
             scrollView = viewport.gameObject.AddComponent<ScrollRect>();
@@ -123,7 +127,8 @@ namespace Goldfish.Narrative.Editor
             content.pivot = new Vector2(.5f, 1);
             string body = "我记下的\n" + run.Note + "\n\n下次\n" + run.data.next[i];
             if (i == 3 && run.Supplement) body += "\n\n补记\n" + run.data.addendum;
-            if (run.quotes) body += "\n\n当时的对话\n" + run.data.Quote(i);
+            if (compare) body = "当时的对话\n" + run.data.Quote(i).Replace("\n\n", "\n");
+            else if (run.quotes) body += "\n\n当时的对话\n" + run.data.Quote(i);
             var text = Label(content, body, large ? 42 : 28, Plain);
             text.alignment = TextAlignmentOptions.TopLeft;
             text.lineSpacing = 9;
@@ -134,7 +139,8 @@ namespace Goldfish.Narrative.Editor
             Command(page, "上", .81f, .875f, .065f, .08f, () => Scroll(1));
             Command(page, "下", .89f, .875f, .065f, .08f, () => Scroll(-1));
             Canvas.ForceUpdateCanvases();
-            scrollView.verticalNormalizedPosition = 1;
+            scrollView.verticalNormalizedPosition = zoomPosition ?? 1;
+            zoomPosition = null;
         }
 
         private static void Scroll(int direction)
@@ -146,7 +152,13 @@ namespace Goldfish.Narrative.Editor
         }
 
         private static void Quotes() { run.quotes = !run.quotes; run.epoch++; }
-        private static void Zoom() { large = !large; run.epoch++; }
+        private static void Zoom()
+        {
+            zoomPosition = scrollView && scrollView.content.rect.height > scrollView.viewport.rect.height ?
+                Mathf.Clamp01(scrollView.verticalNormalizedPosition) : 1;
+            large = !large;
+            run.epoch++;
+        }
 
         private static bool Ready(DialogueSystem game) =>
             DialogueSystemInspector.Owner(game) == "对白" && game.isVisiable &&
@@ -183,6 +195,7 @@ namespace Goldfish.Narrative.Editor
             RemoveSurface();
             if (!held) return;
             held = false;
+            zoomPosition = null;
             Time.timeScale = speed;
             if (game) game.conversationManager.allowUserprompts = true;
             if (inputs) inputs.enabled = true;
