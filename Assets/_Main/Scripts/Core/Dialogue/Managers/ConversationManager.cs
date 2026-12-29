@@ -233,19 +233,37 @@ namespace DIALOGUE
                 process = null;
         }
 
-        internal void ResumeSpeech(Conversation head, VISUALNOVEL.VNGameSave saved)
+        internal readonly struct SpeechWait
+        {
+            internal readonly string ReviewPrefix, Text;
+            internal readonly int Part;
+            internal readonly bool Skipped;
+            internal readonly float BaseSpeed, Modifier;
+
+            internal SpeechWait(string reviewPrefix, string text, int part, bool skipped, float baseSpeed, float modifier)
+            {
+                ReviewPrefix = reviewPrefix;
+                Text = text;
+                Part = part;
+                Skipped = skipped;
+                BaseSpeed = baseSpeed;
+                Modifier = modifier;
+            }
+        }
+
+        internal void ResumeSpeech(Conversation head, SpeechWait wait)
         {
             StopConversation();
             conversationQueue.Clear();
             Enqueue(head);
-            ReviewPrefix = saved.activeState.dialogue.ReviewPrefix;
-            VisiblePart = saved.visiblePart;
+            ReviewPrefix = wait.ReviewPrefix;
+            VisiblePart = wait.Part;
             Presenting = true;
-            skipped = saved.wasSkipped;
+            skipped = wait.Skipped;
             CurrentSegment = head.SegmentSource(head.GetProgress(), VisiblePart);
-            architect.baseSpeed = saved.speechSpeed;
-            architect.CharacterMod = saved.speechModifier;
-            architect.RestoreSegment("", saved.activeState.dialogue.currentDialogue);
+            architect.baseSpeed = wait.BaseSpeed;
+            architect.CharacterMod = wait.Modifier;
+            architect.RestoreSegment("", wait.Text);
             PromptStartedAt = Time.realtimeSinceStartupAsDouble;
             process = dialogueSystem.StartCoroutine(RunningConversation(VisiblePart));
         }

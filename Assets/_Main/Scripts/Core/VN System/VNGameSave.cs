@@ -257,7 +257,9 @@ namespace VISUALNOVEL
                 game.ischaracter = !string.IsNullOrEmpty(activeState.dialogue.currentSpeaker);
                 game.isnarrator = !game.ischaracter;
                 game.dialogueContainer.RestoreVisible();
-                manager.ResumeSpeech(queue[0], this);
+                var dialogue = activeState.dialogue;
+                manager.ResumeSpeech(queue[0], new ConversationManager.SpeechWait(dialogue.ReviewPrefix,
+                    dialogue.currentDialogue, visiblePart, wasSkipped, speechSpeed, speechModifier));
             }
             else manager.StartConversation(queue[0]);
             for (int i = 1; i < queue.Count; i++)
