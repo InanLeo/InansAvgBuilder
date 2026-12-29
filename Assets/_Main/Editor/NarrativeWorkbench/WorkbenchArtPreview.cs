@@ -20,6 +20,7 @@ namespace Goldfish.Narrative.Editor
             public int layer;
             public WorkbenchManuscript.Card card;
             public WorkbenchArtNote[] notes;
+            public int[] numbers;
         }
         private const string Key = "Goldfish.Director.Preview.art";
         private static Texture2D board;
@@ -37,6 +38,7 @@ namespace Goldfish.Narrative.Editor
                 "单句静图审阅只支持无控制符的纯对白。");
             var review = new Review { panel = shot.Slot.panel, layer = shot.Slot.layer,
                 notes = !showNotes ? Array.Empty<WorkbenchArtNote>() : doc.annotations.Where(n => n.Covers(doc, index, shot, at)).ToArray() };
+            review.numbers = review.notes.Select(n => doc.annotations.IndexOf(n) + 1).ToArray();
             if (shot.Image)
             {
                 review.guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(shot.Image));
@@ -80,10 +82,12 @@ namespace Goldfish.Narrative.Editor
             var image = layer.currentGraphic?.renderer;
             if (!image || image.texture != tex && image.material.GetTexture("_MainTex") != tex) return;
             drawn = true;
-            foreach (var note in pending.notes) Overlay(image.rectTransform, note, game.dialogueContainer.dialogueText.font);
+            var occupied = new List<Rect>();
+            for (int i = 0; i < pending.notes.Length; i++)
+                Overlay(image.rectTransform, pending.notes[i], game.dialogueContainer.dialogueText.font, pending.numbers[i], occupied);
         }
 
-        private static void Overlay(RectTransform parent, WorkbenchArtNote note, TMP_FontAsset font)
+        private static void Overlay(RectTransform parent, WorkbenchArtNote note, TMP_FontAsset font, int number, List<Rect> occupied)
         {
             RectTransform Element(Vector2 min, Vector2 max)
             {
@@ -108,17 +112,40 @@ namespace Goldfish.Narrative.Editor
             Edge(a.x, 1 - a.y, a.xMax, 1 - a.y);
             Edge(a.x, 1 - a.yMax, a.x, 1 - a.y);
             Edge(a.xMax, 1 - a.yMax, a.xMax, 1 - a.y);
-            float left = Mathf.Min(.53f, a.x);
-            float top = Mathf.Clamp(1 - a.y + .08f, .43f, .99f);
-            var text = Element(new Vector2(left, top - .08f), new Vector2(left + .46f, top))
-                .gameObject.AddComponent<TextMeshProUGUI>();
+            RectTransform Fill(Rect box, Color tint)
+            {
+                var r = Element(new Vector2(box.x, 1 - box.yMax), new Vector2(box.xMax, 1 - box.y));
+                var fill = r.gameObject.AddComponent<Image>();
+                fill.raycastTarget = false;
+                fill.color = tint;
+                return r;
+            }
+            var caption = Element(Vector2.zero, Vector2.one);
+            var text = caption.gameObject.AddComponent<TextMeshProUGUI>();
             text.font = font;
             text.raycastTarget = false;
             text.richText = false;
-            text.fontSize = 26;
-            text.color = new Color(1, .82f, .3f);
-            text.overflowMode = TextOverflowModes.Ellipsis;
+            text.fontSize = 30;
+            text.alignment = TextAlignmentOptions.Center;
+            text.color = WorkbenchArtNote.Accent;
             text.text = note.text;
+            Rect Place()
+            {
+                var size = text.GetPreferredValues(text.text, Mathf.Infinity, Mathf.Infinity) + new Vector2(36, 18);
+                return WorkbenchArtNote.Place(a, new Vector2(size.x / parent.rect.width, size.y / parent.rect.height), note.side, occupied);
+            }
+            var box = Place();
+            if (box.width == 0)
+            {
+                text.text = "#" + number;
+                var marker = text.GetPreferredValues(text.text, Mathf.Infinity, Mathf.Infinity) + new Vector2(24, 12);
+                box = WorkbenchArtNote.Marker(a, new Vector2(marker.x / parent.rect.width, marker.y / parent.rect.height), note.side, occupied);
+            }
+            if (box.width == 0) { UnityEngine.Object.Destroy(caption.gameObject); return; }
+            occupied.Add(box);
+            Fill(WorkbenchArtNote.Leader(box, a), WorkbenchArtNote.Accent);
+            caption.SetParent(Fill(box, WorkbenchArtNote.Backdrop), false);
+            caption.offsetMin = caption.offsetMax = Vector2.zero;
         }
     }
 }

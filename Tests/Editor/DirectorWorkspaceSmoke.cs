@@ -136,6 +136,53 @@ namespace Goldfish.Narrative.Editor
             finally { DestroyImmediate(w); }
         }
 
+        public static string CheckLabels()
+        {
+            var w = CreateInstance<WorkbenchSceneWindow>();
+            try
+            {
+                w.catalog = new WorkbenchCatalog();
+                w.DirectoryEntries().Single(e => e.title.StartsWith("A03")).open();
+                string before = w.draft.Revision;
+                var shot = w.Index.Shots[14];
+                w.artArea = new Rect(.55f, .326f, .28f, .16f);
+                w.artStart = 16;
+                w.artEnd = 17;
+                w.artText = "原第 11 行才看清五官";
+                w.SaveArt(shot, shot.Image);
+                var note = w.Doc.annotations.Single();
+                foreach (int at in new[] { 14, 16, 17, 19 })
+                    CheckUX(note.Covers(w.Doc, w.Index, w.CurrentShot(at - 1), at - 1) == (at == 16 || at == 17), "Visibility");
+                for (int side = 0; side <= 4; side++)
+                {
+                    var box = WorkbenchArtNote.Place(note.area, new Vector2(.12f, .08f), side, new List<Rect>());
+                    CheckUX(box.width > 0 && box.yMax <= .72f && (box.yMax <= .2f || box.y >= .55f) &&
+                        !box.Overlaps(note.area) && (side != 1 || box.yMax < note.area.y) &&
+                        (side != 2 || box.y > note.area.yMax) && (side != 3 || box.xMax < note.area.x) &&
+                        (side != 4 || box.x > note.area.xMax), "Placement " + side);
+                }
+                var fallback = WorkbenchArtNote.Place(note.area, new Vector2(.14f, .08f), 4, new List<Rect>());
+                CheckUX(fallback.width > 0 && fallback.xMax <= .981f && !fallback.Overlaps(note.area) &&
+                    (fallback.yMax <= .2f || fallback.y >= .55f), "Too wide on right: choose another safe side");
+                var marker = WorkbenchArtNote.Marker(new Rect(0, 0, 1, 1), new Vector2(.08f, .12f), 0, new List<Rect>());
+                CheckUX(marker.width > 0 && marker.yMax <= .2f, "Full-frame marker");
+                shot = w.Index.Shots[14];
+                w.SelectNote(note, 15);
+                w.artSide = 1;
+                w.artArea = WorkbenchArtNote.Drag(1, w.artArea, Vector2.zero, new Vector2(.04f, .02f));
+                w.artArea = WorkbenchArtNote.Drag(2, w.artArea, Vector2.zero, new Vector2(.87f, .59f));
+                w.SaveArt(shot, shot.Image);
+                var moved = w.Doc.annotations.Single();
+                CheckUX(moved.side == 1 && moved.id == note.id && moved.area != note.area, "Move");
+                Undo.PerformUndo();
+                CheckUX(w.Doc.annotations.Single().side == 0 && w.Doc.annotations.Single().area == note.area, "Undo label");
+                Undo.PerformUndo();
+                CheckUX(w.draft.Revision == before && !w.hasUnsavedChanges, "Restore");
+                return "PASS A03 visibility 14/16/17/19, auto and four sides, move, resize, undo";
+            }
+            finally { DestroyImmediate(w); }
+        }
+
         public static string TestUX(bool play)
         {
             var w = CreateInstance<WorkbenchSceneWindow>();
