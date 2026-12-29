@@ -305,6 +305,40 @@ namespace VISUALNOVEL
             return retData.ToArray();
         }
 
+        // Continue is an explicit load of a known, single-root speech wait. No guessed
+        // identity for inline drafts, old saves or a queue missing its branch evidence.
+        internal bool TryContinueLabel(out string label)
+        {
+            label = null;
+            if (resumeVersion != 1 || activeConversations?.Length != 1 ||
+                locale != UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale.Identifier.Code ||
+                !DateTime.TryParseExact(timestamp, "yy-MM-dd HH:mm:ss",
+                    System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out _) ||
+                !TryPrepare(out var queue)) return false;
+            var head = queue[0];
+            var origin = head.Origin;
+            if (origin == null || origin.Parent != null || (locale != "en" && locale != "zh-Hans")) return false;
+            var key = origin.ResourceKey;
+            if (locale == "en")
+            {
+                if (!key.EndsWith("_eng", StringComparison.Ordinal)) return false;
+                key = key.Substring(0, key.Length - 4);
+            }
+            string chapter = key switch
+            {
+                "Dialogue Files/Yuri event DEMO" => "readChapterYuri",
+                "Dialogue Files/Tsumugi Dream DEMO" => "readChapterTsumugi",
+                "Dialogue Files/Honda event DEMO" => "readChapterHonda",
+                "Dialogue Files/Natasha Dream DEMO" => "readChapterNatasha",
+                _ => null
+            };
+            if (chapter == null) return false;
+            var strings = LocalizationManager.Instance;
+            label = string.Format(strings.GetLocalizedString("readContinue"), strings.GetLocalizedString(chapter),
+                head.GetProgress() + 1, visiblePart);
+            return true;
+        }
+
         internal bool TryBeginLoad()
         {
             if (activeFile == this && VNManager.Session.PendingQueue != null)

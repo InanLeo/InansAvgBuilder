@@ -59,14 +59,19 @@ public class SaveAndLoadPageNavigationBar : MonoBehaviour
         UpdateButtonSelection(); // 确保初始化时正确选中当前页按钮
     }
 
+    internal void ShowPage(int page)
+    {
+        if (!initialized) return;
+        SelectedPage = page;
+        UpdateButtonSelection();
+    }
+
     private void SelectSaveFilePage(int pageNumber)
     {
         if (pageNumber < 1 || pageNumber > maxPages) return;
 
-        SelectedPage = pageNumber;
-        
         menu.PopulateSaveSlotForPage(pageNumber);
-        UpdateButtonSelection();
+        if (SelectedPage != pageNumber) ShowPage(pageNumber);
 
         
     }

@@ -25,10 +25,52 @@ public class SaveLoadSlot : MonoBehaviour
     [SerializeField] private UIConfirmationMenu uiChiceMenu;
 
     private Texture2D preview;
+    private TextMeshProUGUI recent;
+    private string recentVersion;
+
+    internal void MarkRecent(string label, string stamp)
+    {
+        if (!loadButton.gameObject.activeSelf || date.text != stamp) return;
+        recentVersion = VersionOf(filePath);
+        if (recentVersion == null) return;
+        if (!recent)
+        {
+            var bar = new GameObject("Continue", typeof(RectTransform), typeof(Image));
+            bar.layer = PreviewImage.gameObject.layer;
+            var backdrop = bar.GetComponent<Image>();
+            backdrop.raycastTarget = false;
+            backdrop.color = new Color(.04f, .12f, .15f, .9f);
+            var rect = backdrop.rectTransform;
+            rect.SetParent(PreviewImage.transform, false);
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = new Vector2(1, 0);
+            rect.pivot = new Vector2(.5f, 0);
+            rect.sizeDelta = new Vector2(0, 44);
+            var text = new GameObject("Location", typeof(RectTransform), typeof(TextMeshProUGUI));
+            text.layer = bar.layer;
+            recent = text.GetComponent<TextMeshProUGUI>();
+            recent.rectTransform.SetParent(rect, false);
+            recent.rectTransform.anchorMin = Vector2.zero;
+            recent.rectTransform.anchorMax = Vector2.one;
+            recent.rectTransform.offsetMin = new Vector2(6, 0);
+            recent.rectTransform.offsetMax = new Vector2(-6, 0);
+            recent.raycastTarget = false;
+            recent.font = date.font;
+            recent.alignment = TextAlignmentOptions.Center;
+            recent.enableAutoSizing = true;
+            recent.fontSizeMin = 14;
+            recent.fontSizeMax = 21;
+        }
+        recent.text = label;
+        recent.transform.parent.gameObject.SetActive(true);
+    }
+
     private string PreviewPath => Path.ChangeExtension(filePath, VNGameSave.SCREENSHOT_FILT_TYPE);
 
     public void PopulatedDetails(SaveAndLoadMenu.MenuFunction function)
     {
+        recentVersion = null;
+        if (recent) recent.transform.parent.gameObject.SetActive(false);
         bool exists = File.Exists(filePath);
         VNGameSave file = exists ? VNGameSave.Read(filePath) : null;
         bool readable = file != null && file.slotNumber == fileNumber;
@@ -244,6 +286,11 @@ public class SaveLoadSlot : MonoBehaviour
         if (!menu || menu.menuFunction != SaveAndLoadMenu.MenuFunction.load || fileNumber < 1 ||
             fileNumber > SaveAndLoadMenu.MAX_FILES ||
             filePath != $"{FilePaths.gameSaves}{fileNumber}{VNGameSave.FILE_TYPE}") return;
+        if (recentVersion != null && (!Capture(out var version) || version.record != recentVersion))
+        {
+            PopulatedDetails(menu.menuFunction);
+            return;
+        }
         VNGameSave file = File.Exists(filePath) ? VNGameSave.Load(filePath, false) : null;
         if (file == null)
         {

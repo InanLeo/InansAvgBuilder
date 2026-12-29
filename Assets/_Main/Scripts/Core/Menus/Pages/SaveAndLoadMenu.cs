@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using VISUALNOVEL;
+using System.IO;
+using System.Linq;
 
 public class SaveAndLoadMenu : MenuPage
 {
@@ -91,7 +93,33 @@ public class SaveAndLoadMenu : MenuPage
     {
         base.Open();
 
+        if (MainMenu.instance && menuFunction == MenuFunction.load && slotsPerPage > 0 && OpenRecent()) return;
         PopulateSaveSlotForPage(currentPage);
+    }
+
+    private bool OpenRecent()
+    {
+        try
+        {
+            // Order by the actual publication time. Only read files until a viable wait is found.
+            var files = Enumerable.Range(1, MAX_FILES)
+                .Select(slot => new FileInfo($"{FilePaths.gameSaves}{slot}{VNGameSave.FILE_TYPE}"))
+                .Where(file => file.Exists).OrderByDescending(file => file.LastWriteTimeUtc);
+            foreach (var entry in files)
+            {
+                var candidate = VNGameSave.Read(entry.FullName);
+                if (candidate == null || !candidate.TryContinueLabel(out var label)) continue;
+                int index = candidate.slotNumber - 1;
+                PopulateSaveSlotForPage(index / slotsPerPage + 1);
+                saveSlots[index % slotsPerPage].MarkRecent(label, candidate.timestamp);
+                return true;
+            }
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogWarning("Recent save unavailable: " + e.Message);
+        }
+        return false;
     }
 
     public void PopulateSaveSlotForPage(int pageNumber)
@@ -100,7 +128,8 @@ public class SaveAndLoadMenu : MenuPage
         if (slotsPerPage == 0) return;
         currentPage = Mathf.Clamp(pageNumber, 1, (MAX_FILES + slotsPerPage - 1) / slotsPerPage);
         int startingFile = ((currentPage - 1) * slotsPerPage) +1;
-        int endingFile = startingFile + slotsPerPage - 1;
+        foreach (var navigation in GetComponentsInChildren<SaveAndLoadPageNavigationBar>(true))
+            navigation.ShowPage(currentPage);
 
         for (int i = 0; i < slotsPerPage; i++)
         {
