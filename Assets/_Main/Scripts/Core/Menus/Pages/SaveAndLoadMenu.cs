@@ -8,7 +8,7 @@ using System.Linq;
 public class SaveAndLoadMenu : MenuPage
 {
     public static SaveAndLoadMenu instance { get; private set; }
-    public const int MAX_FILES = 99;
+    public const int MAX_FILES = VNGameSave.MAX_FILES;
     //private string savePath = FilePaths.gameSaves;
 
     public int currentPage = 1;

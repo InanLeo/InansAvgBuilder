@@ -21,6 +21,7 @@ namespace VISUALNOVEL
             set => VNManager.Session.File = value;
         }
 
+        public const int MAX_FILES = 99;
         public const string FILE_TYPE = ".vns";
         public const string SCREENSHOT_FILT_TYPE = ".jpg";
         public const bool ENCRYPT = true;
@@ -153,7 +154,7 @@ namespace VISUALNOVEL
 
         internal SaveResult TrySave(int slot, Func<bool> stillCurrent)
         {
-            if (slot < 1 || slot > SaveAndLoadMenu.MAX_FILES || !LegacyWritesAllowed) return SaveResult.Failed;
+            if (slot < 1 || slot > MAX_FILES || !LegacyWritesAllowed) return SaveResult.Failed;
             try
             {
                 if (!StablePoint()) return SaveResult.Unstable;

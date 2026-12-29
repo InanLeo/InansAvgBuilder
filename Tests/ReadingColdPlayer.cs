@@ -177,7 +177,14 @@ public sealed class ReadingColdPlayer : MonoBehaviour
         long firstFrame = graphic.video.frame;
         yield return new WaitForSecondsRealtime(.6f);
         Check(graphic.video.frame != firstFrame && graphic.video.isPlaying, "video advances");
-        if (!restart) Save(Slot);
+        if (!restart)
+        {
+            var live = VNGameSave.activeFile;
+            Check(SaveAndLoadMenu.MAX_FILES == 99 && live.TrySave(0, null) == VNGameSave.SaveResult.Failed &&
+                live.TrySave(100, null) == VNGameSave.SaveResult.Failed && !File.Exists(Record(0)) &&
+                !File.Exists(Record(100)), "reject slots outside 1..99");
+            Save(Slot);
+        }
         Next();
         step = "third part";
         while (!Ready || Story.VisiblePart != 3) yield return null;

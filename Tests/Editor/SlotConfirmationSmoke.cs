@@ -77,6 +77,7 @@ namespace Goldfish.Narrative.Editor
         }
 
         static byte[] initial;
+        static string EndSlot(int slot) => FilePaths.gameSaves + slot + ".vns";
         static void Tick(DialogueSystem game)
         {
             Check(Time.realtimeSinceStartup < 65 && FilePaths.DirectorRoot != null &&
@@ -191,6 +192,31 @@ namespace Goldfish.Narrative.Editor
                     if (File.Exists(Image)) File.Delete(Image);
                     foreach (var suffix in new[] { ".preview", ".preview.pending", ".bak" })
                         File.Delete(PathName + suffix);
+                    Menu.PopulateSaveSlotForPage(13);
+                    Check(Menu.saveSlots.Take(3).Select(s => s.fileNumber).SequenceEqual(new[] { 97, 98, 99 }) &&
+                        !Menu.saveSlots[3].gameObject.activeSelf, "last page");
+                    break;
+                case 23: Click(Menu.saveSlots[0].saveButton); next += 35; break;
+                case 24: Click(Menu.saveSlots[1].saveButton); next += 35; break;
+                case 25: Click(Menu.saveSlots[2].saveButton); next += 35; break;
+                case 26:
+                    Check(Menu.saveSlots.Take(3).All(s => File.Exists(EndSlot(s.fileNumber)) &&
+                        s.PreviewImage.texture && s.PreviewImage.texture != Menu.emptyFileImage), "last previews");
+                    initial = File.ReadAllBytes(EndSlot(97));
+                    Click(Menu.saveSlots[0].deleteButton);
+                    break;
+                case 27: Answer(false); break;
+                case 28: Click(Menu.saveSlots[1].deleteButton); break;
+                case 29:
+                    Answer(true);
+                    Check(initial.SequenceEqual(File.ReadAllBytes(EndSlot(97))) && !File.Exists(EndSlot(98)) &&
+                        File.Exists(EndSlot(99)), "cancel 97 then delete only 98");
+                    foreach (int slot in new[] { 97, 98, 99 })
+                    {
+                        File.Delete(Path.ChangeExtension(EndSlot(slot), ".jpg"));
+                        foreach (var suffix in new[] { "", ".preview", ".preview.pending", ".bak" })
+                            File.Delete(EndSlot(slot) + suffix);
+                    }
                     Directory.Delete(FilePaths.gameSaves);
                     SessionState.SetBool(Key + ".ok", true);
                     WorkbenchLocalPreview.Stop();
