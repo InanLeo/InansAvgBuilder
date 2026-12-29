@@ -16,6 +16,10 @@ namespace History
         public bool enabled;
         public Color color;
         public int priority;
+        public bool slotPose;
+        public bool registered;
+        public int sibling;
+        public Vector2 anchorMin, anchorMax;
         public bool isHighlighted;
         public bool isFaceingLeft;
         public Vector3 scale;
@@ -63,13 +67,17 @@ namespace History
            
         }
 
-        public static List<CharacterData> Capture()
+        public static List<CharacterData> Capture() => Capture(false);
+
+        internal static List<CharacterData> CaptureForSlot() => Capture(true);
+
+        private static List<CharacterData> Capture(bool slot)
         {
             List<CharacterData> characters = new List<CharacterData>();
 
             foreach (var character in CharacterManager.instance.allCharacters)
             {
-                if (!character.isVisable)
+                if (slot ? !character.root : !character.isVisable)
                     continue;
 
                 CharacterData entry = new CharacterData();
@@ -78,7 +86,15 @@ namespace History
 
                 entry.enabled = character.isVisable;
                 entry.color = character.color;
-                entry.scale = character.Scale;
+                entry.scale = slot ? character.root.localScale : character.Scale;
+                if (slot)
+                {
+                    entry.slotPose = true;
+                    entry.registered = CharacterHighlighter.Instance.characters.Contains(character);
+                    entry.sibling = character.root.GetSiblingIndex();
+                    entry.anchorMin = character.root.anchorMin;
+                    entry.anchorMax = character.root.anchorMax;
+                }
                 entry.priority = character.priority;
                 entry.isFaceingLeft = character.isFacingLeft;
                 entry.isHighlighted = character.highlighted;
@@ -99,7 +115,14 @@ namespace History
                         {
                             var layerData = new SpriteData.LayerData();
                             layerData.color = layer.renderer.color;
-                            layerData.SpriteName = layer.renderer.sprite.name;
+                            layerData.SpriteName = layer.renderer.sprite ? layer.renderer.sprite.name : "";
+                            if (slot)
+                                foreach (var pair in sc.config.sprites)
+                                    if (pair.Value && pair.Value == layer.renderer.sprite)
+                                    {
+                                        layerData.spriteKey = pair.Key;
+                                        break;
+                                    }
 
                             spriteData.layers.Add(layerData);
                         }
@@ -117,15 +140,68 @@ namespace History
             return characters;
         }
 
+        internal static bool CanRestore(List<CharacterData> data)
+        {
+            var names = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+            foreach (var actor in data)
+            {
+                if (actor == null || string.IsNullOrWhiteSpace(actor.characterName) || !names.Add(actor.characterName) ||
+                    actor.characterConfig == null) return false;
+                var animation = JsonUtility.FromJson<AnimationData>(actor.animationJSON);
+                if (animation?.parameters == null) return false;
+                foreach (var parameter in animation.parameters)
+                    if (parameter == null || string.IsNullOrEmpty(parameter.name) ||
+                        parameter.type == "Int" && !int.TryParse(parameter.value, out _) ||
+                        parameter.type == "Bool" && !bool.TryParse(parameter.value, out _) ||
+                        parameter.type == "Float" && !float.TryParse(parameter.value, out _)) return false;
+                if (actor.characterConfig.characterType != Character.CharacterType.sprite &&
+                    actor.characterConfig.characterType != Character.CharacterType.spriteSheet) return false;
+                var sprites = JsonUtility.FromJson<SpriteData>(actor.dataJSON);
+                if (sprites?.layers == null) return false;
+                string definition = actor.slotPose ? actor.characterConfig.name : actor.characterName;
+                var prefab = Resources.Load<GameObject>($"Character Art/{definition}/Character - [{definition}]");
+                var animator = prefab ? prefab.GetComponentInChildren<Animator>() : null;
+                var layers = animator ? animator.transform.Find("Renderers") : null;
+                if (!layers || !prefab.GetComponent<CanvasGroup>() || layers.childCount < sprites.layers.Count)
+                    return false;
+                for (int i = 0; i < sprites.layers.Count; i++)
+                {
+                    var layer = sprites.layers[i];
+                    var image = layers.GetChild(i).GetComponentInChildren<UnityEngine.UI.Image>();
+                    if (layer == null || !image || layer.SpriteName == null) return false;
+                    if (!actor.slotPose) continue;
+                    if (string.IsNullOrEmpty(layer.spriteKey))
+                    {
+                        if ((image.sprite ? image.sprite.name : "") != layer.SpriteName) return false;
+                    }
+                    else if (CharacterManager.instance)
+                    {
+                        var config = CharacterManager.instance.GetCharacterConfig(definition, true);
+                        if (!config.sprites.TryGetValue(layer.spriteKey, out var sprite) ||
+                            !sprite || sprite.name != layer.SpriteName) return false;
+                    }
+                }
+            }
+            return true;
+        }
+
         public static void Apply(List<CharacterData> data)
         {
             List<string> cache = new List<string>();
 
             foreach (CharacterData characterData in data)
             {
-                Character character =
-                    CharacterManager.instance.GetCharacter(characterData.characterName, createIfDoesNotExist: true);
-                character.displayName = characterData.characterName;
+                var cast = CharacterManager.instance;
+                Character character = cast.GetCharacter(characterData.characterName);
+                if (character == null)
+                {
+                    string id = characterData.characterName;
+                    if (characterData.slotPose && id != characterData.characterConfig.name)
+                        id += " as " + characterData.characterConfig.name;
+                    character = cast.CreateCharacter(id);
+                }
+                character.displayName = characterData.displayName ?? characterData.characterName;
+                if (characterData.registered) CharacterHighlighter.Instance.RegisterCharacter(character);
                 character.SetColor(characterData.color);
 
                 if (characterData.isHighlighted)
@@ -152,6 +228,11 @@ namespace History
 
                 character.SetPosition(characterData.position);
                 character.isVisable = characterData.enabled;
+                if (characterData.slotPose)
+                {
+                    character.root.anchorMin = characterData.anchorMin;
+                    character.root.anchorMax = characterData.anchorMax;
+                }
 
                 AnimationData animationData = JsonUtility.FromJson<AnimationData>(characterData.animationJSON);
                 ApplyAnimationData(character,animationData);
@@ -166,6 +247,13 @@ namespace History
                         for (int i = 0; i < sData.layers.Count; i++)
                         {
                             var layer = sData.layers[i];
+                            if (characterData.slotPose)
+                            {
+                                if (!string.IsNullOrEmpty(layer.spriteKey))
+                                    sc.SetSprite(sc.GetSprite(layer.spriteKey), i);
+                                sc.layers[i].SetColor(layer.color);
+                                continue;
+                            }
                             if (sc.layers[i].renderer.sprite == null ||
                                 sc.layers[i].renderer.sprite.name != layer.SpriteName)
                             {
@@ -187,6 +275,10 @@ namespace History
 
                 cache.Add(character.name);
             }
+
+            foreach (var entry in data)
+                if (entry.slotPose)
+                    CharacterManager.instance.GetCharacter(entry.characterName).root.SetSiblingIndex(entry.sibling);
 
             foreach (Character character in CharacterManager.instance.allCharacters)
             {
@@ -272,6 +364,7 @@ namespace History
             public class LayerData
             {
                 public string SpriteName;
+                public string spriteKey;
                 public Color color;
             }
 

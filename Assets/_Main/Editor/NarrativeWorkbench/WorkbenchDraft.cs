@@ -61,6 +61,15 @@ namespace Goldfish.Narrative.Editor
         private static Encoding Strict(int page) => Encoding.GetEncoding(page,
             EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback);
 
+        internal static WorkbenchDraft AudioStructure(string path, IEnumerable<string> lines)
+        {
+            var draft = CreateInstance<WorkbenchDraft>();
+            draft.hideFlags = HideFlags.HideAndDontSave;
+            draft.sourcePath = "Audit/" + path;
+            draft.rows = lines.Select((raw, i) => new Row { original = raw, text = raw, sourceLine = i + 1, ending = "\n" }).ToList();
+            return draft;
+        }
+
         public static WorkbenchDraft Open(string path)
         {
             var draft = CreateInstance<WorkbenchDraft>();

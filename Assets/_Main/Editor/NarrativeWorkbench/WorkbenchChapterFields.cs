@@ -55,7 +55,7 @@ namespace Goldfish.Narrative.Editor
             Require(other != null && catalog.MapIssue == null && catalog.BindingCount == 1117,
                 "找不到已核对的双语原稿或片段表。");
             string key = WorkbenchCatalog.Key(other);
-            source = Edition.ReadReviewed(set.document, "zh-Hans", inventory[set.document]);
+            source = Edition.ReadAuthoring(set.document, "zh-Hans", inventory[set.document], WorkbenchCatalog.AuthoringManifest);
             raw = inventory[key];
             parent = Edition.ReadReviewed(key, "en", raw);
             Require(source.RawVersion == set.carrierVersion && set.registry == WorkbenchCatalog.AuthoringManifest &&

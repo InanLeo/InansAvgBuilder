@@ -14,6 +14,7 @@ namespace History
         public float trackVolume;
         public float trackPitch;
         public bool loop;
+        public string bankEvent, bankSound;
 
         public AudioData(AudioChannel channel)
         {
@@ -23,6 +24,11 @@ namespace History
                 return;
 
             var track = channel.activeTrack;
+            if (track.fromBank && track.loop)
+            {
+                bankEvent = track.bankEvent;
+                bankSound = JsonUtility.ToJson(track.definition);
+            }
 
             trackName = track.name;
             trackVolume = track.volumeCap;
@@ -48,25 +54,59 @@ namespace History
             return audioChannels;
         }
 
+        internal static bool CanRestore(List<AudioData> data)
+        {
+            if (data == null) return true;
+            try
+            {
+                foreach (var item in data)
+                {
+                    if (item == null) return false;
+                    if (string.IsNullOrEmpty(item.bankEvent) && string.IsNullOrEmpty(item.bankSound)) continue;
+                    var sound = JsonUtility.FromJson<BankSound>(item.bankSound);
+                    if (!BankCue.Identity(item.bankEvent, "evt_") || sound == null || !sound.Valid ||
+                        !sound.loop || !sound.enabled || sound.Channel < 0 || sound.Channel != item.channel ||
+                        sound.resource != item.trackPath || !BankAudioPlayer.Resolve(sound)) return false;
+                }
+                return true;
+            }
+            catch (System.ArgumentException) { return false; }
+        }
+
+        private bool Matches(AudioTrack current) =>
+            current != null && current.Exists && !current.fromBank && current.name == trackName &&
+            current.path == trackPath && current.loop == loop && current.volumeCap == trackVolume &&
+            current.pitch == trackPitch && (!loop || current.isPlaying);
+
         public static void Apply(List<AudioData> data)
         {
+            if (data == null || !CanRestore(data)) return;
             List<int> cache = new List<int>();
 
             foreach (var channelData in data)
             {
                 AudioChannel channel = AudioManager.instance.TryGetChannel(channelData.channel, true);
-                if (channel.activeTrack == null || channel.activeTrack.name != channelData.trackName)
+                if (!string.IsNullOrEmpty(channelData.bankEvent))
+                    BankAudioPlayer.Restore(channelData.bankEvent, JsonUtility.FromJson<BankSound>(channelData.bankSound));
+                else if (!channelData.Matches(channel.activeTrack))
                 {
+                    if (string.IsNullOrEmpty(channelData.trackPath))
+                    {
+                        Debug.LogWarning($"History state: missing audio path for '{channelData.trackName}'.");
+                        cache.Add(channelData.channel);
+                        continue;
+                    }
                     AudioClip clip = HistoryCache.LoadAudio(channelData.trackPath);
                     if (clip != null)
                     {
                         channel.StopTrack(immediate:true);
-                        channel.PlayTrack(clip, channelData.loop, channelData.trackVolume, channelData.trackVolume,
-                            channelData.trackPitch, channelData.trackPath);
+                        var restored = channel.PlayTrack(clip, channelData.loop, channelData.trackVolume,
+                            channelData.trackVolume, channelData.trackPitch, channelData.trackPath);
+                        restored.volume = restored.volumeCap;
                     }
                     else
                     {
-                        Debug.LogWarning($"history state: could not load audio trach '{channelData.trackPath}'");
+                        Debug.LogWarning($"History state: could not load audio track '{channelData.trackPath}'");
                     }
                 }
 

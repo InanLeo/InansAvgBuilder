@@ -50,7 +50,15 @@ public class AudioChannel
 #if UNITY_EDITOR
         CheckLegacyOwner();
 #endif
-        if(TryGetTrack(clip.name, out AudioTrack existingTrack))
+        startingVolume = Mathf.Clamp01(startingVolume);
+        volumeCap = Mathf.Clamp01(volumeCap);
+        // Preserve playback position for an identical request (including menu music).
+        // A changed resource or playback definition needs its own source and crossfade.
+        var existingTrack = tracks.Find(track => !track.fromBank && track.Exists &&
+            track.name == clip.name && (string.IsNullOrEmpty(filePath) || track.path == filePath) &&
+            track.loop == loop && track.volumeCap == volumeCap && track.pitch == pitch &&
+            track.root.GetComponent<AudioSource>().clip == clip);
+        if (existingTrack != null)
         {
             if (!existingTrack.isPlaying)
             {
@@ -71,6 +79,31 @@ public class AudioChannel
         return track;
     }
 
+    internal AudioTrack PlayBank(AudioClip clip, BankSound sound)
+    {
+#if UNITY_EDITOR
+        CheckLegacyOwner();
+#endif
+        var track = new AudioTrack(clip, sound.loop, sound.Initial, sound.volume, sound.pitch,
+            this, AudioManager.instance.musicMixer, sound.resource)
+        {
+            fromBank = true,
+            attack = sound.fadeIn == 0 ? float.PositiveInfinity : Mathf.Abs(sound.volume - sound.Initial) / sound.fadeIn,
+            release = sound.fadeOut == 0 ? float.PositiveInfinity : Mathf.Max(sound.Initial, sound.volume) / sound.fadeOut
+        };
+        track.play();
+        SetAsActiveTrack(track);
+        return track;
+    }
+
+    internal void ReleaseBank(AudioTrack track)
+    {
+        if (!track.fromBank || !tracks.Contains(track) || !track.Exists) return;
+        if (activeTrack == track) activeTrack = null;
+        track.Stop();
+        DestoryTrack(track);
+    }
+
     private void SetAsActiveTrack(AudioTrack track)
     {
         if (!tracks.Contains(track))
@@ -84,23 +117,17 @@ public class AudioChannel
     }
     public bool TryGetTrack(string trackName, out AudioTrack value)
     {
-        trackName = trackName.ToLower();
-        foreach(var track in tracks)
-        {
-            if(track.name.ToLower() == trackName)
-            {
-                value = track;
-                return true;
-            }
-        }
-
-        value = null;
-        return false;
+        // Two sources can share a name while a replacement fades in.
+        bool Matches(AudioTrack track) => track != null && !track.fromBank && track.Exists &&
+            string.Equals(track.name, trackName, System.StringComparison.OrdinalIgnoreCase);
+        value = Matches(activeTrack) ? activeTrack : tracks.Find(Matches);
+        return value != null;
     }
 
     private void TryStartVolumeLeveling()
     {
-        if (!isLevelingVolume)
+        if (!isLevelingVolume && (tracks.Count > 1 || activeTrack == null && tracks.Count > 0 ||
+            activeTrack != null && activeTrack.volume != activeTrack.volumeCap))
         {
             co_volumeLeveling = AudioManager.instance.StartCoroutine(VolumeLeveling());
         }
@@ -119,7 +146,9 @@ public class AudioChannel
                 if (track == activeTrack && track.volume == targetVol)
                     continue;
 
-                track.volume = Mathf.MoveTowards(track.volume, targetVol, AudioManager.TRACK_TRANSITION_SPEED * Time.deltaTime); //dotween update needed
+                float speed = activeTrack == track ? track.attack : track.release;
+                track.volume = float.IsInfinity(speed) ? targetVol :
+                    Mathf.MoveTowards(track.volume, targetVol, speed * Time.deltaTime);
 
                 if(track != activeTrack && track.volume == 0)
                 {

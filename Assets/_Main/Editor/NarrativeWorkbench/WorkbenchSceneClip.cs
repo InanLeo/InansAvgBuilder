@@ -46,7 +46,7 @@ namespace Goldfish.Narrative.Editor
             {
                 var slot = slots.Single();
                 return !string.IsNullOrEmpty(slot.image) ? WorkbenchSceneMedia.Image(slot.image, slot.stamp) :
-                    WorkbenchSceneMedia.Board(new Card { id = slot.plate, width = width, height = height }, 8192);
+                    WorkbenchSceneMedia.Board(new Card { id = slot.plate, width = width, height = height, purpose = purpose }, 8192);
             }
         }
 

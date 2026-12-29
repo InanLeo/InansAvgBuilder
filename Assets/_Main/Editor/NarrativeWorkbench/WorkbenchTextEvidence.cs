@@ -20,7 +20,7 @@ namespace Goldfish.Narrative.Editor
         {
             try
             {
-                var source = DialogueSourceEdition.ReadReviewed(key, locale, bytes);
+                var source = DialogueSourceEdition.ReadAuthoring(key, locale, bytes, WorkbenchCatalog.AuthoringManifest);
                 problem = null;
                 return source;
             }

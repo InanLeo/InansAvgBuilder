@@ -28,6 +28,7 @@ namespace DIALOGUE.LogicalLines
             ChoicePanel panel = ChoicePanel.instance;
             string[] ChoiceTitles = choices.Select(c => c.title).ToArray();
 
+            if (History.HistoryManager.instance) History.HistoryManager.instance.EndReviewRange();
             panel.Show(title, ChoiceTitles);
 
             while (panel.isWaitingOnUserChoice)

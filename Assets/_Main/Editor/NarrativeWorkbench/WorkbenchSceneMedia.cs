@@ -30,31 +30,86 @@ namespace Goldfish.Narrative.Editor
         {
             float scale = Mathf.Min(1, (float)limit / Math.Max(card.width, card.height));
             int w = Mathf.Max(1, Mathf.RoundToInt(card.width * scale)), h = Mathf.Max(1, Mathf.RoundToInt(card.height * scale));
+            var data = new Color32[w * h];
+            Array.Fill(data, new Color32(0, 0, 0, 255));
+            if (SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
+                LetterBoard(data, w, h, card.purpose);
             var image = new Texture2D(w, h, TextureFormat.RGBA32, false) { name = "Director-" + card.id,
                 hideFlags = HideFlags.HideAndDontSave, wrapMode = TextureWrapMode.Clamp };
-            var data = new Color32[w * h];
-            var middle = Color.HSVToRGB(Convert.ToByte(card.id.Substring(6, 2), 16) / 255f, .36f, .55f);
-            Color32 fill = middle, rule = Color.Lerp(middle, Color.white, .35f), corner = Color.Lerp(middle, Color.black, .42f);
-            for (int y = 0; y < h; y++)
-            for (int x = 0; x < w; x++)
-            {
-                float u = (x + .5f) / w, v = (y + .5f) / h;
-                bool grid = Math.Abs(u - v) < .004f || Math.Abs(u + v - 1) < .004f ||
-                    Math.Abs(u - .5f) < .0025f || Math.Abs(v - .5f) < .0025f;
-                data[y * w + x] = grid ? rule : u < .05f || u > .95f || v < .05f || v > .95f ? corner : fill;
-            }
             image.SetPixels32(data);
             image.Apply(false, true);
             return image;
         }
 
+        // Render only the background. Keep the lower third free for the native dialogue canvas.
+        private static void LetterBoard(Color32[] pixels, int width, int height, string purpose)
+        {
+            var font = AssetDatabase.LoadAssetAtPath<Font>("Assets/_Main/Resources/Fonts/SourceHanSansCN-Regular.otf");
+            Require(font && font.dynamic, "占位图缺少可用的中文字体。");
+            string description = (purpose ?? "").Split('。', '\n', '\r')[0].Trim();
+            if (description.Length > 48) description = description.Substring(0, 47) + "…";
+            string[] lines = description.Length <= 24 ? new[] { "PLACEHOLDER / 占位图", description } :
+                new[] { "PLACEHOLDER / 占位图", description.Substring(0, 24), description.Substring(24) };
+            int size = Mathf.Clamp(Mathf.Min(width / 28, height / 15), 1, 128);
+            font.RequestCharactersInTexture(string.Concat(lines), size, FontStyle.Normal);
+            var atlas = font.material.mainTexture;
+            var old = RenderTexture.active;
+            var buffer = RenderTexture.GetTemporary(atlas.width, atlas.height, 0, RenderTextureFormat.ARGB32);
+            Texture2D copy = null;
+            try
+            {
+                Graphics.Blit(atlas, buffer);
+                RenderTexture.active = buffer;
+                copy = new Texture2D(atlas.width, atlas.height, TextureFormat.RGBA32, false);
+                copy.ReadPixels(new Rect(0, 0, atlas.width, atlas.height), 0, 0);
+                var alpha = copy.GetPixels32();
+                int bottom = Mathf.RoundToInt(height * .62f);
+                foreach (var line in lines)
+                {
+                    var chars = new CharacterInfo[line.Length];
+                    for (int i = 0; i < line.Length; ++i)
+                        Require(font.GetCharacterInfo(line[i], out chars[i], size, FontStyle.Normal), "占位说明含缺失字形。");
+                    int left = (width - chars.Sum(c => c.advance)) / 2;
+                    foreach (var c in chars)
+                    {
+                        for (int y = 0; y < c.glyphHeight; ++y)
+                        for (int x = 0; x < c.glyphWidth; ++x)
+                        {
+                            int px = left + c.minX + x, py = bottom + c.minY + y;
+                            if (px < 0 || px >= width || py < height / 3 || py >= height) continue;
+                            var uv = c.uvBottomLeft + (c.uvBottomRight - c.uvBottomLeft) * ((x + .5f) / c.glyphWidth)
+                                + (c.uvTopLeft - c.uvBottomLeft) * ((y + .5f) / c.glyphHeight);
+                            int u = Mathf.Clamp((int)(uv.x * atlas.width), 0, atlas.width - 1);
+                            int v = Mathf.Clamp((int)(uv.y * atlas.height), 0, atlas.height - 1);
+                            byte a = alpha[u + v * atlas.width].a;
+                            pixels[py * width + px] = new Color32(a, a, a, 255);
+                        }
+                        left += c.advance;
+                    }
+                    bottom -= Mathf.RoundToInt(size * 1.55f);
+                }
+            }
+            finally
+            {
+                RenderTexture.active = old;
+                RenderTexture.ReleaseTemporary(buffer);
+                if (copy) UnityEngine.Object.DestroyImmediate(copy);
+            }
+        }
+
         internal static void Add(WorkbenchSceneDraft draft, WorkbenchCatalog catalog, int index, string panel, int layer)
+        {
+            var row = Create(catalog, index, panel, layer);
+            draft.Change("在当前位置插入画面槽", scene => scene.lines.Insert(index, row));
+        }
+
+        internal static Line Create(WorkbenchCatalog catalog, int index, string panel, int layer)
         {
             var row = Line.Read($"SetLayerMedia({panel} DirectorStill -l {layer} -spd 1)", catalog, index + 1);
             Require(row.slots.Length == 1 && row.slots[0].layer == layer && row.slots[0].panel == panel,
                 "无法按现有画面指令创建图层。");
             row.sourceSlot = "";
-            draft.Change("在当前位置插入画面槽", scene => scene.lines.Insert(index, row));
+            return row;
         }
 
         internal static void Place(WorkbenchSceneDraft draft, int index, Card card, bool create)
@@ -112,7 +167,7 @@ namespace Goldfish.Narrative.Editor
 
     internal sealed partial class WorkbenchSceneWindow
     {
-        [SerializeField] private string cardName = "窗外", purpose = "镜头背景";
+        [SerializeField] private string cardName = "窗外", purpose = "窗外的景色";
         [SerializeField] private int width = 1920, height = 1080, panel = 1, layer, existing;
         private readonly string[] panels = { "Background", "Cinematic", "Foreground" };
         private Texture2D board, next;
@@ -159,13 +214,14 @@ namespace Goldfish.Narrative.Editor
             return shown;
         }
 
-        private void OnProjectChange() => ReleaseImages();
+        private void OnProjectChange() { shotIndex = null; StopReading(); ReleaseImages(); Repaint(); }
 
         private static void Stage(Texture2D texture, string title, float aspect)
         {
+            GUILayout.Label(title, EditorStyles.wordWrappedMiniLabel);
             Rect frame = GUILayoutUtility.GetAspectRect(16f / 9f, GUILayout.MaxHeight(235), GUILayout.ExpandWidth(true));
             EditorGUI.DrawRect(frame, Color.black);
-            if (texture) GUI.DrawTexture(frame, texture, ScaleMode.StretchToFill);
+            if (texture) GUI.DrawTexture(frame, texture, ScaleMode.ScaleToFit);
             if (texture && aspect > 0 && Math.Abs(aspect - (16f / 9f)) > .01f)
             {
                 Rect fit = frame;
@@ -176,19 +232,18 @@ namespace Goldfish.Narrative.Editor
                 Handles.DrawSolidRectangleWithOutline(fit, Color.clear, Color.yellow);
                 Handles.EndGUI();
             }
-            GUI.Label(new Rect(frame.x + 4, frame.y + 3, frame.width - 8, 21), title, EditorStyles.helpBox);
         }
 
         partial void DrawSlot(Line row)
         {
-            var active = row.slots.Length > 0 ? row : Doc.lines.Take(cursor).LastOrDefault(x => x.slots.Length > 0);
+            var active = Index.Active.TryGetValue(cursor - 1, out var live) ? Doc.lines[live[0].Index] : null;
             if (active != null)
             {
                 var sceneSlot = active.slots.Single();
                 var chosen = Doc.cards.SingleOrDefault(x => x.id == sceneSlot.plate);
                 var texture = Preview(active);
-                string title = chosen == null ? sceneSlot.media :
-                    $"{chosen.name} · {chosen.width}×{chosen.height} · {chosen.purpose}" + (sceneSlot.image == "" ? " · 占位" : " · 已绑定");
+                string title = previewError ?? (chosen == null ? sceneSlot.media :
+                    $"{chosen.name} · {chosen.width}×{chosen.height} · {chosen.purpose}" + (sceneSlot.image == "" ? " · 占位" : " · 已绑定"));
                 Stage(texture, "当前镜头 · " + title, texture ? (float)texture.width / texture.height : 0);
                 if (previewError != null) EditorGUILayout.HelpBox(previewError, MessageType.Warning);
                 GUILayout.Label(WorkbenchSceneMedia.Describe(sceneSlot), EditorStyles.miniLabel);
@@ -226,7 +281,7 @@ namespace Goldfish.Narrative.Editor
             }
             using (new EditorGUILayout.HorizontalScope())
             {
-                GUILayout.Label("用途"); purpose = EditorGUILayout.TextField(purpose);
+                GUILayout.Label("画面说明"); purpose = EditorGUILayout.TextField(purpose);
                 if (GUILayout.Button("创建并用于本槽")) Act(() =>
                 {
                     var card = new Card { name = cardName.Trim(), purpose = purpose.Trim(), width = width, height = height };

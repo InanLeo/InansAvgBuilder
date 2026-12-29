@@ -15,7 +15,7 @@ namespace DIALOGUE
         private bool waitingForRelease;
         private InputAction next;
 
-        internal static bool MenuOwnsInput =>
+        internal static bool MenuOwnsInput => WhiteScreenController.Blocking ||
             (VNMenuManager.instance != null && VNMenuManager.instance.IsOpen) ||
             (UIConfirmationMenu.instance != null && UIConfirmationMenu.instance.IsOpen);
 
@@ -52,6 +52,7 @@ namespace DIALOGUE
 
         internal void WaitForRelease()
         {
+            InvalidateHold();
             blockedFrame = Time.frameCount;
             waitingForRelease = ConfirmHeld();
         }
@@ -63,6 +64,14 @@ namespace DIALOGUE
         }
 
         private bool focused = true;
+        private double lastBlock;
+        internal bool AllowsPress(double time) => focused && time >= lastBlock;
+        internal int Epoch { get; private set; }
+        internal void InvalidateHold()
+        {
+            Epoch++;
+            lastBlock = Time.realtimeSinceStartupAsDouble;
+        }
 
 #if UNITY_EDITOR
         internal int ResumeInputEpoch { get; private set; }
@@ -80,7 +89,8 @@ namespace DIALOGUE
             (ChoicePanel.instance != null && ChoicePanel.instance.isWaitingOnUserChoice) ||
             (InputPanel.instance != null && InputPanel.instance.isWaitingOnUserInput);
 
-        internal bool ReadingPaused => !focused || MenuOwnsInput || LogOpen || PanelOpen;
+        internal bool ReadingPaused => !focused || MenuOwnsInput || LogOpen || PanelOpen ||
+            DialogueSystem.instance && DialogueSystem.instance.UserHidden;
 
         internal void SetFocus(bool value)
         {
@@ -90,6 +100,7 @@ namespace DIALOGUE
 #if UNITY_EDITOR
             if (!value) ResumeInputEpoch++;
 #endif
+            InvalidateHold();
             focused = value;
             if (focused)
                 WaitForRelease();
@@ -118,6 +129,7 @@ namespace DIALOGUE
     public class PlayerInputManager : MonoBehaviour
     {
         private PlayerInput input;
+        private InputAction hide;
 
         private List<(InputAction action, Action<InputAction.CallbackContext> command)> actions = new List<(InputAction action, Action<InputAction.CallbackContext> command)>();
 
@@ -127,6 +139,8 @@ namespace DIALOGUE
             input = GetComponent<PlayerInput>();
 
             InitializaAction();
+            hide = new InputAction("ToggleDialogue", InputActionType.Button, "<Keyboard>/h");
+            hide.performed += ToggleDialogue;
         }
 
         private void Start()
@@ -143,16 +157,44 @@ namespace DIALOGUE
             actions.Add((input.actions["HistoryLogs"], OnHistoryToggleLog));
         }
 
+        private void ToggleDialogue(InputAction.CallbackContext context)
+        {
+            if (DialogueSystem.instance) DialogueSystem.instance.ToggleUserView();
+        }
+
+        private void OnDestroy()
+        {
+            hide.performed -= ToggleDialogue;
+            hide.Dispose();
+        }
+
         private void OnEnable()
         {
+            hide.Enable();
+            input.actions["HistoryBack"].canceled += ReleaseBack;
+            input.actions["HistoryForward"].canceled += ReleaseForward;
             foreach (var inputAction in actions)
             {
                 inputAction.action.performed += inputAction.command;
             }
         }
 
+        private static void ReleaseBack(InputAction.CallbackContext context)
+        {
+            if (HistoryManager.instance) HistoryManager.instance.ReleaseHold(-1);
+        }
+
+        private static void ReleaseForward(InputAction.CallbackContext context)
+        {
+            if (HistoryManager.instance) HistoryManager.instance.ReleaseHold(1);
+        }
+
         private void OnDisable()
         {
+            hide.Disable();
+            input.actions["HistoryBack"].canceled -= ReleaseBack;
+            input.actions["HistoryForward"].canceled -= ReleaseForward;
+            if (HistoryManager.instance) HistoryManager.instance.ReleaseHold();
             foreach (var inputAction in actions)
             {
                 inputAction.action.performed -= inputAction.command;
@@ -173,18 +215,18 @@ namespace DIALOGUE
         public void OnHistoryBack(InputAction.CallbackContext c)
         {
             if (CanUseHistory)
-                HistoryManager.instance.GoBack();
+                HistoryManager.instance.StartHold(-1, c.action);
         }
 
         public void OnHistoryForward(InputAction.CallbackContext c)
         {
             if (CanUseHistory)
-                HistoryManager.instance.GoForward();
+                HistoryManager.instance.StartHold(1, c.action);
         }
 
         public void OnHistoryToggleLog(InputAction.CallbackContext c)
         {
-            if (DialogueSystem.instance == null || HistoryManager.instance == null ||
+            if (DialogueSystem.instance == null || DialogueSystem.instance.UserHidden || HistoryManager.instance == null ||
                 !DialogueSystem.instance.Inputs.CanToggleLog)
                 return;
 

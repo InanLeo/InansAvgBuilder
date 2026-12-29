@@ -194,15 +194,17 @@ public class TextArchitect
     internal long BuildRevision { get; private set; }
     internal bool OwnsBuild(Coroutine handle) => handle != null && buildProcess == handle;
 
+#endif
     internal void RestoreSegment(string prefix, string text)
     {
+#if UNITY_EDITOR
         BuildRevision++;
+#endif
         preText = prefix;
         targetText = text;
         Prepare_Instant();
         OnComplete();
     }
-#endif
 
     public void ForceComplete()
     {

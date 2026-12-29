@@ -89,12 +89,13 @@ public sealed class SlotPreviewTrial : MonoBehaviour
             throw new InvalidOperationException("Unexpected slot assignment.");
     }
 
-    private static void Answer(bool accept, string key)
+    private static void Answer(bool accept, string key, SaveLoadSlot slot)
     {
         var view = new SerializedObject(Dialog);
         var title = (TMPro.TMP_Text)view.FindProperty("title").objectReferenceValue;
         var button = (Button)view.FindProperty(accept ? "yesButton" : "noButton").objectReferenceValue;
-        Check(Dialog.IsOpen && title.text == LocalizationManager.Instance.GetLocalizedString(key),
+        var action = string.Format(LocalizationManager.Instance.GetLocalizedString(key), slot.fileNumber);
+        Check(Dialog.IsOpen && title.text.StartsWith(action + "\n", StringComparison.Ordinal) && title.text.Length > action.Length + 1,
             "bound confirmation " + key);
         if (!Dialog.IsOpen) throw new InvalidOperationException("Missing confirmation.");
         button.onClick.Invoke();
@@ -107,7 +108,7 @@ public sealed class SlotPreviewTrial : MonoBehaviour
     {
         VNGameSave.activeFile.playerName = label;
         slot.saveButton.onClick.Invoke();
-        if (Dialog.IsOpen) Answer(true, "coverSave");
+        if (Dialog.IsOpen) Answer(true, "overwriteSlot", slot);
         var record = VNGameSave.Read(slot.filePath);
         Check(record != null && record.playerName == label && record.slotNumber == slot.fileNumber &&
             record.timestamp == slot.date.text && !EmptyPreview(slot) && File.Exists(Image(slot.fileNumber)),
@@ -123,7 +124,7 @@ public sealed class SlotPreviewTrial : MonoBehaviour
         bool threw = false;
         using (var held = new FileStream(Image(index), FileMode.Open, FileAccess.Read, FileShare.Read))
         {
-            try { Answer(true, "coverSave"); }
+            try { Answer(true, "overwriteSlot", slot); }
             catch (IOException e)
             {
                 threw = true;
@@ -136,7 +137,7 @@ public sealed class SlotPreviewTrial : MonoBehaviour
         Debug.Log($"PREVIEW write slot={index} threw={threw} committed={committed} unchangedImage={previous} " +
             $"immediateEmpty={EmptyPreview(slot)} currentDate={slot.date.text == record?.timestamp}");
         Check(previous && !Dialog.IsOpen, "failed replacement preserves old image and retires prompt");
-        Check(Control ? threw && committed : !threw && committed && EmptyPreview(slot) && slot.date.text == record.timestamp,
+        Check(Control ? threw && committed : !threw && committed && EmptyPreview(slot) && slot.date.text == LocalizationManager.Instance.GetLocalizedString("saveNoPreview"),
             "write result under preview lock");
     }
 
@@ -200,15 +201,15 @@ public sealed class SlotPreviewTrial : MonoBehaviour
         Menu.Close(true);
         Open(true);
         slot.saveButton.onClick.Invoke();
-        Answer(false, "coverSave");
+        Answer(false, "overwriteSlot", slot);
         Check(Ready() && !File.Exists(pending) && Matches(path, record), "cancel leaves the previous proven pair intact");
 
         bool blocked = false;
         using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
         {
             slot.saveButton.onClick.Invoke();
-            try { Answer(true, "coverSave"); }
-            catch (IOException) { blocked = true; }
+            Answer(true, "overwriteSlot", slot);
+            blocked = slot.date.text == LocalizationManager.Instance.GetLocalizedString("saveFailed");
         }
         Reopen();
         Check(blocked && Ready() && !File.Exists(pending) && Matches(path, record),
@@ -220,7 +221,7 @@ public sealed class SlotPreviewTrial : MonoBehaviour
         {
             VNGameSave.activeFile.playerName = "proof-failure";
             slot.saveButton.onClick.Invoke();
-            Answer(true, "coverSave");
+            Answer(true, "overwriteSlot", slot);
         }
         Reopen();
         Check(VNGameSave.Read(path).playerName == "proof-failure" && Hidden() && File.Exists(pending) &&
@@ -237,7 +238,7 @@ public sealed class SlotPreviewTrial : MonoBehaviour
             VNManager.instance.mainCamera = null;
             VNGameSave.activeFile.playerName = "capture-failure";
             slot.saveButton.onClick.Invoke();
-            Answer(true, "coverSave");
+            Answer(true, "overwriteSlot", slot);
         }
         finally { VNManager.instance.mainCamera = camera; }
         Reopen();
@@ -283,10 +284,10 @@ public sealed class SlotPreviewTrial : MonoBehaviour
         byte[] savedA = File.ReadAllBytes(A.filePath);
         byte[] imageA = File.ReadAllBytes(Image(A.fileNumber));
         A.deleteButton.onClick.Invoke();
-        Answer(false, "deleteSave");
+        Answer(false, "deleteSlot", A);
         Check(Matches(A.filePath, savedA) && Matches(Image(A.fileNumber), imageA), "cancel delete A");
         B.deleteButton.onClick.Invoke();
-        Answer(true, "deleteSave");
+        Answer(true, "deleteSlot", B);
         Reopen();
         Check(!File.Exists(B.filePath) && EmptyPreview(B) && !B.loadButton.gameObject.activeSelf &&
             !B.deleteButton.gameObject.activeSelf, "deleted B is empty and cannot load");
@@ -297,7 +298,7 @@ public sealed class SlotPreviewTrial : MonoBehaviour
         Menu.Close(true);
         Open(true);
         B.saveButton.onClick.Invoke();
-        Answer(false, "coverSave");
+        Answer(false, "overwriteSlot", B);
         Check(!File.Exists(B.filePath) && Matches(Image(B.fileNumber), priorImage), "cancel reuse of B");
 
         yield return new WaitForSecondsRealtime(1.1f);

@@ -10,4 +10,13 @@ namespace VISUALNOVEL
         public List<string> conversation = new List<string>();
         public int progress;
     }
+
+    [System.Serializable]
+    internal sealed class VN_AudioConversationData : VN_ConversationData
+    {
+        public string audioSchedule;
+        public string sourceKey;
+        public string sourceLocale;
+        public string sourceVersion;
+    }
 }

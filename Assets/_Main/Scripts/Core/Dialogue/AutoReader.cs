@@ -11,9 +11,7 @@ namespace DIALOGUE
         private const float MIN_READ_TIME = 1f;
         private const float MAX_READ_TIME = 99f;
 
-        private const string STATUS_TEXT_AUTO = "AUTO";
-
-        private const string STATUS_TEXT_SKIP = "SKIP";
+        private int stoppedOn = -1;
 
         private ConversationManager conversationManager;
 
@@ -37,6 +35,7 @@ namespace DIALOGUE
             }
         }
 
+        internal bool QuickReading { get; private set; }
         public bool isOn => co_running != null;
         public Coroutine co_running = null;
 
@@ -71,6 +70,26 @@ namespace DIALOGUE
         {
             this.conversationManager = conversationManager;
             StatusText.text = string.Empty;
+            StatusText.raycastTarget = false;
+            StatusText.font = DialogueSystem.instance.dialogueContainer.dialogueText.font;
+            StatusText.alignment = TextAlignmentOptions.Center;
+            StatusText.rectTransform.anchoredPosition = new Vector2(836, 58);
+        }
+
+        private void LateUpdate()
+        {
+            if (conversationManager == null || !DialogueSystem.instance || !StatusText) return;
+            string key = null;
+            if (History.HistoryManager.instance && History.HistoryManager.instance.isViewHistory) key = "readReview";
+            else if (ChoicePanel.instance && ChoicePanel.instance.isWaitingOnUserChoice) key = "readChoice";
+            else if (InputPanel.instance && InputPanel.instance.isWaitingOnUserInput) key = "readInput";
+            else if (ReadingPaused) key = "readPaused";
+            else if (isOn && skip) key = VN_Configuration.activeConfig?.skipUnreadText == true ? "readAll" : "readSkip";
+            else if (isOn) key = "readAuto";
+            else if (conversationManager.Presentation == stoppedOn) key = "readStop";
+            else if (architect.isBuilding) key = "readReveal";
+            else if (conversationManager.CanAdvance) key = "readWait";
+            StatusText.text = key == null ? "" : LocalizationManager.Instance.GetLocalizedString(key);
         }
 
 #if UNITY_EDITOR
@@ -87,10 +106,12 @@ namespace DIALOGUE
                 return;
             }
 
+            stoppedOn = -1;
             // StartCoroutine runs immediately, before it returns the handle used by Disable.
             if (!conversationManager.isRunning ||
                 (skip && conversationManager.Presenting && !conversationManager.CanSkip))
             {
+                if (skip && conversationManager.Presenting) stoppedOn = conversationManager.Presentation;
                 skip = false;
                 if (conversationManager.CanAdvance && !dialoguePrompt.isShowing)
                     dialoguePrompt.Show();
@@ -101,12 +122,8 @@ namespace DIALOGUE
 
         public void Disable()
         {
-            if (!isOn)
-            {
-                return;
-            }
-
-            StopCoroutine(co_running);
+            if (co_running != null) StopCoroutine(co_running);
+            QuickReading = false;
 #if UNITY_EDITOR
             ScheduledDelay = null;
 #endif
@@ -120,7 +137,8 @@ namespace DIALOGUE
 
         private IEnumerator WaitForReadingTime(bool quick)
         {
-            while (!architect.isBuilding && !conversationManager.isWaitingOnAutuTimer)
+            while (conversationManager.isRunning && !architect.isBuilding && !conversationManager.isWaitingOnAutuTimer &&
+                !conversationManager.CanAdvance)
                 yield return null;
 
             timedPresentation = conversationManager.Presentation;
@@ -132,6 +150,8 @@ namespace DIALOGUE
                     elapsed += Time.deltaTime;
             }
 
+            // A timed append may have replaced the presentation during this reveal.
+            timedPresentation = conversationManager.Presentation;
             float remaining = AutoDelay;
             if (quick)
             {
@@ -151,7 +171,8 @@ namespace DIALOGUE
                 if (!ReadingPaused)
                     remaining -= Time.deltaTime;
             }
-            while (remaining > 0f || ReadingPaused);
+            while (conversationManager.isRunning && timedPresentation == conversationManager.Presentation &&
+                (remaining > 0f || ReadingPaused || !conversationManager.CanAdvance));
 #if UNITY_EDITOR
             ScheduledDelay = null;
 #endif
@@ -175,7 +196,10 @@ namespace DIALOGUE
                 if (speech)
                 {
                     if (!conversationManager.CanSkip)
+                    {
+                        stoppedOn = presentation;
                         break;
+                    }
 
                     conversationManager.SkipPresentation();
                     if (initial && conversationManager.CanAdvance)
@@ -208,7 +232,10 @@ namespace DIALOGUE
                     continue;
                 }
                 if (!conversationManager.CanSkip)
+                {
+                    stoppedOn = presentation;
                     break;
+                }
                 if (!conversationManager.CanAdvance)
                     continue;
 
@@ -242,8 +269,6 @@ namespace DIALOGUE
             Disable();
             if (turnOn)
                 Enable();
-            if (isOn)
-                StatusText.text = STATUS_TEXT_AUTO;
         }
 
         public void Toggle_Skip()
@@ -258,8 +283,6 @@ namespace DIALOGUE
 
             skip = true;
             Enable();
-            if (isOn)
-                StatusText.text = STATUS_TEXT_SKIP;
         }
 
         public void ButtonTester()
@@ -287,6 +310,7 @@ namespace DIALOGUE
                 skip = false;
                 StatusText.text = string.Empty;
             }
+            QuickReading = true;
             co_running = StartCoroutine(QuickAutoRead());
         }
 
@@ -302,7 +326,9 @@ namespace DIALOGUE
 
             yield return WaitForReadingTime(true);
 
-            DialogueSystem.instance.OnSystemPrompt_next();
+            QuickReading = false;
+            if (timedPresentation == conversationManager.Presentation && conversationManager.CanAdvance)
+                DialogueSystem.instance.OnSystemPrompt_next();
             dialoguePrompt.CanShowPrormpt = true;
             co_running = null; // QuickAutoRead只运行一次
         }

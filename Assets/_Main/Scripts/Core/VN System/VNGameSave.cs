@@ -43,12 +43,22 @@ namespace VISUALNOVEL
 
         public string timestamp;
 
+        // Unversioned saves keep the original retype-on-load behavior.
+        public int resumeVersion;
+        public string locale;
+        public int visiblePart;
+        public bool memory;
+        public float speechSpeed;
+        public float speechModifier;
+        public bool wasSkipped;
+        public bool autoHighlight;
+
         internal static VNGameSave Read(string filePath)
         {
             try
             {
                 VNGameSave save = FileManager.Load<VNGameSave>(filePath, ENCRYPT);
-                if (save == null || save.newGame || save.activeState?.dialogue == null ||
+                if (save == null || save.resumeVersion < 0 || save.resumeVersion > 1 || save.newGame || save.activeState?.dialogue == null ||
                     save.historyLogs == null || save.variables == null ||
                     save.activeConversations == null || save.activeConversations.Length == 0)
                     return null;
@@ -95,27 +105,114 @@ namespace VISUALNOVEL
         public void Save()
         {
             if (!LegacyWritesAllowed) return;
-            newGame = false;
-            activeState = HistoryState.Capture();
-            historyLogs = HistoryManager.instance.history.ToArray();
-            activeConversations = GetConversationData();
-            variables = GetVariableData();
+            TrySave(slotNumber, null);
+        }
 
-            timestamp = DateTime.Now.ToString("yy-MM-dd HH:mm:ss");
+        internal enum SaveResult { Failed, Unstable, Saved, NoPreview }
 
-           
+        internal bool StablePoint()
+        {
+            var game = DialogueSystem.instance;
+            if (WhiteScreenController.Blocking || !LegacyWritesAllowed || this != activeFile || !game || HistoryManager.instance.isViewHistory ||
+                !game.conversationManager.StableSpeech || !game.PresentsDialogue ||
+                COMMANDS.CommandManager.instance.HasPendingCommands ||
+                !CharacterHighlighter.Instance.SpeechSettled ||
+                (MemoryController.instance && !MemoryController.instance.StageReady))
+                return false;
 
-            string SaveJSON = JsonUtility.ToJson(this);
-            bool paired = SlotPreview.Enabled;
-            bool marked = paired && SlotPreview.Begin(filePath);
-            try { FileManager.Save(filePath, SaveJSON, ENCRYPT); }
-            catch
+            foreach (var channel in AudioManager.instance.channels.Values)
             {
-                if (marked) SlotPreview.UndoMark(filePath);
-                throw;
+                var track = channel.activeTrack;
+                if (channel.trackContainer.childCount != (track == null ? 0 : 1) ||
+                    track != null && (!track.Exists || !Mathf.Approximately(track.volume, track.volumeCap)))
+                    return false;
             }
-            if (paired) SlotPreview.Capture(this, SaveJSON);
-            else ScreenShotMaster.CaptureScreenshot(VNManager.instance.mainCamera, Screen.width, Screen.height, SCREENSHOT_DOWNSCALE, screenshotPath);
+            foreach (var actor in CharacterManager.instance.allCharacters)
+            {
+                if (!actor.root) continue;
+                if (actor.isMoving || actor.isRevealing || actor.isHiding || actor.isFlipping ||
+                    actor.isChangingColor || actor.isHighlighting || actor.isUnHighlighting ||
+                    DG.Tweening.DOTween.IsTweening(actor.root) ||
+                    DG.Tweening.DOTween.IsTweening(actor.root.GetComponent<CanvasGroup>())) return false;
+                if (actor is Character_Sprite sprite && sprite.layers.Any(layer => layer.isChangingColor ||
+                    layer.isTransitioningLayer || layer.isLevelingAlphas || layer.isFlipping)) return false;
+            }
+            foreach (var panel in GraphicPanelManager.instance.allPanels)
+                foreach (var layer in panel.layers)
+                {
+                    var graphic = layer.currentGraphic;
+                    if (layer.oldGraphics.Count > 0 || graphic != null &&
+                        (!graphic.CanFinishFadeIn || !graphic.renderer.texture &&
+                            (!graphic.renderer.material.HasProperty("_Alpha") ||
+                             graphic.renderer.material.GetFloat("_Alpha") < 1f ||
+                             graphic.renderer.material.GetFloat("_Blend") < 1f) ||
+                         graphic.isVideo && !graphic.video.isPrepared)) return false;
+                }
+            return true;
+        }
+
+        internal SaveResult TrySave(int slot, Func<bool> stillCurrent)
+        {
+            if (slot < 1 || slot > SaveAndLoadMenu.MAX_FILES || !LegacyWritesAllowed) return SaveResult.Failed;
+            try
+            {
+                if (!StablePoint()) return SaveResult.Unstable;
+                var game = DialogueSystem.instance.conversationManager;
+                int presentation = game.Presentation;
+                // Do not publish a new slot number or snapshot to the active file until the commit.
+                var draft = (VNGameSave)MemberwiseClone();
+                draft.newGame = false;
+                draft.slotNumber = slot;
+                draft.resumeVersion = 1;
+                draft.locale = UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale.Identifier.Code;
+                draft.visiblePart = game.VisiblePart;
+                draft.memory = MemoryController.instance && MemoryController.instance.StageEnabled;
+                draft.speechSpeed = game.architect.baseSpeed;
+                draft.speechModifier = game.architect.CharacterMod;
+                draft.wasSkipped = game.Skipped;
+                draft.autoHighlight = CharacterHighlighter.Instance.isHighlightingEnabled;
+                draft.activeState = HistoryState.Capture(true);
+                draft.historyLogs = HistoryManager.instance.history.ToArray();
+                draft.activeConversations = GetConversationData();
+                draft.variables = GetVariableData();
+                draft.timestamp = DateTime.Now.ToString("yy-MM-dd HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture);
+
+                byte[] bytes = FileManager.EncodeSlot(JsonUtility.ToJson(draft));
+                string path = draft.filePath;
+                string backup = path + ".bak";
+                if (File.Exists(path) && Read(path) == null)
+                    backup = path + ".damaged-" + Guid.NewGuid().ToString("N");
+                FileManager.PublishSlotFile(path, bytes, backup, temp =>
+                {
+                    var check = Read(temp);
+                    if (check == null || check.slotNumber != slot || !check.TryPrepare(out _) ||
+                        game.Presentation != presentation || !StablePoint() || draft.filePath != path ||
+                        stillCurrent != null && !stillCurrent())
+                        throw new IOException("Slot or speech changed before publication.");
+                });
+
+                slotNumber = slot;
+                newGame = false;
+                timestamp = draft.timestamp;
+                activeState = draft.activeState;
+                historyLogs = draft.historyLogs;
+                activeConversations = draft.activeConversations;
+                variables = draft.variables;
+                resumeVersion = draft.resumeVersion;
+                locale = draft.locale;
+                visiblePart = draft.visiblePart;
+                memory = draft.memory;
+                speechSpeed = draft.speechSpeed;
+                speechModifier = draft.speechModifier;
+                wasSkipped = draft.wasSkipped;
+                autoHighlight = draft.autoHighlight;
+                return SlotPreview.Capture(draft, bytes) ? SaveResult.Saved : SaveResult.NoPreview;
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"Slot {slot} save failed: {e.Message}");
+                return SaveResult.Failed;
+            }
         }
 
         public void Activate()
@@ -125,6 +222,19 @@ namespace VISUALNOVEL
 
             var queue = VNManager.Session.PendingQueue;
             VNManager.Session.PendingQueue = null;
+            if (resumeVersion == 1)
+            {
+                CharacterManager.instance.RetireCast();
+                foreach (var panel in GraphicPanelManager.instance.allPanels)
+                {
+                    var saved = activeState.graphics.Find(p => p.panelName == panel.panelName);
+                    if (saved == null) continue;
+                    foreach (var layer in panel.layers)
+                        if (!saved.layers.Exists(item => item.depth == layer.layerDepth))
+                            layer.Clear(immediate: true);
+                }
+                CharacterHighlighter.Instance.isHighlightingEnabled = autoHighlight;
+            }
             if (activeState != null)
             {
                 activeState.Load();
@@ -137,11 +247,20 @@ namespace VISUALNOVEL
             SetVariableData();
 
             var manager = DialogueSystem.instance.conversationManager;
-            manager.StartConversation(queue[0]);
+            if (resumeVersion == 1 && MemoryController.instance)
+                MemoryController.instance.RestoreMemory(memory);
+            DialogueSystem.instance.prormpt.Hide();
+            if (resumeVersion == 1)
+            {
+                var game = DialogueSystem.instance;
+                game.ischaracter = !string.IsNullOrEmpty(activeState.dialogue.currentSpeaker);
+                game.isnarrator = !game.ischaracter;
+                game.dialogueContainer.RestoreVisible();
+                manager.ResumeSpeech(queue[0], this);
+            }
+            else manager.StartConversation(queue[0]);
             for (int i = 1; i < queue.Count; i++)
                 manager.Enqueue(queue[i]);
-
-            DialogueSystem.instance.prormpt.Hide();
         }
 
         private string[] GetConversationData()
@@ -164,7 +283,17 @@ namespace VISUALNOVEL
                 }
                 else
                 {
-                    var fullData = new VN_ConversationData();
+                    var origin = conversation.Origin;
+                    if (origin?.Parent != null) origin = null;
+                    VN_ConversationData fullData = conversation.Audio == null && origin == null
+                        ? new VN_ConversationData()
+                        : new VN_AudioConversationData
+                        {
+                            audioSchedule = conversation.Audio == null ? null : JsonUtility.ToJson(conversation.Audio),
+                            sourceKey = origin?.ResourceKey,
+                            sourceLocale = origin?.Locale,
+                            sourceVersion = origin?.Version
+                        };
                     fullData.conversation = conversation.GetLines();
                     fullData.progress = conversation.GetProgress();
                     data = JsonUtility.ToJson(fullData);
@@ -181,14 +310,82 @@ namespace VISUALNOVEL
             if (activeFile == this && VNManager.Session.PendingQueue != null)
                 return true;
 
+#if UNITY_EDITOR
+            if (VNManager.StagingResume) return false;
+#endif
+            // An explicit legacy load may leave the opt-in route. Only writes are gated by Route.
+            if (WhiteScreenController.Blocking || !TryPrepare(out var queue)) return false;
+            if (DialogueSystem.instance) DialogueSystem.instance.RetireForLoad();
+            VNManager.BeginSession(this, queue);
+            return true;
+        }
+
+        private bool TryPrepare(out List<Conversation> queue)
+        {
+            queue = null;
+            try { return Prepare(out queue); }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"Slot {slotNumber} validation failed: {e.Message}");
+                return false;
+            }
+        }
+
+        private static bool CanRestoreStage(HistoryState state)
+        {
+            var panels = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var panel in state.graphics)
+            {
+                if (!panels.Add(panel.panelName) || GraphicPanelManager.instance &&
+                    GraphicPanelManager.instance.GetPanel(panel.panelName) == null) return false;
+                var depths = new HashSet<int>();
+                foreach (var layer in panel.layers)
+                {
+                    if (!depths.Add(layer.depth)) return false;
+                    if (string.IsNullOrEmpty(layer.graphicPath))
+                    {
+                        if (!string.IsNullOrEmpty(layer.graphicName) || layer.isVideo || layer.useAudio) return false;
+                        continue;
+                    }
+                    UnityEngine.Object resource = layer.isVideo
+                        ? Resources.Load<UnityEngine.Video.VideoClip>(layer.graphicPath)
+                        : Resources.Load<Texture2D>(layer.graphicPath);
+                    if (!resource || resource.name != layer.graphicName) return false;
+                }
+            }
+            if (state.audio == null) return false;
+            var channels = new HashSet<int>();
+            foreach (var track in state.audio)
+            {
+                if (!channels.Add(track.channel) || !Finite(track.trackPitch) || !Finite(track.trackVolume)) return false;
+                if (!string.IsNullOrEmpty(track.bankEvent)) continue;
+                if (string.IsNullOrEmpty(track.trackPath)) return false;
+                var clip = Resources.Load<AudioClip>(track.trackPath);
+                if (!clip || clip.name != track.trackName) return false;
+            }
+            return true;
+        }
+
+        private static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
+
+        private bool Prepare(out List<Conversation> queue)
+        {
+            queue = null;
             if (newGame || activeState?.dialogue == null || historyLogs == null || variables == null ||
                 activeConversations == null || activeConversations.Length == 0 ||
-                historyLogs.Any(state => state?.dialogue == null) ||
+                !AudioData.CanRestore(activeState.audio) ||
+                historyLogs.Any(state => state?.dialogue == null || !AudioData.CanRestore(state.audio)) ||
                 variables.Any(variable => string.IsNullOrWhiteSpace(variable?.name)))
                 return false;
 
             // Resolve every queued conversation before changing the live file, bindings or scene.
-            var queue = new List<Conversation>(activeConversations.Length);
+            if (historyLogs.Length > HistoryManager.HISTORY_CACHE_LIMIT || activeConversations.Length > 128 ||
+                resumeVersion < 0 || resumeVersion > 1 || activeState.characters == null ||
+                activeState.graphics == null || !CharacterData.CanRestore(activeState.characters) ||
+                activeState.graphics.Any(panel => panel == null || string.IsNullOrEmpty(panel.panelName) ||
+                    panel.layers == null || panel.layers.Any(layer => layer == null)) ||
+                variables.Any(v => !v.TryRead(out _))) return false;
+            queue = new List<Conversation>(activeConversations.Length);
             try
             {
                 foreach (string data in activeConversations)
@@ -210,19 +407,43 @@ namespace VISUALNOVEL
                 return false;
             }
 
-            // Only an accepted load may cancel an in-flight Skip from the previous session.
-            var reader = DialogueSystem.instance?.autoReader;
-            if (reader != null && reader.skip)
-                reader.Disable();
-            VNManager.BeginSession(this, queue);
-            return true;
+            if (queue[0].Audio != null && !queue[0].Audio.MatchesActive(queue[0].GetProgress(), activeState.audio))
+                return false;
+
+            if (resumeVersion == 0) return true;
+            if (!Finite(speechSpeed) || !Finite(speechModifier) ||
+                activeState.characters.Any(character => !character.slotPose) ||
+                !CanRestoreStage(activeState) || variables.Any(v => string.IsNullOrEmpty(v.type)) ||
+                locale != UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale.Identifier.Code ||
+                visiblePart < 1 || string.IsNullOrEmpty(queue[0].CurrentLine()) ||
+                activeState.dialogue.currentDialogue == null) return false;
+            var parts = new DL_DIALOGUE_DATA(DialogueParser.RipConent(queue[0].CurrentLine()).Item2).segments;
+            if (visiblePart == parts.Count) return true;
+            if (visiblePart > parts.Count) return false;
+            var signal = parts[visiblePart].startSignal;
+            return signal == DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.A ||
+                signal == DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.C;
         }
 
         private static Conversation ReadConversation(string data)
         {
-            var full = JsonUtility.FromJson<VN_ConversationData>(data);
+            var full = JsonUtility.FromJson<VN_AudioConversationData>(data);
             if (full?.conversation != null && full.conversation.Count > 0)
-                return new Conversation(full.conversation, full.progress);
+            {
+                var restored = new Conversation(full.conversation, full.progress)
+                {
+                    Audio = PublishedAudio.Schedule.Restore(full.audioSchedule, full.conversation, full.progress)
+                };
+                if (!string.IsNullOrEmpty(full.sourceKey))
+                {
+                    var asset = Resources.Load<TextAsset>(full.sourceKey);
+                    if (!asset || full.sourceLocale != UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocale.Identifier.Code ||
+                        full.sourceVersion != DialogueSegmentMap.Version(asset) ||
+                        !FileManager.ReadLines(asset.text, true).SequenceEqual(full.conversation)) return null;
+                    restored.SetOrigin(new DialogueOrigin(full.sourceKey, full.sourceLocale, full.sourceVersion, full.conversation));
+                }
+                return restored;
+            }
 
             var saved = JsonUtility.FromJson<VN_ConversationdataCompressed>(data);
             if (string.IsNullOrEmpty(saved?.fileName) || saved.startIndex < 0 || saved.endIndex < saved.startIndex)
@@ -250,10 +471,7 @@ namespace VISUALNOVEL
                 {
                     VN_VariableData variableData = new VN_VariableData();
                     variableData.name = $"{database.name}.{variable.Key}";
-                    string val = $"{variable.Value.Get()}";
-                    variableData.value = val;
-                   // variableData.type =
-                    //    val == string.Empty ? "System.String" : variable.Value.Get().GetType().ToString();
+                    variableData.Write(variable.Value.Get());
                     retData.Add(variableData);
                 }
             }
@@ -265,15 +483,7 @@ namespace VISUALNOVEL
         {
             foreach (var variable in variables)
             {
-                // Legacy slots store strings. Keep the existing inference order.
-                object value = variable.value;
-                if (bool.TryParse(variable.value, out bool flag))
-                    value = flag;
-                else if (int.TryParse(variable.value, out int number))
-                    value = number;
-                else if (float.TryParse(variable.value, out float amount))
-                    value = amount;
-
+                if (!variable.TryRead(out object value)) throw new InvalidDataException("Invalid saved scalar.");
                 if (!VariableStore.TrySetValue(variable.name, value))
                     VariableStore.CreateVariable(variable.name, value);
             }

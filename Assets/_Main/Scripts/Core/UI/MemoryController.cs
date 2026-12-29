@@ -29,12 +29,19 @@ public class MemoryController : MonoBehaviour
 
     void Start()
     {
-        MemoryCG = new CanvasGroupController(this, Memory);
+        MemoryCG ??= new CanvasGroupController(this, Memory);
     }
 
-#if UNITY_EDITOR
+    internal void RestoreMemory(bool enabled)
+    {
+        MemoryCG ??= new CanvasGroupController(this, Memory);
+        MemoryCG.SetImmediate(enabled);
+        isOn = enabled;
+    }
+
     internal bool StageReady => Memory != null && MemoryCG != null && !MemoryCG.isShowing && !MemoryCG.isHiding;
     internal bool StageEnabled => isOn;
+#if UNITY_EDITOR
     internal float StageAlpha => Memory.alpha;
 
     internal void SetStageMemory(bool enabled, float alpha)

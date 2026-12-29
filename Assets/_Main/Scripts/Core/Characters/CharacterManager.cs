@@ -197,6 +197,23 @@ namespace CHARACTERS
             public GameObject prefab = null;
         }
 
+        internal void RetireCast()
+        {
+            StopAllCoroutines();
+            CharacterHighlighter.Instance.RetireSpeech();
+            foreach (var actor in characters.Values)
+            {
+                if (!actor.root) continue;
+                DG.Tweening.DOTween.Kill(actor.root);
+                var group = actor.root.GetComponent<CanvasGroup>();
+                if (group) DG.Tweening.DOTween.Kill(group);
+                actor.root.gameObject.SetActive(false);
+                actor.root.SetParent(null, false);
+                Destroy(actor.root.gameObject);
+            }
+            characters.Clear();
+        }
+
         public void DestroyAllCharacters()
         {
             foreach (var character in characters.Values)

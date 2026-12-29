@@ -104,6 +104,12 @@ namespace DIALOGUE
             return new DialogueSourceEdition(key, locale, Digest(bytes), Legacy, imported);
         }
 
+        public static DialogueSourceEdition ReadAuthoring(string key, string locale, byte[] bytes, string map)
+        {
+            if (locale == "zh-Hans" && bytes != null && DialogueSegmentMap.AuthoringVersion(map, key, Digest(bytes)))
+                return Decode(key, locale, bytes, Digest(bytes), null);
+            return ReadReviewed(key, locale, bytes);
+        }
         public static DialogueSourceEdition ReadReviewed(string key, string locale, byte[] bytes)
         {
             // The map binds physical bytes. The second digest independently pins the exact

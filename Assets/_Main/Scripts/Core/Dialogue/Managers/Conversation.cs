@@ -8,6 +8,7 @@ namespace DIALOGUE
         private List<string> lines = new List<string>();
         private int progress = 0;
         private DialogueOrigin origin;
+        internal PublishedAudio.Schedule Audio { get; set; }
 
         public DialogueOrigin Origin => origin != null && origin.Matches(lines) ? origin : null;
 

@@ -71,7 +71,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1710770176000
-    m_Localized: Click cancer Auto
+    m_Localized: Click to cancel Auto
     m_Metadata:
       m_Items: []
   - m_Id: 1762594996224
@@ -91,7 +91,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1955939827712
-    m_Localized: Music Volume
+    m_Localized: Music & Ambience
     m_Metadata:
       m_Items: []
   - m_Id: 2026433495040
@@ -115,7 +115,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2281547841536
-    m_Localized: Reselution
+    m_Localized: Resolution
     m_Metadata:
       m_Items: []
   - m_Id: 2316595445760

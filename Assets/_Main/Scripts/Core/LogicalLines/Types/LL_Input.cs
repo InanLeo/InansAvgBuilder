@@ -16,6 +16,7 @@ namespace DIALOGUE.LogicalLines
         {
             string title = Prompt(line);
             InputPanel panel = InputPanel.instance;
+            if (History.HistoryManager.instance) History.HistoryManager.instance.EndReviewRange();
             panel.Show(title);
 
             while (panel.isWaitingOnUserInput)

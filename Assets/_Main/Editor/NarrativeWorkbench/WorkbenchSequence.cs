@@ -33,6 +33,8 @@ namespace Goldfish.Narrative.Editor
         internal string Caption { get; private set; }
         internal string Detail { get; private set; }
         internal float Duration { get; private set; }
+        internal Clip Blocker { get; private set; }
+        internal bool Instant { get; private set; }
         internal Clip Selected { get; private set; }
         internal bool HasWarnings => notes.Count > 0;
         private bool orderChanged;
@@ -82,7 +84,8 @@ namespace Goldfish.Narrative.Editor
                     string problem = Add(clip);
                     if (problem != null)
                     {
-                        Reason = $"第 {row + 1} 行 · {cue.Name} · {problem}";
+                        Blocker = clip;
+                        Reason = $"受限 · 第 {row + 1} 行 · {cue.Name} · {problem}";
                         return;
                     }
                     if (clip.Selected) Selected = clip;
@@ -96,7 +99,9 @@ namespace Goldfish.Narrative.Editor
             }
             if (Selected == null || !float.IsFinite(Duration) || Duration <= 0)
             {
-                Reason = "本段没有可定位的持续演出。";
+                Instant = Selected != null && Duration == 0;
+                if (Instant) Seek(0);
+                Reason = Instant ? "即时演出 · 无持续时间（仅标记的效果不执行）" : "受限 · 缺少有效的预演时长。";
                 return;
             }
             foreach (var image in Frame.Images)

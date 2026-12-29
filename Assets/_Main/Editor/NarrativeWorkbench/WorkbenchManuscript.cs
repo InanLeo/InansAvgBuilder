@@ -17,7 +17,9 @@ namespace Goldfish.Narrative.Editor
         internal const int Limit = 12000, Bytes = 24 * 1024 * 1024;
         internal const string Format = "director-scene/1";
         public string format = Format, id = New("scene."), title = "未命名场景", document = "", edition = "", journal = "";
-        public string pilot = "";
+        public string pilot = "", baseline = "";
+        public string audioParent = "", audioEnglish = "", audioMap = "";
+        public string[] originals = Array.Empty<string>();
         public List<Line> lines = new();
         public List<Card> cards = new();
 
@@ -44,9 +46,15 @@ namespace Goldfish.Narrative.Editor
             public string key = "", origin = "", sourceBody = "", sourceActor = "", sourceVersion = "", targetVersion = "";
             public string english = "", layout = "", sourceSlot = "";
             public int original;
+            public bool pendingCast;
+            public string castNote = "", importSource = "";
+            public int importRow;
             public Slot[] slots = Array.Empty<Slot>();
+            public List<BankCue> sounds = new();
+            public string pairedAudioUnit = "";
             internal bool Speech => kind == "对白";
-            internal string Label => !Speech ? kind : actor.Length == 0 ? "未分角" : actor;
+            internal string Label => !Speech ? kind == "原文" ? "原文待核" : kind :
+                pendingCast ? "待分角 " + castNote : actor.Length == 0 ? "旁白／内心" : actor;
             internal string Render => Speech ? $"{actor} \"{body}\"".TrimStart() : raw;
             internal string Review => !Speech ? "" : origin.Length == 0 ? "场景独立键" :
                 body != sourceBody || actor != sourceActor ? "中文改动 · 英文待复核" : english;
@@ -55,6 +63,9 @@ namespace Goldfish.Narrative.Editor
                 var copy = JsonUtility.FromJson<Line>(JsonUtility.ToJson(this));
                 copy.id = New("line.");
                 copy.original = 0;
+                copy.importSource = "";
+                copy.importRow = 0;
+                copy.pairedAudioUnit = "";
                 copy.key = Speech ? New("gf.dlg.") : "";
                 copy.origin = copy.sourceVersion = copy.targetVersion = copy.english = copy.layout = "";
                 copy.sourceActor = copy.actor;
@@ -136,6 +147,30 @@ namespace Goldfish.Narrative.Editor
             Require(!string.IsNullOrWhiteSpace(text) && text.IndexOfAny(new[] { '$', '<', '>' }) < 0, "仅接受完整、无变量的对白。");
             _ = new WorkbenchLocaleProtection(text);
         }
+        internal void MarkCast(int first, int last, bool pending, string note)
+        {
+            var rows = lines.Skip(first - 1).Take(last - first + 1).Where(x => x.Speech && x.actor == "").ToList();
+            Require(rows.Count > 0, "请选择空角色的对白。");
+            foreach (var line in rows)
+            {
+                line.pendingCast = pending;
+                line.castNote = pending ? note.Trim() : "";
+            }
+        }
+
+        internal void CopyRange(int first, int last)
+        {
+            var copies = lines.GetRange(first - 1, last - first + 1).Select(x => x.Duplicate()).ToList();
+            var events = copies.SelectMany(l => l.sounds).ToArray();
+            var ids = events.ToDictionary(e => e.id, _ => BankCue.NewId());
+            foreach (var e in events)
+            {
+                e.id = ids[e.id];
+                if (!string.IsNullOrEmpty(e.target) && ids.TryGetValue(e.target, out string next)) e.target = next;
+            }
+            lines.InsertRange(last, copies);
+        }
+
         internal static List<Line> Parse(string text, WorkbenchCatalog catalog)
         {
             Require(!string.IsNullOrWhiteSpace(text) && text.Length <= 4000000, "没有可导入的中文稿或内容超过 400 万字。");
@@ -166,12 +201,20 @@ namespace Goldfish.Narrative.Editor
                 }
             }
             var scene = new WorkbenchManuscript { title = Path.GetFileName(chapter.Document), document = chapter.Document,
-                edition = chapter.Version, journal = head, pilot = pilotHead };
+                edition = chapter.Version, journal = head, pilot = pilotHead,
+                baseline = WorkbenchExchange.Hash(File.ReadAllBytes(script.Draft.SourcePath)),
+                originals = script.Draft.Rows.Where(x => x.sourceLine > 0).Select(x => x.original).ToArray() };
             foreach (var beat in script.Beats)
             {
                 int n = beat.Index + 1;
                 var row = Line.Read(beat.Text, script.Catalog, n);
                 row.original = beat.Row.sourceLine;
+                if (row.original > 0 && row.Speech && beat.Row.Changed)
+                {
+                    var initial = Line.Read(beat.Row.original, script.Catalog, n);
+                    row.sourceBody = initial.body;
+                    row.sourceActor = initial.actor;
+                }
                 if (row.Speech && byLine.TryGetValue(n, out var item) && item.Text == row.body && item.Speaker == row.actor)
                 {
                     row.origin = item.Origin;
@@ -191,6 +234,7 @@ namespace Goldfish.Narrative.Editor
                 }
                 scene.lines.Add(row);
             }
+            WorkbenchAudioPublication.Initialize(scene);
             scene.Validate();
             return scene;
         }
@@ -207,10 +251,13 @@ namespace Goldfish.Narrative.Editor
             foreach (var row in lines)
             {
                 Require(row != null && Token(row.id, "line.") && ids.Add(row.id) && row.raw != null && row.actor != null &&
-                    row.body != null && row.origin != null && row.slots != null && row.slots.Length <= 1 &&
+                    (!row.pendingCast || row.Speech && row.actor == "") &&
+                    (row.castNote?.Length ?? 0) <= 64 && row.body != null && row.origin != null && row.slots != null && row.slots.Length <= 1 &&
                     (row.origin == "" || ids.Add(row.origin)) && (!row.Speech || Token(row.key, "gf.dlg.") && ids.Add(row.key)) &&
                     row.slots.All(s => Valid(s) && !row.Speech && (s.plate == "" || ids.Contains(s.plate))),
                     "行、译键、画面或原稿身份缺失或重复，已停止。");
+                row.sounds ??= new List<BankCue>();
+                Require(row.sounds.All(e => e != null && e.Valid && ids.Add(e.id)), "声音事件身份无效或重复。");
             }
         }
     }
@@ -270,10 +317,11 @@ namespace Goldfish.Narrative.Editor
             var prior = previousDoc.lines.ToDictionary(x => x.id);
             string Show(WorkbenchManuscript.Line line, WorkbenchManuscript doc)
             {
-                if (line.slots.Length == 0) return line.Render;
+                string events = string.Concat(line.sounds.Select(WorkbenchAudioScore.Describe));
+                if (line.slots.Length == 0) return (line.pendingCast ? line.Label + " · " : "") + line.Render + events;
                 var slot = line.slots[0];
                 var card = doc.cards.SingleOrDefault(c => c.id == slot.plate);
-                return WorkbenchSceneMedia.Describe(slot) + " · " + (card == null ? slot.media :
+                return events + WorkbenchSceneMedia.Describe(slot) + " · " + (card == null ? slot.media :
                     $"{card.name} {card.width}×{card.height} " + (slot.image == "" ? "占位" : UnityEditor.AssetDatabase.GUIDToAssetPath(slot.image)));
             }
             int number = 0;
@@ -311,6 +359,14 @@ namespace Goldfish.Narrative.Editor
             persisted = true;
         }
 
+        internal void Rollback(string path)
+        {
+            Require(Directory.GetFiles(Folder(), Value.id + ".*.history").Contains(path), "请选择本稿历史。");
+            var prior = Decode(Read(path));
+            Require(prior.id == Value.id, "版本不属于当前工作稿。");
+            Change("回滚中文工作稿", doc => JsonUtility.FromJsonOverwrite(JsonUtility.ToJson(prior), doc));
+        }
+
         internal string Save()
         {
             Value.Validate();
@@ -327,7 +383,7 @@ namespace Goldfish.Narrative.Editor
             }
             Require(Read(temp) == json, "场景稿回读不一致。");
             if (!persisted) File.Move(temp, path);
-            else File.Replace(temp, path, null);
+            else File.Replace(temp, path, Path.ChangeExtension(path, DateTime.UtcNow.Ticks + ".history"));
             saved = json;
             persisted = true;
             return path;

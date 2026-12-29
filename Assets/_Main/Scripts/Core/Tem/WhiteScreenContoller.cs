@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections;
 
 using DG.Tweening;
-using DIALOGUE; // Make sure DoTween is installed
+using DIALOGUE;
 
 public class WhiteScreenController : MonoBehaviour
 {
@@ -33,43 +33,64 @@ public class WhiteScreenController : MonoBehaviour
         }
     }
 
+    public static bool Blocking => Instance && Instance.active;
+    private bool active;
+    private Coroutine sequence;
+    private Tween transition;
+
     // External method to trigger fade-in and fade-out effects
     public void TriggerFade()
     {
-        StartCoroutine(FadeSequence());
+        if (!isActiveAndEnabled || !canvasGroup) return;
+        if (sequence != null) StopCoroutine(sequence);
+        sequence = StartCoroutine(FadeSequence());
     }
 
-    // Coroutine to handle fade-in, pause, and fade-out
     private IEnumerator FadeSequence()
     {
         FadeIn();
-        // Wait for 3 seconds using real-time (not affected by time scale)
-        if (AutoReader.instance.isOn)
-        {
-            StopCoroutine(AutoReader.instance.co_running);
-        }
+        // Preserve the existing three real seconds, including fade-in.
         yield return new WaitForSecondsRealtime(3f);
-
+        sequence = null;
         FadeOut();
     }
 
-    // External method to manually trigger fade-in
     public void FadeIn()
     {
-        // Block raycasts during the fade-in process
+        active = true;
         canvasGroup.blocksRaycasts = true;
-
-        // DoTween fade in effect
-        canvasGroup.DOFade(1f, fadeInDuration);
+        transition?.Kill();
+        transition = canvasGroup.DOFade(1f, fadeInDuration).SetUpdate(true).SetLink(gameObject);
     }
 
-    // External method to manually trigger fade-out
     public void FadeOut()
     {
-        // Unblock raycasts when fading out
-        canvasGroup.blocksRaycasts = false;
+        transition?.Kill();
+        transition = canvasGroup.DOFade(0f, fadeOutDuration).SetUpdate(true).SetLink(gameObject)
+            .OnComplete(Release);
+    }
 
-        // DoTween fade out effect
-        canvasGroup.DOFade(0f, fadeOutDuration);
+    private void Release()
+    {
+        if (canvasGroup) canvasGroup.blocksRaycasts = false;
+        if (active && DialogueSystem.instance) DialogueSystem.instance.Inputs.WaitForRelease();
+        active = false;
+    }
+
+    internal void CancelForLoad()
+    {
+        if (sequence != null) StopCoroutine(sequence);
+        sequence = null;
+        transition?.Kill();
+        transition = null;
+        if (active && canvasGroup) canvasGroup.alpha = 0;
+        Release();
+    }
+
+    private void OnDisable() => CancelForLoad();
+
+    private void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
     }
 }

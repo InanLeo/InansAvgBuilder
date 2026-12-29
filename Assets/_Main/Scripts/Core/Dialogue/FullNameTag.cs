@@ -44,7 +44,7 @@ public class FullNameTage : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
             {
                 tmpText.text = fullName; // 显示全名
                 canvas.alpha = 0;
-                canvas.DOFade(1, 2).SetEase(Ease.InOutQuad);
+                canvas.DOFade(1, 2).SetEase(Ease.InOutQuad).SetLink(canvas.gameObject);
                 
                 didChange = true;
             }
@@ -57,14 +57,15 @@ public class FullNameTage : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (tmpText != null)
+        if (tmpText != null && didChange && nameMapping.TryGetValue(originalName, out string expanded) &&
+            tmpText.text == expanded)
         {
             tmpText.text = originalName; // 恢复原始名字
 
             if (didChange == true)
             {
                 canvas.alpha = 0;
-                canvas.DOFade(1, 2).SetEase(Ease.InOutQuad);
+                canvas.DOFade(1, 2).SetEase(Ease.InOutQuad).SetLink(canvas.gameObject);
             }
            
         }

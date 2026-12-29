@@ -1,45 +1,42 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using DIALOGUE;
-using UnityEngine.Audio;
 
-
+// Apply the mixer in Start, after all Awake calls but before MainMenu starts its track.
+[DefaultExecutionOrder(-100)]
 public class ConfigMenu : MenuPage
 {
     public static ConfigMenu instance { get; private set; }
     [SerializeField] private GameObject[] panels;
-
     private GameObject activePanel;
-
     [SerializeField] public UI_ITEMS ui;
 
-   
     private VN_Configuration config => VN_Configuration.activeConfig;
-    // Start is called before the first frame update
+    private Coroutine changingDisplay;
+    private DisplayMode confirmed;
+    private bool watchingDisplay;
 
     private void Awake()
     {
         instance = this;
+        _ = VN_Configuration.Current;
     }
-    void Start()
+
+    private void Start()
     {
         for (int i = 0; i < panels.Length; i++)
-        {
             panels[i].SetActive(i == 0);
-        }
 
         activePanel = panels[0];
-
-        SetAvailableResolutions();
-
-        LoadConfig();
-        // Restoring the authored slider minimum does not fire onValueChanged.
-        SetTextSpeed();
+        ConfigureReadingRows();
+        config.Load();
+        ui.Fullscreen.onClick.AddListener(Fullscreen);
+        ui.windowed.onClick.AddListener(Windowed);
+        ui.resolution.onValueChanged.AddListener(SelectResolution);
         ui.autoreadSpeed.onValueChanged.AddListener(StoreAutoReadPreference);
         ui.skipUnreadText.onValueChanged.AddListener(StoreSkipUnread);
         ui.StopSkipBeforeChoice.onValueChanged.AddListener(StoreStopAtChoice);
@@ -47,50 +44,70 @@ public class ConfigMenu : MenuPage
 
     private void OnDestroy()
     {
-        if (ui.skipUnreadText != null)
-            ui.skipUnreadText.onValueChanged.RemoveListener(StoreSkipUnread);
-        if (ui.StopSkipBeforeChoice != null)
-            ui.StopSkipBeforeChoice.onValueChanged.RemoveListener(StoreStopAtChoice);
-        if (ui.autoreadSpeed != null)
-            ui.autoreadSpeed.onValueChanged.RemoveListener(StoreAutoReadPreference);
+        if (instance == this) instance = null;
+        if (ui.Fullscreen) ui.Fullscreen.onClick.RemoveListener(Fullscreen);
+        if (ui.windowed) ui.windowed.onClick.RemoveListener(Windowed);
+        if (ui.resolution) ui.resolution.onValueChanged.RemoveListener(SelectResolution);
+        if (ui.skipUnreadText) ui.skipUnreadText.onValueChanged.RemoveListener(StoreSkipUnread);
+        if (ui.StopSkipBeforeChoice) ui.StopSkipBeforeChoice.onValueChanged.RemoveListener(StoreStopAtChoice);
+        if (ui.autoreadSpeed) ui.autoreadSpeed.onValueChanged.RemoveListener(StoreAutoReadPreference);
     }
 
-    private void StoreAutoReadPreference(float value)
+    private void ConfigureReadingRows()
     {
-        config.dialogueAutoReadSpeed = value;
-    }
-
-    private void LoadConfig()
-    {
-        if (File.Exists(VN_Configuration.filePath))
+        // The shipped general panel has three legacy rows without a preference owner.
+        // Skip timing is fixed, choice autosave is unavailable and manual input always cancels Auto.
+        var general = ui.architectspeed.transform.parent.parent;
+        foreach (var slider in general.GetComponentsInChildren<Slider>(true))
         {
-            VN_Configuration.activeConfig = FileManager.Load<VN_Configuration>(VN_Configuration.filePath, encrypt:VN_Configuration.ENCRYPT);
+            var callbacks = slider.onValueChanged;
+            for (int i = 0; i < callbacks.GetPersistentEventCount(); i++)
+                if (callbacks.GetPersistentTarget(i) == this && callbacks.GetPersistentMethodName(i) == nameof(SetAutoSpeed))
+                    slider.transform.parent.gameObject.SetActive(false);
         }
-        else
+        var cancel = general.Find("单击取消自动")?.GetComponentInChildren<Toggle>(true);
+        if (cancel)
         {
-            VN_Configuration.activeConfig = new VN_Configuration();
+            cancel.SetIsOnWithoutNotify(true);
+            cancel.interactable = false;
         }
-
-        VN_Configuration.activeConfig.Load();
+        var autosave = general.Find("Display")?.GetComponentInChildren<Toggle>(true);
+        if (autosave)
+        {
+            autosave.SetIsOnWithoutNotify(false);
+            autosave.interactable = false;
+        }
     }
 
-    private void OnApplicationQuit()
+    internal void ApplyPreferences(VN_Configuration value)
     {
-        VN_Configuration.activeConfig.Save(); // questionable 
-        
+        ui.StopSkipBeforeChoice.SetIsOnWithoutNotify(!value.continueSkippingAfterChoice);
+        ui.skipUnreadText.SetIsOnWithoutNotify(value.skipUnreadText);
+        ui.architectspeed.SetValueWithoutNotify(value.dialogueTextSpeed);
+        ui.autoreadSpeed.SetValueWithoutNotify(value.dialogueAutoReadSpeed);
+        SetTextSpeed();
+        var history = History.HistoryManager.instance;
+        if (history && history.logManager) history.logManager.ApplyLogScaling(value.historyLogscale);
+        ui.musicVolume.SetValueWithoutNotify(value.musicMuted ? 0 : value.musicVolume);
+        ui.SFXVolume.SetValueWithoutNotify(value.sfxMuted ? 0 : value.sfxVolume);
+        ui.VoiceVolume.SetValueWithoutNotify(value.voicesMuted ? 0 : value.voicesVolume);
+        ui.MasterVolume.SetValueWithoutNotify(value.MasterMuted ? 0 : value.MasterVolume);
+        if (AudioManager.instance) AudioManager.instance.ApplyVolumes(value);
+        InitializeDisplay(value);
     }
+
+    private void StoreAutoReadPreference(float value) => config.dialogueAutoReadSpeed = value;
+    private void OnApplicationQuit() => config?.Save();
 
     public void OpenPanel(string panelName)
     {
-        GameObject panel = panels.First(p => p.name.ToLower() == panelName.ToLower());
+        GameObject panel = panels.FirstOrDefault(p => string.Equals(p.name, panelName, System.StringComparison.OrdinalIgnoreCase));
 
         if (panel == null)
         {
             Debug.LogWarning($"Did not find panel call {panelName} in config menu");
             return;
         }
-
-        
 
         if (activePanel != null && activePanel != panel)
         {
@@ -101,25 +118,163 @@ public class ConfigMenu : MenuPage
         activePanel = panel;
     }
 
-    private void SetAvailableResolutions()
+    internal readonly struct DisplayMode
     {
-        Resolution[] resolutions = Screen.resolutions;
-
-        List<string> options = new List<string>();
-
-        for (int i = resolutions.Length - 1; i >= 0; i--)
+        internal readonly int Width, Height;
+        internal readonly bool Fullscreen;
+        internal string Size => $"{Width}x{Height}";
+        internal DisplayMode(int width, int height, bool fullscreen)
         {
-            options.Add($"{resolutions[i].width}x{resolutions[i].height}");
+            Width = width;
+            Height = height;
+            Fullscreen = fullscreen;
         }
 
-        ui.resolution.ClearOptions();
-        ui.resolution.AddOptions(options);
+        internal bool Matches(DisplayMode other) =>
+            Width == other.Width && Height == other.Height && Fullscreen == other.Fullscreen;
+
+        internal static DisplayMode Actual => new DisplayMode(Screen.width, Screen.height, Screen.fullScreen);
+
+        internal static bool TryParse(string size, bool fullscreen, out DisplayMode result)
+        {
+            result = default;
+            var parts = size?.Split('x');
+            if (parts == null || parts.Length != 2 || !int.TryParse(parts[0], out int width) ||
+                !int.TryParse(parts[1], out int height) || width <= 0 || height <= 0) return false;
+            result = new DisplayMode(width, height, fullscreen);
+            return result.Size == size;
+        }
+
+        internal static DisplayMode Restore(VN_Configuration value, List<string> supported, DisplayMode actual)
+        {
+            if (supported.Contains(value.display_resolution) &&
+                TryParse(value.display_resolution, value.display_fullscreen, out var target))
+                return target;
+            return actual;
+        }
+
+        internal void Request() => Screen.SetResolution(Width, Height,
+            Fullscreen ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed);
     }
 
-    // Update is called once per frame
-    void Update()
+    private readonly List<string> sizes = new List<string>();
+
+    private void InitializeDisplay(VN_Configuration value)
     {
-        
+        confirmed = DisplayMode.Actual;
+        sizes.Clear();
+        foreach (var mode in Screen.resolutions.Reverse())
+        {
+            string size = $"{mode.width}x{mode.height}";
+            if (mode.width > 0 && mode.height > 0 && !sizes.Contains(size)) sizes.Add(size);
+        }
+
+        // Game View dimensions belong to the editor and must never overwrite a player preference.
+        watchingDisplay = !Application.isEditor && !Application.isBatchMode;
+        ShowDisplay(confirmed);
+        if (!watchingDisplay) return;
+        var target = DisplayMode.Restore(value, sizes, confirmed);
+        ChangeDisplay(target);
+    }
+
+    private void ShowDisplay(DisplayMode mode)
+    {
+        ui.SetButtonColors(ui.Fullscreen, ui.windowed, mode.Fullscreen);
+        if (!sizes.Contains(mode.Size)) sizes.Add(mode.Size);
+        ui.resolution.ClearOptions();
+        ui.resolution.AddOptions(sizes);
+        ui.resolution.SetValueWithoutNotify(sizes.IndexOf(mode.Size));
+        ui.resolution.RefreshShownValue();
+        ui.Fullscreen.interactable = ui.windowed.interactable = ui.resolution.interactable = watchingDisplay;
+    }
+
+    private void Fullscreen() => SetDisplayToFullscreen(true);
+    private void Windowed() => SetDisplayToFullscreen(false);
+    private void SelectResolution(int index) => SetDisplayResolution();
+
+    public void SetDisplayToFullscreen(bool fullscreen)
+    {
+        var target = new DisplayMode(confirmed.Width, confirmed.Height, fullscreen);
+        // A desktop-sized window may be clamped by the OS to accommodate the title bar.
+        if (!fullscreen && confirmed.Fullscreen)
+        {
+            var desktop = Screen.currentResolution;
+            if (target.Width >= desktop.width || target.Height >= desktop.height)
+                foreach (string size in sizes)
+                    if (DisplayMode.TryParse(size, false, out var smaller) &&
+                        smaller.Width < desktop.width && smaller.Height <= desktop.height * .9f)
+                    {
+                        target = smaller;
+                        break;
+                    }
+        }
+        ChangeDisplay(target);
+    }
+
+    public void SetDisplayResolution()
+    {
+        int index = ui.resolution.value;
+        if (index >= 0 && index < sizes.Count &&
+            DisplayMode.TryParse(sizes[index], confirmed.Fullscreen, out var target))
+            ChangeDisplay(target);
+        else
+            ShowDisplay(confirmed);
+    }
+
+    private void ChangeDisplay(DisplayMode target)
+    {
+        if (!watchingDisplay || changingDisplay != null) return;
+        if (target.Matches(DisplayMode.Actual))
+        {
+            AcceptDisplay(target);
+            return;
+        }
+        ui.Fullscreen.interactable = ui.windowed.interactable = ui.resolution.interactable = false;
+        changingDisplay = StartCoroutine(CheckDisplay(target));
+    }
+
+    private IEnumerator CheckDisplay(DisplayMode target)
+    {
+        target.Request();
+        // Unity applies display changes at the end of the frame. Give the window manager time
+        // to settle, including a second frame for changes in fullscreen state.
+        yield return WaitForDisplay(target);
+        if (!target.Matches(DisplayMode.Actual))
+        {
+            Debug.LogWarning($"Display rejected {target.Size}. Restoring {confirmed.Size}.");
+            confirmed.Request();
+            yield return WaitForDisplay(confirmed);
+        }
+        changingDisplay = null;
+        AcceptDisplay(DisplayMode.Actual);
+    }
+
+    private static IEnumerator WaitForDisplay(DisplayMode target)
+    {
+        float deadline = Time.realtimeSinceStartup + 1.5f;
+        yield return null;
+        do { yield return null; }
+        while (!target.Matches(DisplayMode.Actual) && Time.realtimeSinceStartup < deadline);
+    }
+
+    private void AcceptDisplay(DisplayMode actual)
+    {
+        if (actual.Width <= 0 || actual.Height <= 0)
+        {
+            ShowDisplay(confirmed);
+            return;
+        }
+        confirmed = actual;
+        config.display_fullscreen = actual.Fullscreen;
+        config.display_resolution = actual.Size;
+        ShowDisplay(actual);
+    }
+
+    private void Update()
+    {
+        // Also reflect an OS fullscreen shortcut while the menu is closed.
+        if (watchingDisplay && changingDisplay == null && Application.isFocused && !confirmed.Matches(DisplayMode.Actual))
+            AcceptDisplay(DisplayMode.Actual);
     }
 
     [System.Serializable]
@@ -164,29 +319,6 @@ public class ConfigMenu : MenuPage
         }
 
     }
-    //ui Callable functions
-    public void SetDisplayToFullscreen(bool fullscreen)
-    {
-        Screen.fullScreen = fullscreen;
-        ui.SetButtonColors(ui.Fullscreen, ui.windowed, fullscreen);
-    }
-
-    public void SetDisplayResolution()
-    {
-        string resolution = ui.resolution.captionText.text;
-        string[] values = resolution.Split('x');
-
-        if (int.TryParse(values[0], out int width) && int.TryParse(values[1], out int height))
-        {
-            Screen.SetResolution(width,height, Screen.fullScreen);
-            config.display_resolution = resolution;
-        }
-        else
-        {
-            Debug.LogError($"parsing error for screen resolution [{resolution}] could not be parsed into widthxHeight");
-        }
-    }
-
     private void StoreSkipUnread(bool value) => config.skipUnreadText = value;
     private void StoreStopAtChoice(bool value) => config.continueSkippingAfterChoice = !value;
 
@@ -211,37 +343,28 @@ public class ConfigMenu : MenuPage
     public void SetMusicVolume()
     {
         config.musicVolume = ui.musicVolume.value;
-        AudioMixerGroup mixer = AudioManager.instance.musicMixer;
-        AnimationCurve audioFalloff = AudioManager.instance.audioFalloffCurve;
-
-        mixer.audioMixer.SetFloat(AudioManager.MUSIC_VOLUME_PARAMETER_NAME, audioFalloff.Evaluate(config.musicVolume));
-
+        config.musicMuted = false;
+        if (AudioManager.instance) AudioManager.instance.ApplyVolumes(config);
     }
 
     public void SetSoundVolume()
     {
         config.sfxVolume = ui.SFXVolume.value;
-        AudioMixerGroup mixer = AudioManager.instance.sfxMixer;
-        AnimationCurve audioFalloff = AudioManager.instance.audioFalloffCurve;
-
-        mixer.audioMixer.SetFloat(AudioManager.SFX_VOLUME_PARAMETER_NAME, audioFalloff.Evaluate(config.sfxVolume));
+        config.sfxMuted = false;
+        if (AudioManager.instance) AudioManager.instance.ApplyVolumes(config);
     }
 
     public void SetVoiceVolume()
     {
         config.voicesVolume = ui.VoiceVolume.value;
-        AudioMixerGroup mixer = AudioManager.instance.voiceMixer;
-        AnimationCurve audioFalloff = AudioManager.instance.audioFalloffCurve;
-
-        mixer.audioMixer.SetFloat(AudioManager.VOICES_VOLUME_PARAMETER_NAME, audioFalloff.Evaluate(config.voicesVolume));
+        config.voicesMuted = false;
+        if (AudioManager.instance) AudioManager.instance.ApplyVolumes(config);
     }
 
     public void SetMastVolume()
     {
         config.MasterVolume = ui.MasterVolume.value;
-        AudioMixerGroup mixer = AudioManager.instance.masterMixer;
-        AnimationCurve audioFalloff = AudioManager.instance.audioFalloffCurve;
-
-        mixer.audioMixer.SetFloat(AudioManager.MASTER_VOLUME_PARAMETER_NAME, audioFalloff.Evaluate(config.MasterVolume));
+        config.MasterMuted = false;
+        if (AudioManager.instance) AudioManager.instance.ApplyVolumes(config);
     }
 }

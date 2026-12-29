@@ -11,6 +11,7 @@ namespace CHARACTERS
     public abstract class Character
     {
         //const virables
+        internal static readonly object ChapterTween = new object();
         public const bool ENABLE_ON_START = false;
         private const float UNHIGHLIGHT_DARKEN_STENGTH = 0.65f;
         public const bool DEFAULT_ORIENTION_IS_FACEING_LEFT = true;
@@ -181,7 +182,7 @@ namespace CHARACTERS
                 return;
             }
 
-            root.DOScale(size, 0.5f);
+            root.DOScale(size, 0.5f).SetId(ChapterTween).SetLink(root.gameObject);
         }
 
 

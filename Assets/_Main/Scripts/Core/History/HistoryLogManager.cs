@@ -128,9 +128,18 @@ namespace History
             logLayout.preferredHeight += 2f * logScaling;
         }
 
+        internal void ApplyLogScaling(float value)
+        {
+            if (!logScaleSlider) return;
+            logScaleSlider.SetValueWithoutNotify(value);
+            SetLogScaling();
+        }
+
         public void SetLogScaling()
         {
             logScaling = logScaleSlider.value;
+            if (VN_Configuration.activeConfig != null)
+                VN_Configuration.activeConfig.historyLogscale = logScaling;
 
             foreach (HistoryLog log in logs)
             {

@@ -81,6 +81,9 @@ public class DarkenFaceController : MonoBehaviour
     {
         if (faceMaterial != null)
         {
+            #if UNITY_EDITOR
+            if (FilePaths.DirectorRoot != null && UnityEditor.EditorUtility.IsPersistent(faceMaterial)) return;
+            #endif
             faceMaterial.SetFloat("_Intensity", intensity);
         }
     }

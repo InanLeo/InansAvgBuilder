@@ -46,14 +46,36 @@ namespace DIALOGUE
         public const string ProjectMap = "BBED03461D303B480A5B6A48C504ABD5332A369A9484AFA77B09F8C7E1041D6E";
         public const string TrialMap = "A0E0E9D59AA89264189188EEF4415672AD5B12744643810759B16E8F1AC95970";
 
+        // Local production receipts supplement authoring only. The isolated runner
+        // and its hard-pinned source reader never consume an authoring receipt.
+        public static bool AuthoringVersion(string digest, string key = null, string version = null)
+        {
+            var seen = new HashSet<string>();
+            bool matched = key == null;
+            while (digest != ProjectMap && digest != TrialMap)
+            {
+                if (digest == null || !Regex.IsMatch(digest, @"\A[A-F0-9]{64}\z") || !seen.Add(digest)) return false;
+                string file = "GoldfishDirector/Publications/" + digest + "/receipt";
+                if (!File.Exists(file) || new FileInfo(file).Length > 1024) return false;
+                var record = File.ReadAllLines(file);
+                if (record.Length != 5 || record[4] != digest) return false;
+                if (!matched && record[0] == key)
+                {
+                    if (record[3] != version) return false;
+                    matched = true;
+                }
+                digest = record[2];
+            }
+            return matched;
+        }
         public static DialogueSegmentMap CreateReviewed(byte[] manifest, Func<string, byte[]> load)
         {
             string digest = manifest == null ? null : DialogueSourceEdition.Digest(manifest);
-            if (load == null || (digest != ProjectMap && digest != TrialMap))
+            if (load == null || !AuthoringVersion(digest))
                 throw new InvalidDataException("unreviewed-segment-map");
             (string, string, string) Read(string key, string locale)
             {
-                var source = DialogueSourceEdition.ReadReviewed(key, locale, load(key));
+                var source = DialogueSourceEdition.ReadAuthoring(key, locale, load(key), digest);
                 return (source.Text, source.RawVersion, source.ExecutionVersion);
             }
             string text = new System.Text.UTF8Encoding(false, true).GetString(manifest);

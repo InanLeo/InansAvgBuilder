@@ -118,7 +118,7 @@ namespace CHARACTERS
 
             CanvasGroup self = rootCG;
 
-            self.DOFade(targetAlpha, 0.3f).SetAutoKill(true);
+            self.DOFade(targetAlpha, 0.3f).SetId(ChapterTween).SetLink(self.gameObject);
             yield return null;
 
 

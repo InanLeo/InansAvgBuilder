@@ -154,11 +154,21 @@ namespace VISUALNOVEL
             LoadGame();
         }
 
+#if UNITY_EDITOR
+        public static System.Func<Conversation> DirectorPreview;
+#endif
         private void LoadGame()
         {
             if (VNGameSave.activeFile.newGame )//&& !MainMenu.instance.FlowChartNewgame
             {
 #if UNITY_EDITOR
+                if (FilePaths.DirectorRoot != null)
+                {
+                    var preview = DirectorPreview?.Invoke();
+                    if (preview != null) DialogueSystem.instance.Say(preview);
+                    else UnityEditor.EditorApplication.ExitPlaymode();
+                    return;
+                }
                 if (Session.Trial?.InputSource != null)
                 {
                     DialogueSystem.instance.Say(Session.Trial.InputSource);

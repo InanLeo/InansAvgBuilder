@@ -86,7 +86,9 @@ namespace History
                         else
                             Debug.LogWarning($"History state: missing path for '{LayerData.graphicName}' on {panel.panelName} layer {LayerData.depth}");
                     }
-                    else if (layer.currentGraphic == null || layer.currentGraphic.graphicName != LayerData.graphicName)
+                    else if (layer.currentGraphic == null || layer.currentGraphic.graphicName != LayerData.graphicName ||
+                        layer.currentGraphic.isVideo != LayerData.isVideo ||
+                        (LayerData.isVideo && layer.currentGraphic.graphicPath != LayerData.graphicPath))
                     {
                         if (!LayerData.isVideo)
                         {
@@ -109,13 +111,17 @@ namespace History
                             VideoClip clip = HistoryCache.LoadVideo(LayerData.graphicPath);
                             if (clip != null)
                             {
-                                layer.SetVideo(clip, filePath: LayerData.graphicPath, immediate: true);
+                                layer.SetVideo(clip, useAudio: LayerData.useAudio, filePath: LayerData.graphicPath, immediate: true);
                             }
                             else
                             {
                                 Debug.LogWarning($"History state: could not load video from path '{LayerData.graphicPath}'");
                             }
                         }
+                    }
+                    else if (LayerData.isVideo)
+                    {
+                        layer.currentGraphic.SetVideoAudio(LayerData.useAudio);
                     }
 
                     cache.Add(panel.panelName);

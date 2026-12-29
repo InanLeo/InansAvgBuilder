@@ -71,7 +71,8 @@ namespace COMMANDS
 
         private static void Killdotween()
         {
-            DOTween.KillAll();
+            // Chapter cleanup owns only the actor transitions, never menu, chapter or audio tweens.
+            DOTween.Complete(CHARACTERS.Character.ChapterTween);
 
 
         }

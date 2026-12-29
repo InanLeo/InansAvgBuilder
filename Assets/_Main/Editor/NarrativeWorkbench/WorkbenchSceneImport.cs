@@ -36,7 +36,7 @@ namespace Goldfish.Narrative.Editor
             return text;
         }
 
-        internal WorkbenchSceneImport(WorkbenchSceneDraft draft, WorkbenchCatalog catalog, string text, Mode kind, int after)
+        internal WorkbenchSceneImport(WorkbenchSceneDraft draft, WorkbenchCatalog catalog, string text, Mode kind, int after, string sourceName = "文本")
         {
             revision = draft.Revision;
             Kind = kind;
@@ -44,7 +44,16 @@ namespace Goldfish.Narrative.Editor
             var old = draft.Value.lines;
             Require(after >= 0 && after <= old.Count && (kind != Mode.Create || old.Count == 0), "新建请先打开空白场景，插入位置必须在稿内。");
             Items = Parse(text, catalog).Select(r => new Proposal { Incoming = r, Detail = r.Label, Pick = kind != Mode.Compare }).ToList();
-            if (kind != Mode.Compare) return;
+            if (kind != Mode.Compare)
+            {
+                string version = WorkbenchExchange.Hash(System.Text.Encoding.UTF8.GetBytes(text));
+                for (int i = 0; i < Items.Count; i++)
+                {
+                    Items[i].Incoming.importSource = sourceName + " · " + version;
+                    Items[i].Incoming.importRow = i + 1;
+                }
+                return;
+            }
 
             var previous = old.Select((row, i) => (row, i)).Where(x => x.row.Speech).ToArray();
             var incoming = Items.Where(x => x.Incoming.Speech).ToArray();
@@ -136,7 +145,9 @@ namespace Goldfish.Narrative.Editor
                 Require(first >= 1 && first <= last && last <= doc.lines.Count && (b == null || a != b), "检查选段和两个不同角色。");
                 foreach (var line in doc.lines.Skip(first - 1).Take(last - first + 1))
                 {
-                    if (!line.Speech || unassigned && line.actor != "") continue;
+                    if (!line.Speech || unassigned && (line.actor != "" || line.original > 0)) continue;
+                    line.pendingCast = false;
+                    line.castNote = "";
                     line.actor = b == null || n % 2 == 0 ? a : b;
                     n++;
                 }
@@ -147,7 +158,7 @@ namespace Goldfish.Narrative.Editor
 
         internal static string Speech(Line row, WorkbenchCatalog catalog, bool temporary)
         {
-            Require(row.Speech && (row.actor != "" || temporary), "有未分角正文，请先分角或选择临时旁白。");
+            Require(row.Speech, "请选择对白。");
             string actor = row.actor == "" ? "narrator" : row.actor;
             Require(Known(catalog, actor), "角色未在工程角色库中核对。");
             CheckBody(row.body);

@@ -21,6 +21,18 @@ namespace History
             navigation.isViewingHistory;
 
         private HistoryNavigation navigation;
+        private long nextVisit;
+        internal object ReviewScope { get; private set; } = new object();
+
+        internal void EndReviewRange()
+        {
+            navigation.CancelForLoad();
+            ReviewScope = new object();
+        }
+
+        internal void StartHold(int direction, UnityEngine.InputSystem.InputAction action = null) =>
+            navigation.StartHold(direction, action);
+        internal void ReleaseHold(int direction = 0) => navigation.ReleaseHold(direction);
         public HistoryLogManager logManager { get; private set; }
         private void Awake()
         {
@@ -53,7 +65,10 @@ namespace History
 
         public void LogCurrentState()
         {
+            if (isViewHistory) return;
             HistoryState state = HistoryState.Capture();
+            state.reviewScope = ReviewScope;
+            state.visit = ++nextVisit;
             history.Add(state);
             logManager.AddLog(state);
 

@@ -18,6 +18,14 @@ namespace DIALOGUE
 
         
 
+        private Coroutine pendingLogic;
+        internal int VisiblePart { get; private set; }
+        internal bool Skipped => skipped;
+        internal bool StableSpeech => isRunning && Presenting && CanAdvance && VisiblePart > 0 &&
+            !isOnLogicalLine && !WaitingForCommand && !isWaitingOnAutuTimer && !architect.isBuilding &&
+            architect.currentText == architect.fulltargetText && conversation != null &&
+            !conversation.HasReachEnd() && !dialogueSystem.autoReader.QuickReading;
+
         private Coroutine process = null;
         public bool isRunning => process != null;
         public bool isOnLogicalLine { get; private set; } = false;
@@ -107,6 +115,7 @@ namespace DIALOGUE
         {
             ResetPresentation();
             Presenting = false;
+            VisiblePart = 0;
             waitingCommand = null;
             CurrentSegment = null;
             PendingSegment = null;
@@ -170,6 +179,9 @@ namespace DIALOGUE
 #if UNITY_EDITOR
             if (Trial != null) return StartTrial(Trial, conversation);
 #endif
+            dialogueSystem.RestoreUserView();
+            if (History.HistoryManager.instance && History.HistoryManager.instance.isViewHistory)
+                History.HistoryManager.instance.EndReviewRange();
             StopConversation();
             userPrompt = false;
             revealRequested = false;
@@ -201,6 +213,11 @@ namespace DIALOGUE
                 CancelChapterOperations();
             }
 #endif
+            if (pendingLogic != null) dialogueSystem.StopCoroutine(pendingLogic);
+            pendingLogic = null;
+            isOnLogicalLine = false;
+            isWaitingOnAutuTimer = false;
+            userPrompt = revealRequested = false;
             ClearSegmentSource();
 #if UNITY_EDITOR
             if (Trial != null) StopTrial(Trial);
@@ -214,7 +231,23 @@ namespace DIALOGUE
                 process = null;
         }
 
-        IEnumerator RunningConversation()
+        internal void ResumeSpeech(Conversation head, VISUALNOVEL.VNGameSave saved)
+        {
+            StopConversation();
+            conversationQueue.Clear();
+            Enqueue(head);
+            VisiblePart = saved.visiblePart;
+            Presenting = true;
+            skipped = saved.wasSkipped;
+            CurrentSegment = head.SegmentSource(head.GetProgress(), VisiblePart);
+            architect.baseSpeed = saved.speechSpeed;
+            architect.CharacterMod = saved.speechModifier;
+            architect.RestoreSegment("", saved.activeState.dialogue.currentDialogue);
+            PromptStartedAt = Time.realtimeSinceStartupAsDouble;
+            process = dialogueSystem.StartCoroutine(RunningConversation(VisiblePart));
+        }
+
+        IEnumerator RunningConversation(int restoredPart = 0)
         {
             while(!conversationQueue.isEmpty())
             {
@@ -239,18 +272,33 @@ namespace DIALOGUE
                 DialogueLine line = DialogueParser.Parse (rawLine);
 
 
-                if(logicalLineManager.TryGetLogic(line,out Coroutine logic))
+                if (restoredPart == 0 && logicalLineManager.TryGetLogic(line, out Coroutine logic))
                 {
                     isOnLogicalLine = true;
+                    pendingLogic = logic;
                     yield return logic;
+                    pendingLogic = null;
                 }
                 else
                 {
-                    if (line.hasDialogue)
+                    // At a restored final wait, entry effects and same-line commands already ran.
+                    // For an intermediate A/C wait, start at the next segment's input signal.
+                    bool finished = restoredPart > 0 && restoredPart == line.dialoguesData.segments.Count;
+                    if (restoredPart > 0)
+                    {
+                        if (!finished)
+                            yield return BuildLineSegments(currentConversation, currentConversation.GetProgress(),
+                                line.dialoguesData, restoredPart);
+                        restoredPart = 0;
+                    }
+                    else if (line.hasDialogue)
+                    {
+                        currentConversation.Audio?.Fire(currentConversation.GetProgress() + 1, false);
                         yield return Line_RunDialogue(currentConversation, line);
+                    }
 
 
-                    if (line.hasComands)
+                    if (!finished && line.hasComands)
                         yield return Line_RunCommands(line);
 
                     if (line.hasDialogue)
@@ -261,6 +309,7 @@ namespace DIALOGUE
                         CommandManager.instance.StopAllprocess();
 
                         dialogueSystem.OnSystemPrompt_Clear();
+                        currentConversation.Audio?.Fire(currentConversation.GetProgress() + 1, true);
                     }
                 }
 
@@ -370,9 +419,9 @@ namespace DIALOGUE
             yield return null;
         }
 
-        IEnumerator BuildLineSegments(Conversation owner, int localIndex, DL_DIALOGUE_DATA line)
+        IEnumerator BuildLineSegments(Conversation owner, int localIndex, DL_DIALOGUE_DATA line, int start = 0)
         {
-            for(int i = 0; i < line.segments.Count; i++)
+            for(int i = start; i < line.segments.Count; i++)
             {
                 DL_DIALOGUE_DATA.DIALOGUE_SEGMENT segment = line.segments[i];
 
@@ -388,6 +437,7 @@ namespace DIALOGUE
 #endif
                 ResetPresentation();
                 Presenting = true;
+                VisiblePart = i + 1;
                 CurrentSegment = PendingSegment;
                 PendingSegment = null;
 

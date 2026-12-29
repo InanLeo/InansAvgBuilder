@@ -31,6 +31,21 @@
             }
         }
 
+        private int pendingSpeech;
+        internal bool SpeechSettled => pendingSpeech == 0;
+
+        internal void RetireSpeech()
+        {
+            StopAllCoroutines();
+            pendingSpeech = 0;
+            characters.Clear();
+            currentSpeaker = null;
+#if UNITY_EDITOR || GOLDFISH_ROUTE_TRIAL
+            latestSpeech = null;
+            mouths.Clear();
+#endif
+        }
+
         public void RegisterCharacter(Character character)
         {
             if (!characters.Contains(character))
@@ -49,7 +64,14 @@
 
         public void DetectSpeakerAndHighlight(string speakerName)
         {
-            StartCoroutine(HandleSpeakerHighlight(speakerName));
+            StartCoroutine(TrackSpeech(speakerName));
+        }
+
+        private IEnumerator TrackSpeech(string speakerName)
+        {
+            pendingSpeech++;
+            try { yield return HandleSpeakerHighlight(speakerName); }
+            finally { pendingSpeech--; }
         }
 
         private IEnumerator HandleSpeakerHighlight(string speakerName)

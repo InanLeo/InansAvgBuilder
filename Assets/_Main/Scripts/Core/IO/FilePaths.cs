@@ -2,13 +2,31 @@ using UnityEngine;
 
 public class FilePaths
 {
+#if UNITY_EDITOR
+    public static string DirectorRoot
+    {
+        get
+        {
+            string id = UnityEditor.SessionState.GetString("Goldfish.Director.Preview", "");
+            if (id == "") return null;
+            return System.IO.Path.GetFullPath("Library/DirectorPreview/" +
+                System.Guid.ParseExact(id, "N").ToString("N")) + "/";
+        }
+    }
+    public static string root => DirectorRoot ?? $"{Application.dataPath}/gameData/";
+#else
     public static readonly string root = $"{Application.dataPath}/gameData/";
+#endif
 
     private static string HOMEDIRECTORY_SYMBOL = "~/";
 
     //Runningtime paths
 
+#if UNITY_EDITOR
+    public static string gameSaves => $"{runtimePath}Save Files/";
+#else
     public static readonly string gameSaves = $"{runtimePath}Save Files/";
+#endif
 
     //Resources paths
     public static readonly string resources_Font = "Fonts/";
@@ -42,7 +60,7 @@ public class FilePaths
         get
         {
 #if UNITY_EDITOR
-            return "Assets/Appdata/";
+            return DirectorRoot ?? "Assets/Appdata/";
 #else
             return Application.persistentDataPath + "/appdata/";
 #endif

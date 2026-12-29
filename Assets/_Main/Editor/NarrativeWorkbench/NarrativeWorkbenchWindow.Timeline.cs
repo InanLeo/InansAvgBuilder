@@ -71,7 +71,7 @@ namespace Goldfish.Narrative.Editor
         }
         private int scrubControl;
         internal WorkbenchTimeline Timeline => timeline;
-        internal WorkbenchStage DisplayStage => timeline?.Active == true ? timeline.Frame : stage;
+        internal WorkbenchStage DisplayStage => timeline?.Active == true || timeline?.Sequence?.Instant == true ? timeline.Frame : stage;
         internal Rect TimeRuler { get; private set; }
 
         private void PauseTimeline()
@@ -172,8 +172,19 @@ namespace Goldfish.Narrative.Editor
             if (timeline?.Available != true)
             {
                 string message = candidateError ?? timeline?.Reason ?? "等待有效输入。";
-                FitLabel(new Rect(area.x + 6, area.y, area.width - 10, Bar),
+                var blocked = timeline?.Sequence?.Blocker;
+                float button = blocked == null ? 0 : 116;
+                FitLabel(new Rect(area.x + 6, area.y, area.width - 10 - button, Bar),
                     "时间轴    " + message, EditorStyles.label);
+                if (blocked != null)
+                {
+                    using var guard = new EditorGUI.DisabledScope(pending || stale || script.Revision != draft.Revision || !draft.Current);
+                    if (Tool(new Rect(area.xMax - button, area.y, button, Bar), $"定位第 {blocked.Row + 1} 行", message))
+                    {
+                        SwitchView(Cues);
+                        FocusCommand(blocked.Row, blocked.Cue.Call.Ordinal);
+                    }
+                }
                 return;
             }
 

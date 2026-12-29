@@ -47,6 +47,7 @@ public class VNMenuManager : MonoBehaviour
 
     public void OpenSavePage()
     {
+        if (WhiteScreenController.Blocking) return;
         var page = GetPage(MenuPage.PageType.SaveAndLoad);
         var slm = page.anim.GetComponentInParent<SaveAndLoadMenu>();
         slm.menuFunction = SaveAndLoadMenu.MenuFunction.save;
@@ -55,6 +56,7 @@ public class VNMenuManager : MonoBehaviour
 
     public void OpenLoadPage()
     {
+        if (WhiteScreenController.Blocking) return;
         var page = GetPage(MenuPage.PageType.SaveAndLoad);
         var slm = page.anim.GetComponentInParent<SaveAndLoadMenu>();
         slm.menuFunction = SaveAndLoadMenu.MenuFunction.load;
@@ -86,7 +88,7 @@ public class VNMenuManager : MonoBehaviour
 
     private void OpenPage(MenuPage page)
     {
-        if (page == null)
+        if (page == null || WhiteScreenController.Blocking)
             return;
 
         if (activePage != null && activePage != page)
@@ -130,6 +132,7 @@ public class VNMenuManager : MonoBehaviour
     }
     public void ClickHome()
     {
+        if (WhiteScreenController.Blocking) return;
         string localizedText = LocalizationManager.Instance.GetLocalizedString("mainMenu");
         
 
@@ -138,6 +141,7 @@ public class VNMenuManager : MonoBehaviour
     }
     public void ClickQuit()
     {
+        if (WhiteScreenController.Blocking) return;
         string localizedText = LocalizationManager.Instance.GetLocalizedString("quit");
         
 

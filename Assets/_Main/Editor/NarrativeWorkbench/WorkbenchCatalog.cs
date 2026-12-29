@@ -47,7 +47,7 @@ namespace Goldfish.Narrative.Editor
                 if (sourceRevision == WorkbenchImports.Revision) return authoringManifest;
                 var map = Resources.Load<TextAsset>(DialogueSegmentMap.Resource);
                 string hash = map ? DialogueSegmentMap.Version(map) : null;
-                authoringManifest = hash is DialogueSegmentMap.ProjectMap or DialogueSegmentMap.TrialMap
+                authoringManifest = DialogueSegmentMap.AuthoringVersion(hash)
                     ? hash : string.Empty;
                 sourceRevision = WorkbenchImports.Revision;
                 return authoringManifest;

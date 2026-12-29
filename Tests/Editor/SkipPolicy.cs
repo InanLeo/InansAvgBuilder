@@ -572,6 +572,10 @@ public static class SkipPolicy
             Toggle();
             Check(Reader.skip && Reader.isOn, "skip before review");
             HistoryManager.instance.GoBack();
+            Check(!HistoryManager.instance.isViewHistory, "no review before a stable prompt");
+            while (!Waiting) yield return null;
+            Check(Reader.skip && Reader.isOn, "skip still active at review boundary");
+            HistoryManager.instance.GoBack();
             Check(HistoryManager.instance.isViewHistory && Off, "history cancels active Skip");
             Toggle();
             Check(Off, "no Skip in history");

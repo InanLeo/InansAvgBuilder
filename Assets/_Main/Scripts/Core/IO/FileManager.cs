@@ -88,6 +88,7 @@ public class FileManager
             {
                 string version = System.BitConverter.ToString(hash.ComputeHash(file.bytes)).Replace("-", "");
                 conversation.SetOrigin(new DIALOGUE.DialogueOrigin(key, locale, version, lines));
+                conversation.Audio = PublishedAudio.Load(key, locale, version, lines);
             }
         }
         return conversation;
@@ -104,7 +105,7 @@ public class FileManager
         return file;
     }
 
-    private static List<string> ReadLines(string text, bool includeBlankLines)
+    internal static List<string> ReadLines(string text, bool includeBlankLines)
     {
         var lines = new List<string>();
         using (var reader = new StringReader(text))
@@ -146,6 +147,89 @@ public class FileManager
         }
     }
 
+    // Slots keep the existing payload codec. The leading revision makes even two
+    // identical saves in one second distinct. Checksums detect accidental damage.
+    private const string SlotHeader = "Goldfish-Slot|1|";
+    private const int MaxSlotBytes = 16 * 1024 * 1024;
+
+    private static string Checksum(string revision, byte[] data)
+    {
+        using var sha = System.Security.Cryptography.SHA256.Create();
+        var prefix = Encoding.ASCII.GetBytes(revision);
+        sha.TransformBlock(prefix, 0, prefix.Length, prefix, 0);
+        sha.TransformFinalBlock(data, 0, data.Length);
+        return System.Convert.ToBase64String(sha.Hash);
+    }
+
+    internal static byte[] EncodeSlot(string json)
+    {
+        byte[] payload = XOR(Encoding.UTF8.GetBytes(json), Encoding.UTF8.GetBytes(KEY));
+        string revision = System.Guid.NewGuid().ToString("N");
+        byte[] bytes = Encoding.ASCII.GetBytes(SlotHeader + revision + "|" + Checksum(revision, payload) + "\n");
+        int offset = bytes.Length;
+        if (payload.Length > MaxSlotBytes - offset) throw new IOException("Save exceeds the slot size limit.");
+        System.Array.Resize(ref bytes, offset + payload.Length);
+        System.Buffer.BlockCopy(payload, 0, bytes, offset, payload.Length);
+        return bytes;
+    }
+
+    internal static string ReadSlot(string path)
+    {
+        using var file = File.OpenRead(path);
+        if (file.Length == 0 || file.Length > MaxSlotBytes) throw new IOException("Invalid slot size.");
+        byte[] bytes = new byte[file.Length];
+        int read = 0;
+        while (read < bytes.Length)
+        {
+            int count = file.Read(bytes, read, bytes.Length - read);
+            if (count == 0) throw new EndOfStreamException();
+            read += count;
+        }
+
+        const int fields = 32 + 1 + 44 + 1;
+        int offset = SlotHeader.Length + fields;
+        if (bytes[0] == (byte)'G')
+        {
+            if (bytes.Length <= offset) throw new IOException("Incomplete slot.");
+            string header = Encoding.ASCII.GetString(bytes, 0, offset);
+            var payload = new byte[bytes.Length - offset];
+            System.Buffer.BlockCopy(bytes, offset, payload, 0, payload.Length);
+            if (!System.Guid.TryParseExact(header.Substring(SlotHeader.Length, 32), "N", out var revision) ||
+                header != SlotHeader + revision.ToString("N") + "|" + Checksum(revision.ToString("N"), payload) + "\n")
+                throw new IOException("Unsupported or damaged slot.");
+            bytes = payload;
+        }
+        return new UTF8Encoding(false, true).GetString(XOR(bytes, Encoding.UTF8.GetBytes(KEY)));
+    }
+
+    internal static void PublishSlotFile(string path, byte[] bytes, string backup = null,
+        System.Action<string> verify = null)
+    {
+        path = Path.GetFullPath(path);
+        Directory.CreateDirectory(Path.GetDirectoryName(path));
+        string temp = path + "." + System.Guid.NewGuid().ToString("N") + ".tmp";
+        bool created = false;
+        try
+        {
+            using (var stream = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                created = true;
+                stream.Write(bytes, 0, bytes.Length);
+                stream.Flush(true);
+            }
+            if (!System.Linq.Enumerable.SequenceEqual(bytes, File.ReadAllBytes(temp)))
+                throw new IOException("Staged slot file failed readback.");
+            verify?.Invoke(temp);
+            if (File.Exists(path)) File.Replace(temp, path, backup);
+            else File.Move(temp, path);
+            created = false;
+        }
+        finally
+        {
+            if (created) File.Delete(temp);
+        }
+    }
+
     public static void Save(string filePath, string JSONData, bool encrypt = false)
     {
         if (!TryCreateDirectoryFromPath(filePath))
@@ -178,6 +262,9 @@ public class FileManager
         {
             if (encrypt)
             {
+                if (typeof(T) == typeof(VISUALNOVEL.VNGameSave))
+                    return JsonUtility.FromJson<T>(ReadSlot(filePath));
+
                 byte[] encryptedBytes = File.ReadAllBytes(filePath);
                 byte[] keyBytes = Encoding.UTF8.GetBytes(KEY);
                 byte[] decryptedBytes = XOR(encryptedBytes, keyBytes);

@@ -160,9 +160,14 @@ namespace DIALOGUE
 
         internal void ConfirmAt(double time)
         {
-            if (instance != this || time < conversationManager.PromptStartedAt || !Inputs.TryConfirm())
+            if (instance != this || !Inputs.AllowsPress(time) || time < conversationManager.PromptStartedAt || !Inputs.TryConfirm())
                 return;
 
+            if (UserHidden)
+            {
+                RestoreUserView();
+                return;
+            }
 #if UNITY_EDITOR
             // Only a fresh manual intent may drive the opening trial. Timers still use the legacy event.
             if (VISUALNOVEL.VNManager.Session.Trial is StoryRunner trial)
@@ -177,13 +182,48 @@ namespace DIALOGUE
                 autoReader.Disable();
         }
 
+        internal bool UserHidden { get; private set; }
+        private float priorAlpha;
+        private bool priorRaycasts;
+
+        internal void ToggleUserView()
+        {
+            if (!Inputs.CanRoute) return;
+            if (UserHidden) { RestoreUserView(); return; }
+            if (!conversationManager.CanAdvance || !PresentsDialogue || CGDGboxController.isFading) return;
+            priorAlpha = dialogueCanvas.alpha;
+            priorRaycasts = dialogueCanvas.blocksRaycasts;
+            UserHidden = true;
+            dialogueCanvas.alpha = 0;
+            dialogueCanvas.blocksRaycasts = false;
+            Inputs.WaitForRelease();
+        }
+
+        internal void RestoreUserView()
+        {
+            if (!UserHidden) return;
+            UserHidden = false;
+            dialogueCanvas.alpha = priorAlpha;
+            dialogueCanvas.blocksRaycasts = priorRaycasts;
+            Inputs.WaitForRelease();
+        }
+
         internal bool PresentsDialogue => mainCanvas.alpha > 0 && dialogueCanvas.alpha > 0 && dialogueContainer.isVisable;
         internal bool ReadPrompt { get; private set; }
 
-        public void OnSystemPrompt_next() => DispatchPrompt(false);
+        public void OnSystemPrompt_next()
+        {
+            if (instance == this && !Inputs.ReadingPaused && (conversationManager.allowUserprompts ||
+                History.HistoryManager.instance && History.HistoryManager.instance.isViewHistory))
+                DispatchPrompt(false);
+        }
 
-        internal void AutoPrompt(int presentation) =>
-            DispatchPrompt(conversationManager.Presentation == presentation);
+        internal void AutoPrompt(int presentation)
+        {
+            if (instance == this && presentation == conversationManager.Presentation &&
+                conversationManager.CanAdvance && !Inputs.ReadingPaused)
+                DispatchPrompt(true);
+        }
 
         // Keep the legacy event and its order. Only the current dispatch carries attribution.
         private void DispatchPrompt(bool readPrompt)
@@ -197,6 +237,31 @@ namespace DIALOGUE
         public void OnSystemPrompt_Clear()
         {
             onClear?.Invoke();
+        }
+
+        internal void RetireForLoad()
+        {
+            RestoreUserView();
+            if (WhiteScreenController.Instance) WhiteScreenController.Instance.CancelForLoad();
+            autoReader.Disable();
+            autoReader.allowToggle = true;
+            conversationManager.StopConversation();
+            conversationManager.allowUserprompts = true;
+            architect.Stop();
+            architect.hurryUp = false;
+            if (COMMANDS.CommandManager.instance) COMMANDS.CommandManager.instance.CancelForLoad();
+            if (ChoicePanel.instance) ChoicePanel.instance.CancelForLoad();
+            if (InputPanel.instance && InputPanel.instance.isWaitingOnUserInput) InputPanel.instance.Hide();
+            if (History.HistoryManager.instance)
+            {
+                History.HistoryManager.instance.EndReviewRange();
+                History.HistoryManager.instance.logManager.Close();
+            }
+            if (SaveAndLoadMenu.instance) SaveAndLoadMenu.instance.CancelConfirmation();
+            if (UIConfirmationMenu.instance && UIConfirmationMenu.instance.IsOpen) UIConfirmationMenu.instance.Hide();
+            releaseFrame = -1;
+            Inputs.WaitForRelease();
+            prormpt.Hide();
         }
 
         public void OnStartViewingHistory()

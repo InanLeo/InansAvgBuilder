@@ -97,14 +97,7 @@ public class ChoicePanel : MonoBehaviour
                 buttons.Add(choiceButton);
             }
 
-            choiceButton.button.onClick.RemoveAllListeners();
-            int buttonIndex = i;
-#if UNITY_EDITOR
-            if (VISUALNOVEL.VNManager.PresentationSession.Trial?.MediaTrial == true)
-                choiceButton.button.onClick = TrialClick(lastDecision, buttonIndex);
-            else
-#endif
-                choiceButton.button.onClick.AddListener(() => AcceptAnswer(buttonIndex));
+            choiceButton.button.onClick = ClickFor(lastDecision, i);
             choiceButton.title.text = choices[i];
 
             float buttonWidth = Mathf.Clamp(BUTTON_WIDTH_PADDING + choiceButton.title.preferredWidth,BUTTON_MIN_WIDTH,BUTTON_MAX_WIDTH);
@@ -141,8 +134,15 @@ public class ChoicePanel : MonoBehaviour
         cg.SetInteractabelState(false);
     }
 
-#if UNITY_EDITOR
-    private Button.ButtonClickedEvent TrialClick(ChoicePanelDecision request, int index)
+    internal void CancelForLoad()
+    {
+        if (!isWaitingOnUserChoice) return;
+        isWaitingOnUserChoice = false;
+        lastDecision = null;
+        Hide();
+    }
+
+    private Button.ButtonClickedEvent ClickFor(ChoicePanelDecision request, int index)
     {
         var click = new Button.ButtonClickedEvent();
         click.AddListener(() =>
@@ -152,6 +152,7 @@ public class ChoicePanel : MonoBehaviour
         return click;
     }
 
+#if UNITY_EDITOR
     internal bool MatchesTrialChoice(string question, IReadOnlyList<string> titles)
     {
         if (!isWaitingOnUserChoice || lastDecision == null || lastDecision.answerIndex != -1 ||
@@ -175,7 +176,7 @@ public class ChoicePanel : MonoBehaviour
         if (!MatchesTrialChoice(question, titles)) return null;
         var next = new ChoicePanelDecision(question, (string[])titles.Clone());
         var callbacks = new Button.ButtonClickedEvent[titles.Length];
-        for (int i = 0; i < titles.Length; i++) callbacks[i] = TrialClick(next, i);
+        for (int i = 0; i < titles.Length; i++) callbacks[i] = ClickFor(next, i);
         return () =>
         {
             lastDecision = next;

@@ -41,6 +41,8 @@ namespace DIALOGUE
 
                 tmpro.ForceMeshUpdate();
 
+                if (tmpro.textInfo.characterCount == 0) { Hide(); return; }
+                root ??= GetComponent<RectTransform>();
                 anim.gameObject.SetActive(true);
                 root.transform.SetParent(tmpro.transform);
 

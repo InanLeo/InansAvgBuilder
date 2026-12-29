@@ -51,6 +51,7 @@ namespace DIALOGUE
             cgController = new CanvasGroupController(DialogueSystem.instance, root.GetComponent<CanvasGroup>());
         }
 
+        internal void RestoreVisible() => cgController.SetImmediate(true);
         public bool isVisable => cgController.isVisable;
         public Coroutine Show() => cgController.Show();
         public Coroutine Hide() => cgController.Hide();

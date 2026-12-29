@@ -16,7 +16,15 @@ public class CanvasGroupController
 
     public bool isShowing => co_showing != null;
     public bool isHiding => co_hiding != null;
-    public bool isFading => isFading || isHiding;
+    public bool isFading => isShowing || isHiding;
+
+    internal void SetImmediate(bool visible)
+    {
+        if (isShowing) owner.StopCoroutine(co_showing);
+        if (isHiding) owner.StopCoroutine(co_hiding);
+        co_hiding = co_showing = null;
+        alpha = visible ? 1f : 0f;
+    }
 
     public bool isVisable => co_showing != null || rootCG.alpha > 0;
 

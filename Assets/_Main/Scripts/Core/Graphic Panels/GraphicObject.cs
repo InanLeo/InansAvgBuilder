@@ -85,12 +85,9 @@ public class GraphicObject
         video.audioOutputMode = VideoAudioOutputMode.AudioSource;
         audio = video.AddComponent<AudioSource>();
 
+        audio.playOnAwake = false;
         audio.volume = immediate ? 1 : 0;
-        if (!useAudio)
-        {
-            audio.mute = true; // 如果不使用音频，静音
-        }
-
+        SetVideoAudio(useAudio);
         video.SetTargetAudioSource(0, audio);
 
         video.frame = 0;
@@ -99,6 +96,14 @@ public class GraphicObject
 
         video.enabled = false; // 重启视频以确保显示正常
         video.enabled = true;
+    }
+
+    internal void SetVideoAudio(bool enabled)
+    {
+        if (!audio) return;
+        audio.outputAudioMixerGroup = AudioManager.instance ? AudioManager.instance.masterMixer : null;
+        // Never let an unbound source bypass the master volume.
+        audio.mute = !enabled || !audio.outputAudioMixerGroup;
     }
 
     // 初始化图形对象的通用方法

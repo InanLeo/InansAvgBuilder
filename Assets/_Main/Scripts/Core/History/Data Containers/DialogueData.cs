@@ -33,7 +33,7 @@ namespace History
             data.dialogueColor = dialogueText.color;
             data.dialogueFontSize = dialogueText.fontSize;
 
-            data.currentSpeaker = nameText.text;
+            data.currentSpeaker = nameText.gameObject.activeInHierarchy ? nameText.text : "";
             data.speakerFont = FilePaths.resources_Font + nameText.font.name;
             data.speakerColor = nameText.color;
             data.speakerFontSize = nameText.fontSize;
@@ -64,7 +64,7 @@ namespace History
             nameText.color = data.speakerColor;
             nameText.fontSize = data.speakerFontSize;
 
-            if (data.dialogueFont != dialogueText.font.name)
+            if (!string.IsNullOrEmpty(data.dialogueFont) && data.dialogueFont != FilePaths.resources_Font + dialogueText.font.name)
             {
                 TMP_FontAsset fontAsset = HistoryCache.LoadFont(data.dialogueFont);
                 if (fontAsset != null)
@@ -73,7 +73,7 @@ namespace History
                 }
             }
 
-            if (data.speakerFont != dialogueText.font.name)
+            if (!string.IsNullOrEmpty(data.speakerFont) && data.speakerFont != FilePaths.resources_Font + nameText.font.name)
             {
                 TMP_FontAsset fontAsset = HistoryCache.LoadFont(data.speakerFont);
                 if (fontAsset != null)

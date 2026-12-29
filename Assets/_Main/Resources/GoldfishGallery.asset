@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e48510ff8cbe456bb3f891cd894918e3, type: 3}
+  m_Name: GoldfishGallery
+  m_EditorClassIdentifier: Assembly-CSharp::GalleryCatalog
+  zh:
+    collected: "已收集  {0} / {1}"
+    locked: "未解锁"
+    fresh: "新获得"
+    empty: "相册暂时为空"
+    unavailable: "图片暂时无法显示"
+    error: "收藏记录无法读取或保存。请检查文件和写入权限。"
+  en:
+    collected: "Collected  {0} / {1}"
+    locked: Locked
+    fresh: New
+    empty: No illustrations yet
+    unavailable: Image unavailable
+    error: "Cannot read or save the gallery. Check the file and write permissions."
+  entries: []

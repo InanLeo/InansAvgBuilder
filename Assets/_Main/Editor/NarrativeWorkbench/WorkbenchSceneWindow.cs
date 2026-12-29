@@ -15,11 +15,11 @@ namespace Goldfish.Narrative.Editor
         [SerializeField] private WorkbenchSceneDraft draft;
         [SerializeField] private string saved, before;
         [SerializeField] private bool persisted;
-        private NarrativeWorkbenchWindow owner;
+        [SerializeField] private NarrativeWorkbenchWindow owner;
         private WorkbenchCatalog catalog;
         private WorkbenchManuscript Doc => draft.Value;
         private int first = 1, last = 1, cursor = 1, lead, partner = 1, page, pickPage, insertAfter;
-        private bool onlyEmpty = true, read, showImport, journalStale;
+        private bool onlyEmpty = true, showImport, journalStale;
         private string notice = "", pasted = "", summary = "";
         private Mode mode;
         private WorkbenchSceneImport review;
@@ -30,7 +30,7 @@ namespace Goldfish.Narrative.Editor
 
         internal static WorkbenchSceneWindow ShowScene(NarrativeWorkbenchWindow parent, int focus = 0)
         {
-            Require(!WorkbenchExchange.IsReceiver && !EditorApplication.isPlayingOrWillChangePlaymode, "请从创作工程打开场景稿。");
+            Require(!WorkbenchExchange.IsReceiver && !EditorApplication.isPlayingOrWillChangePlaymode, "请从创作工程打开中文工作稿。");
             var window = GetWindow<WorkbenchSceneWindow>();
             window.owner = parent;
             window.catalog = parent.Script.Catalog;
@@ -43,8 +43,8 @@ namespace Goldfish.Narrative.Editor
 
         private void OnEnable()
         {
-            titleContent = new GUIContent("Goldfish Director · 场景稿");
-            minSize = new Vector2(745, 475);
+            titleContent = new GUIContent("Goldfish Director · 中文工作稿");
+            minSize = new Vector2(745, 380);
             if (!draft)
             {
                 draft = CreateInstance<WorkbenchSceneDraft>();
@@ -57,7 +57,7 @@ namespace Goldfish.Narrative.Editor
                 draft.saved = saved;
                 draft.persisted = persisted;
             }
-            saveChangesMessage = "是否保存当前场景稿？仅写入本地 GoldfishDirector/Scenes。";
+            saveChangesMessage = "是否保存当前中文工作稿？仅写入本地 GoldfishDirector/Scenes。";
             Undo.undoRedoPerformed += Rebuild;
             Rebuild();
         }
@@ -66,6 +66,7 @@ namespace Goldfish.Narrative.Editor
         {
             if (draft) { before = draft.before; saved = draft.saved; persisted = draft.persisted; }
             Undo.undoRedoPerformed -= Rebuild;
+            StopReading();
             ReleaseImages();
         }
         private void OnDestroy() { if (draft) DestroyImmediate(draft); }
@@ -79,18 +80,46 @@ namespace Goldfish.Narrative.Editor
         internal void LoadChapter(int line)
         {
             Require(owner && owner.Script != null, "请在 Director 打开中文章节。");
-            if (!CanLeave()) return;
-            var scene = WorkbenchManuscript.From(owner.Script);
-            draft.Begin(scene);
-            Reset(line);
-            notice = "已建立中文章节独立快照。章节、布局及译表原文件保留不动。";
+            var script = owner.Script;
+            string key = WorkbenchCatalog.Key(script.Draft.SourcePath);
+            Require(WorkbenchLocaleChapter.Scope(key) != null, "请选择支持的中文章。");
+            bool current = Doc.document == key && !string.IsNullOrEmpty(Doc.baseline);
+            if (!current)
+            {
+                if (!CanLeave()) return;
+                string found = null;
+                foreach (string path in Directory.GetFiles(WorkbenchSceneDraft.Folder(), "scene.*.json"))
+                {
+                    var existing = JsonUtility.FromJson<WorkbenchManuscript>(System.Text.Encoding.UTF8.GetString(
+                        WorkbenchLocaleJournal.Read(path, WorkbenchManuscript.Bytes)));
+                    if (existing.document != key || string.IsNullOrEmpty(existing.baseline)) continue;
+                    Require(found == null, "本章有多份旧稿，请从「打开」选择。");
+                    found = path;
+                }
+                if (found != null) draft.Open(found);
+                else draft.Begin(WorkbenchManuscript.From(script));
+                current = found != null;
+            }
+            int original = script.Beats[Mathf.Clamp(line - 1, 0, script.Beats.Count - 1)].Row.sourceLine;
+            int target = original > 0 ? Doc.lines.FindIndex(x => x.original == original) + 1 : line;
+            Reset(target);
+            notice = !current ? "已建立中文章节工作稿。原文件保留不动。" :
+                script.Draft.Changed ? "已定位已有工作稿。剧本栏另有改动，未覆盖工作稿，请逐项核对。" : "已定位已有工作稿。";
         }
 
-        private bool CanLeave() => !hasUnsavedChanges || EditorUtility.DisplayDialog("当前场景稿有未保存修改",
-            "切换会丢失场景稿内的未保存修改和撤销记录。", "放弃并切换", "留在当前稿");
+        private bool CanLeave() => !hasUnsavedChanges || EditorUtility.DisplayDialog("当前中文工作稿有未保存修改",
+            "切换会丢失中文工作稿内的未保存修改和撤销记录。", "放弃并切换", "留在当前稿");
         private void Reset(int n)
         {
             showImport = false;
+            notice = "";
+            saveError = null;
+            filter = 0;
+            originalMode = false;
+            sideScroll = previewScroll = Vector2.zero;
+            firstPendingName = "";
+            next = null;
+            replaceAll = false;
             review = null;
             first = last = cursor = Math.Max(1, n);
             page = (cursor - 1) / Block;
@@ -101,9 +130,18 @@ namespace Goldfish.Narrative.Editor
         {
             if (!draft) return;
             draft.Refresh();
+            merge = null;
+            publication = null;
             ReleaseImages();
             diff = null;
-            read = false;
+            shotIndex = null;
+            scoreIssue = null;
+            focusedEvent = null;
+            batchPlan = null;
+            StopReading();
+            follow = true;
+            notice = "";
+            revisionLabel = WorkbenchExchange.Hash(System.Text.Encoding.UTF8.GetBytes(draft.Revision)).Substring(0, 8);
             var rows = Doc.lines;
             int max = Math.Max(1, rows.Count);
             first = Mathf.Clamp(first, 1, max);
@@ -111,7 +149,7 @@ namespace Goldfish.Narrative.Editor
             cursor = Mathf.Clamp(cursor, 1, max);
             page = Mathf.Clamp(page, 0, (max - 1) / Block);
             hasUnsavedChanges = draft.Dirty;
-            summary = $"{rows.Count} 行  ·  未分角 {rows.Count(x => x.Speech && x.actor == "")}  ·  原文待核 {rows.Count(x => x.kind == "原文")}";
+            summary = $"{rows.Count} 行  ·  旁白／内心 {rows.Count(x => x.Speech && x.actor == "" && !x.pendingCast)}  ·  待分角 {rows.Count(x => x.pendingCast)}  ·  原文待核 {rows.Count(x => x.kind == "原文")}";
             journalStale = false;
             if (Doc.document != "" && WorkbenchLocaleChapter.Scope(Doc.document) is string scope)
             {
@@ -126,8 +164,13 @@ namespace Goldfish.Narrative.Editor
         }
         public override void SaveChanges()
         {
-            string path = draft.Save();
-            notice = "已保存 · " + Path.GetFileName(path);
+            try { draft.Save(); saveError = null; }
+            catch (Exception error)
+            {
+                saveError = draft.Revision;
+                notice = "保存未完成 · " + error.Message;
+                throw;
+            }
             base.SaveChanges();
             Rebuild();
         }
@@ -146,17 +189,24 @@ namespace Goldfish.Narrative.Editor
                 menu.AddItem(new GUIContent(label), false, () => Act(() =>
                 {
                     if (!CanLeave()) return;
-                    draft.Open(path); Reset(1); notice = "已打开本地场景稿";
+                    draft.Open(path); Reset(1); notice = "已打开本地中文工作稿";
                 }));
             }
-            if (menu.GetItemCount() == 0) menu.AddDisabledItem(new GUIContent("尚无本地场景稿"));
+            if (menu.GetItemCount() == 0) menu.AddDisabledItem(new GUIContent("尚无本地中文工作稿"));
             menu.ShowAsContext();
         }
 
         private void OnGUI()
         {
+            if (WorkbenchLocalPreview.Active && WorkbenchLocalPreview.Mode is "score" or "sceneAudio")
+            {
+                if (GUILayout.Button("停止试听并返回工作稿", GUILayout.Height(36))) WorkbenchLocalPreview.Stop();
+                return;
+            }
             if (!draft || WorkbenchExchange.IsReceiver || EditorApplication.isPlayingOrWillChangePlaymode) return;
             catalog ??= new WorkbenchCatalog();
+            if (stageCursor >= 0) { DrawReading(true); return; }
+            if (batchPlan != null) { DrawBatch(); return; }
             using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
             {
                 if (Bar("新建") && CanLeave()) { draft.Begin(new WorkbenchManuscript()); Reset(1); }
@@ -165,17 +215,24 @@ namespace Goldfish.Narrative.Editor
                 if (Bar("保存")) Act(SaveChanges);
                 if (Bar("导入长稿"))
                 {
+                    notice = "";
+                    diff = null;
+                    merge = null;
+                    rawImport = false;
                     showImport = true;
                     mode = Doc.lines.Count == 0 ? Mode.Create : Mode.Insert;
                     insertAfter = Doc.lines.Count == 0 ? 0 : cursor;
                     review = null;
                 }
-                if (Bar("差异")) { diff = draft.Changes().ToArray(); diffPage = 0; }
+                if (Bar("差异")) { publication = null; diff = draft.Changes().ToArray(); diffPage = 0; }
                 if (Bar("撤销")) Undo.PerformUndo();
                 if (Bar("重做")) Undo.PerformRedo();
                 GUILayout.FlexibleSpace();
                 GUILayout.Label(summary, EditorStyles.miniLabel);
             }
+            if (!showImport && WorkingTools()) return;
+            string state = saveError == draft.Revision ? "保存未完成" : draft.Dirty || !draft.persisted ? "未保存" : "已保存";
+            GUILayout.Label($"{Doc.title}  ·  {Doc.id.Substring(6, 8)}  ·  修订 {revisionLabel}  ·  {state}     |     {Capability()}", EditorStyles.miniLabel);
             if (showImport) ImportPanel();
             else if (diff != null) Changes();
             else
@@ -183,16 +240,16 @@ namespace Goldfish.Narrative.Editor
                 using (new EditorGUILayout.HorizontalScope())
                 {
                     using (new EditorGUILayout.VerticalScope(GUILayout.Width(position.width * .5f))) ListPanel();
-                    using (var scroll = new EditorGUILayout.ScrollViewScope(sideScroll, false, false))
+                    if (workingTab == 3 && Doc.lines.Count > 0) DrawReading(false);
+                    else using (var scroll = new EditorGUILayout.ScrollViewScope(sideScroll, false, false))
                     {
                         sideScroll = scroll.scrollPosition;
-                        if (Doc.lines.Count > 0) Detail();
-                        else EditorGUILayout.HelpBox("导入 TXT、剪贴板长稿或从当前中文章建立独立快照。可保留未分角行和待核原文。", MessageType.Info);
+                        if (Doc.lines.Count > 0) WorkingDetail();
+                        else EditorGUILayout.HelpBox("导入 TXT、剪贴板长稿或从当前中文章建立工作稿。可保留旁白／内心行和待核原文。", MessageType.Info);
                     }
                 }
             }
-            GUILayout.FlexibleSpace();
-            GUILayout.Label(new GUIContent(notice, notice), EditorStyles.helpBox);
+            if (!string.IsNullOrEmpty(notice)) GUILayout.Label(new GUIContent(notice, notice), EditorStyles.helpBox, GUILayout.MaxHeight(38));
         }
 
         private static bool Bar(string label) => GUILayout.Button(label, EditorStyles.toolbarButton);
@@ -209,7 +266,8 @@ namespace Goldfish.Narrative.Editor
 
         private void Changes()
         {
-            if (GUILayout.Button($"返回场景稿 · {diff.Length} 项差异（自打开、导入前或上次保存）")) { diff = null; return; }
+            if (GUILayout.Button($"返回中文工作稿 · {diff.Length} 项差异（自打开、导入前或上次保存）")) { diff = null; return; }
+            ConfirmPublication();
             Pager(ref diffPage, diff.Length);
             using var scroll = new EditorGUILayout.ScrollViewScope(previewScroll);
             previewScroll = scroll.scrollPosition;
@@ -220,7 +278,7 @@ namespace Goldfish.Narrative.Editor
         {
             using (new EditorGUILayout.HorizontalScope())
             {
-                if (GUILayout.Button("返回场景稿")) { review = null; showImport = false; return; }
+                if (GUILayout.Button("返回中文工作稿")) { review = null; showImport = false; return; }
                 if (review == null)
                 {
                     mode = (Mode)GUILayout.Toolbar((int)mode, new[] { "空稿新建", "插入", "保守对照" });
@@ -234,9 +292,10 @@ namespace Goldfish.Narrative.Editor
             }
             if (review == null)
             {
-                void Read(string text)
+                void Read(string text, string source = "文本")
                 {
-                    review = new WorkbenchSceneImport(draft, catalog, text, mode, insertAfter);
+                    review = new WorkbenchSceneImport(draft, catalog, text, mode, insertAfter, source);
+                    rawImport = false;
                     pickPage = 0;
                     notice = "先核对分组。对照不删除缺行、不重排旧稿，原文待核行不会执行。";
                 }
@@ -245,7 +304,7 @@ namespace Goldfish.Narrative.Editor
                     if (GUILayout.Button("读取 TXT")) Act(() =>
                     {
                         string path = EditorUtility.OpenFilePanel("导入中文长稿", "", "txt");
-                        if (path != "") Read(FileText(path));
+                        if (path != "") Read(FileText(path), Path.GetFileName(path));
                     });
                     if (GUILayout.Button("直接读取剪贴板")) Act(() => Read(EditorGUIUtility.systemCopyBuffer));
                     if (GUILayout.Button("核对下方文本")) Act(() => Read(pasted));
@@ -256,25 +315,34 @@ namespace Goldfish.Narrative.Editor
             var list = review.Items;
             if (review.Kind == Mode.Compare)
                 EditorGUILayout.HelpBox($"有 {review.OriginalsRetained} 句原对白缺少唯一对应，完整保留原位。逐项勾选改句，未勾选不改。", MessageType.None);
-            Pager(ref pickPage, list.Count);
+            var picked = list.Where(p => p.Pick && p.Eligible).Select(p => p.Incoming).ToList();
+            var unresolved = picked.Where(r => r.kind == "原文").ToArray();
+            string groups = string.Join(" · ", unresolved.GroupBy(RawPrefix).Select(g => $"{g.Key} {g.Count()}"));
+            GUILayout.Label($"已选 {picked.Count} · 可试读 {picked.Count(x => x.Speech)} · 原文待核 {unresolved.Length} · 空行 {picked.Count(x => x.kind == "空行")} · 其他 {picked.Count(x => x.kind is "画面" or "注释")}   {groups}", EditorStyles.wordWrappedMiniLabel);
+            if (GUILayout.Button(rawImport ? "返回全部行" : "查看待核原文")) { rawImport = !rawImport; previewScroll = Vector2.zero; pickPage = 0; }
+            if (!rawImport) Pager(ref pickPage, list.Count);
             var batch = list.Skip(pickPage * Block).Take(Block).ToArray();
-            int count = list.Count(x => x.Pick && x.Eligible);
             using (new EditorGUILayout.HorizontalScope())
             {
-                GUILayout.Label($"{list.Count} 行 · 已选 {count} · 保留原稿 {list.Count(x => x.Conflict)}");
-                if (GUILayout.Button("勾选本组可用行")) foreach (var x in batch.Where(x => x.Eligible)) x.Pick = true;
-                if (GUILayout.Button("清空本组")) foreach (var x in batch) x.Pick = false;
-                if (GUILayout.Button("确认本组")) Confirm(pickPage * Block, batch.Length);
+                GUILayout.Label($"共 {list.Count} 行 · 对照冲突 {list.Count(x => x.Conflict)}");
+                using (new EditorGUI.DisabledScope(rawImport))
+                {
+                    if (GUILayout.Button("勾选本组可用行")) foreach (var x in batch.Where(x => x.Eligible)) x.Pick = true;
+                    if (GUILayout.Button("清空本组")) foreach (var x in batch) x.Pick = false;
+                    if (GUILayout.Button("确认本组")) Confirm(pickPage * Block, batch.Length);
+                }
                 if (GUILayout.Button("确认全部已选")) Confirm(0, list.Count);
             }
             using var scroll = new EditorGUILayout.ScrollViewScope(previewScroll);
             previewScroll = scroll.scrollPosition;
-            int number = pickPage * Block;
-            foreach (var p in batch)
+            int number = rawImport ? 0 : pickPage * Block;
+            foreach (var p in rawImport ? list.AsEnumerable() : batch)
             {
+                number++;
+                if (rawImport && p.Incoming.kind != "原文") continue;
                 using var row = new EditorGUILayout.HorizontalScope();
                 using (new EditorGUI.DisabledScope(!p.Eligible))
-                    p.Pick = GUILayout.Toggle(p.Pick, $"{++number}  {p.Label}", GUILayout.Width(108));
+                    p.Pick = GUILayout.Toggle(p.Pick, $"{number}  {p.Label}", GUILayout.Width(108));
                 GUILayout.Label(p.Detail, GUILayout.Width(222));
                 string old = p.Prior == null ? "" : $"原 {p.Target + 1}  {p.Prior.Render}  →  ";
                 GUILayout.Label(old + p.Incoming.raw, EditorStyles.wordWrappedLabel);
@@ -293,24 +361,7 @@ namespace Goldfish.Narrative.Editor
         {
             string title = EditorGUILayout.DelayedTextField(Doc.title);
             if (title != Doc.title) Act(() => { draft.Change("场景命名", v => v.title = title); Rebuild(); });
-            Pager(ref page, Doc.lines.Count);
-            using var scroll = new EditorGUILayout.ScrollViewScope(rowsScroll);
-            rowsScroll = scroll.scrollPosition;
-            for (int i = page * Block; i < Math.Min(Doc.lines.Count, (page + 1) * Block); i++)
-            {
-                var row = Doc.lines[i];
-                var text = new GUIContent($"{i + 1,4}   {row.Label}    {(row.Speech ? row.body : row.raw)}", row.raw + "\n" + row.Review);
-                if (GUILayout.Toggle(cursor == i + 1, text, "MenuItem") != (cursor == i + 1))
-                {
-                    if (Event.current.shift) { first = Math.Min(cursor, i + 1); last = Math.Max(cursor, i + 1); }
-                    else first = last = i + 1;
-                    cursor = i + 1;
-                    next = null;
-                    replaceAll = false;
-                    read = false;
-                    GUI.FocusControl(null);
-                }
-            }
+            DrawRows();
         }
 
         private void Detail()
@@ -325,8 +376,7 @@ namespace Goldfish.Narrative.Editor
                 if (GUILayout.Button("全选")) { first = 1; last = Doc.lines.Count; }
                 if (GUILayout.Button("复制选段")) Act(() =>
                 {
-                    draft.Change("复制选段并分配新身份", v => v.lines.InsertRange(last, v.lines.GetRange(first - 1,
-                        last - first + 1).Select(x => x.Duplicate()).ToList()));
+                    draft.Change("复制选段并分配新身份", v => v.CopyRange(first, last));
                     Rebuild();
                 });
             }
@@ -334,7 +384,7 @@ namespace Goldfish.Narrative.Editor
             {
                 lead = EditorGUILayout.Popup(lead, catalog.Speakers);
                 partner = EditorGUILayout.Popup(partner, catalog.Speakers);
-                onlyEmpty = GUILayout.Toggle(onlyEmpty, "仅未分角");
+                onlyEmpty = GUILayout.Toggle(onlyEmpty, "仅新增空角色");
             }
             using (new EditorGUILayout.HorizontalScope())
             {
@@ -347,8 +397,10 @@ namespace Goldfish.Narrative.Editor
                 if (GUILayout.Button("双人轮换")) Set(catalog.Speakers[lead], catalog.Speakers[partner]);
                 if (GUILayout.Button("清除分角")) Set("", null);
             }
-            GUILayout.Label($"第 {cursor} 行  ·  {row.Label}  {row.Review}", EditorStyles.boldLabel);
-            GUILayout.Label(row.raw, EditorStyles.wordWrappedLabel);
+            CastTools();
+            GUILayout.Label($"{Index.Positions[cursor - 1]}  ·  {row.Label}  {row.Review}", EditorStyles.boldLabel);
+            if (row.slots.Length == 0 || (details = EditorGUILayout.Foldout(details, "原始命令（转场以当前槽为准）")))
+                GUILayout.Label(row.raw, EditorStyles.wordWrappedLabel);
             if (row.Speech)
             {
                 if (row.origin.Length > 0 && row.sourceVersion.Length > 0 && journalStale)
@@ -364,7 +416,7 @@ namespace Goldfish.Narrative.Editor
             else if (row.kind == "原文")
             {
                 EditorGUILayout.HelpBox("保留原始标注，不带入游戏。核对后可填写纯对白，原文仍会保留。", MessageType.Warning);
-                string body = EditorGUILayout.DelayedTextField("确认为未分角正文", "");
+                string body = EditorGUILayout.DelayedTextField("确认为旁白／内心正文", "");
                 if (body != "") Act(() =>
                 {
                     WorkbenchManuscript.CheckBody(body);
@@ -379,17 +431,6 @@ namespace Goldfish.Narrative.Editor
                 });
             }
             DrawSlot(row);
-            if (GUILayout.Button(read ? "退出临时试读" : "选段临时旁白试读（未分角）"))
-            {
-                read = !read; cursor = first; page = (cursor - 1) / Block;
-                row = Doc.lines[cursor - 1];
-            }
-            if (read)
-            {
-                try { GUILayout.Label(row.Speech ? Speech(row, catalog, true) : row.raw, EditorStyles.wordWrappedLabel); }
-                catch (Exception e) { EditorGUILayout.HelpBox(e.Message, MessageType.Warning); }
-                if (GUILayout.Button("下一行") && cursor < last) { cursor++; page = (cursor - 1) / Block; }
-            }
             DrawRehearsal();
         }
 

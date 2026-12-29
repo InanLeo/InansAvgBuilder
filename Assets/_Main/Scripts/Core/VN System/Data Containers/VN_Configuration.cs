@@ -1,5 +1,6 @@
-using System.Collections;
-using System.Collections.Generic;
+using System;
+using System.IO;
+using System.Text;
 using UnityEngine;
 
 [System.Serializable]
@@ -9,7 +10,7 @@ public class VN_Configuration
 
     public static string filePath => $"{FilePaths.root}vnconfig.cfg";
 
-    public const bool ENCRYPT = false ;
+    public const bool ENCRYPT = false;
 
     //General settings
     public bool display_fullscreen = true;
@@ -33,53 +34,75 @@ public class VN_Configuration
     //other setting 
     public float historyLogscale = 1f;
 
-    public void Load()
+    public string language;
+
+    [NonSerialized] private string loadedPath;
+    [NonSerialized] private bool protectOriginal;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void Reset() => activeConfig = null;
+
+    // The menu and game share the live preferences even when a write was denied.
+    internal static VN_Configuration Current
     {
-        var ui = ConfigMenu.instance.ui;
-
-        //Apply the general settings
-        //set window size
-        ConfigMenu.instance.SetDisplayToFullscreen(display_fullscreen);
-        ui.SetButtonColors(ui.Fullscreen,ui.windowed,display_fullscreen);
-
-        //set the screen resolution
-        int res_index = 0;
-        for (int i = 0; i < ui.resolution.options.Count; i++)
+        get
         {
-            string resolution = ui.resolution.options[i].text;
-            if (resolution == display_resolution)
-            {
-                res_index = i;
-                break;
-            }
-
+            string path = filePath;
+            if (activeConfig == null || activeConfig.loadedPath != path)
+                activeConfig = Read(path, Debug.LogWarning);
+            return activeConfig;
         }
-        ui.resolution.value = res_index;
-
-        // Both localized labels ask whether to stop, while the stored field means continue.
-        ui.StopSkipBeforeChoice.SetIsOnWithoutNotify(!continueSkippingAfterChoice);
-        ui.skipUnreadText.SetIsOnWithoutNotify(skipUnreadText);
-
-        //set the value of the architect and auto reader speed
-        ui.architectspeed.value = dialogueTextSpeed;
-        ui.autoreadSpeed.value = dialogueAutoReadSpeed;
-
-        //set the audio mixer volumes
-        ui.musicVolume.value = musicVolume;
-        ui.SFXVolume.value = sfxVolume;
-        ui.VoiceVolume.value = voicesVolume;
-        ui.MasterVolume.value = MasterVolume;
     }
+
+    internal static VN_Configuration Read(string path, Action<string> warn)
+    {
+        var value = new VN_Configuration();
+        try
+        {
+            string text = File.ReadAllText(path, new UTF8Encoding(false, true));
+            if (!string.IsNullOrWhiteSpace(text))
+            {
+                // Populate an initialized object so older profiles retain defaults for absent fields.
+                var json = Newtonsoft.Json.Linq.JObject.Parse(text);
+                value = json.ToObject<VN_Configuration>() ?? new VN_Configuration();
+            }
+        }
+        catch (FileNotFoundException) { }
+        catch (DirectoryNotFoundException) { }
+        catch (Exception e) when (e is IOException || e is UnauthorizedAccessException ||
+            e is System.Security.SecurityException || e is Newtonsoft.Json.JsonException || e is ArgumentException)
+        {
+            value.protectOriginal = true;
+            warn($"Cannot read preferences. Keeping the original file. {e.Message}");
+        }
+
+        value.loadedPath = path;
+        value.dialogueTextSpeed = Limit(value.dialogueTextSpeed, 0.5f, 0.3f, 0.7f);
+        value.dialogueAutoReadSpeed = Limit(value.dialogueAutoReadSpeed, 0.5f);
+        value.historyLogscale = Limit(value.historyLogscale, 1f);
+        value.MasterVolume = Limit(value.MasterVolume, 1f);
+        value.musicVolume = Limit(value.musicVolume, 1f);
+        value.sfxVolume = Limit(value.sfxVolume, 1f);
+        value.voicesVolume = Limit(value.voicesVolume, 1f);
+        if (value.language != "en" && value.language != "zh-Hans") value.language = null;
+        return value;
+    }
+
+    private static float Limit(float value, float fallback, float min = 0, float max = 1) =>
+        float.IsNaN(value) || float.IsInfinity(value) ? fallback : Math.Max(min, Math.Min(max, value));
+
+    public void Load() => ConfigMenu.instance.ApplyPreferences(this);
 
     public void Save()
     {
-        string json = JsonUtility.ToJson(this);
+        // A preview may have ended before OnApplicationQuit. Never redirect a live object.
+        if (protectOriginal || loadedPath != null && loadedPath != filePath) return;
         try
         {
-            FileManager.Save(filePath, json, encrypt: ENCRYPT);
+            FileManager.PublishSlotFile(filePath, Encoding.UTF8.GetBytes(JsonUtility.ToJson(this)));
         }
-        catch (System.Exception e) when (e is System.IO.IOException || e is System.UnauthorizedAccessException ||
-                                         e is System.Security.SecurityException)
+        catch (Exception e) when (e is IOException || e is UnauthorizedAccessException ||
+                                  e is System.Security.SecurityException)
         {
             // Preferences are optional on the way into or out of a scene. Story writes stay independent.
             Debug.LogWarning($"无法保存偏好设置，本次更改可能不会保留。{e.Message}");

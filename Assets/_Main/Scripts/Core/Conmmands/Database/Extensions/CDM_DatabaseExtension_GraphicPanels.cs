@@ -256,7 +256,7 @@ namespace COMMANDS
                     CommandManager.instance.AddTerminationActionToCurrentProcess(() =>
                     {
                         if (image != null && image.CanFinishFadeIn)
-                            graphicLayer.SetVideo(graphic as VideoClip, filePath: pathToGraphic, immediate: true);
+                            graphicLayer.SetVideo(graphic as VideoClip, useAudio: useAudio, filePath: pathToGraphic, immediate: true);
                     });
                 }
                 yield return transition;

@@ -1,0 +1,664 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afaa86cade56b0846ac9a034890b9109, type: 3}
+  m_Name: GoldfishAudioBank
+  m_EditorClassIdentifier: Assembly-CSharp::GoldfishAudioBank
+  revision: 1
+  sounds:
+  - id: aud_545e8e2e98da4493998d88d4284227ab
+    title: RainyMood
+    tags: 
+    guid: 6aed2dbb33f1ced4b9b85a585c5d0af4
+    resource: Audio/Ambience/RainyMood
+    legacyKey: RainyMood
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 1
+    enabled: 1
+    loop: 1
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 2
+    fadeOut: 2
+  - id: aud_ef95896971854fa2811c6049cf30e880
+    title: Asako and Yuri maou bgm healing15
+    tags: 
+    guid: 7726cbcdd1c925e48ba217c32f91640b
+    resource: Audio/Music/Asako_and_Yuri_maou_bgm_healing15
+    legacyKey: Asako_and_Yuri_maou_bgm_healing15
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 2
+    enabled: 1
+    loop: 1
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 2
+    fadeOut: 2
+  - id: aud_e6b513351aa148cab06317216361cdae
+    title: Calm
+    tags: 
+    guid: a4d5da5089d80a44392394d0cc1d1e15
+    resource: Audio/Music/Calm
+    legacyKey: Calm
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 2
+    enabled: 1
+    loop: 1
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 2
+    fadeOut: 2
+  - id: aud_9eca6192c31b484a91563f4be491f176
+    title: Calm2
+    tags: 
+    guid: 298e4b16e2af54244b2023192035e1f3
+    resource: Audio/Music/Calm2
+    legacyKey: Calm2
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 2
+    enabled: 1
+    loop: 1
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 2
+    fadeOut: 2
+  - id: aud_785d5eb76f974d0a93fec411406c9109
+    title: Clinic Conversation maou bgm piano23
+    tags: 
+    guid: 7d9278c86ec4f9a4398f84a7c6efd1f9
+    resource: Audio/Music/Clinic_Conversation_maou_bgm_piano23
+    legacyKey: Clinic_Conversation_maou_bgm_piano23
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 2
+    enabled: 1
+    loop: 1
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 2
+    fadeOut: 2
+  - id: aud_fc4f341fc07f4404b28a2bc8af771c0d
+    title: Comedy
+    tags: 
+    guid: 0d38ec307e938ac48827a51b73c9708b
+    resource: Audio/Music/Comedy
+    legacyKey: Comedy
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 2
+    enabled: 1
+    loop: 1
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 2
+    fadeOut: 2
+  - id: aud_b883f17666a8425dabbd4b113f18c436
+    title: Happy
+    tags: 
+    guid: c30d4386afca86649b8fb0af316baf60
+    resource: Audio/Music/Happy
+    legacyKey: Happy
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 2
+    enabled: 1
+    loop: 1
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 2
+    fadeOut: 2
+  - id: aud_c1cb917478924a0790d36f7ce4370b24
+    title: Happy2
+    tags: 
+    guid: c77f59e7e05044548a1d970007d7cfa0
+    resource: Audio/Music/Happy2
+    legacyKey: Happy2
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 2
+    enabled: 1
+    loop: 1
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 2
+    fadeOut: 2
+  - id: aud_0fb4999ae226488a95783ddcd128905b
+    title: Honda and Asako maou bgm healing12b
+    tags: 
+    guid: f5a8e002d9805c94fa7e3fdb90ca8b21
+    resource: Audio/Music/Honda_and_Asako_maou_bgm_healing12b
+    legacyKey: Honda_and_Asako_maou_bgm_healing12b
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 2
+    enabled: 1
+    loop: 1
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 2
+    fadeOut: 2
+  - id: aud_e2991bd99f1e4a00b338853a702c4853
+    title: Main Menu maou bgm piano08
+    tags: 
+    guid: f60db41378a5c4e468652c5341cf775c
+    resource: Audio/Music/Main_Menu_maou_bgm_piano08
+    legacyKey: Main_Menu_maou_bgm_piano08
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 2
+    enabled: 1
+    loop: 1
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 2
+    fadeOut: 2
+  - id: aud_ee986bf3c099429496c78c78381ed798
+    title: Memory of Chiemi maou bgm piano02
+    tags: 
+    guid: 65001ffb53fcbe345b7e8ed9310bf200
+    resource: Audio/Music/Memory_of_Chiemi_maou_bgm_piano02
+    legacyKey: Memory_of_Chiemi_maou_bgm_piano02
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 2
+    enabled: 1
+    loop: 1
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 2
+    fadeOut: 2
+  - id: aud_ea713f4b92694724be1cd080d7642d2a
+    title: New Year Bonquet maou bgm piano30
+    tags: 
+    guid: c133c72a9c9c8074a9cf18d9103f4c8b
+    resource: Audio/Music/New_Year_Bonquet_maou_bgm_piano30
+    legacyKey: New_Year_Bonquet_maou_bgm_piano30
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 2
+    enabled: 1
+    loop: 1
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 2
+    fadeOut: 2
+  - id: aud_9972e36aec9f44719f4e9120c688c2cf
+    title: Pale Woman maou bgm piano17
+    tags: 
+    guid: 4ddf9c0b5aa627243b41b9f8b5ff0c54
+    resource: Audio/Music/Pale_Woman_maou_bgm_piano17
+    legacyKey: Pale_Woman_maou_bgm_piano17
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 2
+    enabled: 1
+    loop: 1
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 2
+    fadeOut: 2
+  - id: aud_89a42fa31b634d6a8413407d1c8a3cf1
+    title: The Wake maou bgm piano41
+    tags: 
+    guid: e4c41410dc256c348bbae50f8d92bb55
+    resource: Audio/Music/The_Wake_maou_bgm_piano41
+    legacyKey: The_Wake_maou_bgm_piano41
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 2
+    enabled: 1
+    loop: 1
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 2
+    fadeOut: 2
+  - id: aud_a2e5ada3c60e4cf28e3807580a685208
+    title: Tour in the Palace maou bgm piano06
+    tags: 
+    guid: 0235034fdb77ce64992fe2801c7ec90c
+    resource: Audio/Music/Tour_in_the_Palace_maou_bgm_piano06
+    legacyKey: Tour_in_the_Palace_maou_bgm_piano06
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 2
+    enabled: 1
+    loop: 1
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 2
+    fadeOut: 2
+  - id: aud_8475a8231c6b4b789c5a83024b9ef22b
+    title: Upbeat
+    tags: 
+    guid: 950ac7914ad10a642aa9d2a1ad8162aa
+    resource: Audio/Music/Upbeat
+    legacyKey: Upbeat
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 2
+    enabled: 1
+    loop: 1
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 2
+    fadeOut: 2
+  - id: aud_90545837d1d04fec8a8db6545215db16
+    title: DemoHonda carAndCorwd
+    tags: 
+    guid: e8bf7c339a7bead469ace043b6323333
+    resource: Audio/SFX/DemoHonda_carAndCorwd
+    legacyKey: DemoHonda_carAndCorwd
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 0
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0
+  - id: aud_66e1c19f1194408f8fb5739ed6235231
+    title: DemoHonda lock
+    tags: 
+    guid: 2f7413942d10eb4418c86f7899b805e3
+    resource: Audio/SFX/DemoHonda_lock
+    legacyKey: DemoHonda_lock
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 0
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0
+  - id: aud_c421c65c64494f3ab453b7536f0f4970
+    title: DemoHonda switch
+    tags: 
+    guid: 6025b9388c17d83408648979ee91f499
+    resource: Audio/SFX/DemoHonda_switch
+    legacyKey: DemoHonda_switch
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 0
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0
+  - id: aud_42c29689d278429893092247cc53a174
+    title: DemoNatashaVib3t
+    tags: 
+    guid: 6c85d17973ba5984da7220b5b7710d3c
+    resource: Audio/SFX/DemoNatashaVib3t
+    legacyKey: DemoNatashaVib3t
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 0
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0
+  - id: aud_f993e4683a1d45b98ef250774b02c5c4
+    title: DemoTsumugi childRun
+    tags: 
+    guid: e468075a0cc357c49b67299db557322c
+    resource: Audio/SFX/DemoTsumugi_childRun
+    legacyKey: DemoTsumugi_childRun
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 0
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0
+  - id: aud_6f4dc2287c5348d58302eb546354257c
+    title: DemoTsumugi femaleStep
+    tags: 
+    guid: 2793cd5ae7f0e65468f63630dd3eb129
+    resource: Audio/SFX/DemoTsumugi_femaleStep
+    legacyKey: DemoTsumugi_femaleStep
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 0
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0
+  - id: aud_f421a7d607074d7e83981204050a71b2
+    title: DemoTsumugi haqian
+    tags: 
+    guid: e251cfb5960dd6e40b1ccf667c534647
+    resource: Audio/SFX/DemoTsumugi_haqian
+    legacyKey: DemoTsumugi_haqian
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 0
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0
+  - id: aud_73dcba6db07141faae0fe3931f623a93
+    title: DemoTsumugi maleStep
+    tags: 
+    guid: 6e2685592736ad4409920d07e4b3a187
+    resource: Audio/SFX/DemoTsumugi_maleStep
+    legacyKey: DemoTsumugi_maleStep
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 0
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0
+  - id: aud_7c0394d61bd947fc91028e7e8519c82d
+    title: "Demo\u5A1C\u5854\u838E Vib2t"
+    tags: 
+    guid: e6619df9fb576d348aba7b8ebc57bf6b
+    resource: "Audio/SFX/Demo\u5A1C\u5854\u838E_Vib2t"
+    legacyKey: "Demo\u5A1C\u5854\u838E_Vib2t"
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 0
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0
+  - id: aud_36822893f3bb4b469dcc63a5b958d603
+    title: "Demo\u5A1C\u5854\u838E vib1L"
+    tags: 
+    guid: d1a9f707910daec43a2f89b3b480c535
+    resource: "Audio/SFX/Demo\u5A1C\u5854\u838E_vib1L"
+    legacyKey: "Demo\u5A1C\u5854\u838E_vib1L"
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 0
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0
+  - id: aud_d244ae74607a4b4caa5122a6a34d4346
+    title: "Demo\u5A1C\u5854\u838E\uFF1A\u9707\u52A8\u58F0"
+    tags: 
+    guid: 1ca197774732b1c4dbce2bb367c3385e
+    resource: "Audio/SFX/Demo\u5A1C\u5854\u838E\uFF1A\u9707\u52A8\u58F0"
+    legacyKey: "Demo\u5A1C\u5854\u838E\uFF1A\u9707\u52A8\u58F0"
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 0
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0
+  - id: aud_675a54ca20b54d89bcfa1301ef7e38ee
+    title: RadioStatic
+    tags: 
+    guid: 50ba15e002a204d408d45e58f98f7f46
+    resource: Audio/SFX/RadioStatic
+    legacyKey: RadioStatic
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 0
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0
+  - id: aud_cd332a43cd5541b19f31f6f605cda7d7
+    title: Static
+    tags: 
+    guid: e294ca8408a370849a288388580a592e
+    resource: Audio/SFX/Static
+    legacyKey: Static
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 0
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0
+  - id: aud_3ba3af53f92e4eb395ad0cd6c4edc279
+    title: thunder 01
+    tags: 
+    guid: af4768c76e9c86948822a007574b42b8
+    resource: Audio/SFX/thunder_01
+    legacyKey: thunder_01
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 0
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0
+  - id: aud_d229a45d192e4f1d8a1d9212a673e928
+    title: thunder strong 01
+    tags: 
+    guid: 705f6f56ba8c4964ca1c39c6434acfc9
+    resource: Audio/SFX/thunder_strong_01
+    legacyKey: thunder_strong_01
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 0
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0
+  - id: aud_843b3e2495fa4a8495fe25c190b642f6
+    title: ui menu delete
+    tags: 
+    guid: b87555792f1e1de418d7e7129b6ee4c0
+    resource: Audio/SFX/ui_menu_delete
+    legacyKey: ui_menu_delete
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 0
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0
+  - id: aud_a964963ef0c64f27a2328f5ce0b88ec2
+    title: ui menu load
+    tags: 
+    guid: 6207c4edfc43403428e9a7cebccae3c5
+    resource: Audio/SFX/ui_menu_load
+    legacyKey: ui_menu_load
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 0
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0
+  - id: aud_5de78ab815a8433f93edefbff6307b8a
+    title: ui menu save
+    tags: 
+    guid: ebcf8725a45c067488800c135281ad11
+    resource: Audio/SFX/ui_menu_save
+    legacyKey: ui_menu_save
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 0
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0
+  - id: aud_6167a4ec80e640be8c2a4cc6a6327b59
+    title: exclamation
+    tags: 
+    guid: fe188e57faa09f44dbf21c66f6f16ce4
+    resource: Audio/Voices/exclamation
+    legacyKey: exclamation
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 3
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0
+  - id: aud_931653a1b7a44400b193d1260d061077
+    title: wakeup
+    tags: 
+    guid: e7d1bdd4fe90e87438be9c8161cecdb8
+    resource: Audio/Voices/wakeup
+    legacyKey: wakeup
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 3
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0

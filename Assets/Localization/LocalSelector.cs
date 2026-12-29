@@ -15,18 +15,18 @@ public class LocalSelector : MonoBehaviour
     public Sprite chineseDefaultSprite;
 
     private string currentLanguage;
-    private GameObject lastSelectedObject;
 
     [SerializeField] private Locale defaultLocale;
 
     private string pendingLanguage;
+    private bool pendingChoice;
     private bool started;
 
     private void Start()
     {
         started = true;
         Bind();
-        RequestLanguage(defaultLocale.Identifier.Code);
+        RequestLanguage(VN_Configuration.Current.language ?? defaultLocale.Identifier.Code);
     }
 
     private void OnEnable()
@@ -46,16 +46,17 @@ public class LocalSelector : MonoBehaviour
         LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
     }
 
-    private void SelectEnglish() => RequestLanguage("en");
-    private void SelectChinese() => RequestLanguage("zh-Hans");
+    private void SelectEnglish() => RequestLanguage("en", true);
+    private void SelectChinese() => RequestLanguage("zh-Hans", true);
 
-    private void RequestLanguage(string code)
+    private void RequestLanguage(string code, bool fromButton = false)
     {
         if (!isActiveAndEnabled)
             return;
 
         // Keep the latest button selection visible while initialization finishes.
         pendingLanguage = code;
+        pendingChoice = fromButton;
         currentLanguage = code;
         ApplyPendingLanguage();
         UpdateButtonSelection();
@@ -73,6 +74,7 @@ public class LocalSelector : MonoBehaviour
             return;
 
         string code = pendingLanguage;
+        bool persist = pendingChoice;
         pendingLanguage = null;
         if (operation.Status != AsyncOperationStatus.Succeeded)
         {
@@ -82,15 +84,26 @@ public class LocalSelector : MonoBehaviour
         }
 
         var selected = LocalizationSettings.SelectedLocale;
-        if (selected != null && selected.Identifier.Code == code)
-            return;
-
-        var locale = code == defaultLocale.Identifier.Code ? defaultLocale :
-            LocalizationSettings.AvailableLocales.Locales.Find(item => item.Identifier.Code == code);
-        if (locale != null)
+        if (selected == null || selected.Identifier.Code != code)
+        {
+            var locale = code == defaultLocale.Identifier.Code ? defaultLocale :
+                LocalizationSettings.AvailableLocales.Locales.Find(item => item.Identifier.Code == code);
+            if (locale == null)
+            {
+                currentLanguage = selected?.Identifier.Code;
+                return;
+            }
             LocalizationSettings.SelectedLocale = locale;
-        else
-            currentLanguage = selected?.Identifier.Code;
+        }
+
+        // Never persist a cancelled request or let a late notification replace a newer choice.
+        if (pendingLanguage == null && LocalizationSettings.SelectedLocale?.Identifier.Code == code)
+        {
+            var config = VN_Configuration.Current;
+            bool changed = config.language != code;
+            config.language = code;
+            if (changed && persist) config.Save();
+        }
     }
 
     private void OnLocaleChanged(Locale newLocale)
@@ -104,6 +117,7 @@ public class LocalSelector : MonoBehaviour
 
     private void Update()
     {
+        if (pendingLanguage == null) return;
         ApplyPendingLanguage();
         UpdateButtonSelection();
     }
@@ -115,15 +129,11 @@ public class LocalSelector : MonoBehaviour
         {
             chineseButton.GetComponent<Image>().sprite = chineseSelectedSprite;
             englishButton.GetComponent<Image>().sprite = englishDefaultSprite;
-            chineseButton.Select();
-            lastSelectedObject = chineseButton.gameObject;
         }
         else
         {
             englishButton.GetComponent<Image>().sprite = englishSelectedSprite;
             chineseButton.GetComponent<Image>().sprite = chineseDefaultSprite;
-            englishButton.Select();
-            lastSelectedObject = englishButton.gameObject;
         }
     }
 

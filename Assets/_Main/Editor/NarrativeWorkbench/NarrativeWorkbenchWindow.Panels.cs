@@ -73,8 +73,10 @@ namespace Goldfish.Narrative.Editor
                 if (GUILayout.Button(Tip(WorkbenchCatalog.Locale(draft.SourcePath) == "en" ? "中文原稿" : "英文原稿",
                         "打开语言版本并独立定位，不按行号匹配译文"), EditorStyles.toolbarButton, GUILayout.Width(70)))
                     Queue(() => Navigate(alt));
-            if (!WorkbenchExchange.IsReceiver && GUILayout.Button(Tip("场景稿", "导入外部中文稿、分角和试读本地场景。"),
+            if (!WorkbenchExchange.IsReceiver && GUILayout.Button(Tip("工作稿", "导入外部中文稿、分角和试读本地场景。"),
                 EditorStyles.toolbarButton, GUILayout.Width(54))) Queue(() => WorkbenchSceneWindow.ShowScene(this));
+            if (!WorkbenchExchange.IsReceiver && GUILayout.Button("音频库", EditorStyles.toolbarButton, GUILayout.Width(54)))
+                Queue(() => WorkbenchAudioBankWindow.Open());
             if (!WorkbenchExchange.IsReceiver && WorkbenchLocaleChapter.Scope(WorkbenchCatalog.Key(draft.SourcePath)) != null &&
                 GUILayout.Button(Tip("章节交翻", "统一本章对白与选项的交翻、双语预演和注册预检。"),
                     EditorStyles.toolbarButton, GUILayout.Width(70))) Queue(OpenChapterTranslation);
@@ -577,7 +579,7 @@ namespace Goldfish.Narrative.Editor
                 LayoutInspector();
                 DrawCallSelector();
                 if (!WorkbenchExchange.IsReceiver && ActiveCue?.Operation == "setlayermedia" && Current.Cues.Count == 1 &&
-                    GUILayout.Button(Tip("在场景稿制作此槽占位", "从当前中文稿快照打开镜头，不改原稿。")))
+                    GUILayout.Button(Tip("在工作稿制作此槽占位", "从当前中文稿快照打开镜头，不改原稿。")))
                     Queue(() => WorkbenchSceneWindow.ShowScene(this, selected + 1));
             }
             if (inspector == Layers) DrawLayerList();

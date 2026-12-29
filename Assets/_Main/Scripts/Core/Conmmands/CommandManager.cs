@@ -61,6 +61,20 @@ namespace COMMANDS
             return Retire(process, fastForward ? CoroutineWrapper.Ending.FastForward : CoroutineWrapper.Ending.Cancelled);
         }
 
+        internal bool HasPendingCommands => activeProcess.Count != 0;
+
+        internal void CancelForLoad()
+        {
+            if (ownsOperations) { CancelOperations(); return; }
+            // Fast-forward callbacks can change the stage. A session retirement must discard them.
+            foreach (var command in activeProcess)
+            {
+                command.onTerminateAction = null;
+                command.runningProcess?.Stop();
+            }
+            activeProcess.Clear();
+        }
+
         internal void CancelOperations()
         {
             if (!ownsOperations) return;

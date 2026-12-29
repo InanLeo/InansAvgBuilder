@@ -30,6 +30,10 @@ Use English for code, comments, technical documents and internal logs. Use Chine
 
 **Protect existing progress.** [FilePaths](../../Assets/_Main/Scripts/Core/IO/FilePaths.cs) directs Editor slots and thumbnails to `Assets/Appdata/Save Files/` and standalone slots to `Application.persistentDataPath/appdata/Save Files/`. Preferences and gallery data use `vnconfig.cfg` and `gallery.vng` under `Application.dataPath/gameData/`. Some Editor data is tracked by Git. Entering or leaving Play can write settings. Verify standalone write access separately.
 
+### Optional published audio
+
+The [Director publication gate](GoldfishDirector.md#publish-a-paired-audio-change) owns the paired [audio table](../../Assets/_Main/Resources/GoldfishPublishedAudio.json). It starts empty. An exact resource key, locale and imported version allow FileManager to attach a schedule to the existing Legacy conversation. The schedule sends registered events on entry to mapped speech and after confirmation. The scene owns playback handles through BankAudioPlayer. New scheduled inline queues retain their schedule and entered-row marker. AudioData retains the identity and settings of sustained bank tracks for history and slots. Old queues have no derived schedule. The default runner, read units, locale resolution and menu handoff are unchanged.
+
 ## Engineering baseline
 
 | Area | Current configuration |

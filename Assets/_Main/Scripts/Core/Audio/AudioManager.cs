@@ -51,6 +51,22 @@ public class AudioManager : MonoBehaviour
     }
 
 
+    internal void ApplyVolumes(VN_Configuration config)
+    {
+        ApplyVolume(masterMixer, MASTER_VOLUME_PARAMETER_NAME, config.MasterVolume, config.MasterMuted);
+        // Both legacy ambience and bank ambience use the Music group.
+        ApplyVolume(musicMixer, MUSIC_VOLUME_PARAMETER_NAME, config.musicVolume, config.musicMuted);
+        ApplyVolume(sfxMixer, SFX_VOLUME_PARAMETER_NAME, config.sfxVolume, config.sfxMuted);
+        ApplyVolume(voiceMixer, VOICES_VOLUME_PARAMETER_NAME, config.voicesVolume, config.voicesMuted);
+    }
+
+    private void ApplyVolume(AudioMixerGroup group, string parameter, float level, bool muted)
+    {
+        float db = muted || level <= 0 ? -80f : Mathf.Max(-80f, audioFalloffCurve.Evaluate(level));
+        if (!group || !group.audioMixer.SetFloat(parameter, db))
+            Debug.LogWarning($"Could not apply mixer parameter {parameter}.");
+    }
+
     public AudioSource PlaySoundEffect(string filePath, AudioMixerGroup mixer = null, float volume = 1f, float pitch = 1, bool loop = false)
     {
         AudioClip clip = Resources.Load<AudioClip>(filePath);

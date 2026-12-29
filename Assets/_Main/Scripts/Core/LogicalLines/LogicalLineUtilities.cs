@@ -47,7 +47,7 @@ namespace DIALOGUE.LogicalLines
                 {
                     string line = lines[i];
 
-                    if (ripHeaderAndEcapsulators || (encapsulationDepth>0 && !IsEncapsulationEnd(line)))
+                    if (ripHeaderAndEcapsulators || (encapsulationDepth > 0 && (encapsulationDepth > 1 || !IsEncapsulationEnd(line))))
                     {
                         data.lines.Add(line);
                         data.parentIndices?.Add(i);

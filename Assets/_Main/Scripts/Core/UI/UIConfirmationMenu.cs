@@ -23,6 +23,7 @@ public class UIConfirmationMenu : MonoBehaviour
     private UnityAction onNo;
     private int requestId;
     internal bool IsOpen { get; private set; }
+    internal bool HasTitle(string expected) => title && title.text == expected;
 
     void Awake()
     {

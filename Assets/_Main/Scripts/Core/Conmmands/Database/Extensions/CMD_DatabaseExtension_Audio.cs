@@ -26,6 +26,8 @@ namespace COMMANDS
 
         new public static void Extend(CommandDatabase database)
         {
+            database.AddCommand("bankcue", new Action<string>(BankAudioPlayer.Dispatch),
+                new CommandLayout(StopEffect.NoCallback, TargetKind.None, 0, 1, Direct("cue", "")));
 
             database.AddCommand("playsfx", new Action<string[]>(PlaySFX),
                 new CommandLayout(StopEffect.NoCallback, TargetKind.None, 0, 0,

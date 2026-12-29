@@ -8,16 +8,21 @@ namespace History
     [System.Serializable]
     public class HistoryState
     {
+        // Deliberately session-local. Deserialized log rows have no navigation authority.
+        [System.NonSerialized] internal object reviewScope;
+        [System.NonSerialized] internal long visit;
         public DialogueData dialogue;
         public List<CharacterData> characters;
         public List<AudioData> audio;
         public List<GraphicData> graphics;
 
-        public static HistoryState Capture()
+        public static HistoryState Capture() => Capture(false);
+
+        internal static HistoryState Capture(bool slot)
         {
             HistoryState state = new HistoryState();
             state.dialogue = DialogueData.Capture(); //capture of the dialogue data through dialogue daa container
-            state.characters = CharacterData.Capture();//
+            state.characters = slot ? CharacterData.CaptureForSlot() : CharacterData.Capture();//
             state.audio = AudioData.Capture();//
             state.graphics = GraphicData.Capture();//
 

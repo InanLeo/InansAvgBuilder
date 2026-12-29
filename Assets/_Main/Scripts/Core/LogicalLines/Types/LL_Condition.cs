@@ -46,17 +46,20 @@ namespace DIALOGUE.LogicalLines
             EncapsulatedData ifData = RipEncapsulationData(currentConversation, currentProgess, false, parentStartingIndex: currentConversation.fileStartIndex);
             EncapsulatedData elseData = new EncapsulatedData();
 
-            if (ifData.endingIndex +1 < currentConversation.Count)
+            // Block bounds are physical offsets, while the queue and parent line list are local.
+            int next = ifData.endingIndex - currentConversation.fileStartIndex + 1;
+            if (next < currentConversation.Count)
             {
-                string nextLine = currentConversation.GetLines()[ifData.endingIndex + 1].Trim();
+                string nextLine = currentConversation.GetLines()[next].Trim();
                 if (nextLine == ELSE)
                 {
-                    elseData = RipEncapsulationData(currentConversation, ifData.endingIndex + 1, false, parentStartingIndex: currentConversation.fileStartIndex);
+                    elseData = RipEncapsulationData(currentConversation, next, false, parentStartingIndex: currentConversation.fileStartIndex);
                     
                 }
             }
 
-            currentConversation.SetProgress(elseData.isNull ? ifData.endingIndex : elseData.endingIndex );
+            int end = elseData.lines == null ? ifData.endingIndex : elseData.endingIndex;
+            currentConversation.SetProgress(end - currentConversation.fileStartIndex);
             EncapsulatedData selData = conditionResult ? ifData : elseData;
             
 
