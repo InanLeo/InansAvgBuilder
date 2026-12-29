@@ -80,3 +80,29 @@ public sealed class GoldfishAudioBank : ScriptableObject
         return found;
     }
 }
+
+internal static class BankAudioBinding
+{
+    internal static AudioClip Resolve(BankSound sound)
+    {
+        AudioClip clip;
+        if (sound.ReplacementRequired)
+        {
+#if UNITY_EDITOR
+            if (FilePaths.DirectorRoot == null) return null;
+            var path = UnityEditor.AssetDatabase.GUIDToAssetPath(sound.guid);
+            if (!path.StartsWith("Assets/_Main/Editor/GoldfishPlaceholderAudio/", System.StringComparison.Ordinal) ||
+                sound.resource != BankSound.PlaceholderPrefix + sound.guid) return null;
+            clip = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+#else
+            return null;
+#endif
+        }
+        else clip = Resources.Load<AudioClip>(sound.resource);
+#if UNITY_EDITOR
+        if (clip && (!UnityEditor.AssetDatabase.TryGetGUIDAndLocalFileIdentifier(clip, out string guid, out long file) ||
+            guid != sound.guid || file != sound.localId)) return null;
+#endif
+        return clip;
+    }
+}

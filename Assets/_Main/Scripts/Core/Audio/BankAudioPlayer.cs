@@ -60,29 +60,6 @@ public sealed class BankAudioPlayer : MonoBehaviour
         if (!player.Apply(cue, schedule?.Resolve(cue))) Debug.LogError("Invalid or unavailable audio cue " + argument);
     }
 
-    internal static AudioClip Resolve(BankSound sound)
-    {
-        AudioClip clip;
-        if (sound.ReplacementRequired)
-        {
-#if UNITY_EDITOR
-            if (FilePaths.DirectorRoot == null) return null;
-            var path = UnityEditor.AssetDatabase.GUIDToAssetPath(sound.guid);
-            if (!path.StartsWith("Assets/_Main/Editor/GoldfishPlaceholderAudio/", System.StringComparison.Ordinal) ||
-                sound.resource != BankSound.PlaceholderPrefix + sound.guid) return null;
-            clip = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(path);
-#else
-            return null;
-#endif
-        }
-        else clip = Resources.Load<AudioClip>(sound.resource);
-#if UNITY_EDITOR
-        if (clip && (!UnityEditor.AssetDatabase.TryGetGUIDAndLocalFileIdentifier(clip, out string guid, out long file) ||
-            guid != sound.guid || file != sound.localId)) return null;
-#endif
-        return clip;
-    }
-
     internal static void Restore(string id, BankSound sound)
     {
         var scene = VNManager.instance;
@@ -90,7 +67,7 @@ public sealed class BankAudioPlayer : MonoBehaviour
         var channel = AudioManager.instance.TryGetChannel(sound.Channel, true);
         if (channel.activeTrack?.bankEvent == id && JsonUtility.ToJson(channel.activeTrack.definition) == JsonUtility.ToJson(sound)) return;
         channel.StopTrack(true);
-        var track = channel.PlayBank(Resolve(sound), sound);
+        var track = channel.PlayBank(BankAudioBinding.Resolve(sound), sound);
         track.volume = sound.volume;
         track.bankEvent = id;
         track.definition = sound;
@@ -126,7 +103,7 @@ public sealed class BankAudioPlayer : MonoBehaviour
             previous?.Release(false);
             return true;
         }
-        var clip = Resolve(sound);
+        var clip = BankAudioBinding.Resolve(sound);
         if (!clip) return false;
         var manager = AudioManager.instance;
         var next = new Handle { id = cue.id, sound = sound, initial = sound.Initial };

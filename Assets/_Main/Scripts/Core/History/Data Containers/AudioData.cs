@@ -66,7 +66,7 @@ namespace History
                     var sound = JsonUtility.FromJson<BankSound>(item.bankSound);
                     if (!BankCue.Identity(item.bankEvent, "evt_") || sound == null || !sound.Valid ||
                         !sound.loop || !sound.enabled || sound.Channel < 0 || sound.Channel != item.channel ||
-                        sound.resource != item.trackPath || !BankAudioPlayer.Resolve(sound)) return false;
+                        sound.resource != item.trackPath || !BankAudioBinding.Resolve(sound)) return false;
                 }
                 return true;
             }

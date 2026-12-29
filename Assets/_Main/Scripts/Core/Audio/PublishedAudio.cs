@@ -130,7 +130,7 @@ public sealed class PublishedAudio
         internal bool Check(List<string> lines)
         {
             if (chapter == null || !chapter.Valid() || body != Digest(lines) ||
-                chapter.sounds.Any(s => !BankAudioPlayer.Resolve(s))) return false;
+                chapter.sounds.Any(s => !BankAudioBinding.Resolve(s))) return false;
             rows = new();
             foreach (var entry in chapter.entries)
             {
