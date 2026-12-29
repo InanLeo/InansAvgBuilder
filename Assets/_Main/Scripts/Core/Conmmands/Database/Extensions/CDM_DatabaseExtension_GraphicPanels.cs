@@ -234,6 +234,7 @@ namespace COMMANDS
                 }
 #endif
                 var transition = graphicLayer.SetTexture(graphic as Texture, transitionSpeed, blendTex, pathToGraphic, immediate);
+                var gallery = GalleryDisplay.Observe(panel, graphicLayer, pathToGraphic, graphic as Texture, data);
                 if (!immediate)
                 {
                     // A Load can leave the old command on the stack until a later prompt.
@@ -246,6 +247,7 @@ namespace COMMANDS
                     });
                 }
                 yield return transition;
+                if (gallery != null) gallery.Complete();
             }
             else
             {

@@ -1,0 +1,31 @@
+diff --git a/Assets/_Main/Scripts/Core/IO/FilePaths.cs b/Assets/_Main/Scripts/Core/IO/FilePaths.cs
+--- a/Assets/_Main/Scripts/Core/IO/FilePaths.cs
++++ b/Assets/_Main/Scripts/Core/IO/FilePaths.cs
+@@ -13,7 +13,17 @@ public class FilePaths
+                 System.Guid.ParseExact(id, "N").ToString("N")) + "/";
+         }
+     }
+-    public static string root => DirectorRoot ?? $"{Application.dataPath}/gameData/";
++    private static string GalleryTestRoot
++    {
++        get
++        {
++            string id = UnityEditor.SessionState.GetString("Goldfish.GallerySmoke.id", "");
++            if (id == "") return null;
++            return System.IO.Path.GetFullPath("Library/GalleryQA/" +
++                System.Guid.ParseExact(id, "N").ToString("N")) + "/";
++        }
++    }
++    public static string root => DirectorRoot ?? GalleryTestRoot ?? $"{Application.dataPath}/gameData/";
+ #else
+     public static readonly string root = $"{Application.dataPath}/gameData/";
+ #endif
+@@ -60,7 +70,7 @@ public class FilePaths
+         get
+         {
+ #if UNITY_EDITOR
+-            return DirectorRoot ?? "Assets/Appdata/";
++            return DirectorRoot ?? GalleryTestRoot ?? "Assets/Appdata/";
+ #else
+             return Application.persistentDataPath + "/appdata/";
+ #endif

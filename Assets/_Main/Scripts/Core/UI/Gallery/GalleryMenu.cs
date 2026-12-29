@@ -143,10 +143,10 @@ public class GalleryMenu : MonoBehaviour
 
         previous = Arrow(-1);
         next = Arrow(1);
-        var plate = Create<Image>(root.transform, "Collection", -805, 360, 480, 84);
+        var plate = Create<Image>(root.transform, "Collection", -805, 328, 480, 145);
         plate.color = new Color(0.09f, 0.09f, 0.14f, 0.92f);
-        count = Label(plate.transform, "Count", 0, 0, 470, 38);
-        pageNumber = Label(root.transform, "Page", -805, 273, 430, 36);
+        count = Label(plate.transform, "Count", 0, 30, 470, 38);
+        pageNumber = Label(plate.transform, "Page", 0, -30, 430, 36);
         statusBar = Create<Image>(root.transform, "Contrast", 0, 0, 1500, 82);
         statusBar.color = new Color(0.09f, 0.09f, 0.14f, 0.95f);
         statusBar.raycastTarget = false;
@@ -197,6 +197,7 @@ public class GalleryMenu : MonoBehaviour
         image.texture = null;
         Show(previewPanel, false);
         Show(grid, true);
+        count.transform.parent.gameObject.SetActive(true);
         close.interactable = true;
         pageNumber.text = $"{(PageCount == 0 ? 0 : page + 1)} / {PageCount}";
         count.text = labels.collected.Replace("{0}", items.Count(e => GalleryConfig.ImageIsUnlocked(e.id)).ToString())
@@ -258,6 +259,7 @@ public class GalleryMenu : MonoBehaviour
         actionFrame = Time.frameCount;
         preview = index;
         Show(grid, false);
+        count.transform.parent.gameObject.SetActive(false);
         close.interactable = false;
         Show(previewPanel, true);
         image.texture = texture;
