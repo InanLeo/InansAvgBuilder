@@ -1,5 +1,7 @@
 using System;
 using System.Linq;
+using System.Collections.Generic;
+using Role = Goldfish.Narrative.Editor.WorkbenchShotIndex.Role;
 using UnityEditor;
 using UnityEngine;
 using static Goldfish.Narrative.Editor.WorkbenchManuscript;
@@ -35,36 +37,78 @@ namespace Goldfish.Narrative.Editor
             next = null;
             replaceAll = false;
             sideScroll = textScroll = Vector2.zero;
-            GUI.FocusControl(null);
+            if (Event.current != null) GUI.FocusControl(null);
             Repaint();
         }
 
+        private Dictionary<string, Role> roles;
+        private string[] roleFilters;
+        private string rawSummary;
+        private void CountRoles()
+        {
+            if (Doc.lines.Count > 0) catalog ??= new WorkbenchCatalog();
+            roles = Doc.lines.ToDictionary(x => x.id, x => WorkbenchShotIndex.Classify(Doc.id, x, catalog));
+            int Count(Role role) => roles.Values.Count(r => r == role);
+            int commands = 0, quoted = 0, other = 0;
+            foreach (var row in Doc.lines.Where(x => x.kind == "原文"))
+            {
+                try
+                {
+                    if (catalog.Commands.Project("Director/Scene", Math.Max(1, row.original), row.raw).Count > 0 &&
+                        !DIALOGUE.DialogueParser.Parse(row.raw).hasDialogue) { commands++; continue; }
+                }
+                catch (Exception e) when (e is not OutOfMemoryException) { /* Retain unclassified source. */ }
+                if (row.raw.Count(c => c == '"') >= 2) quoted++;
+                else other++;
+            }
+            roleFilters = new[] { $"全部 {roles.Count}", $"已分角 {Count(Role.Cast)}", $"旁白／内心 {Count(Role.Narration)}",
+                $"待分角 {Count(Role.Pending)}", $"原称呼待核 {Count(Role.Source)}", $"保留原文 {commands + quoted + other}", "镜头" };
+            summary = string.Join("  ·  ", roleFilters.Skip(1).Take(5));
+            rawSummary = $"原指令 {commands} · 含引号原文 {quoted} · 其他原文 {other}（均未执行）";
+        }
+
+        private string RoleLabel(Line row) => roles[row.id] switch
+        {
+            Role.Source => "原称呼待核" + (row.actor == "" ? "" : " · " + row.actor),
+            Role.Narration => row.narrationConfirmed ? "旁白／内心 · 已确认" : "旁白／内心",
+            _ => row.Label
+        };
+
+        private bool Confirmed(Line row) => roles[row.id] is Role.Cast or Role.Narration;
         private bool Visible(Line row) => filter switch
         {
-            1 => row.pendingCast,
-            2 => row.kind == "原文",
-            3 => row.slots.Length != 0,
+            >= 1 and <= 4 => roles[row.id] == (Role)filter,
+            5 => row.kind == "原文",
+            6 => row.slots.Length != 0,
             _ => true
         };
 
+        private void SelectFilter(int value)
+        {
+            bool repeat = filter == value;
+            filter = value;
+            page = 0;
+            rowsScroll = Vector2.zero;
+            int match = Doc.lines.FindIndex(repeat ? Math.Min(cursor, Doc.lines.Count) : 0, Visible);
+            if (match < 0) match = Doc.lines.FindIndex(Visible);
+            if (match >= 0) Jump(filter == 0 ? cursor - 1 : match);
+        }
+
         private void DrawRows()
         {
+            void Chip(int n)
+            {
+                var label = new GUIContent(roleFilters[n], n == 5 ? rawSummary : "筛选 · 再点一次跳到下一处");
+                if (GUILayout.Toggle(filter == n, label, EditorStyles.miniButton, GUILayout.ExpandWidth(true)) != (filter == n))
+                    SelectFilter(n);
+            }
+            using (new EditorGUILayout.HorizontalScope())
+                for (int n = 1; n <= 4; n++) Chip(n);
             using (new EditorGUILayout.HorizontalScope())
             {
-                int value = GUILayout.Toolbar(filter, new[] { "全部", "待分角", "原文待核", "镜头" });
-                if (value != filter)
-                {
-                    filter = value;
-                    page = 0;
-                    rowsScroll = Vector2.zero;
-                    int match = Doc.lines.FindIndex(Visible);
-                    if (match >= 0) Jump(filter == 0 || Visible(Doc.lines[cursor - 1]) ? cursor - 1 : match);
-                }
-                if (position.width > 1200 && GUILayout.Button("下处待分角"))
-                {
-                    int target = Doc.lines.FindIndex(Math.Min(cursor, Doc.lines.Count), x => x.pendingCast);
-                    Jump(target < 0 ? Doc.lines.FindIndex(x => x.pendingCast) : target);
-                }
+                Chip(0);
+                Chip(5);
+                Chip(6);
                 originalSearch = EditorGUILayout.DelayedIntField(originalSearch, GUILayout.Width(36));
                 if (GUILayout.Button("找原行"))
                 {
@@ -74,6 +118,7 @@ namespace Goldfish.Narrative.Editor
                     else notice = "缺少唯一来源记录，请按行身份核对。";
                 }
             }
+            if (filter == 5) GUILayout.Label(rawSummary, EditorStyles.wordWrappedMiniLabel);
             var visible = Enumerable.Range(0, Doc.lines.Count).Where(i => Visible(Doc.lines[i])).ToList();
             int previous = page;
             Pager(ref page, visible.Count);
@@ -95,8 +140,7 @@ namespace Goldfish.Narrative.Editor
             {
                 var row = Doc.lines[i];
                 Index.Shots.TryGetValue(i, out var shot);
-                string role = Index.Origins[i]?.NeedsCastReview == true && row.actor == "" && !row.pendingCast
-                    ? "空角色 · 需核对原称呼" : row.Label;
+                string role = RoleLabel(row);
                 string audio = row.sounds.Count == 0 ? "" : "♪ " + row.sounds.Count + "  ";
                 int original = Index.Origins[i]?.Row ?? row.original;
                 string positionLabel = original > 0 ? $"原{original} · 稿{i + 1}" : Index.Positions[i];
@@ -129,8 +173,8 @@ namespace Goldfish.Narrative.Editor
                         if (GUILayout.Button(new GUIContent("镜头 " + (item.Index + 1), item.Label))) Jump(item.Index);
                 sourceDetails = GUILayout.Toggle(sourceDetails, "来源详情", "Button");
             }
-            if (Index.Origins[index]?.NeedsCastReview == true && row.actor == "" && !row.pendingCast)
-                GUILayout.Label("原文有答话，当前角色为空。请人工核对称呼。", EditorStyles.helpBox);
+            if (roles[row.id] == Role.Source)
+                GUILayout.Label("原称呼待核 · 请核对已知角色，或明确确认旁白／内心。", EditorStyles.helpBox);
             if (Doc.baseline != "" && row.original > 0 && row.Speech && row.origin == "")
                 GUILayout.Label("本句无已核对的来源绑定，工作稿键仅供编辑。", EditorStyles.helpBox);
             if (sourceDetails)

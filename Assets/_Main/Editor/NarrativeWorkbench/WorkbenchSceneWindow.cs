@@ -107,7 +107,7 @@ namespace Goldfish.Narrative.Editor
             int original = script.Beats[Mathf.Clamp(line - 1, 0, script.Beats.Count - 1)].Row.sourceLine;
             int target = original > 0 ? Doc.lines.FindIndex(x => x.original == original) + 1 : line;
             Reset(target);
-            notice = !current ? "已建立中文章节工作稿。原文件保留不动。" :
+            notice = !current ? "已打开源章。原文件保留不动。" :
                 script.Draft.Changed ? "已定位已有工作稿。剧本栏另有改动，未覆盖工作稿，请逐项核对。" : "已定位已有工作稿。";
         }
 
@@ -155,7 +155,8 @@ namespace Goldfish.Narrative.Editor
             cursor = Mathf.Clamp(cursor, 1, max);
             page = Mathf.Clamp(page, 0, (max - 1) / Block);
             hasUnsavedChanges = draft.Dirty && (draft.persisted || string.IsNullOrEmpty(Doc.baseline) || draft.Revision != draft.before);
-            summary = $"{rows.Count} 行  ·  旁白／内心 {rows.Count(x => x.Speech && x.actor == "" && !x.pendingCast)}  ·  待分角 {rows.Count(x => x.pendingCast)}  ·  原文待核 {rows.Count(x => x.kind == "原文")}";
+            CountRoles();
+            if (rows.Count == 0 || !Visible(rows[cursor - 1])) filter = 0;
             journalStale = false;
             if (Doc.document != "" && WorkbenchLocaleChapter.Scope(Doc.document) is string scope)
             {
@@ -202,6 +203,10 @@ namespace Goldfish.Narrative.Editor
             menu.ShowAsContext();
         }
 
+        private string SaveStatus => saveError == draft.Revision ? "保存未完成 · 保留当前修改" :
+            hasUnsavedChanges ? "工作稿 · 有未保存修改" : draft.persisted ? "工作稿 · 已保存" :
+            !string.IsNullOrEmpty(Doc.baseline) ? "源章浏览 · 未修改" : "新工作稿 · 未修改";
+
         private void OnGUI()
         {
             if (WorkbenchLocalPreview.Active && WorkbenchLocalPreview.Mode is "score" or "sceneAudio" or "art" or "draft")
@@ -225,12 +230,11 @@ namespace Goldfish.Narrative.Editor
                 if (Bar("撤销")) Undo.PerformUndo();
                 if (Bar("重做")) Undo.PerformRedo();
                 GUILayout.FlexibleSpace();
-                if (position.width >= 1040) GUILayout.Label(summary, EditorStyles.miniLabel);
+                if (position.width >= 1160) GUILayout.Label(summary, EditorStyles.miniLabel);
                 if (Bar("音频库")) WorkbenchAudioBankWindow.Open();
             }
             if (!showImport && WorkingTools()) return;
-            string state = saveError == draft.Revision ? "保存未完成" : draft.Dirty || !draft.persisted ? "未保存" : "已保存";
-            string status = $"{Doc.title}  ·  修订 {revisionLabel}  ·  {state}";
+            string status = $"{Doc.title}  ·  修订 {revisionLabel}  ·  {SaveStatus}";
             GUILayout.Label(new GUIContent(status + "      " + Capability(), status + "\n" + summary + "\n" + Capability()), EditorStyles.miniLabel);
             if (showImport) ImportPanel();
             else if (diff != null) Changes();
@@ -369,7 +373,7 @@ namespace Goldfish.Narrative.Editor
             var row = Doc.lines[cursor - 1];
             if (row.Speech)
             {
-                GUILayout.Label(row.Label + " · 中文正文", EditorStyles.boldLabel);
+                GUILayout.Label(RoleLabel(row) + " · 中文正文", EditorStyles.boldLabel);
                 GUI.SetNextControlName(row.id);
                 string text = EditorGUILayout.DelayedTextField(row.body);
                 if (text != row.body) Act(() =>
@@ -412,7 +416,7 @@ namespace Goldfish.Narrative.Editor
                 if (GUILayout.Button("清除分角")) Set("", null);
             }
             CastTools();
-            GUILayout.Label($"{Index.Positions[cursor - 1]}  ·  {row.Label}  {row.Review}", EditorStyles.boldLabel);
+            GUILayout.Label($"{Index.Positions[cursor - 1]}  ·  {RoleLabel(row)}  {row.Review}", EditorStyles.boldLabel);
             if (row.slots.Length == 0 || (details = EditorGUILayout.Foldout(details, "原始命令（转场以当前槽为准）")))
                 GUILayout.Label(row.raw, EditorStyles.wordWrappedLabel);
             if (row.Speech)
@@ -423,7 +427,8 @@ namespace Goldfish.Narrative.Editor
             }
             else if (row.kind == "原文")
             {
-                EditorGUILayout.HelpBox("保留原始标注，不带入游戏。核对后可填写纯对白，原文仍会保留。", MessageType.Warning);
+                GUILayout.Label(row.raw, EditorStyles.wordWrappedLabel);
+                EditorGUILayout.HelpBox("保留原文 · 此处不执行指令。只在核对后填写纯对白。", MessageType.Info);
                 string body = EditorGUILayout.DelayedTextField("确认为旁白／内心正文", "");
                 if (body != "") Act(() =>
                 {
@@ -433,6 +438,7 @@ namespace Goldfish.Narrative.Editor
                         var pick = v.lines[cursor - 1];
                         pick.body = body;
                         pick.kind = "对白";
+                        pick.narrationConfirmed = true;
                         pick.key = WorkbenchLocaleSet.New("gf.dlg.");
                     });
                     Rebuild();

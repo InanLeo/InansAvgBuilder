@@ -196,7 +196,7 @@ namespace Goldfish.Narrative.Editor
                 {
                     if (GUILayout.Button("新框")) SelectNote(null, at);
                     if (GUILayout.Button(artSelection == null ? "添加标注" : "应用修改")) Act(() => SaveArt(shot, image));
-                    if (Doc.lines[at].Speech && !Doc.lines[at].pendingCast && live.Count == 1 && GUILayout.Button("单句静图审阅"))
+                    if (Confirmed(Doc.lines[at]) && live.Count == 1 && GUILayout.Button("单句静图审阅"))
                         Act(() => WorkbenchArtPreview.Start(Doc, Index, shot, at, catalog, showNotes: showArt));
                 }
             }

@@ -182,6 +182,7 @@ namespace Goldfish.Narrative.Editor
                 {
                     if (!line.Speech || unassigned && (line.actor != "" || line.original > 0)) continue;
                     line.pendingCast = false;
+                    line.narrationConfirmed = false;
                     line.castNote = "";
                     line.actor = b == null || n % 2 == 0 ? a : b;
                     n++;

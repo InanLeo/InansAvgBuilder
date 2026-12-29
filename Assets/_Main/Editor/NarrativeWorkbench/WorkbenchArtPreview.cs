@@ -30,7 +30,7 @@ namespace Goldfish.Narrative.Editor
             WorkbenchShotIndex.Shot shot, int at, WorkbenchCatalog catalog, bool full = false, bool showNotes = true)
         {
             var line = doc.lines[at];
-            Require(!WorkbenchLocalPreview.Active && !line.pendingCast && line.Speech, "请选择已确认角色或旁白的对白。");
+            Require(!WorkbenchLocalPreview.Active && WorkbenchShotIndex.Classify(doc.id, line, catalog) is (WorkbenchShotIndex.Role.Cast or WorkbenchShotIndex.Role.Narration), "请选择已确认角色或旁白的对白。");
             var lines = full ? WorkbenchLocalPreview.Select(doc, at + 1) :
                 new List<string> { WorkbenchSceneImport.Speech(line, catalog, true) };
             Require(full || line.body.IndexOfAny(new[] { '{', '}', '$', '<', '>' }) < 0,

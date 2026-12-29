@@ -138,7 +138,7 @@ namespace Goldfish.Narrative.Editor
                     if (showArt) DrawNotes(WorkbenchArtNote.Fit(rect, current), shot, at);
                 }
             }
-            GUILayout.Label($"{Index.Positions[at]}   ·   {row.Label}" +
+            GUILayout.Label($"{Index.Positions[at]}   ·   {RoleLabel(row)}" +
                 (row.sounds.Count > 0 ? " · 声音未执行" : "") + (raw ? " · 原始字符，不执行指令" : ""), EditorStyles.boldLabel);
             using (var scroll = new EditorGUILayout.ScrollViewScope(textScroll, raw ? GUILayout.ExpandHeight(true) :
                 GUILayout.Height(Mathf.Clamp(position.height * .18f, 54, 150))))
@@ -159,7 +159,7 @@ namespace Goldfish.Narrative.Editor
             using (new EditorGUI.DisabledScope(back < 0))
                 if (GUILayout.Button(raw ? "上一行" : "上一句")) Move(back);
             int pending = Doc.lines.Count(x => x.kind == "原文");
-            if (!raw && !playing && pending > 0 && GUILayout.Button($"逐行读待核原文（{pending}）"))
+            if (!raw && !playing && pending > 0 && GUILayout.Button($"逐行读保留原文（{pending}）"))
             {
                 originalMode = true;
                 Jump(Doc.lines.FindIndex(x => x.kind == "原文"));

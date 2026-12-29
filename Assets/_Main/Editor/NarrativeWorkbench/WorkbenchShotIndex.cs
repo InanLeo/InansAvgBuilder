@@ -66,6 +66,17 @@ namespace Goldfish.Narrative.Editor
             return source;
         }
 
+        internal enum Role { Other, Cast, Narration, Pending, Source }
+        internal static Role Classify(string scene, Line row, WorkbenchCatalog catalog)
+        {
+            if (!row.Speech) return Role.Other;
+            if (row.pendingCast) return Role.Pending;
+            if (row.actor == "narrator") return Role.Narration;
+            if (row.actor != "") return Known(catalog, row.actor) ? Role.Cast : Role.Source;
+            return !row.narrationConfirmed && Resolve(scene, row)?.NeedsCastReview == true
+                ? Role.Source : Role.Narration;
+        }
+
         internal sealed class Shot
         {
             internal int Index, First = -1, Last = -1;

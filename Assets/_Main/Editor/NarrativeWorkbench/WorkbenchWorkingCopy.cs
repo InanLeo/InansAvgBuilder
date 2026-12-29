@@ -77,9 +77,10 @@ namespace Goldfish.Narrative.Editor
                     var next = change.Incoming;
                     next.original = prior.original;
                     next.sounds = prior.sounds;
-                    if (prior.pendingCast && next.Speech && next.actor == "")
+                    if ((prior.pendingCast || prior.narrationConfirmed) && next.Speech && next.actor == "")
                     {
-                        next.pendingCast = true;
+                        next.pendingCast = prior.pendingCast;
+                        next.narrationConfirmed = prior.narrationConfirmed;
                         next.castNote = prior.castNote;
                     }
                     next.pairedAudioUnit = prior.pairedAudioUnit;
@@ -151,7 +152,7 @@ namespace Goldfish.Narrative.Editor
             var row = Doc.lines[cursor - 1];
             LocationTools(row);
             if (workingTab == 0) { Detail(); return; }
-            GUILayout.Label($"第 {cursor} 行 · {row.Label}", EditorStyles.boldLabel);
+            GUILayout.Label($"第 {cursor} 行 · {RoleLabel(row)}", EditorStyles.boldLabel);
             if (workingTab == 6) { DrawArt(); return; }
             if (workingTab == 5) { AudioDetail(row); return; }
             if (workingTab == 1) { DrawSlot(row); return; }

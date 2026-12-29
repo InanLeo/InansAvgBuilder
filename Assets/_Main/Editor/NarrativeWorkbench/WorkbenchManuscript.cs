@@ -47,14 +47,14 @@ namespace Goldfish.Narrative.Editor
             public string key = "", origin = "", sourceBody = "", sourceActor = "", sourceVersion = "", targetVersion = "";
             public string english = "", layout = "", sourceSlot = "";
             public int original;
-            public bool pendingCast;
+            public bool pendingCast, narrationConfirmed;
             public string castNote = "", importSource = "";
             public int importRow;
             public Slot[] slots = Array.Empty<Slot>();
             public List<BankCue> sounds = new();
             public string pairedAudioUnit = "";
             internal bool Speech => kind == "对白";
-            internal string Label => !Speech ? kind == "原文" ? "原文待核" : kind :
+            internal string Label => !Speech ? kind == "原文" ? "保留原文" : kind :
                 pendingCast ? "待分角 " + castNote : actor.Length == 0 ? "旁白／内心" : actor;
             internal string Render => Speech ? $"{actor} \"{body}\"".TrimStart() : raw;
             internal string Review => !Speech ? "" : origin.Length == 0 ? "场景独立键" :
@@ -155,6 +155,7 @@ namespace Goldfish.Narrative.Editor
             foreach (var line in rows)
             {
                 line.pendingCast = pending;
+                line.narrationConfirmed = !pending;
                 line.castNote = pending ? note.Trim() : "";
             }
         }
@@ -253,6 +254,7 @@ namespace Goldfish.Narrative.Editor
             {
                 Require(row != null && Token(row.id, "line.") && ids.Add(row.id) && row.raw != null && row.actor != null &&
                     (!row.pendingCast || row.Speech && row.actor == "") &&
+                    (!row.narrationConfirmed || row.Speech && row.actor == "" && !row.pendingCast) &&
                     (row.castNote?.Length ?? 0) <= 64 && row.body != null && row.origin != null && row.slots != null && row.slots.Length <= 1 &&
                     (row.origin == "" || ids.Add(row.origin)) && (!row.Speech || Token(row.key, "gf.dlg.") && ids.Add(row.key)) &&
                     row.slots.All(s => Valid(s) && !row.Speech && (s.plate == "" || ids.Contains(s.plate))),
@@ -327,7 +329,7 @@ namespace Goldfish.Narrative.Editor
             string Show(WorkbenchManuscript.Line line, WorkbenchManuscript doc)
             {
                 string events = string.Concat(line.sounds.Select(WorkbenchAudioScore.Describe));
-                if (line.slots.Length == 0) return (line.pendingCast ? line.Label + " · " : "") + line.Render + events;
+                if (line.slots.Length == 0) return (line.pendingCast ? line.Label + " · " : line.narrationConfirmed ? "已确认旁白／内心 · " : "") + line.Render + events;
                 var slot = line.slots[0];
                 var card = doc.cards.SingleOrDefault(c => c.id == slot.plate);
                 return events + WorkbenchSceneMedia.Describe(slot) + " · " + (card == null ? slot.media :

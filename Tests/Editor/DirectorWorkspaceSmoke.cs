@@ -17,6 +17,87 @@ namespace Goldfish.Narrative.Editor
             if (!ok) throw new InvalidOperationException(tag);
         }
 
+        public static string CheckAuthorReview()
+        {
+            var w = CreateInstance<WorkbenchSceneWindow>();
+            string temp = null;
+            try
+            {
+                w.catalog = new WorkbenchCatalog();
+                var entries = w.DirectoryEntries();
+                var counts = new List<string>();
+                var rawCounts = new[] { 232, 124, 124, 161 };
+                for (int i = 0; i < 4; i++)
+                {
+                    entries[i].open();
+                    int raw = w.Doc.lines.Count(r => r.kind == "原文");
+                    CheckUX(raw == rawCounts[i] && w.SaveStatus == "源章浏览 · 未修改" && !w.hasUnsavedChanges, "Browse " + i);
+                    counts.Add(raw + "/" + w.rawSummary);
+                    w.draft.Change("检查切换保护", doc => doc.title += " QA");
+                    w.Rebuild();
+                    CheckUX(w.hasUnsavedChanges && w.SaveStatus.Contains("未保存"), "Dirty");
+                    Undo.PerformUndo();
+                    CheckUX(!w.hasUnsavedChanges && w.SaveStatus == "源章浏览 · 未修改", "Undo browse");
+                }
+                var ids = new[] { "A01", "A02", "A03", "A05" };
+                var narration = new[] { 8, 12, 18, 0 };
+                var review = new[] { "", "21,23,27", "13,19", "" };
+                for (int i = 0; i < ids.Length; i++)
+                {
+                    entries.Single(e => e.title.StartsWith(ids[i])).open();
+                    CheckUX(w.SaveStatus == "工作稿 · 已保存", "saved");
+                    w.SelectFilter(2);
+                    CheckUX(w.Doc.lines.Count(w.Visible) == narration[i], ids[i] + " narration " + w.summary);
+                    w.SelectFilter(4);
+                    var unresolved = w.Doc.lines.Where(w.Visible).ToArray();
+                    var matches = string.Join(",", unresolved.Select(r => WorkbenchShotIndex.Resolve(w.Doc.id, r).Row));
+                    CheckUX(matches == review[i], ids[i] + " origins " + matches);
+                    counts.Add(ids[i] + " " + w.summary);
+                    foreach (var r in unresolved)
+                    {
+                        CheckUX(w.Doc.lines[w.cursor - 1] == r && !w.Confirmed(r) && r.actor == "", "Next unresolved");
+                        w.SelectFilter(4);
+                    }
+                    if (unresolved.Length == 0) continue;
+                    int at = w.cursor;
+                    string original = w.draft.Revision;
+                    w.draft.Change("检查待分角", d => d.MarkCast(at, at, true, "QA"));
+                    w.Rebuild();
+                    w.SelectFilter(3);
+                    CheckUX(w.Doc.lines.Count(w.Visible) == 1 && w.cursor == at, "Pending");
+                    w.draft.Change("检查确认旁白", d => d.MarkCast(at, at, false, ""));
+                    w.Rebuild();
+                    var copy = JsonUtility.FromJson<WorkbenchManuscript>(w.draft.Revision);
+                    CheckUX(WorkbenchShotIndex.Classify(copy.id, copy.lines[at - 1], w.catalog) ==
+                        WorkbenchShotIndex.Role.Narration && w.Confirmed(w.Doc.lines[at - 1]), "Confirmed");
+                    Undo.PerformUndo();
+                    Undo.PerformUndo();
+                    CheckUX(w.draft.Revision == original && !w.hasUnsavedChanges && !w.Confirmed(w.Doc.lines[at - 1]), "Undo choice");
+                    WorkbenchSceneImport.Assign(w.draft, at, at, "Yuri", null, false);
+                    w.Rebuild();
+                    CheckUX(w.Confirmed(w.Doc.lines[at - 1]), "Manual existing speaker");
+                    Undo.PerformUndo();
+                    CheckUX(w.draft.Revision == original, "Undo cast");
+                    // Save only a disposable scene with a fresh identity, never a reviewed draft.
+                    var sample = new WorkbenchManuscript();
+                    sample.lines.Add(copy.lines[at - 1]);
+                    w.draft.Begin(sample);
+                    temp = w.draft.Save();
+                    w.draft.Open(temp);
+                    CheckUX(w.Doc.lines.Single().narrationConfirmed && !w.draft.Dirty, "Reopen");
+                    File.Delete(temp);
+                    temp = null;
+                    w.Reset(1);
+                }
+                return string.Join(" | ", counts);
+            }
+            finally
+            {
+                if (temp != null) File.Delete(temp);
+                DestroyImmediate(w);
+            }
+        }
+
         public static string TestUX(bool play)
         {
             var w = CreateInstance<WorkbenchSceneWindow>();
