@@ -43,15 +43,16 @@ namespace Goldfish.Narrative.Editor
 
         private Dictionary<string, Role> roles;
         private string[] roleFilters;
-        private string rawSummary;
+        private string rawSummary, emptySourceHint;
         private void CountRoles()
         {
             if (Doc.lines.Count > 0) catalog ??= new WorkbenchCatalog();
             roles = Doc.lines.ToDictionary(x => x.id, x => WorkbenchShotIndex.Classify(Doc.id, x, catalog));
             int Count(Role role) => roles.Values.Count(r => r == role);
-            int commands = 0, quoted = 0, other = 0;
+            int commands = 0, quoted = 0, other = 0, named = 0;
             foreach (var row in Doc.lines.Where(x => x.kind == "原文"))
             {
+                if (RawRole.IsMatch(row.raw.Trim())) named++;
                 try
                 {
                     if (catalog.Commands.Project("Director/Scene", Math.Max(1, row.original), row.raw).Count > 0 &&
@@ -61,15 +62,19 @@ namespace Goldfish.Narrative.Editor
                 if (row.raw.Count(c => c == '"') >= 2) quoted++;
                 else other++;
             }
+            int preserved = commands + quoted + other;
+            emptySourceHint = "已识别对白中没有待核称呼。" + (named > 0
+                ? $"另有 {named} 行保留原文带称呼，请在「试读 → 连续读原文」中核对。"
+                : preserved > 0 ? $"另有 {preserved} 行保留原文，可单独查看。" : "");
             roleFilters = new[] { $"全部 {roles.Count}", $"已分角 {Count(Role.Cast)}", $"旁白／内心 {Count(Role.Narration)}",
-                $"待分角 {Count(Role.Pending)}", $"原称呼待核 {Count(Role.Source)}", $"保留原文 {commands + quoted + other}", "镜头" };
+                $"待分角 {Count(Role.Pending)}", $"对白称呼待核 {Count(Role.Source)}", PreservedCount(preserved, named), "镜头" };
             summary = string.Join("  ·  ", roleFilters.Skip(1).Take(5));
             rawSummary = $"原指令 {commands} · 含引号原文 {quoted} · 其他原文 {other}（均未执行）";
         }
 
         private string RoleLabel(Line row) => roles[row.id] switch
         {
-            Role.Source => "原称呼待核" + (row.actor == "" ? "" : " · " + row.actor),
+            Role.Source => "对白称呼待核" + (row.actor == "" ? "" : " · " + row.actor),
             Role.Narration => row.narrationConfirmed ? "旁白／内心 · 已确认" : "旁白／内心",
             _ => row.Label
         };
@@ -120,6 +125,8 @@ namespace Goldfish.Narrative.Editor
             }
             if (filter == 5) GUILayout.Label(rawSummary, EditorStyles.wordWrappedMiniLabel);
             var visible = Enumerable.Range(0, Doc.lines.Count).Where(i => Visible(Doc.lines[i])).ToList();
+            if (filter == (int)Role.Source && visible.Count == 0)
+                GUILayout.Label(emptySourceHint, EditorStyles.helpBox);
             int previous = page;
             Pager(ref page, visible.Count);
             if (previous != page) { rowsScroll = Vector2.zero; follow = false; }
@@ -174,7 +181,7 @@ namespace Goldfish.Narrative.Editor
                 sourceDetails = GUILayout.Toggle(sourceDetails, "来源详情", "Button");
             }
             if (roles[row.id] == Role.Source)
-                GUILayout.Label("原称呼待核 · 请核对已知角色，或明确确认旁白／内心。", EditorStyles.helpBox);
+                GUILayout.Label("对白称呼待核 · 请核对已知角色，或明确确认旁白／内心。", EditorStyles.helpBox);
             if (Doc.baseline != "" && row.original > 0 && row.Speech && row.origin == "")
                 GUILayout.Label("本句无已核对的来源绑定，工作稿键仅供编辑。", EditorStyles.helpBox);
             if (sourceDetails)

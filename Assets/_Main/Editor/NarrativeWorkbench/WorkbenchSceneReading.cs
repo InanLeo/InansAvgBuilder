@@ -44,6 +44,9 @@ namespace Goldfish.Narrative.Editor
         private string rawCounts;
         private static readonly Regex RawRole = new(@"^([\p{L}\p{N}_.-]{1,40})\s+""([^""{}<>$]+)""$");
 
+        private static string PreservedCount(int total, int named) =>
+            named > 0 ? $"保留原文 {total}（带称呼 {named}）" : $"保留原文 {total}";
+
         private void OpenRaw(int from, int to)
         {
             rawBack = cursor;
@@ -60,8 +63,9 @@ namespace Goldfish.Narrative.Editor
             rawGroups = new[] { "按原序阅读" }.Concat(groups.Select(g => g.Key)).ToArray();
             rawOptions = new[] { "全部 " + rawRows.Length }.Concat(groups.Select(g => $"{g.Key} · {g.Count()} 行")).ToArray();
             int Count(string kind) => rawRows.Count(r => Doc.lines[r.index].kind == kind);
-            int labels = groups.Sum(g => g.Count());
-            rawCounts = $"稿 {from}–{to}    已识别对白 {Count("对白")}    原称呼待核 {labels}    空行 {Count("空行")}    其他 {rawRows.Length - labels - Count("对白") - Count("空行")}";
+            int spoken = Count("对白"), preserved = Count("原文"), blank = Count("空行");
+            rawCounts = $"稿 {from}–{to}    已识别对白 {spoken}    {PreservedCount(preserved, groups.Sum(g => g.Count()))}" +
+                $"    空行 {blank}    其他 {rawRows.Length - spoken - preserved - blank}";
             ChooseGroup(0);
         }
 
