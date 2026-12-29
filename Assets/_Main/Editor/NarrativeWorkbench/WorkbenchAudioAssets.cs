@@ -18,14 +18,20 @@ namespace Goldfish.Narrative.Editor
             .Select(AssetDatabase.GUIDToAssetPath).Where(p => p.Contains("/Resources/") &&
                 AssetImporter.GetAtPath(p) is AudioImporter).OrderBy(p => p, StringComparer.Ordinal);
 
+        internal const string PlaceholderFolder = "Assets/_Main/Editor/GoldfishPlaceholderAudio/";
+        internal static string Display(BankSound sound) =>
+            (sound.ReplacementRequired ? "待替换 · " : "") + sound.title;
+
         internal static void Bind(BankSound sound, AudioClip clip)
         {
             string path = AssetDatabase.GetAssetPath(clip);
-            Require(clip && path.StartsWith("Assets/", StringComparison.Ordinal) && path.Contains("/Resources/") &&
+            bool temporary = path.StartsWith(PlaceholderFolder, StringComparison.Ordinal);
+            Require(clip && (temporary || path.StartsWith("Assets/", StringComparison.Ordinal) &&
+                path.Contains("/Resources/") && !path.Contains("/Editor/")) &&
                 AssetImporter.GetAtPath(path) is AudioImporter && AssetDatabase.IsMainAsset(clip),
                 "请选择项目资源目录 Resources 下独立导入的声音文件。");
             Require(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(clip, out sound.guid, out sound.localId), "无法核对素材身份。");
-            sound.resource = WorkbenchCatalog.Key(path);
+            sound.resource = temporary ? BankSound.PlaceholderPrefix + sound.guid : WorkbenchCatalog.Key(path);
         }
 
         internal static BankSound Create(AudioClip clip)
@@ -45,15 +51,20 @@ namespace Goldfish.Narrative.Editor
             if (!sound.Valid) return "名称、身份、分类或默认参数无效";
             string path = AssetDatabase.GUIDToAssetPath(sound.guid);
             if (string.IsNullOrEmpty(path)) return "素材已丢失";
-            if (WorkbenchCatalog.Key(path) != sound.resource) return "素材路径已变化，请核对后重新绑定";
-            if (catalog.AssetPath<AudioClip>("", sound.resource) != path) return "资源键缺失或不唯一";
+            if (sound.ReplacementRequired)
+            {
+                if (!path.StartsWith(PlaceholderFolder, StringComparison.Ordinal) ||
+                    sound.resource != BankSound.PlaceholderPrefix + sound.guid) return "占位音绑定已变化";
+            }
+            else if (path.Contains("/Editor/") || WorkbenchCatalog.Key(path) != sound.resource ||
+                catalog.AssetPath<AudioClip>("", sound.resource) != path) return "资源键缺失、已变化或不唯一";
             var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(path);
             return clip && AssetDatabase.TryGetGUIDAndLocalFileIdentifier(clip, out string guid, out long localId) &&
                 guid == sound.guid && localId == sound.localId ? null : "素材子身份不匹配";
         }
 
         internal static string Summary(BankSound s) => s == null ? "音频身份缺失" :
-            $"{Kinds[(int)s.kind]} · {s.title} · 第 {s.revision} 版{(s.enabled ? "" : " · 已停用")}\n" +
+            $"{Kinds[(int)s.kind]} · {Display(s)} · 第 {s.revision} 版{(s.enabled ? "" : " · 已停用")}\n" +
             $"{(s.loop ? "循环" : "一次")}    音量 {s.Initial:0.##} → {s.volume:0.##}    音高 {s.pitch:0.##}    " +
             $"淡入 {s.fadeIn:0.##} 秒    淡出 {s.fadeOut:0.##} 秒    " +
             (s.Channel < 0 ? $"并发 {s.limit}" : s.kind == BankKind.Music ? "主音乐" : Layers[s.layer]);

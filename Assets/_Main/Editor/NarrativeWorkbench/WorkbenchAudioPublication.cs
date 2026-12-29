@@ -173,6 +173,7 @@ namespace Goldfish.Narrative.Editor
                     var s = bank.Find(e.sound);
                     Require(s != null && s.enabled && s.kind == e.kind && Problem(s, catalog) == null, "声音条目无法解析 · " + e.sound);
                     var pin = new BankCue();
+                    Require(!s.ReplacementRequired, $"稿{doc.lines.IndexOf(row) + 1} · {Display(s)} · 占位音禁止正式发布");
                     Pin(pin, s);
                     Require(e.bankRevision == pin.bankRevision && e.soundRevision == pin.soundRevision && e.binding == pin.binding,
                         $"第 {row.original} 行库版本或素材发生变化，请核对后更新引用版本。");

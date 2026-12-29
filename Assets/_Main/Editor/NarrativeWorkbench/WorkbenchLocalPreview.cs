@@ -165,6 +165,7 @@ namespace Goldfish.Narrative.Editor
                 var game = DialogueSystem.instance;
                 if (!started) return;
                 if (!game || !game.isRunningConversation) { Stop(); return; }
+                WorkbenchArtPreview.Tick(game);
                 Observe?.Invoke(game);
             }
             catch (Exception error) { Debug.LogException(error); Stop(); }
@@ -179,6 +180,7 @@ namespace Goldfish.Narrative.Editor
 
         private static void Cleanup()
         {
+            WorkbenchArtPreview.Clear();
             EditorApplication.update -= Tick;
             VNManager.DirectorPreview = null;
             var previous = SessionState.GetString(Key + ".previous", "");
@@ -207,7 +209,13 @@ namespace Goldfish.Narrative.Editor
         partial void DeliveryTools()
         {
             using (new EditorGUI.DisabledScope(!GameEligible))
-                if (Bar("Game View 预览")) Act(() => WorkbenchLocalPreview.Start(WorkbenchLocalPreview.Select(Doc, cursor), "draft"));
+                if (Bar("Game View 预览")) Act(() =>
+                {
+                    var shot = CurrentShot(cursor - 1);
+                    if (showArt && shot?.Image && Doc.annotations.Any(n => n.Covers(Doc, Index, shot, cursor - 1)))
+                        WorkbenchArtPreview.Start(Doc, Index, shot, cursor - 1, catalog, true);
+                    else WorkbenchLocalPreview.Start(WorkbenchLocalPreview.Select(Doc, cursor), "draft");
+                });
             PublicationTools();
         }
         partial void PublicationTools();

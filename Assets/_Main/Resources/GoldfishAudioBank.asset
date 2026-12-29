@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afaa86cade56b0846ac9a034890b9109, type: 3}
   m_Name: GoldfishAudioBank
   m_EditorClassIdentifier: Assembly-CSharp::GoldfishAudioBank
-  revision: 1
+  revision: 2
   sounds:
   - id: aud_545e8e2e98da4493998d88d4284227ab
     title: RainyMood
@@ -655,6 +655,114 @@ MonoBehaviour:
     layer: 0
     limit: 4
     kind: 3
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0
+  - id: aud_5a01f1e81a4d43cfae1c76d8316487e2
+    title: "\u9759\u601D"
+    tags: 
+    guid: 29e92472c8fc7ff49bcc3c9936f0e806
+    resource: PLACEHOLDER/29e92472c8fc7ff49bcc3c9936f0e806
+    legacyKey: 
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 2
+    enabled: 1
+    loop: 1
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 2
+    fadeOut: 2
+  - id: aud_6bf70441bbe347de8b151f5fa94246e5
+    title: "\u9690\u7EA6\u4E0D\u5B89"
+    tags: 
+    guid: 20d7252dd7b1eda408f038fbab3801b5
+    resource: PLACEHOLDER/20d7252dd7b1eda408f038fbab3801b5
+    legacyKey: 
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 2
+    enabled: 1
+    loop: 1
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 2
+    fadeOut: 2
+  - id: aud_5ea1a20396d84b37a6d06d3e5d70392c
+    title: "\u5B89\u9759\u5BA4\u5185"
+    tags: 
+    guid: 603ecb3ce03c1af478ee6ddf98cd469c
+    resource: PLACEHOLDER/603ecb3ce03c1af478ee6ddf98cd469c
+    legacyKey: 
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 1
+    enabled: 1
+    loop: 1
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 2
+    fadeOut: 2
+  - id: aud_9cc004e3aec8421ba29683db2cbf9b9d
+    title: "\u7EB8\u5F20\u7FFB\u9875"
+    tags: 
+    guid: 69819b1e271dbb34fb239193544367d5
+    resource: PLACEHOLDER/69819b1e271dbb34fb239193544367d5
+    legacyKey: 
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 0
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0
+  - id: aud_50352358fc824a1093e027a5d8b3a7c7
+    title: "\u8F7B\u58F0\u786E\u8BA4"
+    tags: 
+    guid: 0faf759873ba3a2428cf8da833bc4865
+    resource: PLACEHOLDER/0faf759873ba3a2428cf8da833bc4865
+    legacyKey: 
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 0
+    enabled: 1
+    loop: 0
+    volume: 1
+    pitch: 1
+    startVolume: 0
+    fadeIn: 0
+    fadeOut: 0
+  - id: aud_3a0aede187cb463f8545599284805787
+    title: "\u8F7B\u5FAE\u91CD\u97F3"
+    tags: 
+    guid: 908e31bfa39b57145a9e3ad9e100238c
+    resource: PLACEHOLDER/908e31bfa39b57145a9e3ad9e100238c
+    legacyKey: 
+    localId: 8300000
+    revision: 1
+    layer: 0
+    limit: 4
+    kind: 0
     enabled: 1
     loop: 0
     volume: 1

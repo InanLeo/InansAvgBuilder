@@ -102,15 +102,15 @@ namespace Goldfish.Narrative.Editor
     internal sealed partial class WorkbenchSceneWindow
     {
         private WorkbenchWorkingCopy merge;
-        private int workingTab;
+        [SerializeField] private int workingTab;
         private bool WorkingTools()
         {
             using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
             {
-                int oldTab = workingTab;
-                workingTab = GUILayout.Toolbar(workingTab, new[] { "正文", "镜头", "演出轨", "试读", "交翻", "声音" }, EditorStyles.toolbarButton);
-                if (oldTab != workingTab) { sideScroll = Vector2.zero; follow = true; }
-                if (Bar("核对源稿")) Act(() =>
+                showShelf = GUILayout.Toggle(showShelf, "章节目录", EditorStyles.toolbarButton);
+                showTrack = GUILayout.Toggle(showTrack, "底部演出轨", EditorStyles.toolbarButton);
+                GUILayout.FlexibleSpace();
+                if (!string.IsNullOrEmpty(Doc.document) && Bar("核对源稿")) Act(() =>
                 {
                     merge = new WorkbenchWorkingCopy(draft, catalog, File.ReadAllBytes(WorkbenchWorkingCopy.PathFor(Doc)));
                     previewScroll = Vector2.zero;
@@ -124,7 +124,7 @@ namespace Goldfish.Narrative.Editor
                     if (menu.GetItemCount() == 0) menu.AddDisabledItem(new GUIContent("尚无历史版本"));
                     menu.ShowAsContext();
                 });
-                DeliveryTools();
+                if (!string.IsNullOrEmpty(Doc.document)) DeliveryTools();
             }
             if (merge == null) return false;
             if (GUILayout.Button("取消核对")) { merge = null; return true; }
@@ -152,6 +152,7 @@ namespace Goldfish.Narrative.Editor
             LocationTools(row);
             if (workingTab == 0) { Detail(); return; }
             GUILayout.Label($"第 {cursor} 行 · {row.Label}", EditorStyles.boldLabel);
+            if (workingTab == 6) { DrawArt(); return; }
             if (workingTab == 5) { AudioDetail(row); return; }
             if (workingTab == 1) { DrawSlot(row); return; }
             if (workingTab == 2)

@@ -29,7 +29,7 @@ namespace Goldfish.Narrative.Editor
         private Vector2 left, right;
         private AudioClip addition;
         private string[] unregistered;
-        private bool showMissing;
+        private bool showMissing, placeholdersOnly;
 
         [MenuItem("工具/金鱼综合征/音频库")]
         private static void ShowBank() => Open();
@@ -40,6 +40,7 @@ namespace Goldfish.Narrative.Editor
             if (!string.IsNullOrEmpty(id))
             {
                 window.selection = id;
+                window.placeholdersOnly = window.showMissing = false;
                 window.query = "";
                 window.filter = 0;
             }
@@ -198,14 +199,16 @@ namespace Goldfish.Narrative.Editor
             {
                 using (new EditorGUILayout.VerticalScope(GUILayout.Width(Mathf.Clamp(position.width * .35f, 230, 375))))
                 {
+                    placeholdersOnly = GUILayout.Toggle(placeholdersOnly,
+                        $"只看待替换 · PLACEHOLDER  {copy.sounds.Count(s => s.ReplacementRequired)}", "Button");
                     query = EditorGUILayout.TextField(query, EditorStyles.toolbarSearchField);
                     filter = GUILayout.Toolbar(filter, new[] { "全部", "音效", "环境声", "音乐", "语音" });
                     using (var scroll = new EditorGUILayout.ScrollViewScope(left))
                     {
                         left = scroll.scrollPosition;
-                        foreach (var s in copy.sounds.Where(s => (filter == 0 || filter == 1 + (int)s.kind) && Matches(s, query)))
+                        foreach (var s in copy.sounds.Where(s => (filter == 0 || filter == 1 + (int)s.kind) && (!placeholdersOnly || s.ReplacementRequired) && Matches(s, query)))
                         {
-                            string label = (selection == s.id ? "▶ " : "") + (s.enabled ? "" : "已停用 · ") + s.title;
+                            string label = (selection == s.id ? "▶ " : "") + (s.enabled ? "" : "已停用 · ") + Display(s);
                             if (GUILayout.Button(new GUIContent(label, s.resource), EditorStyles.wordWrappedLabel))
                             { selection = s.id; right = Vector2.zero; }
                         }
@@ -244,8 +247,10 @@ namespace Goldfish.Narrative.Editor
             GUILayout.Label(sound.resource, EditorStyles.wordWrappedLabel);
             var old = AssetDatabase.LoadAssetAtPath<AudioClip>(AssetDatabase.GUIDToAssetPath(sound.guid));
             if (!old) EditorGUILayout.HelpBox("原素材已丢失，可重新绑定或停用此记录。", MessageType.Warning);
-            var clip = (AudioClip)EditorGUILayout.ObjectField("声音素材", old, typeof(AudioClip), false);
-            if (clip && (clip != old || WorkbenchCatalog.Key(AssetDatabase.GetAssetPath(clip)) != sound.resource &&
+            if (sound.ReplacementRequired)
+                EditorGUILayout.HelpBox("PLACEHOLDER · 待替换，仅可在编辑器试听。将正式 Resources 素材拖至下方即可替换，保留身份和播放参数。保存库后请在工作稿重新核对版本。", MessageType.Warning);
+            var clip = (AudioClip)EditorGUILayout.ObjectField(sound.ReplacementRequired ? "替换占位音" : "声音素材", old, typeof(AudioClip), false);
+            if (clip && (clip != old || !sound.ReplacementRequired && WorkbenchCatalog.Key(AssetDatabase.GetAssetPath(clip)) != sound.resource &&
                 GUILayout.Button("使用原素材的新路径")))
                 Act(() => Change("重新绑定声音", () => Bind(sound, clip)));
             var next = JsonUtility.FromJson<BankSound>(JsonUtility.ToJson(sound));

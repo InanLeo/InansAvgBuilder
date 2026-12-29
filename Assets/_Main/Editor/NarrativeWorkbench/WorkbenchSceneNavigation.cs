@@ -60,7 +60,7 @@ namespace Goldfish.Narrative.Editor
                     int match = Doc.lines.FindIndex(Visible);
                     if (match >= 0) Jump(filter == 0 || Visible(Doc.lines[cursor - 1]) ? cursor - 1 : match);
                 }
-                if (GUILayout.Button("下处待分角"))
+                if (position.width > 1200 && GUILayout.Button("下处待分角"))
                 {
                     int target = Doc.lines.FindIndex(Math.Min(cursor, Doc.lines.Count), x => x.pendingCast);
                     Jump(target < 0 ? Doc.lines.FindIndex(x => x.pendingCast) : target);
@@ -95,8 +95,12 @@ namespace Goldfish.Narrative.Editor
             {
                 var row = Doc.lines[i];
                 Index.Shots.TryGetValue(i, out var shot);
+                string role = Index.Origins[i]?.NeedsCastReview == true && row.actor == "" && !row.pendingCast
+                    ? "空角色 · 需核对原称呼" : row.Label;
                 string audio = row.sounds.Count == 0 ? "" : "♪ " + row.sounds.Count + "  ";
-                string label = shot == null ? $"{Index.Positions[i]}   {audio}{row.Label}    {(row.Speech ? row.body : row.raw)}" :
+                int original = Index.Origins[i]?.Row ?? row.original;
+                string positionLabel = original > 0 ? $"原{original} · 稿{i + 1}" : Index.Positions[i];
+                string label = shot == null ? $"{positionLabel}   {audio}{role}    {(row.Speech ? row.body : row.raw)}" :
                     $"稿{i + 1}   {shot.Name} · {shot.Range}\n{WorkbenchSceneMedia.Describe(shot.Slot)} · {shot.Status}";
                 var rect = GUILayoutUtility.GetRect(1, shot == null ? 20 : 42, GUILayout.ExpandWidth(true));
                 if (cursor == i + 1) EditorGUI.DrawRect(rect, new Color(.24f, .53f, .85f, .38f));
@@ -115,7 +119,7 @@ namespace Goldfish.Narrative.Editor
             int index = cursor - 1;
             using (new EditorGUILayout.HorizontalScope())
             {
-                GUILayout.Label(Index.Positions[index], EditorStyles.boldLabel);
+                GUILayout.Label(Index.Positions[index], EditorStyles.boldLabel, GUILayout.MinWidth(60));
                 if (Index.Shots.TryGetValue(index, out var shot))
                 {
                     if (shot.First >= 0 && GUILayout.Button("查看首句")) Jump(shot.First);
@@ -125,6 +129,10 @@ namespace Goldfish.Narrative.Editor
                         if (GUILayout.Button(new GUIContent("镜头 " + (item.Index + 1), item.Label))) Jump(item.Index);
                 sourceDetails = GUILayout.Toggle(sourceDetails, "来源详情", "Button");
             }
+            if (Index.Origins[index]?.NeedsCastReview == true && row.actor == "" && !row.pendingCast)
+                GUILayout.Label("原文有答话，当前角色为空。请人工核对称呼。", EditorStyles.helpBox);
+            if (Doc.baseline != "" && row.original > 0 && row.Speech && row.origin == "")
+                GUILayout.Label("本句无已核对的来源绑定，工作稿键仅供编辑。", EditorStyles.helpBox);
             if (sourceDetails)
             {
                 string source = Index.Origins[index]?.Full ?? (row.original > 0 ? Doc.document + "\n" + Doc.baseline :

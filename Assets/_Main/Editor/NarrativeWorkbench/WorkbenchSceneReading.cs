@@ -110,6 +110,7 @@ namespace Goldfish.Narrative.Editor
                     if (GUILayout.Button("选段预演")) Act(StartReading);
                 }
             }
+            if (Doc.annotations.Count > 0) showArt = GUILayout.Toggle(showArt, "显示美术标注");
             int at = playing ? stageCursor : cursor - 1;
             var row = Doc.lines[at];
             bool raw = !playing && originalMode;
@@ -134,6 +135,7 @@ namespace Goldfish.Narrative.Editor
                     GUI.color = new Color(old.r, old.g, old.b, alpha);
                     GUI.DrawTexture(rect, current, ScaleMode.ScaleToFit);
                     GUI.color = old;
+                    if (showArt) DrawNotes(WorkbenchArtNote.Fit(rect, current), shot, at);
                 }
             }
             GUILayout.Label($"{Index.Positions[at]}   ·   {row.Label}" +

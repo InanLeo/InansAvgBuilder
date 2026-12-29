@@ -1,0 +1,180 @@
+// Temporarily compile alongside the workbench for an exclusive editor check. Invoke explicitly.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using DIALOGUE;
+using UnityEngine;
+using UnityEditor;
+using static Goldfish.Narrative.Editor.WorkbenchAudioAssets;
+
+namespace Goldfish.Narrative.Editor
+{
+    internal sealed partial class WorkbenchSceneWindow
+    {
+        private static void CheckUX(bool ok, string tag)
+        {
+            if (!ok) throw new InvalidOperationException(tag);
+        }
+
+        public static string TestUX(bool play)
+        {
+            var w = CreateInstance<WorkbenchSceneWindow>();
+            try
+            {
+                w.catalog = new WorkbenchCatalog();
+                var entries = w.DirectoryEntries();
+                CheckUX(entries.Count >= 9, "Directory");
+                int rows = 0;
+                foreach (var e in entries.Take(4))
+                {
+                    e.open();
+                    CheckUX(w.Doc.document == e.path, "Open " + e.title);
+                    rows += w.Doc.lines.Count;
+                }
+                CheckUX(rows == 1652, "DEMO length " + rows);
+                var entriesH = entries.Where(e => e.title.StartsWith("A0")).ToList();
+                CheckUX(entriesH.Count == 5, "H01");
+                int origins = 0, slots = 0, roles = 0;
+                foreach (var e in entriesH)
+                {
+                    e.open();
+                    origins += w.Index.Origins.Count(x => x != null);
+                    slots += w.Index.Shots.Count;
+                    roles += w.Index.Origins.Count(x => x?.NeedsCastReview == true);
+                }
+                CheckUX(origins == 99 && slots == 13 && roles == 5, $"Origins {origins}/{slots}/{roles}");
+                entriesH.Single(e => e.title.StartsWith("A03")).open();
+                var id = w.Doc.id;
+                var original = w.draft.Revision;
+                var shot = w.Index.Shots[14];
+                CheckUX(shot.Image && shot.First == 15 && shot.Last == 16, "Shot");
+                w.artStart = 16;
+                w.artEnd = 17;
+                w.artText = "复核左侧纸箱的位置";
+                w.artArea = new Rect(.08f, .19f, .25f, .3f);
+                w.SaveArt(shot, shot.Image);
+                var saved = w.draft.Revision;
+                var note = w.Doc.annotations.Single();
+                CheckUX(note.Covers(w.Doc, w.Index, w.Index.Shots[14], 15) &&
+                    !note.Covers(w.Doc, w.Index, w.Index.Shots[14], 13) &&
+                    !note.Covers(w.Doc, w.Index, w.Index.Shots[17], 18), "Range");
+                CheckUX(w.draft.Changes().Any(x => x.Contains(note.text)), "Changes");
+                var moved = WorkbenchArtNote.Drag(1, note.area, Vector2.zero, Vector2.one);
+                CheckUX(moved.xMax == 1 && moved.yMax == 1 &&
+                    WorkbenchArtNote.Drag(2, note.area, Vector2.zero, Vector2.one).xMax == 1, "Clamp");
+                Undo.PerformUndo();
+                CheckUX(w.draft.Revision == original, "Undo");
+                Undo.PerformRedo();
+                CheckUX(w.draft.Revision == saved, "Redo");
+                string temp = Path.Combine("Library", Guid.NewGuid().ToString("N") + ".json");
+                try
+                {
+                    File.WriteAllText(temp, saved);
+                    var copy = JsonUtility.FromJson<WorkbenchManuscript>(File.ReadAllText(temp));
+                    copy.Validate();
+                    CheckUX(copy.annotations.Single().id == note.id && copy.id == id, "Reload");
+                }
+                finally { File.Delete(temp); }
+                if (play)
+                {
+                    DirectorWorkspaceSmoke.Arm();
+                    WorkbenchArtPreview.Start(w.Doc, w.Index, w.Index.Shots[14], 15, w.catalog);
+                    return "STARTED";
+                }
+                var block = new WorkbenchSceneImport(w.draft, w.catalog, "一。\n\n【待核】\n……\n……", WorkbenchSceneImport.Mode.Insert, 15);
+                block.Correct(block.Items[2], "", "手动修正。", w.catalog);
+                CheckUX(w.draft.Revision == saved && block.Items[2].Incoming.raw == "【待核】", "Dry run");
+                block.Apply(w.draft, 0, block.Items.Count);
+                var data = w.Doc;
+                CheckUX(data.lines[16].kind == "空行" && data.lines[17].body == "手动修正。" && data.lines[17].actor == "" &&
+                    data.lines[18].key != data.lines[19].key && data.lines[20].id == note.start &&
+                    data.annotations.Single().Covers(data, new WorkbenchShotIndex(data, w.catalog), null, 20) == false, "Insert");
+                w.draft.Begin(new WorkbenchManuscript());
+                w.BeginInsert(true);
+                w.review.Correct(w.correcting, "", "单句。", w.catalog);
+                w.review.Apply(w.draft, 0, 1);
+                CheckUX(w.Doc.lines.Single().body == "单句。", "Single row");
+                w.draft.Begin(new WorkbenchManuscript());
+                w.Rebuild();
+                entries[0].open();
+                var ph = Saved.sounds.Where(s => s.ReplacementRequired).ToList();
+                CheckUX(ph.Count == 6 && Saved.sounds.Count == 42 && Saved.sounds.All(s => Problem(s, w.catalog) == null), "42 bindings");
+                var item = ph.First(s => s.kind == BankKind.Effect);
+                var cue = WorkbenchAudioScore.Add(w.draft, 71, item, BankAction.Start, null, false, "");
+                var audit = new WorkbenchAudioAudit(Saved);
+                audit.Scan(w.Doc);
+                CheckUX(audit.findings.Any(x => x.line == 71 && x.text.Contains(cue.id) && x.text.Contains("待替换")), "Audit");
+                CheckUX(audit.findings.Any(x => x.line == 63 && x.text.Contains("stop()")) &&
+                    new[]{30,119,326}.All(n=>audit.findings.Any(x=>x.line == n && x.text.Contains("Vib2t"))), "Baseline risks");
+                try { _ = new WorkbenchPublication(w.Doc); throw new Exception("Allowed"); }
+                catch (InvalidDataException e) { CheckUX(e.Message.Contains("占位音"), e.Message); }
+                var test = Instantiate(Saved);
+                try
+                {
+                    var sound = test.Find(item.id);
+                    var real = Saved.sounds.First(s => s.kind == item.kind && !s.ReplacementRequired);
+                    Bind(sound, Resources.Load<AudioClip>(real.resource));
+                    WorkbenchAudioBankWindow.Prepare(test, Saved);
+                    CheckUX(!sound.ReplacementRequired && sound.id == item.id && sound.revision == item.revision + 1 &&
+                        sound.volume == item.volume && sound.loop == item.loop && sound.fadeIn == item.fadeIn && sound.fadeOut == item.fadeOut, "Replace");
+                }
+                finally { DestroyImmediate(test); }
+                return "PASS directory 4+5, 1652/99, 13 shots, 5 role reviews, notes, undo/redo, reload, paste+single, bank 36+6, verifier, publish guard, replace";
+            }
+            finally { DestroyImmediate(w); }
+        }
+    }
+
+    [InitializeOnLoad]
+    internal static class DirectorWorkspaceSmoke
+    {
+        const string Key = "DirectorWorkspaceSmoke";
+        static int frame, clips;
+        static bool captured;
+        internal static void Arm() => SessionState.SetBool(Key, true);
+        static DirectorWorkspaceSmoke()
+        {
+            if (!SessionState.GetBool(Key, false) || !WorkbenchLocalPreview.Active) return;
+            WorkbenchLocalPreview.Observe += Observe;
+            WorkbenchLocalPreview.Closed += () =>
+            {
+                SessionState.EraseBool(Key);
+                Debug.Log($"WORKSPACE_CLOSED clips={clips} image={captured} isolated={!WorkbenchLocalPreview.Active}");
+            };
+        }
+        static void Observe(DialogueSystem game)
+        {
+            if (WorkbenchLocalPreview.Mode != "art" || FilePaths.DirectorRoot == null || AudioListener.volume != 0 ||
+                Time.realtimeSinceStartup > 80) throw new InvalidOperationException("Art trial not isolated or timeout");
+            if (!game.prormpt.isShowing || game.conversationManager.architect.isBuilding) return;
+            if (frame == 0) { frame = Time.frameCount; return; }
+            if (Time.frameCount < frame + 4) return;
+            var image = GraphicPanelManager.instance.GetPanel("Cinematic").GetLayer(0).currentGraphic.renderer;
+            const string output = "Library/DirectorWorkspaceReview.png";
+            if (!captured)
+            {
+                if (!image.GetComponentsInChildren<TMPro.TextMeshProUGUI>().Any(t => t.text == "复核左侧纸箱的位置" && !t.raycastTarget))
+                    throw new Exception("Missing overlay");
+                if (File.Exists(output)) throw new Exception("Capture path occupied");
+                ScreenCapture.CaptureScreenshot(Path.GetFullPath(output));
+                captured = true;
+                return;
+            }
+            if (!File.Exists(output) || new FileInfo(output).Length == 0) return;
+            if (!VISUALNOVEL.VNManager.instance.TryGetComponent(out BankAudioPlayer player))
+                player = VISUALNOVEL.VNManager.instance.gameObject.AddComponent<BankAudioPlayer>();
+            foreach (var sound in Saved.sounds.Where(s => s.ReplacementRequired))
+            {
+                var start = new BankCue { kind = sound.kind, sound = sound.id };
+                if (!player.Apply(start) || !UnityEngine.Object.FindObjectsByType<AudioSource>(FindObjectsSortMode.None)
+                    .Any(x => x.clip && AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(x.clip)) == sound.guid && x.isPlaying))
+                    throw new Exception("Playback " + sound.title);
+                if (!player.Apply(new BankCue { kind = sound.kind, sound = sound.id, action = BankAction.Stop, target = start.id }))
+                    throw new Exception("Stop " + sound.title);
+                clips++;
+            }
+            WorkbenchLocalPreview.Stop();
+        }
+    }
+}

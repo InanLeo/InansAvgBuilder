@@ -24,16 +24,19 @@ namespace Goldfish.Narrative.Editor
         {
             Expect(Application.isBatchMode && !EditorApplication.isPlayingOrWillChangePlaymode, "Batch only");
             var catalog = new WorkbenchCatalog();
-            Expect(Saved.sounds.Count == 36 && Saved.sounds.Select(s => s.id).Distinct().Count() == 36, "Count");
+            Expect(Saved.sounds.Count(s => !s.ReplacementRequired) == 36 &&
+                Saved.sounds.Count(s => s.ReplacementRequired) == 6 &&
+                Saved.sounds.Select(s => s.id).Distinct().Count() == Saved.sounds.Count, "Count");
             foreach (var s in Saved.sounds)
-                Expect(Problem(s, catalog) == null && Resources.Load<AudioClip>(s.resource), "Identity " + s.id);
+                Expect(Problem(s, catalog) == null && (s.ReplacementRequired ?
+                    AssetDatabase.LoadAssetAtPath<AudioClip>(AssetDatabase.GUIDToAssetPath(s.guid)) : Resources.Load<AudioClip>(s.resource)), "Identity " + s.id);
             var next = Object.Instantiate(Saved);
             try
             {
                 next.sounds[0].title += "!";
                 WorkbenchAudioBankWindow.Prepare(next, Saved);
                 Expect(next.sounds[0].revision == 2 && next.sounds[1].revision == 1 &&
-                    next.sounds[0].id == Saved.sounds[0].id && next.revision == 2, "Stable revision");
+                    next.sounds[0].id == Saved.sounds[0].id && next.revision == Saved.revision + 1, "Stable revision");
             }
             finally { Object.DestroyImmediate(next); }
             Persistence();
@@ -123,7 +126,7 @@ namespace Goldfish.Narrative.Editor
                 AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
                 var loaded = AssetDatabase.LoadAssetAtPath<GoldfishAudioBank>(path);
                 Expect(loaded.Find(id).title == "Fixture" && loaded.Find(id).volume == .42f &&
-                    loaded.Find(id).revision == 2 && copy.revision == 2, "Asset round trip");
+                    loaded.Find(id).revision == 2 && copy.revision == Saved.revision + 1, "Asset round trip");
                 bool refused = false;
                 try { WorkbenchAudioBankWindow.SaveBank(loaded, copy, before); }
                 catch (InvalidDataException) { refused = true; }

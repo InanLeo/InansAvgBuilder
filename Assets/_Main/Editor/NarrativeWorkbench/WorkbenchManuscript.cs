@@ -22,6 +22,7 @@ namespace Goldfish.Narrative.Editor
         public string[] originals = Array.Empty<string>();
         public List<Line> lines = new();
         public List<Card> cards = new();
+        public List<WorkbenchArtNote> annotations = new();
 
         [Serializable]
         internal sealed class Card
@@ -259,6 +260,9 @@ namespace Goldfish.Narrative.Editor
                 row.sounds ??= new List<BankCue>();
                 Require(row.sounds.All(e => e != null && e.Valid && ids.Add(e.id)), "声音事件身份无效或重复。");
             }
+            annotations ??= new();
+            Require(annotations.Count <= 4096 && annotations.All(n => n != null && n.Valid && ids.Add(n.id)),
+                "标注身份、范围、尺寸或需求无效。");
         }
     }
 
@@ -315,6 +319,11 @@ namespace Goldfish.Narrative.Editor
         {
             var previousDoc = Decode(persisted ? saved : before);
             var prior = previousDoc.lines.ToDictionary(x => x.id);
+            var oldNotes = previousDoc.annotations.ToDictionary(x => x.id);
+            foreach (var note in Value.annotations)
+                if (!oldNotes.Remove(note.id, out var old) || JsonUtility.ToJson(note) != JsonUtility.ToJson(old))
+                    yield return "美术标注 · " + (old?.Summary ?? "新增") + " → " + note.Summary;
+            foreach (var removed in oldNotes.Values) yield return "删除标注 · " + removed.Summary;
             string Show(WorkbenchManuscript.Line line, WorkbenchManuscript doc)
             {
                 string events = string.Concat(line.sounds.Select(WorkbenchAudioScore.Describe));

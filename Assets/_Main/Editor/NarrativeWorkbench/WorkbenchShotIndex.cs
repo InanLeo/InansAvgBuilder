@@ -35,6 +35,7 @@ namespace Goldfish.Narrative.Editor
                 if (CueId != "" && !Immediate && f[15] != "fade") throw new FormatException();
             }
             internal string Mark => Document + (Word == "" ? " 行" : " ¶") + Paragraph;
+            internal bool NeedsCastReview => Document == "D05" && Paragraph is 78 or 80 or 84 or 100 or 106;
             internal string Short => $"{Draft} · 原{Row} · {Mark}";
             internal string Full => Short + (Word == "" ? "" : " · Word " + Word) +
                 "\n" + File + "\n" + OriginalId + " · " + Version;
@@ -127,6 +128,8 @@ namespace Goldfish.Narrative.Editor
                 var calls = catalog.Commands.Project("Director/Scene", index + 1, line.raw);
                 if (calls.Count != 1) return false;
                 var cue = new Cue(calls[0], line.raw);
+                if (cue.Supported && cue.Operation is "wait" or "playsong" or "playsfx" or "stopsong" or "stopsfx" &&
+                    !DIALOGUE.DialogueParser.Parse(line.raw).hasDialogue) return true;
                 if (!cue.Supported || cue.Operation != "clearlayermedia" ||
                     DIALOGUE.DialogueParser.Parse(line.raw).hasDialogue) return false;
                 var panel = cue.Get<string>("panel")?.ToLowerInvariant();

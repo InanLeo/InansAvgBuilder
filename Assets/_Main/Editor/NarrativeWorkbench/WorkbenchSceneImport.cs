@@ -46,6 +46,13 @@ namespace Goldfish.Narrative.Editor
             Items = Parse(text, catalog).Select(r => new Proposal { Incoming = r, Detail = r.Label, Pick = kind != Mode.Compare }).ToList();
             if (kind != Mode.Compare)
             {
+                if (kind == Mode.Insert && Items.Count > 1)
+                {
+                    var incomingRaw = Items.Select(p => p.Incoming.raw).ToArray();
+                    Require(!old.Select(l => l.raw).SequenceEqual(incomingRaw) &&
+                        !old.Where(l => l.slots.Length == 0).Select(l => l.raw).SequenceEqual(incomingRaw),
+                        "整份原稿已在当前章，请选择保守对照。");
+                }
                 string version = WorkbenchExchange.Hash(System.Text.Encoding.UTF8.GetBytes(text));
                 for (int i = 0; i < Items.Count; i++)
                 {
@@ -102,6 +109,34 @@ namespace Goldfish.Narrative.Editor
                 p.Detail = "相邻锚点间唯一改句 · 保留原键，译文待核";
             }
             OriginalsRetained = previous.Length - incoming.Count(p => p.Prior != null && !p.Conflict);
+        }
+
+        internal void Correct(Proposal item, string speaker, string body, WorkbenchCatalog catalog)
+        {
+            Require(Items.Contains(item) && item.Eligible && (item.Incoming.Speech || item.Incoming.kind == "原文"),
+                "只能修订尚未确认的正文或待核原文。");
+            speaker = speaker.Trim();
+            Require(speaker == "" || Known(catalog, speaker), "说话人不在角色库。留空明确表示旁白／内心。");
+            Require(body.Length <= 10000 && body.IndexOfAny(new[] { '\r', '\n', '\0', '"' }) < 0, "请使用单行纯正文。");
+            var test = new Line { actor = speaker, body = body, kind = "对白" };
+            Speech(test, catalog, true);
+            if (item.Prior != null)
+            {
+                Require(speaker == item.Prior.actor, "对照时保留原角色，分角请在工作稿修改。");
+                new WorkbenchLocaleProtection(item.Prior.body).Validate(body);
+            }
+            var row = item.Incoming;
+            if (!row.Speech) row.key = WorkbenchLocaleSet.New("gf.dlg.");
+            if (row.raw == "【手动新增】" && row.importSource.StartsWith("手动新增 · ", StringComparison.Ordinal))
+            {
+                row.raw = test.Render;
+                row.importSource = "";
+                row.importRow = 0;
+            }
+            row.actor = speaker;
+            row.kind = "对白";
+            row.body = body;
+            item.Detail = "手动修正 · " + row.Label;
         }
 
         private static void Block(Proposal p, string why) { p.Conflict = true; p.Detail = why; }

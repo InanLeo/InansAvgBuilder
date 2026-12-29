@@ -17,6 +17,9 @@ public sealed class BankSound
     public bool enabled = true, loop;
     public float volume = 1, pitch = 1, startVolume, fadeIn, fadeOut;
 
+    // The reserved binding is the persisted flag. Keep legacy sound snapshots byte-compatible.
+    public const string PlaceholderPrefix = "PLACEHOLDER/";
+    public bool ReplacementRequired => resource?.StartsWith(PlaceholderPrefix, StringComparison.Ordinal) == true;
     public int Channel => kind == BankKind.Music ? 1 : kind == BankKind.Ambience ? layer == 0 ? 0 : layer + 1 : -1;
     public float Initial => fadeIn == 0 ? volume : startVolume;
     public bool Valid => BankCue.Identity(id, "aud_") && !string.IsNullOrWhiteSpace(title) &&

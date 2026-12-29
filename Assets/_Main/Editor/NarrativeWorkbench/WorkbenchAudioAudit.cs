@@ -75,6 +75,7 @@ namespace Goldfish.Narrative.Editor
         {
             foreach (var s in bank.sounds)
             {
+                if (s.ReplacementRequired) Report("提示", null, 0, 0, Display(s) + " · PLACEHOLDER，仅可预演", s.id);
                 string reason = Problem(s, catalog);
                 if (reason != null || bank.Find(s.id) == null)
                     Report(s.enabled ? "错误" : "提示", null, 0, 0, s.title + " · " + (reason ?? "身份重复"), s.id);
@@ -213,6 +214,8 @@ namespace Goldfish.Narrative.Editor
             if (e != null) references.Add(e.sound);
             if (sound == null || !sound.enabled || !sound.Valid || sound.kind != e.kind)
                 Report("错误", c, line, column, "事件身份缺失、已停用或分类不符 · " + e?.sound, e?.sound);
+            else if (sound.ReplacementRequired)
+                RouteRisk(c, line, column, Display(sound) + " · 占位音禁止正式发布 · " + e.id, e.sound);
             else Report("引用", c, line, column, $"{(e.after ? "行后" : "行前")}{Actions[(int)e.action]} · {sound.title} · {e.id}", e.sound);
         }
 
