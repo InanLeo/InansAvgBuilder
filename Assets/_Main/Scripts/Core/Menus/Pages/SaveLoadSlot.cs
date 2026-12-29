@@ -280,6 +280,14 @@ public class SaveLoadSlot : MonoBehaviour
         if (result == VNGameSave.SaveResult.NoPreview) Feedback("saveNoPreview");
     }
 
+    internal void ShowUnreadable()
+    {
+        PopulatedDetails(SaveAndLoadMenu.instance.menuFunction);
+        if (!File.Exists(filePath)) return;
+        date.text = LocalizationManager.Instance.GetLocalizedString("unreadableSave");
+        loadButton.gameObject.SetActive(false);
+    }
+
     public void Load()
     {
         var menu = SaveAndLoadMenu.instance;
@@ -294,12 +302,7 @@ public class SaveLoadSlot : MonoBehaviour
         VNGameSave file = File.Exists(filePath) ? VNGameSave.Load(filePath, false) : null;
         if (file == null)
         {
-            PopulatedDetails(SaveAndLoadMenu.instance.menuFunction);
-            if (File.Exists(filePath))
-            {
-                date.text = LocalizationManager.Instance.GetLocalizedString("unreadableSave");
-                loadButton.gameObject.SetActive(false);
-            }
+            ShowUnreadable();
             return;
         }
 

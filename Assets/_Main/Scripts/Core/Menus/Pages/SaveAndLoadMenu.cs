@@ -89,6 +89,28 @@ public class SaveAndLoadMenu : MenuPage
         }
     }
 
+    private void Start()
+    {
+        var rejected = VNManager.TakeRejectedMenuLoad();
+        if (rejected != null) StartCoroutine(ShowRejectedSlot(rejected));
+    }
+
+    private IEnumerator ShowRejectedSlot(VNGameSave rejected)
+    {
+        // Wait for the menu and localized controls to finish their Start callbacks.
+        yield return null;
+        yield return UnityEngine.Localization.Settings.LocalizationSettings.InitializationOperation;
+        if (!VNMenuManager.instance || slotsPerPage == 0 || rejected.slotNumber < 1 ||
+            rejected.slotNumber > MAX_FILES || VNGameSave.activeFile != null) yield break;
+
+        VNMenuManager.instance.OpenLoadPage();
+        int index = rejected.slotNumber - 1;
+        PopulateSaveSlotForPage(index / slotsPerPage + 1);
+        var slot = saveSlots[index % slotsPerPage];
+        if (slot.filePath == rejected.filePath && slot.date.text == rejected.timestamp)
+            slot.ShowUnreadable();
+    }
+
     public override void Open()
     {
         base.Open();

@@ -218,7 +218,7 @@ namespace VISUALNOVEL
 
         public void Activate()
         {
-            if (!TryBeginLoad())
+            if (!TryBeginLoad() || VNManager.Session.MenuLoad == this)
                 return;
 
             var queue = VNManager.Session.PendingQueue;
@@ -340,7 +340,7 @@ namespace VISUALNOVEL
 
         internal bool TryBeginLoad()
         {
-            if (activeFile == this && VNManager.Session.PendingQueue != null)
+            if (VNManager.Session.MenuLoad == this || activeFile == this && VNManager.Session.PendingQueue != null)
                 return true;
 
 #if UNITY_EDITOR
@@ -348,8 +348,21 @@ namespace VISUALNOVEL
 #endif
             // An explicit legacy load may leave the opt-in route. Only writes are gated by Route.
             if (WhiteScreenController.Blocking || !TryPrepare(out var queue)) return false;
+            if (VNManager.StageMenuLoad(this)) return true;
             if (DialogueSystem.instance) DialogueSystem.instance.RetireForLoad();
             VNManager.BeginSession(this, queue);
+            return true;
+        }
+
+        internal bool TryActivateFromMenu()
+        {
+            // Menu preflight cannot verify scene-bound panels and sprite keys. Reuse the same
+            // checks after Awake, before publishing stores, retiring actors or applying media.
+            if (VNManager.Session.MenuLoad != this || !DialogueSystem.instance || !GraphicPanelManager.instance ||
+                !CharacterManager.instance || !TryPrepare(out var queue)) return false;
+
+            VNManager.BeginSession(this, queue);
+            Activate();
             return true;
         }
 

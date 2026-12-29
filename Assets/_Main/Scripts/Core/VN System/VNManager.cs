@@ -22,6 +22,8 @@ namespace VISUALNOVEL
 #endif
 #endif
         internal VNGameSave File;
+        // A menu selection is not an active file. Keep it detached until the destination exists.
+        internal VNGameSave MenuLoad;
         internal List<Conversation> PendingQueue;
         internal readonly Dictionary<string, VariableStore.Database> Databases = VariableStore.CreateDatabases();
     }
@@ -36,6 +38,24 @@ namespace VISUALNOVEL
         [SerializeField] private VisualNovelSO config;
 
         public Camera mainCamera;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ClearMenuLoad() => Session.MenuLoad = null;
+
+        internal static bool StageMenuLoad(VNGameSave file)
+        {
+            if (!MainMenu.instance || instance || file.resumeVersion != 1) return false;
+            Session.MenuLoad = file;
+            return true;
+        }
+
+        internal static VNGameSave TakeRejectedMenuLoad()
+        {
+            if (!MainMenu.instance) return null;
+            var rejected = Session.MenuLoad;
+            Session.MenuLoad = null;
+            return rejected;
+        }
 
         internal static void BeginSession(VNGameSave file, List<Conversation> queue = null)
         {
@@ -106,6 +126,7 @@ namespace VISUALNOVEL
 #if UNITY_EDITOR
             if (TakePendingResume()) return;
 #endif
+            if (Session.MenuLoad != null) return;
             if (Session.File == null)
                 BeginSession(new VNGameSave());
             else
@@ -115,6 +136,12 @@ namespace VISUALNOVEL
         private void OnDestroy()
         {
             if (!ReferenceEquals(instance, this)) return;
+            if (Session.MenuLoad != null)
+            {
+                // A rejected destination never owned the menu session or its variables.
+                instance = null;
+                return;
+            }
 #if UNITY_EDITOR
             // Detached preparation has not replaced the previous live session.
             if (RetirePendingResume()) return;
@@ -159,6 +186,12 @@ namespace VISUALNOVEL
 #endif
         private void LoadGame()
         {
+            if (Session.MenuLoad != null)
+            {
+                if (!Session.MenuLoad.TryActivateFromMenu())
+                    UnityEngine.SceneManagement.SceneManager.LoadScene(MainMenu.MAIN_MENU_SCENE);
+                return;
+            }
             if (VNGameSave.activeFile.newGame )//&& !MainMenu.instance.FlowChartNewgame
             {
 #if UNITY_EDITOR

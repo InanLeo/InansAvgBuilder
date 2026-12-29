@@ -1,5 +1,5 @@
 // Disposable Windows only. Compile with GOLDFISH_READ_QA and a fresh P0Isolation / GoldfishReadQA* identity.
-// Start Read.exe -readQA once per language in an empty profile, then relaunch with -restart.
+// Include ReadingBindingProbe.cs in the temporary build. Start Read.exe -readQA once per language in an empty profile, then relaunch with -restart.
 // Use -english for en and prepare only that player's gameData/vnconfig.cfg. No route trial is enabled.
 #if GOLDFISH_READ_QA && !UNITY_EDITOR
 using System;
@@ -13,7 +13,7 @@ using CHARACTERS;
 using DIALOGUE;
 using VISUALNOVEL;
 
-public sealed class ReadingColdPlayer : MonoBehaviour
+public sealed partial class ReadingColdPlayer : MonoBehaviour
 {
     static bool Flag(string flag) => Environment.GetCommandLineArgs().Contains(flag);
     static DialogueSystem Game => DialogueSystem.instance;
@@ -59,7 +59,7 @@ public sealed class ReadingColdPlayer : MonoBehaviour
 
     IEnumerator Start()
     {
-        var suite = Exercise();
+        var suite = Flag("-boundary") ? Boundary() : Exercise();
         while (true)
         {
             object wait;
@@ -130,7 +130,8 @@ public sealed class ReadingColdPlayer : MonoBehaviour
                 "\u7ee7\u7eed\u9605\u8bfb \u00b7 \u5a1c\u5854\u838e \u00b7 \u7b2c35\u884c\u7b2c2\u6bb5") &&
                 VNManager.Session == previous && VNGameSave.activeFile == active, "exact label, browse only");
             button.onClick.Invoke();
-            Check(VNManager.Session != previous && VNGameSave.activeFile.slotNumber == Slot, "explicit slot load");
+            Check(VNManager.Session == previous && VNGameSave.activeFile == active &&
+                VNManager.Session.MenuLoad?.slotNumber == Slot, "explicit slot staged");
         }
         else MainMenu.instance.ClickStartNewGame();
         step = "game";
@@ -151,6 +152,8 @@ public sealed class ReadingColdPlayer : MonoBehaviour
             Next();
             step = "second part";
             while (!Ready || Story.CurrentSegment?.Segment != 2) yield return null;
+            while (!VNGameSave.activeFile.StablePoint()) yield return null;
+            SeedRetry();
             VariableStore.CreateVariable("Probe.code", "007");
             VariableStore.CreateVariable("Probe.count", 42d);
             var hidden = CharacterManager.instance.CreateCharacter("HondaL");
