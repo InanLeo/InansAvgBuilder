@@ -216,6 +216,7 @@ namespace Goldfish.Narrative.Editor
             }
             if (!draft || WorkbenchExchange.IsReceiver || EditorApplication.isPlayingOrWillChangePlaymode) return;
             catalog ??= new WorkbenchCatalog();
+            if (rawRows != null) { DrawRawRange(); return; }
             if (stageCursor >= 0) { DrawReading(true); return; }
             if (batchPlan != null) { DrawBatch(); return; }
             using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))

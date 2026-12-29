@@ -1,5 +1,7 @@
 using System;
 using System.Linq;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEngine;
 using static Goldfish.Narrative.Editor.WorkbenchShotIndex;
@@ -27,10 +29,110 @@ namespace Goldfish.Narrative.Editor
         }
         private double transitionStart;
 
+        private sealed class RawRow
+        {
+            internal int index;
+            internal string original, prefix, body;
+            internal bool include = true;
+        }
+
+        private RawRow[] rawRows;
+        private string[] rawGroups, rawOptions;
+        private int rawGroup, rawChoice;
+        private Vector2 rawScroll;
+        private int rawBack;
+        private string rawCounts;
+        private static readonly Regex RawRole = new(@"^([\p{L}\p{N}_.-]{1,40})\s+""([^""{}<>$]+)""$");
+
+        private void OpenRaw(int from, int to)
+        {
+            rawBack = cursor;
+            rawRows = Enumerable.Range(from - 1, to - from + 1).Select(i =>
+            {
+                var line = Doc.lines[i];
+                var row = new RawRow { index = i, original = line.raw };
+                if (line.kind != "原文") return row;
+                var m = RawRole.Match(line.raw.Trim());
+                if (m.Success) { row.prefix = m.Groups[1].Value; row.body = m.Groups[2].Value; }
+                return row;
+            }).ToArray();
+            var groups = rawRows.Where(r => r.prefix != null).GroupBy(r => r.prefix).ToList();
+            rawGroups = new[] { "按原序阅读" }.Concat(groups.Select(g => g.Key)).ToArray();
+            rawOptions = new[] { "全部 " + rawRows.Length }.Concat(groups.Select(g => $"{g.Key} · {g.Count()} 行")).ToArray();
+            int Count(string kind) => rawRows.Count(r => Doc.lines[r.index].kind == kind);
+            int labels = groups.Sum(g => g.Count());
+            rawCounts = $"稿 {from}–{to}    已识别对白 {Count("对白")}    原称呼待核 {labels}    空行 {Count("空行")}    其他 {rawRows.Length - labels - Count("对白") - Count("空行")}";
+            ChooseGroup(0);
+        }
+
+        private void ChooseGroup(int group)
+        {
+            rawGroup = group;
+            rawChoice = 0;
+            rawScroll = Vector2.zero;
+            foreach (var row in rawRows) row.include = true;
+        }
+
+        private IEnumerable<RawRow> RawSelection() =>
+            rawRows.Where(r => rawGroup == 0 || r.prefix == rawGroups[rawGroup]);
+
+        private string Proposed(RawRow row) =>
+            rawGroup > 0 && rawChoice > 0 && row.include && row.prefix == rawGroups[rawGroup]
+                ? (catalog.Speakers[rawChoice - 1] == "narrator" ? "旁白／内心" : catalog.Speakers[rawChoice - 1]) + "　" + row.body : null;
+
+        private void DrawRawRange()
+        {
+            using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
+            {
+                GUILayout.Label("连续读原文 · 仅文字，不执行指令或声音，不写稿", EditorStyles.boldLabel);
+                GUILayout.FlexibleSpace();
+                if (Bar("首行")) rawScroll = Vector2.zero;
+                if (Bar("末行")) rawScroll = new Vector2(0, float.MaxValue);
+                if (Bar("返回稿 " + rawBack)) { StopReading(); return; }
+            }
+            GUILayout.Label(rawCounts, EditorStyles.boldLabel);
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                GUILayout.Label("按原称呼核对", GUILayout.Width(90));
+                int group = EditorGUILayout.Popup(rawGroup, rawOptions, GUILayout.MaxWidth(200));
+                if (group != rawGroup) ChooseGroup(group);
+                if (rawGroup == 0)
+                {
+                    if (rawOptions.Length > 1)
+                        GUILayout.Label(string.Join("    ", rawOptions.Skip(1)), EditorStyles.miniLabel);
+                }
+                else
+                {
+                    rawChoice = EditorGUILayout.Popup(rawChoice, new[] { "手动选择已有角色" }.Concat(catalog.Speakers).ToArray());
+                    GUILayout.Label($"仅预览 · {RawSelection().Count(r => Proposed(r) != null)} 行");
+                    if (GUILayout.Button("取消核对")) ChooseGroup(0);
+                }
+            }
+            using var scroll = new EditorGUILayout.ScrollViewScope(rawScroll);
+            rawScroll = scroll.scrollPosition;
+            var style = new GUIStyle(EditorStyles.wordWrappedLabel) { richText = false };
+            foreach (var row in RawSelection())
+            {
+                using var line = new EditorGUILayout.HorizontalScope(EditorStyles.helpBox);
+                if (GUILayout.Button($"稿 {row.index + 1}", GUILayout.Width(60)))
+                {
+                    StopReading();
+                    Jump(row.index);
+                    originalMode = true;
+                    return;
+                }
+                if (rawGroup > 0) row.include = GUILayout.Toggle(row.include, "纳入", GUILayout.Width(50));
+                using var column = new EditorGUILayout.VerticalScope();
+                GUILayout.Label(row.original, style);
+                if (Proposed(row) is string change) GUILayout.Label("预览 → " + change, style);
+            }
+        }
+
         private void StopReading()
         {
             foreach (var image in letterBoards.Values) if (image) DestroyImmediate(image);
             letterBoards.Clear();
+            rawRows = null;
             stageCursor = -1;
             incomingShot = previousShot = null;
             textScroll = Vector2.zero;
@@ -46,7 +148,7 @@ namespace Goldfish.Narrative.Editor
             {
                 var row = Doc.lines[i];
                 string problem = null;
-                if (row.kind == "原文") problem = "原文或指令待核，请逐行阅读";
+                if (row.kind == "原文") problem = "原文或指令待核，可用「连续读原文」";
                 else if (Index.Shots.TryGetValue(i, out var shot))
                 {
                     if (!ReadingImage(shot)) problem = shot.Status;
@@ -109,6 +211,12 @@ namespace Goldfish.Narrative.Editor
                     last = Mathf.Clamp(EditorGUILayout.DelayedIntField(last, GUILayout.Width(38)), first, Doc.lines.Count);
                     if (GUILayout.Button("选段预演")) Act(StartReading);
                 }
+            }
+            if (!playing && Doc.lines.Any(r => r.kind == "原文"))
+            {
+                using var range = new EditorGUILayout.HorizontalScope();
+                if (GUILayout.Button($"连续读原文 · 全稿 {Doc.lines.Count} 行")) OpenRaw(1, Doc.lines.Count);
+                if (GUILayout.Button($"只读选段 {first}–{last}")) OpenRaw(first, last);
             }
             if (Doc.annotations.Count > 0) showArt = GUILayout.Toggle(showArt, "显示美术标注");
             int at = playing ? stageCursor : cursor - 1;

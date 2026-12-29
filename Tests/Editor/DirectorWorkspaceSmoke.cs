@@ -98,6 +98,44 @@ namespace Goldfish.Narrative.Editor
             }
         }
 
+        public static string CheckRawRead()
+        {
+            var w = CreateInstance<WorkbenchSceneWindow>();
+            try
+            {
+                w.catalog = new WorkbenchCatalog();
+                w.DirectoryEntries().Single(e => e.title.StartsWith("A04")).open();
+                string before = w.draft.Revision;
+                w.first = 1;
+                w.last = 31;
+                w.StartReading();
+                CheckUX(w.stageCursor == -1 && w.cursor == 2 && !WorkbenchLocalPreview.Active, "Guarded preview");
+                w.OpenRaw(1, 31);
+                var rows = w.RawSelection().ToArray();
+                CheckUX(rows.Length == 31 && rows.Count(r => r.original == "") == 4 &&
+                    rows.Select(r => r.original).SequenceEqual(w.Doc.lines.Select(r => r.raw)) &&
+                    rows.Last().original.StartsWith("Father ") && w.rawBack == 2, "Raw order");
+                for (int i = 1; i <= 2; i++)
+                {
+                    w.ChooseGroup(i);
+                    var subset = w.RawSelection().ToArray();
+                    CheckUX(w.rawGroups[i] == (i == 1 ? "Tsumugi" : "Father") && subset.Length == (i == 1 ? 21 : 5) &&
+                        subset.All(r => w.Proposed(r) == null), "No mapping");
+                    w.rawChoice = Array.IndexOf(w.catalog.Speakers, "Yuri") + 1;
+                    subset[0].include = false;
+                    CheckUX(w.Proposed(subset[0]) == null && subset.Skip(1).All(r => w.Proposed(r) == "Yuri　" + r.body), "Exclude");
+                    w.ChooseGroup(0);
+                }
+                string counts = w.rawCounts;
+                w.OpenRaw(19, 24);
+                CheckUX(w.RawSelection().Count() == 6 && w.rawRows[0].index == 18, "Selection");
+                w.StopReading();
+                CheckUX(w.draft.Revision == before && !w.hasUnsavedChanges && w.cursor == 2 && !WorkbenchLocalPreview.Active, "Read only");
+                return counts;
+            }
+            finally { DestroyImmediate(w); }
+        }
+
         public static string TestUX(bool play)
         {
             var w = CreateInstance<WorkbenchSceneWindow>();
