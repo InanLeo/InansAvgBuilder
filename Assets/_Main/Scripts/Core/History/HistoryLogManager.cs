@@ -98,7 +98,7 @@ namespace History
                 log.nameText.fontSize = log.nameFontSize + textScaling;
             }
 
-            log.dialogueText.text = state.dialogue.currentDialogue;
+            log.dialogueText.text = state.dialogue.ReviewText;
             log.dialogueText.font = HistoryCache.LoadFont(state.dialogue.dialogueFont);
             log.dialogueText.color = state.dialogue.dialogueColor;
             log.dialogueFontSize = TextLogDefaultScaling * state.dialogue.dialogueFontSize;

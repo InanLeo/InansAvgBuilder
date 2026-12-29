@@ -89,6 +89,16 @@ public class HistoryNavigation : MonoBehaviour
         previous = Control("HistoryBack", -1, -892);
         forward = Control("HistoryForward", 1, -784);
         hide = Control("ToggleDialogue", 0, 836);
+        foreach (var press in statusText.canvas.rootCanvas.GetComponentsInChildren<DialoguePress>(true))
+            press.readingControls = this;
+    }
+
+    internal bool HitsControl(Vector2 point, Camera camera)
+    {
+        bool Hits(TextMeshProUGUI label) => label && label.isActiveAndEnabled && label.raycastTarget &&
+            !label.canvasRenderer.cull && RectTransformUtility.RectangleContainsScreenPoint(label.rectTransform, point, camera) &&
+            label.Raycast(point, camera);
+        return Hits(previous) || Hits(forward) || Hits(hide);
     }
 
     private void Update()
@@ -170,14 +180,14 @@ public class HistoryNavigation : MonoBehaviour
     {
         progress = index;
         DialogueSystem.instance.Inputs.WaitForRelease();
-        Display(history[index].dialogue);
+        Display(history[index].dialogue, review: true);
         UpdateStatusText();
     }
 
     // A log entry is a text view, never a command to rebuild live actors, media or the queue.
-    private static void Display(DialogueData data)
+    private static void Display(DialogueData data, bool review = false)
     {
-        DialogueData.Apply(data);
+        DialogueData.Apply(data, review);
         var text = DialogueSystem.instance.dialogueContainer.dialogueText;
         text.maxVisibleCharacters = int.MaxValue;
         text.ForceMeshUpdate();

@@ -19,6 +19,7 @@ namespace DIALOGUE
         
 
         private Coroutine pendingLogic;
+        internal string ReviewPrefix { get; private set; }
         internal int VisiblePart { get; private set; }
         internal bool Skipped => skipped;
         internal bool StableSpeech => isRunning && Presenting && CanAdvance && VisiblePart > 0 &&
@@ -115,6 +116,7 @@ namespace DIALOGUE
         {
             ResetPresentation();
             Presenting = false;
+            ReviewPrefix = null;
             VisiblePart = 0;
             waitingCommand = null;
             CurrentSegment = null;
@@ -236,6 +238,7 @@ namespace DIALOGUE
             StopConversation();
             conversationQueue.Clear();
             Enqueue(head);
+            ReviewPrefix = saved.activeState.dialogue.ReviewPrefix;
             VisiblePart = saved.visiblePart;
             Presenting = true;
             skipped = saved.wasSkipped;
@@ -462,6 +465,7 @@ namespace DIALOGUE
                     architect.CharacterMod = segment.speechSpeed;
                     yield return WaitForUserInput();
                     dialogueSystem.OnSystemPrompt_Clear();
+                    ReviewPrefix = null;
                     break;
                 case DL_DIALOGUE_DATA.DIALOGUE_SEGMENT.StartSignal.A:
                     architect.CharacterMod = segment.speechSpeed;
@@ -480,6 +484,9 @@ namespace DIALOGUE
                     isWaitingOnAutuTimer = true;
                     yield return new WaitForSeconds(segment.signalDelay);
                     isWaitingOnAutuTimer = false;
+                    // WC replaces the displayed text without retiring the current review entry.
+                    // Keep the already injected text, never replay commands or re-evaluate tags.
+                    ReviewPrefix += architect.currentText;
                     break;
                 default:
                     break;

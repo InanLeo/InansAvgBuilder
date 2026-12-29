@@ -12,6 +12,11 @@ namespace History
         public string currentDialogue = "";
         public string currentSpeaker = "";
 
+        // Optional for old snapshots. The live stage always uses currentDialogue alone.
+        [SerializeField] private string reviewPrefix;
+        internal string ReviewPrefix => reviewPrefix;
+        internal string ReviewText => string.IsNullOrEmpty(reviewPrefix) ? currentDialogue : reviewPrefix + currentDialogue;
+
         public string dialogueFont;
         public Color dialogueColor;
         public float dialogueFontSize;
@@ -29,6 +34,7 @@ namespace History
             var nameText = ds.dialogueContainer.nameContainer.nameText;
 
             data.currentDialogue = dialogueText.text;
+            data.reviewPrefix = ds.conversationManager.ReviewPrefix;
             data.dialogueFont =FilePaths.resources_Font + dialogueText.font.name;
             data.dialogueColor = dialogueText.color;
             data.dialogueFontSize = dialogueText.fontSize;
@@ -40,14 +46,16 @@ namespace History
             return data;
         }
 
-        public static void Apply(DialogueData data)
+        public static void Apply(DialogueData data) => Apply(data, false);
+
+        internal static void Apply(DialogueData data, bool review)
         {
             var ds = DialogueSystem.instance;
             var dialogueText = ds.dialogueContainer.dialogueText;
             var nameText = ds.dialogueContainer.nameContainer.nameText;
 
 
-            dialogueText.text = data.currentDialogue;
+            dialogueText.text = review ? data.ReviewText : data.currentDialogue;
             dialogueText.color = data.dialogueColor;
             dialogueText.fontSize = data.dialogueFontSize;
 

@@ -15,9 +15,15 @@ namespace DIALOGUE
 
 
     // uGUI sends Button.onClick on release. Keep the press time without changing the authored listener.
-    internal sealed class DialoguePress : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
+    internal sealed class DialoguePress : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, ICanvasRaycastFilter
     {
         internal DialogueSystem owner;
+        internal HistoryNavigation readingControls;
+
+        // ScreenClick is drawn above the dialogue. Let uGUI dispatch to the visible controls below it.
+        public bool IsRaycastLocationValid(Vector2 point, Camera camera) =>
+            !readingControls || !owner || !owner.PresentsDialogue || !readingControls.HitsControl(point, camera);
+
         private readonly Dictionary<int, double> presses = new Dictionary<int, double>();
 
         public void OnPointerDown(PointerEventData data)
